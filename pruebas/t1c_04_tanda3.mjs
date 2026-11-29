@@ -29,4 +29,9 @@ export default async function () {
   revisa(!tb.cuerpo.hay(G.cc, yC) && tb.cubre.torso[1] < yC, 'el traje de baño de dos piezas deja la cintura al aire', tb.cubre.torso);
   const s = L.nueva({}, '', 5); L.poner(s, 'playera'); L.poner(s, 'jeans'); L.poner(s, 'cardigan', C.cardigan.colores[0]); L.poner(s, 'trajeBano', C.trajeBano.colores[0]);
   revisa(s.ropa.vestido && !s.ropa.base && !s.ropa.abajo && s.ropa.encima, 'ponerse el traje de baño quita blusa y pantalón y deja el cárdigan');
+
+  // la capa básica se esconde solo debajo del traje de baño
+  const nb = () => E.capasDe(L.vista(s)).capas.filter(k => k.id === 'basica').length, otros = Object.keys(C).filter(id => C[id].sinBasica);
+  const conTraje = nb(); L.quitarse(s, 'vestido'); const sinTraje = nb(); L.poner(s, 'vestidoVerano', C.vestidoVerano.colores[0]); const conVestido = nb();
+  revisa(conTraje === 0 && sinTraje === 2 && conVestido === 2 && otros.join() === 'trajeBano', 'la capa básica no se ve bajo el traje de baño y vuelve al quitárselo; con cualquier otra prenda sigue', [conTraje, sinTraje, conVestido, otros]);
 }

@@ -26,7 +26,7 @@ export async function revisaTanda(tanda) {
   const lim = REVISION.piel({ hombros: 1, cintura: 1, cadera: 1, piernas: 1 }, nuevas).concat(REVISION.piel({ hombros: -1, cintura: -1, cadera: -1, piernas: -1 }, nuevas)); revisa(!lim.length, 'tampoco con las proporciones al límite', lim.slice(0, 6));
   const cr = REVISION.cruces(nuevas); revisa(!cr.length, 'combinadas con el resto del catálogo, ninguna capa asoma donde no debe', cr.slice(0, 6));
   const bas = REVISION.basica(nuevas); revisa(!bas.length, 'la capa básica sigue intacta bajo cada una', bas.slice(0, 6));
-  const s = L.nueva({}, '', 3), h = s.hora, np = []; for (const id of nuevas) for (const c of C[id].colores) { const r = L.poner(s, id, c), v = L.vista(s); if (!r.ok || v.ropa[C[id].capa]?.color !== c || E.capasDe(v).capas.filter(k => k.id === 'basica').length !== 2) np.push(id + ' ' + c); }
+  const s = L.nueva({}, '', 3), h = s.hora, np = []; for (const id of nuevas) for (const c of C[id].colores) { const r = L.poner(s, id, c), v = L.vista(s); if (!r.ok || v.ropa[C[id].capa]?.color !== c || E.capasDe(v).capas.filter(k => k.id === 'basica').length !== (C[id].sinBasica ? 0 : 2)) np.push(id + ' ' + c); }
   revisa(!np.length && s.hora === h, 'todas se ponen en cada color desde el primer día, sin gastar tiempo, y la básica sigue puesta', np);
   const mini = nuevas.filter(id => { const m = BB.miniatura(id, C[id].colores[0]); return !(m.w > 3 && m.h > 2); }); revisa(!mini.length, 'cada una tiene su miniatura para la lista', mini);
   return { BB, nuevas };

@@ -46,23 +46,33 @@
         if (k) mal.push(`${a} + ${b} ${cuerpo} ${estatura}: ${k} px de ${quien} (${donde})`);
       }
     };
+    // la blusa por fuera: donde la blusa tiene tela, no se ve el pantalón o la falda encima
+    const porFuera = (b, a) => {
+      if (solo && !solo.includes(a) && !solo.includes(b)) return;
+      for (const cuerpo of CUERPOS) for (const estatura of [-5, 5]) {
+        const o = { ...base, cuerpo, estatura, ropa: { base: R(b), abajo: R(a) } }, { D, pr } = duenos(o); let k = 0, donde;
+        for (let i = 0; i < D.length; i++) if (D[i] === 'abajo' && pr.base.cuerpo.d[i]) { k++; donde = [i % E.W, Math.floor(i / E.W)]; }
+        if (k) mal.push(`${b} fajada en ${a} ${cuerpo} ${estatura}: ${k} px (${donde})`);
+      }
+    };
     for (const e of deCapa('encima')) {
       if (BB.CATALOGO[e].q.abierto) continue;
       for (const b of ['base', 'abajo', 'vestido']) for (const x of deCapa(b)) prueba(x, e, pr => pr.encima.cubre.torso, b);
     }
+    // nada va fajado: el pantalón tapa calcetas y medias, y la blusa queda por fuera del pantalón o la falda
     for (const a of deCapa('abajo')) {
-      if (BB.CATALOGO[a].ajustado) continue;
       for (const c of [...deCapa('calcetas'), ...deCapa('medias')]) prueba(c, a, pr => pr.abajo.cubre.piernas, BB.CATALOGO[c].capa);
-      for (const b of deCapa('base')) prueba(b, a, pr => [pr.abajo.cubre.torso[0] + 2, pr.abajo.cubre.torso[1]], 'base');
+      for (const b of deCapa('base')) porFuera(b, a);
     }
     for (const a of deCapa('calcetas')) for (const m of deCapa('medias')) prueba(m, a, pr => pr.calcetas.cubre.piernas, 'medias');
     return mal;
   }
-  // la capa básica está siempre, va sobre la piel y bajo todo lo demás
+  // la capa básica está siempre (menos bajo el traje de baño), va sobre la piel y bajo todo lo demás
   function basica(solo) {
     const mal = [];
     for (const cuerpo of CUERPOS) for (const estatura of EST) for (const id of [null, ...(solo || Object.keys(BB.CATALOGO))]) {
       const o = { ...base, cuerpo, estatura, ropa: id ? { [BB.CATALOGO[id].capa]: R(id) } : {} }, { capas } = E.capasDe(o), bs = capas.filter(c => c.id === 'basica');
+      if (id && BB.CATALOGO[id].sinBasica) { if (bs.length) mal.push(id + ' con capa básica debajo'); continue; }
       if (bs.length !== 2) { mal.push(id + ' sin capa básica'); continue; }
       const ib = capas.indexOf(bs[0]), it = capas.findIndex(c => c.id === 'cabeza'), medias = capas.findIndex(c => c.id === 'medias');
       if (medias > ib) mal.push(id + ' medias encima de la básica');

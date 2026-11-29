@@ -76,8 +76,10 @@
     const a = G.aD + .2, t = G.C.tob, k = t / 4;
     L.poli([[a - t / 2 - e, G.yTob], [a + t / 2 + e, G.yTob], [a + t / 2 + 2 + e, G.yTob + 2.2 - e], [a + 7.4 * k + e, SUELO - 2.7 - e], [a + 8.8 * k + e, SUELO - 1.2], [a + 8.2 * k + e, SUELO], [a - t / 2 - .8 - e, SUELO], [a - t / 2 - 1 - e, SUELO - 2.6]], c);
   }
+  // uñas de los pies: color, brillo y detalle
+  function unasPie(o, p) { const un = o.forma ? BB.unasLejos(o.pies) : BB.UNAS[o.unasPies || o.unas || 'natural'], nc = un.color || mix(p.b, '#ffd9dd', .6); return { un, nc, nl: mix(nc, '#ffffff', .45) }; }
   function piernas(G, p, o) {
-    const out = capa(), un = o.forma ? BB.unasLejos(o.pies) : BB.UNAS[o.unasPies || o.unas || 'natural'], nc = un.color || mix(p.b, '#ffd9dd', .6);
+    const out = capa(), { un, nc, nl } = unasPie(o, p), S = SUELO;
     for (const lado of ['D', 'I']) {
       const L = capa();
       L.columna(lado === 'I' ? G.pI : G.pD, p.b);
@@ -90,11 +92,24 @@
       L.encima(t => { t.hl(xk - m + 1, xk + m - 1, yk + 2, p.s); t.px(xk - m, yk + 1, p.s); t.px(xk + m, yk + 1, p.s); t.px(xk, yk - 1, p.l); });
       if (G.cuerpo === 'atletica') L.encima(t => t.vl(r(f.c(G.yRod + 9) + (lado === 'I' ? -1.6 : 1.4)), G.yRod + 6, G.yRod + 13, p.s));
       // uñas de los pies
-      if (lado === 'I') { const x = r(G.aI); L.encima(t => { t.hl(x, x + 1, SUELO - 2, nc); t.px(x - 2, SUELO - 2, nc); t.px(x - 3, SUELO - 3, nc); if (un.toque) t.px(x + 1, SUELO - 2, un.toque); if (un.rota) t.px(x, SUELO - 2, p.b); }); }
-      else { const x = r(G.aD + .2 + 7.4 * G.C.tob / 4); L.encima(t => { t.hl(x - 1, x, SUELO - 2, nc); t.px(x - 3, SUELO - 2, nc); }); }
+      // de frente: el dedo gordo (uña de 2×2 con brillo), una sombra que lo separa del segundo, y el tercero más corto
+      if (lado === 'I') { const x = r(G.aI); L.encima(t => { t.px(x - 1, S - 1, p.d); t.px(x - 1, S - 2, p.s); t.px(x - 3, S - 2, p.s); t.px(x - 3, S - 1, p.s); t.hl(x, x + 1, S - 2, nc); t.px(x, S - 3, nl); t.px(x + 1, S - 3, nc); t.px(x - 2, S - 2, nc); t.px(x - 3, S - 3, nc); if (un.toque) t.px(x + 1, S - 2, un.toque); if (un.rota) t.px(x, S - 2, p.b); }); }
+      // de lado: el dedo gordo en la punta con brillo, sombra entre dedos y el segundo dedo atrás
+      else { const x = xPunta(G); L.encima(t => { t.px(x - 1, S - 2, nl); t.px(x, S - 2, nc); t.px(x - 2, S - 2, p.s); t.px(x - 2, S - 1, p.d); t.px(x - 3, S - 2, nc); t.px(x - 4, S - 1, p.s); if (un.toque) t.px(x, S - 2, un.toque); }); }
       out.sobre(L);
     }
     return out;
+  }
+  const xPunta = G => r(G.aD + .2 + 7.4 * G.C.tob / 4);
+  // dedos que asoman por delante de un calzado abierto: las puntas y las uñas del pie descalzo, subidas lo que mide la plataforma
+  function dedos(G, p, o, sube) {
+    const pie = piernas(G, p, o), L = capa(), { nc, nl } = unasPie(o, p), una = [col(nc), col(nl)], xI = r(G.aI), xD = xPunta(G);
+    for (let y = SUELO - 3; y <= SUELO - 1; y++) for (let x = 0; x < W; x++) {
+      if (!((x >= xI - 4 && x <= xI + 3) || (x >= xD - 5 && x <= xD + 2))) continue;
+      const v = pie.d[y * W + x]; if (!v || (y === SUELO - 3 && !sube && !una.includes(v))) continue;
+      L.d[(y - sube) * W + x] = v;
+    }
+    return L;
   }
   function torso(G, p, o = {}) {
     const L = capa(), { C, cc, yHom, yMenton, yBusto, yCint } = G;
@@ -120,9 +135,9 @@
     const un = o.forma ? BB.unasLejos(o.manos) : BB.UNAS[o.unas || 'natural'], n = un.color || mix(p.b, '#ffd9dd', .6), a = un.rota ? p.b : un.toque || n, L = capa();
     const pal = { s: p.b, d: p.s, n, a };
     const [dx, dy] = G.bD[2];
-    L.dibujo(r(dx - 2.6), r(dy + .4), ['.sss.', 'sssss', 'sssss', 'ssssd', 's.ssd', 'n.sss', '..nan'], pal);
+    L.dibujo(r(dx - 2.6), r(dy + .4), ['.sss.', 'sssss', 'sssss', 'ssssd', 's.sdd', 'n.sds', '..nda'], pal);
     const [ix, iy] = G.bI[2];
-    L.dibujo(r(ix - 1.4), r(iy - 2.4), ['.sss..', 'sssss.', 'sssssn', '.ssssa', '..sssn'], pal);
+    L.dibujo(r(ix - 1.4), r(iy - 2.4), ['.sss..', 'sssss.', 'sssssn', '.sssdd', '..sssa'], pal);
     return L.contorno(p.o);
   }
 
@@ -628,8 +643,9 @@
   }
   function ordenRopa(o, pr) {
     if (!o.ropa) return ORDEN.filter(s => pr[s]);
-    const def = s => o.ropa[s] ? BB.CATALOGO[o.ropa[s].id] : {}, ajustado = def('abajo').ajustado, alto = def('pies').alto;
-    return [...(ajustado ? ['abajo'] : []), 'calcetas', ...(alto ? ['calentadores', 'pies'] : ['pies', 'calentadores']), 'base', ...(ajustado ? [] : ['abajo']), 'vestido', 'encima'].filter(s => pr[s]);
+    // nada va fajado: la blusa siempre por fuera del pantalón o la falda, y el pantalón por fuera de calcetas y botas
+    const def = s => o.ropa[s] ? BB.CATALOGO[o.ropa[s].id] : {}, alto = def('pies').alto;
+    return ['calcetas', ...(alto ? ['calentadores', 'pies'] : ['pies', 'calentadores']), 'abajo', 'base', 'vestido', 'encima'].filter(s => pr[s]);
   }
   // mecer: corre 1 pixel a un lado las filas de abajo de una capa (el pelo suelto)
   function mecer(L, y1, dx) {
@@ -646,9 +662,19 @@
     }
     return { ...v, cuerpo: L };
   }
+  // lo que va dentro de la pierna del pantalón: en las filas donde hay pantalón, solo queda lo que el pantalón tapa
+  function adentro(v, tapa, y0, y1) {
+    const L = v.cuerpo.copia();
+    for (let y = Math.max(0, Math.ceil(y0)); y <= Math.min(H - 1, y1); y++) {
+      let hay = false; for (let x = 0; x < W; x++) if (tapa.hay(x, y)) { hay = true; break; }
+      if (hay) for (let x = 0; x < W; x++) if (!tapa.hay(x, y)) L.d[y * W + x] = 0;
+    }
+    return { ...v, cuerpo: L };
+  }
   function acomodar(o, pr) {
     const def = s => BB.CATALOGO[o.ropa[s].id];
-    if (pr.abajo && pr.base && !def('abajo').ajustado) { const t = pr.abajo.cubre.torso; pr.base = aplastar(pr.base, pr.abajo.cuerpo, t[0] + 1, H - 1); }
+    // el pantalón va por fuera: botas y calcetas altas no asoman por los lados de la pierna
+    if (pr.abajo && pr.abajo.cubre.piernas) for (const s of ['pies', 'calcetas', 'calentadores']) if (pr[s]) { const z = pr.abajo.cubre.piernas; pr[s] = adentro(pr[s], pr.abajo.cuerpo, z[0], z[1]); }
     for (const s of ['base', 'abajo', 'vestido']) if (pr[s] && pr.encima) {
       const z = pr.encima.aplasta || pr.encima.cubre.torso; pr[s] = aplastar(pr[s], pr.encima.cuerpo, z[0], z[1]);
       pr[s].mangas = null;
@@ -659,7 +685,7 @@
   // lo que no depende de la ropa (piel, cara, pelo, capa básica) se guarda ya dibujado
   const hechas = new Map();
   function fija(clave, fn) { let v = hechas.get(clave); if (!v) { v = fn(); if (hechas.size > 60) hechas.delete(hechas.keys().next().value); hechas.set(clave, v); } return v; }
-  const RECOGIDOS = ['chongo', 'espacio'];
+  const RECOGIDOS = ['chongo', 'espacio'], ABIERTOS = ['sandalia', 'chanclas'];
   function capasDe(o) {
     const { G, sk, p, pr } = partes(o), { ropa, mecer: mz, respira, sinSombra, colorSombra, ...cuerpo } = o, K = JSON.stringify(cuerpo) + !!ropa, pel = { ...fija('pelo' + K, () => pelo(G, o)) }, out = [], orden = ordenRopa(o, pr);
     const pon = (id, capa, n = 0, f = 0) => { if (capa) out.push({ id, capa, n, f }); };
@@ -669,8 +695,11 @@
     for (const s of orden) pon(s, pr[s].atras);
     pon('piel', fija('pi' + K, () => piernas(G, p, o))); pon('piel', fija('to' + K, () => torso(G, p, o)));
     for (const s of ['tobillos', 'piesAcc', 'medias']) if (pr[s]) pon(s, pr[s].cuerpo);
-    pon('basica', fija('sb' + G.clave, () => PRENDAS.shortBase(G).cuerpo), 1, .14); pon('basica', fija('ca' + G.clave, () => PRENDAS.cami(G).cuerpo), 1, .14);
-    for (const s of orden) pon(s, pr[s].cuerpo, s === 'pies' || s === 'calcetas' ? 0 : 1, .16);
+    // la capa básica va siempre, salvo debajo de las prendas que la reemplazan (el traje de baño)
+    const sinBasica = o.ropa && Object.values(o.ropa).some(r => r && BB.CATALOGO[r.id]?.sinBasica);
+    if (!sinBasica) { pon('basica', fija('sb' + G.clave, () => PRENDAS.shortBase(G).cuerpo), 1, .14); pon('basica', fija('ca' + G.clave, () => PRENDAS.cami(G).cuerpo), 1, .14); }
+    const zap = o.ropa && o.ropa.pies && BB.CATALOGO[o.ropa.pies.id], abierto = zap && pr.pies && ABIERTOS.includes(zap.dibujo), sube = abierto ? (zap.q.plataforma || 1) - 1 : 0;
+    for (const s of orden) { pon(s, pr[s].cuerpo, s === 'pies' || s === 'calcetas' ? 0 : 1, .16); if (s === 'pies' && abierto) pon('dedos', fija('de' + sube + K, () => dedos(G, p, o, sube))); }
     if (o.ropa) { if (pr.cuello) pon('cuello', pr.cuello.cuerpo); } else if (o.collar !== false && !pr.vestido) pon('cuello', collar(G));
     pon('piel', fija('br' + K, () => brazos(G, p, o))); pon('piel', fija('ma' + K, () => manos(G, p, o)));
     for (const s of ['manos', 'munecas']) if (pr[s]) pon(s, pr[s].cuerpo);

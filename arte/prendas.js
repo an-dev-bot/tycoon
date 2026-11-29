@@ -344,10 +344,11 @@
     for (let y = 0; y < g; y++) { L.tramo(SUELO - y, xi - 4.2 * k, xi + 4.4 * k, y === g - 1 && g > 1 ? sue.l : sue.b); L.tramo(SUELO - y, xd - G.C.tob / 2 - 1.6, xd + 9.6 * k, y === g - 1 && g > 1 ? sue.l : sue.b); }
     L.contorno(sue.o);
     const T = capa();
-    if (q.tipo === 'ancha') { T.perfil(SUELO - 6, SUELO - 2, [[SUELO - 6, xi - 3.2 * k], [SUELO - 2, xi - 4.2 * k]], [[SUELO - 6, xi + 3.4 * k], [SUELO - 2, xi + 4.4 * k]], p.b); T.poli([[xd - .4, SUELO - 7], [xd + 4.4 * k, SUELO - 5.6], [xd + 6.4 * k, SUELO - 2], [xd + .4, SUELO - 2]], p.b); }
-    else { T.perfil(SUELO - 4.6, SUELO - 2.6, [[SUELO - 4.6, xi - 3.4 * k], [SUELO - 2.6, xi - 3.9 * k]], [[SUELO - 4.6, xi + 3.4 * k], [SUELO - 2.6, xi + 4 * k]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fI.i, -.4), ex(G.fI.d, .4), p.b); T.poli([[xd + 3.4 * k, SUELO - 5.2], [xd + 5 * k, SUELO - 4.6], [xd + 6 * k, SUELO - 2], [xd + 3.8 * k, SUELO - 2]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fD.i, -.4), ex(G.fD.d, .4), p.b); }
+    const S2 = SUELO - (g - 1);   // con plataforma, el pie (y sus tiras) va arriba de la suela
+    if (q.tipo === 'ancha') { T.perfil(S2 - 6, S2 - 2, [[S2 - 6, xi - 3.2 * k], [S2 - 2, xi - 4.2 * k]], [[S2 - 6, xi + 3.4 * k], [S2 - 2, xi + 4.4 * k]], p.b); T.poli([[xd - .4, S2 - 7], [xd + 4.4 * k, S2 - 5.6], [xd + 6.4 * k, S2 - 2], [xd + .4, S2 - 2]], p.b); }
+    else { T.perfil(S2 - 6.6, S2 - 4.6, [[S2 - 6.6, xi - 3.4 * k], [S2 - 4.6, xi - 3.9 * k]], [[S2 - 6.6, xi + 3.4 * k], [S2 - 4.6, xi + 4 * k]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fI.i, -.4), ex(G.fI.d, .4), p.b); T.poli([[xd + 3.4 * k, S2 - 5.2], [xd + 5 * k, S2 - 4.6], [xd + 6 * k, S2 - 2], [xd + 3.8 * k, S2 - 2]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fD.i, -.4), ex(G.fD.d, .4), p.b); }
     volumen(T, p, 1); if (q.tela) tela(T, G, p, q, SUELO - 8, SUELO, () => xi); T.contorno(p.o); L.sobre(T);
-    if (q.mono) { const m = rampa(q.mono); L.dibujo(r(xi) - 2, SUELO - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); L.dibujo(r(xd + 3.4 * k) - 2, SUELO - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); }
+    if (q.mono) { const m = rampa(q.mono); L.dibujo(r(xi) - 2, S2 - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); L.dibujo(r(xd + 3.4 * k) - 2, S2 - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); }
     if (q.tacon) { L.rect(r(xd) - 2, SUELO - 1, 2, 2, p.o); L.rect(r(xi) + 1, SUELO - 1, 2, 2, p.o); }
     return { cuerpo: L };
   }
