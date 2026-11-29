@@ -331,11 +331,16 @@
         if (q.peludo && caña) for (let x = 0; x < W; x++) { t.px(x, caña, t2.b); t.px(x, caña + 1, (x & 1) ? t2.b : t2.s); }
         if (q.hebilla) { t.hl(0, W, yTob - 2, p.d); t.px(r(f.c(yTob - 2)) + 1, yTob - 2, ORO); }
         if (caña && q.cana === 'alta') { t.hl(0, W, caña + 1, p.s); for (let y = caña + 4; y < yTob - 5; y++) if (y % 11) t.px(r(f.i(y)), y, p.l); t.hl(0, W, yTob - 1, p.s); }
+        if (q.aguada && caña) for (let y = caña + 4, i = 0; y < yTob - 3; y += 5, i++) for (let x = 0; x < W; x++) { const u = (x + i * 3) % 7; if (u < 4) t.px(x, y + (u === 3 ? 1 : 0), p.s); if (u > 0 && u < 4) t.px(x, y + 1 + (u === 3 ? 1 : 0), p.l); }
+        if (q.bocado) { if (l === 'I') t.hl(x0 - 1, x0 + 1, SUELO - 5, ORO); else t.hl(x0 + 1, x0 + 3, SUELO - 5, ORO); }
+        if (q.cuchilla) { t.hl(0, W, SUELO - 1, col('#c9ccd6')); t.hl(0, W, SUELO - 2, sue.d); }
         if (q.puntera) { if (l === 'I') t.hl(x0 - 3, x0 + 3, SUELO - 2, t2 ? t2.b : p.l); else t.hl(x0 + 2, x0 + 8, SUELO - 2, t2 ? t2.b : p.l); }
       });
       L.contorno(p.o);
       if (q.tacon) { const a = l === 'I' ? G.aI : G.aD - 1.4; L.rect(r(a) - (l === 'I' ? 0 : 2), SUELO - 1, 2, 2, sue.o); }
       if (q.correa) { const xa = l === 'I' ? r(G.aI) : r(G.aD + 1); L.hl(xa - 3, xa + 2, SUELO - 5, p.o); L.hl(xa - 2, xa + 2, SUELO - 4, p.b); L.px(xa + 2, SUELO - 4, ORO); }
+      if (q.carita) { const ojo = col('#3d2a45'), nar = col('#e58aa0'), yt = SUELO - (q.corte || 6) - (l === 'I' ? 0 : -1); if (l === 'I') { L.px(x0 - 2, SUELO - 5, ojo); L.px(x0 + 1, SUELO - 5, ojo); L.px(x0, SUELO - 4, nar); L.px(x0 - 1, SUELO - 4, nar); for (const x of [x0 - 4, x0 + 3]) { L.px(x, yt - 1, p.o); L.px(x, yt, p.s); } } else { L.px(x0 + 5, SUELO - 5, ojo); L.px(x0 + 7, SUELO - 4, nar); L.px(x0 + 2, yt - 1, p.o); L.px(x0 + 2, yt, p.s); } }
+      if (q.listones) { const y0 = r(yTob - 10), pr = 5; for (let y = y0; y <= yTob + 1; y++) { const u = ((y - y0) % pr) / pr, a = f.i(y) - .4, b = f.d(y) - .6; L.px(r(a + (b - a) * u), y, p.s); L.px(r(b - (b - a) * u), y, y & 1 ? p.d : p.s); } }
       if (q.mono) { const m = rampa(q.mono), x = l === 'I' ? r(G.aI) : r(G.aD + 5.4 * k); L.dibujo(x - 2, SUELO - 5, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); }
       out.sobre(L);
     }
@@ -345,14 +350,16 @@
   function sandalia(G, c, q) {
     const p = rampa(c), L = capa(), k = G.C.tob / 4, sue = rampa(q.suela || '#f3e3cf'), g = q.plataforma || 1, xi = G.aI, xd = G.aD + .2;
     for (let y = 0; y < g; y++) { L.tramo(SUELO - y, xi - 4.2 * k, xi + 4.4 * k, y === g - 1 && g > 1 ? sue.l : sue.b); L.tramo(SUELO - y, xd - G.C.tob / 2 - 1.6, xd + 9.6 * k, y === g - 1 && g > 1 ? sue.l : sue.b); }
+    if (q.cuna) for (let y = g; y < g + 3; y++) L.tramo(SUELO - y, xd - G.C.tob / 2 - 1.6, xd + (3 - (y - g)) * k, y === g + 2 ? sue.l : sue.b);
     L.contorno(sue.o);
     const T = capa();
     const S2 = SUELO - (g - 1);   // con plataforma, el pie (y sus tiras) va arriba de la suela
-    if (q.tipo === 'ancha') { T.perfil(S2 - 6, S2 - 2, [[S2 - 6, xi - 3.2 * k], [S2 - 2, xi - 4.2 * k]], [[S2 - 6, xi + 3.4 * k], [S2 - 2, xi + 4.4 * k]], p.b); T.poli([[xd - .4, S2 - 7], [xd + 4.4 * k, S2 - 5.6], [xd + 6.4 * k, S2 - 2], [xd + .4, S2 - 2]], p.b); }
+    if (q.tipo === 'dedo') { for (const fo of [G.fI, G.fD]) T.perfil(G.yTob - 1, G.yTob + 1, ex(fo.i, -.4), ex(fo.d, .4), p.b); T.linea(r(xi), S2 - 3, r(G.fI.i(G.yTob + 1)) + 1, G.yTob + 1, p.b); T.linea(r(xi), S2 - 3, r(G.fI.d(G.yTob + 1)) - 2, G.yTob + 1, p.b); T.linea(r(xd + 5.6 * k), S2 - 3, r(xd + 2 * k), S2 - 6, p.b); T.linea(r(xd + 2 * k), S2 - 6, r(G.fD.d(G.yTob + 1)) - 1, G.yTob + 1, p.b); }
+    else if (q.tipo === 'ancha') { T.perfil(S2 - 6, S2 - 2, [[S2 - 6, xi - 3.2 * k], [S2 - 2, xi - 4.2 * k]], [[S2 - 6, xi + 3.4 * k], [S2 - 2, xi + 4.4 * k]], p.b); T.poli([[xd - .4, S2 - 7], [xd + 4.4 * k, S2 - 5.6], [xd + 6.4 * k, S2 - 2], [xd + .4, S2 - 2]], p.b); }
     else { T.perfil(S2 - 6.6, S2 - 4.6, [[S2 - 6.6, xi - 3.4 * k], [S2 - 4.6, xi - 3.9 * k]], [[S2 - 6.6, xi + 3.4 * k], [S2 - 4.6, xi + 4 * k]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fI.i, -.4), ex(G.fI.d, .4), p.b); T.poli([[xd + 3.4 * k, S2 - 5.2], [xd + 5 * k, S2 - 4.6], [xd + 6 * k, S2 - 2], [xd + 3.8 * k, S2 - 2]], p.b); T.perfil(G.yTob - 1, G.yTob + 1, ex(G.fD.i, -.4), ex(G.fD.d, .4), p.b); }
     volumen(T, p, 1); if (q.tela) tela(T, G, p, q, SUELO - 8, SUELO, () => xi); T.contorno(p.o); L.sobre(T);
     if (q.mono) { const m = rampa(q.mono); L.dibujo(r(xi) - 2, S2 - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); L.dibujo(r(xd + 3.4 * k) - 2, S2 - 6, ['b...b', 'bbkbb', 'b...b'], { b: m.b, k: m.l }); }
-    if (q.tacon) { L.rect(r(xd) - 2, SUELO - 1, 2, 2, p.o); L.rect(r(xi) + 1, SUELO - 1, 2, 2, p.o); }
+    if (q.tacon) { const a = q.tacon === 2 ? 3 : 2; L.rect(r(xd) - a, SUELO - 1, a, 2, p.o); L.rect(r(xi) + 1, SUELO - 1, a, 2, p.o); }
     return { cuerpo: L };
   }
 
