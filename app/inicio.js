@@ -54,7 +54,7 @@
   const s = G.leer(); BB.I.pon((s && s.ajustes.idioma) || BB.I.delSistema()); doc.documentElement.lang = BB.I.cual();
   if (s) A.s = s; else nuevaChica();
   A.letra(); BB.TEMA.pon(s ? s.ajustes.tema : 'auto'); A.dibuja(true); A.regresa();
-  if (new Date().getMonth() === 11) for (const l of doc.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="manifest"]')) l.href = l.rel === 'manifest' ? 'manifest_navidad.webmanifest' : l.href.replace('icono', 'navidad');
+  if (new Date().getMonth() === 11) for (const l of doc.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="manifest"]')) l.href = l.rel === 'manifest' ? 'manifest_navidad.webmanifest' : l.href.replace('icono-', 'navidad-');
   doc.documentElement.dataset.listo = '1';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   // después de abrir, se trae lo demás con calma
