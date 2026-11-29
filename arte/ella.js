@@ -616,10 +616,10 @@
     const lz = BB.LUCES && BB.LUCES[o.luces];
     if (lz && lz.c) for (const L of [atras, fr]) L.cada((x, y, c) => {
       if (c !== P.b && c !== P.l && c !== P.s) return;
-      const vx = (x + .5 - cx) / k, vy = V(y + .5), f = c === P.s ? .45 : c === P.l ? .7 : .8;
+      const vx = (x + .5 - cx) / k, vy = V(y + .5), f = (c === P.s ? .45 : c === P.l ? .7 : .8) * (lz.fuerza ? lz.fuerza / .8 : 1);
       if (lz.ombre) { const q = Math.max(0, Math.min(1, (vy - (k > 1 ? 12 : 20)) / 20)), n = Math.floor(q * 4 + BB.trama(x, y) * .7) / 4; return n > 0 ? mix(c, lz.c, f * Math.min(1, n)) : undefined; }
       const u = vx + Math.sin(vy * .32) * 1.1 + (vy < 8 ? vx * (8 - vy) * .05 : 0);
-      return vy > 3 && ((u % 5) + 5) % 5 < (k > 1 ? 1 : 1.05) ? mix(c, lz.c, f) : undefined;
+      const P5 = lz.cada || 5; return vy > 3 && ((u % P5) + P5) % P5 < (lz.ancho || (k > 1 ? 1 : 1.05)) ? mix(c, lz.c, Math.min(1, f)) : undefined;
     });
     return { atras, frente: fr };
   }

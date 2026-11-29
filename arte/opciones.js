@@ -156,16 +156,21 @@
     dorado: { nombre: 'Rubio dorado', l: '#f4d596', m: '#cfa05c', d: '#ad7c41', o: '#78522c' },
     cobrizo: { nombre: 'Cobrizo', l: '#eca877', m: '#bf6a41', d: '#9b4f33', o: '#682f26' },
     rosa: { nombre: 'Rosa pastel', l: '#ffe3ea', m: '#f4b6c8', d: '#d98fa8', o: '#a05f7c' },
+    // tanda 11 (CATALOGO_FOTOS.md, «Color de pelo»)
+    castano: { nombre: 'Castaño medio', l: '#bd8d6c', m: '#875c42', d: '#6a4532', o: '#432b22' },
+    rubioCenizo: { nombre: 'Rubio cenizo', l: '#f0e5cc', m: '#cdb994', d: '#a69471', o: '#74674f' },
+    ciruela: { nombre: 'Caoba ciruela', l: '#b46c88', m: '#7d3854', d: '#5e2a41', o: '#3b1a2b' },
   });
-  const enPelo = { miel: 'Honey chestnut', ceniza: 'Ash brown', rubio: 'Blonde', chocolate: 'Chocolate', negro: 'Soft black', platino: 'Platinum', cafe: 'Dark brown', hongo: 'Mushroom brown', rosado: 'Rosy brown', dorado: 'Golden blonde', cobrizo: 'Copper', rosa: 'Pastel pink' };
+  const enPelo = { miel: 'Honey chestnut', ceniza: 'Ash brown', rubio: 'Blonde', chocolate: 'Chocolate', negro: 'Soft black', platino: 'Platinum', cafe: 'Dark brown', hongo: 'Mushroom brown', rosado: 'Rosy brown', dorado: 'Golden blonde', cobrizo: 'Copper', rosa: 'Pastel pink', castano: 'Medium brown', rubioCenizo: 'Ash blonde', ciruela: 'Plum mahogany' };
   for (const k in enPelo) BB.PELOS_COLOR[k].en = enPelo[k];
-  for (const k of ['miel', 'chocolate', 'negro', 'rubio', 'cafe']) BB.PELOS_COLOR[k].casa = true;      // tintes que se consiguen para hacerlo en casa
+  for (const k of ['miel', 'chocolate', 'negro', 'rubio', 'cafe', 'castano']) BB.PELOS_COLOR[k].casa = true;      // tintes que se consiguen para hacerlo en casa
   BB.LUCES = {
     ninguna: { nombre: 'Sin luces', en: 'None' },
     rubias: { nombre: 'Rubias', en: 'Blonde', c: '#f0d9a2' },
     miel: { nombre: 'Miel', en: 'Honey', c: '#d9a468' },
     rosas: { nombre: 'Rosadas', en: 'Rosy', c: '#e9a9b4' },
     puntas: { nombre: 'Puntas claras', en: 'Light ends', c: '#eed6a6', ombre: true },
+    rojas: { nombre: 'Mechas rojas', en: 'Red streaks', c: '#c8324c', ancho: 2.4, cada: 8, fuerza: .9 },   // mechas gruesas, se ven sobre pelo oscuro
   };
 
   /* ---------- maquillaje ---------- */
