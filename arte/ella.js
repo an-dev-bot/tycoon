@@ -645,7 +645,7 @@
     if (!o.ropa) return ORDEN.filter(s => pr[s]);
     // nada va fajado: la blusa siempre por fuera del pantalón o la falda, y el pantalón por fuera de calcetas y botas
     const def = s => o.ropa[s] ? BB.CATALOGO[o.ropa[s].id] : {}, alto = def('pies').alto;
-    return ['calcetas', ...(alto ? ['calentadores', 'pies'] : ['pies', 'calentadores']), 'abajo', 'base', 'vestido', 'encima'].filter(s => pr[s]);
+    return ['calcetas', ...(alto ? ['calentadores', 'pies'] : ['pies', 'calentadores']), 'abajo', 'base', 'vestido', 'cintura', 'encima'].filter(s => pr[s]);
   }
   // mecer: corre 1 pixel a un lado las filas de abajo de una capa (el pelo suelto)
   function mecer(L, y1, dx) {
@@ -704,13 +704,16 @@
     for (const s of orden) { pon(s, pr[s].cuerpo, s === 'pies' || s === 'calcetas' ? 0 : 1, .16); if (s === 'pies' && abierto) pon('dedos', fija('de' + sube + K, () => dedos(G, p, o, sube))); }
     if (o.ropa) { if (pr.cuello) pon('cuello', pr.cuello.cuerpo); } else if (o.collar !== false && !pr.vestido) pon('cuello', collar(G));
     pon('piel', fija('br' + K, () => brazos(G, p, o))); pon('piel', fija('ma' + K, () => manos(G, p, o)));
+    if (pr.guantes) pon('guantes', pr.guantes.cuerpo);
     for (const s of ['manos', 'munecas']) if (pr[s]) pon(s, pr[s].cuerpo);
     for (const s of orden) { pon(s + '.manga', pr[s].mangas); pon(s + '.cuello', pr[s].frente); }
     if (pr.bolsa && pr.bolsa.correa) pon('bolsa', pr.bolsa.correa);     // la correa al hombro: sobre las mangas, bajo el pelo
+    if (pr.bufanda) pon('bufanda', pr.bufanda.cuerpo, 1, .14);           // la bufanda: sobre la ropa y bajo la barbilla
     pon('cabeza', fija('cb' + K, () => cabeza(G, o, sk, p)), 2, .13);
     if (pr.orejas) pon('orejas', pr.orejas.cuerpo);
     if (pr.lentes) pon('lentes', pr.lentes.cuerpo);
     pon('pelo', pel.frente, 1, .14);
+    if (pr.orejas && pr.orejas.sobrePelo) pon('orejas', pr.orejas.sobrePelo); // audífonos y orejeras: la diadema va sobre el pelo
     if (pr.pelo) pon('adorno', pr.pelo.cuerpo);
     if (pr.gorro) pon('gorro', pr.gorro.cuerpo, 1, .14);
     if (pr.bolsa) pon('bolsa', pr.bolsa.cuerpo); else if (o.bolsa === true) pon('bolsa', bolsa(G, o.colorBolsa));

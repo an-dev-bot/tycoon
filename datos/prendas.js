@@ -1,5 +1,5 @@
 /* Catálogo de ropa y accesorios. Agregar una pieza = agregar su dato aquí (las nuevas salen de CATALOGO_FOTOS.md).
-   capa: base, encima, abajo, vestido, medias, calcetas, calentadores, pies, pelo, orejas, cuello, munecas, manos, tobillos, piesAcc, bolsa, lentes, gorro
+   capa: base, encima, abajo, vestido, medias, calcetas, calentadores, pies, pelo, orejas, cuello, munecas, manos, tobillos, piesAcc, bolsa, lentes, gorro, bufanda, cintura, guantes
    cat: grupo del catálogo · q: detalles que entiende el dibujo · alto: calzado que va sobre calentadores */
 (function (root) {
   'use strict';
@@ -310,6 +310,36 @@
     anilloFiligrana: P('manos', 'joyeria', 'Anillo de filigrana', 'Filigree ring', [DORADO, PLATA, '#e8b4a6'], 'joya', { donde: 'manos', tipo: 'filigrana' }),
     anillosGruesos: P('manos', 'joyeria', 'Anillos gruesos', 'Chunky rings', [DORADO, PLATA, '#e8b4a6'], 'joya', { donde: 'manos', tipo: 'gruesos' }),
     cadenaPie: P('piesAcc', 'joyeria', 'Cadena de pie', 'Foot chain', [DORADO, PLATA, NEGRO], 'joya', { donde: 'piesAcc' }),
+    /* tanda 9: accesorios (29) */
+    scrunchie: P('pelo', 'accesorio', 'Scrunchie', 'Scrunchie', [CREMA, ROSA, BEIGE, BLANCO, NEGRO, CAFE], 'acc', { tipo: 'scrunchie' }, { piel: true }),
+    monoChico: P('pelo', 'accesorio', 'Moño chico de listón', 'Small ribbon hair bow', [CREMA, NEGRO, '#3f6b4f', ROSA], 'acc', { tipo: 'monoChico' }),
+    florPelo: P('pelo', 'accesorio', 'Flor en el pelo', 'Hair flower', [BLANCO, ROSA, ROJO, VINO], 'acc', { tipo: 'flor' }),
+    diadema: P('pelo', 'accesorio', 'Diadema acolchada', 'Padded headband', [CREMA, NEGRO, '#f3e3a0', ROSA], 'acc', { tipo: 'diadema' }),
+    pinzaMono: P('pelo', 'accesorio', 'Pinza de moño', 'Bow hair clip', [ROSA, CREMA, NEGRO], 'acc', { tipo: 'pinzaMono' }),
+    pinzasMariposa: P('pelo', 'accesorio', 'Pinzas de mariposa', 'Butterfly clips', [ROSAF, AZUL, PLATA, LILA], 'acc', { tipo: 'mariposas' }),
+    pasador: P('pelo', 'accesorio', 'Pasador dorado', 'Gold hair barrette', [DORADO, PLATA, '#e8b4a6'], 'acc', { tipo: 'pasador' }),
+    miniPinzas: P('pelo', 'accesorio', 'Mini pinzas', 'Mini hair clips', [NEGRO, ROSAF, BLANCO], 'acc', { tipo: 'miniPinzas' }),
+    diademaToalla: P('pelo', 'accesorio', 'Diadema de toalla', 'Spa headband', [ROSA, BLANCO, LILA], 'acc', { tipo: 'toalla' }),
+    pasadoresPedreria: P('pelo', 'accesorio', 'Pasadores de pedrería y perlas', 'Rhinestone and pearl hair pins', [PLATA, BLANCO, DORADO], 'acc', { tipo: 'pedreria' }),
+    antifaz: P('lentes', 'accesorio', 'Antifaz de satín para dormir', 'Satin sleep mask', [CREMA, ROSA, '#e9d3b0'], 'acc', { tipo: 'antifaz' }),
+    lentesSol: P('lentes', 'accesorio', 'Lentes de sol', 'Sunglasses', [NEGRO, CAFE, '#a86b45'], 'acc', { tipo: 'sol' }),
+    lentesCorazon: P('lentes', 'accesorio', 'Lentes de sol de corazón', 'Heart sunglasses', [CAFE, ROSAF, ROJO], 'acc', { tipo: 'corazon' }),
+    gorroBucket: P('gorro', 'accesorio', 'Gorro bucket', 'Bucket hat', [CREMA, BEIGE, NEGRO, ROSA], 'acc', { tipo: 'bucket' }),
+    sombreroSol: P('gorro', 'accesorio', 'Sombrero de sol con moño atrás', 'Sun hat with back bow', [CREMA, '#e3c88f', BLANCO], 'acc', { tipo: 'sombrero' }),
+    gorroPeludo: P('gorro', 'accesorio', 'Gorro de punto peludo', 'Fuzzy knit beanie', [GRIS, CREMA, ROSA], 'acc', { tipo: 'beanie' }),
+    bufandaTejida: P('bufanda', 'accesorio', 'Bufanda tejida', 'Knit scarf', [CREMA, ROJO, VINO, NEGRO, SALVIA, CAFE], 'acc', { tipo: 'bufanda' }),
+    bufandaPeluda: P('bufanda', 'accesorio', 'Bufanda peluda con flecos', 'Fluffy fringed scarf', [AZUL, CREMA, ROSA], 'acc', { tipo: 'bufandaPeluda' }),
+    estola: P('bufanda', 'accesorio', 'Estola de peluche', 'Faux fur stole', [BLANCO, CREMA, GRIS], 'acc', { tipo: 'estola' }),
+    panueloCuello: P('cuello', 'accesorio', 'Pañuelo amarrado al cuello', 'Neck scarf', [VINO, CAFE, CREMA, BEIGE], 'acc', { tipo: 'panuelo' }),
+    gafete: P('cuello', 'accesorio', 'Gafete con cordón', 'Lanyard badge', [LILA, BLANCO, ROSAF], 'acc', { tipo: 'gafete' }),
+    fundaTelefono: P('manos', 'accesorio', 'Funda de teléfono', 'Phone case', [ROSA, '#e8f1f8', BLANCO, '#9a6a45'], 'acc', { tipo: 'telefono' }),
+    paraguas: P('manos', 'accesorio', 'Paraguas de domo transparente', 'Clear dome umbrella', ['#cfe3f2', NEGRO, ROSA], 'acc', { tipo: 'paraguas' }),
+    cinturon: P('cintura', 'accesorio', 'Cinturón de piel', 'Leather belt', [CAFE, CREMA, NEGRO], 'acc', { tipo: 'cinturon' }),
+    audifonos: P('orejas', 'accesorio', 'Audífonos grandes', 'Over-ear headphones', [PLATA, BLANCO, NEGRO, ROSA], 'acc', { tipo: 'audifonos' }),
+    orejeras: P('orejas', 'accesorio', 'Orejeras de borrega', 'Sherpa earmuffs', [CREMA, BLANCO, ROSA], 'acc', { tipo: 'orejeras' }),
+    audifonosCable: P('orejas', 'accesorio', 'Audífonos de cable', 'Wired earphones', [BLANCO, NEGRO, ROSA], 'acc', { tipo: 'cable' }),
+    guantes: P('guantes', 'accesorio', 'Guantes tejidos', 'Knit gloves', [BLANCO, CREMA, ROJO, GRIS], 'acc', { tipo: 'guantes' }),
+    ligaMuneca: P('munecas', 'accesorio', 'Liga de pelo en la muñeca', 'Wrist hair tie', [BEIGE, NEGRO, ROSA], 'acc', { tipo: 'liga' }, { icono: ['..bsbsbs..', '.s......b.', 'b........s', 's........b', '.b......s.', '..sbsbsb..'] }),
     lentes: P('lentes', 'accesorio', 'Lentes redondos', 'Round glasses', ['#8f5f48', NEGRO, DORADO], 'lentes', {}),
     boina: P('gorro', 'accesorio', 'Boina peluda', 'Fuzzy beret', [BLANCO, GRIS, ROSA, VINO], 'boina', {}),
   };

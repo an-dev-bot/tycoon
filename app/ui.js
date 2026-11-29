@@ -13,7 +13,7 @@
   /* ---------- dibujos ---------- */
   function lienzo(capa, esc) { const cv = doc.createElement('canvas'); capa.alCanvas(cv); cv.className = 'px'; cv.style.width = capa.w * esc + 'px'; cv.style.height = capa.h * esc + 'px'; cv.setAttribute('aria-hidden', 'true'); return cv; }
   // guarda dibujos ya hechos para no repetirlos
-  function memoria(max) { const m = new Map(); const g = (k, fn) => { if (m.has(k)) { const v = m.get(k); m.delete(k); m.set(k, v); return v; } const v = fn(); m.set(k, v); if (m.size > max) m.delete(m.keys().next().value); return v; }; g.olvida = k => m.delete(k); return g; }
+  function memoria(max) { const m = new Map(); const g = (k, fn) => { if (m.has(k)) { const v = m.get(k); m.delete(k); m.set(k, v); return v; } const v = fn(); m.set(k, v); if (m.size > max) m.delete(m.keys().next().value); return v; }; g.olvida = k => m.delete(k); g.tiene = k => m.has(k); return g; }
   const memFig = memoria(60), memEsc = memoria(24), memMini = memoria(400), memCerca = memoria(30);
   const aLienzo = capa => capa.alCanvas(doc.createElement('canvas'));
   // los dibujos de la pantalla anterior se vuelven a usar en la nueva (no se copian otra vez)
@@ -49,7 +49,14 @@
   function escena(clave, fn, esc) { return reusa(memEsc(clave, () => aLienzo(fn())), esc); }
   const olvida = k => memEsc.olvida(k);
   function cerca(tipo, v, esc) { return copiaDe(memCerca(tipo + JSON.stringify(v), () => aLienzo(BB.CERCA[tipo](v))), esc); }
-  function mini(tipo, id, color, caja) {
+  // con cientos de prendas, dibujarlas todas de golpe tarda: las primeras salen ya y las demás en los cuadros siguientes
+  const colaMini = []; let corre = false, hechas = 0, hechasV = -1;
+  function trabaja() { const t = performance.now(); while (colaMini.length && performance.now() - t < 8) colaMini.shift()(); if (colaMini.length) requestAnimationFrame(trabaja); else corre = false; }
+  function mini(tipo, id, color, caja, luego) {
+    if (luego && !memMini.tiene(tipo + id + color)) {
+      if (hechasV !== vuelta) { hechasV = vuelta; hechas = 0; }
+      if (++hechas > 24) { const e = el('span', 'espera'); colaMini.push(() => e.replaceWith(mini(tipo, id, color, caja))); if (!corre) { corre = true; requestAnimationFrame(trabaja); } return e; }
+    }
     const cv = memMini(tipo + id + color, () => aLienzo(tipo === 'ropa' ? BB.miniatura(id, color) : BB.DEPA.mini(id)));
     const e = Math.min((caja || 68) / cv.width, (caja || 68) / cv.height); return reusa(cv, e < 1 ? .5 : Math.min(3, Math.floor(e)));      // medio pixel = 1 pixel real en un teléfono
   }
@@ -94,5 +101,5 @@
   function parte(...fs) { return Promise.all(fs.map(f => PARTES[f] = PARTES[f] || new Promise((ok, mal) => { const s = doc.createElement('script'); s.src = 'arte/' + f + '.js'; s.onload = ok; s.onerror = () => { delete PARTES[f]; mal(new Error(f)); }; doc.head.append(s); }))); }
   // ponle un hueco del tamaño justo mientras carga: así la página no brinca
   function cuando(listo, partes, w, al, fn, alListo) { if (listo()) return fn(); const d = el('div', 'hueco'); d.style.width = w + 'px'; d.style.height = al + 'px'; parte(...partes).then(() => { if (d.isConnected) d.replaceWith(fn()); if (alListo) alListo(); }).catch(() => {}); return d; }
-  BB.UI = { el, boton, botonI, h, nota, fila, chips, panel, lienzo, figura, escena, olvida, cerca, mini, icono, ventana, confirma, aviso, haciendo, momento, cuando, parte, aLienzo, copiaDe, nuevaVuelta, cuadro, CORTE, anima, menosMov, puedeAnimar, get ocupada() { return ocupada; }, set ocupada(v) { ocupada = v; } };
+  BB.UI = { el, boton, botonI, h, nota, fila, chips, panel, lienzo, figura, escena, olvida, cerca, mini, icono, ventana, confirma, aviso, haciendo, momento, cuando, parte, aLienzo, copiaDe, nuevaVuelta, get vuelta() { return vuelta; }, get pendientes() { return colaMini.length; }, cuadro, CORTE, anima, menosMov, puedeAnimar, get ocupada() { return ocupada; }, set ocupada(v) { ocupada = v; } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

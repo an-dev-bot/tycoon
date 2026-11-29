@@ -568,6 +568,99 @@
     }
     return { cuerpo: L };
   }
+  /* ---------- accesorios (tanda 9) ----------
+     q.tipo dice qué es. Lo del pelo va encima del pelo; audífonos y orejeras ponen su diadema en `sobrePelo`. */
+  const ATADO = { chongo: [0, -1.5, 11, 3], topknot: [0, .2, 9, 3], coleta: [3, -1.4, 5, 6], espacio: [9, 1.4, 7, 3] };
+  function acc(G, c, q, o) {
+    const L = capa(), S = capa(), p = rampa(c), { cx, y0, cc, yHom, yBusto, yCint, hx } = G, t = q.tipo, sk = x => mix(x, '#ffffff', .55);
+    const arco = (y, ancho, baja) => x => y + r(baja * ((x - cx + .5) / (ancho + .5)) ** 2);
+    const fin = (K, n = 1) => { K.sombrear(1, 0, n, p.b, p.s); K.sombrear(0, -1, 1, p.b, p.l); K.contorno(p.o); return K; };
+    const peludo = K => K.encima(m => TEJIDOS.pelaje(m, p, {}, { y0: 0, y1: E.H }));
+    switch (t) {
+      /* ----- pelo ----- */
+      case 'scrunchie': {
+        const a = ATADO[o.pelo];
+        if (a) { for (const s of o.pelo === 'espacio' ? [-1, 1] : [1]) { const x = cx + s * a[0], y = y0 + a[1]; L.elipse(x + .5, y + .5, a[2] / 2 + .6, a[3] / 2 + .6, p.b); for (let i = 0; i < a[2]; i += 2) L.px(r(x - a[2] / 2 + i + 1), r(y - a[3] / 2), p.l); } fin(L); L.encima(m => { for (let x = 0; x < E.W; x += 2) m.vl(x, y0 - 6, y0 + 4, p.s); }); }
+        else { const [x, y, d] = G.bI[2]; L.elipse(x, y - 1, d / 2 + 1.4, 1.8, p.b); fin(L); L.px(r(x) - 1, r(y) - 2, p.l); }
+        break;
+      }
+      case 'monoChico': L.dibujo(cx + 5, y0 + 2, ['bb.bb', 'bbdbb', 'bb.bb', '.s.s.', 's...s'], { b: p.b, d: p.d, s: p.s }); L.contorno(p.o); break;
+      case 'flor': L.dibujo(cx + 7, y0 + 4, ['.ll.', 'lbbl', 'bdbs', '.ss.'], { l: p.l, b: p.b, d: p.d, s: p.s }); L.contorno(p.o); L.px(cx + 6, y0 + 8, '#7fae78'); L.px(cx + 5, y0 + 8, '#5f8f5a'); break;
+      case 'diadema': case 'toalla': {
+        const g = t === 'toalla' ? 4 : 3, f = arco(y0 - (t === 'toalla' ? 1 : 2), 11, 7);
+        for (let x = cx - 11; x <= cx + 10; x++) L.vl(x, f(x), f(x) + g - 1, p.b);
+        L.encima(m => { for (let x = cx - 11; x <= cx + 10; x++) { m.px(x, f(x), p.l); m.px(x, f(x) + g - 1, p.s); if (t === 'toalla' && (x * 3 + f(x)) % 4 === 0) m.px(x, f(x) + 1, p.l); } });
+        L.contorno(p.o);
+        if (t === 'toalla') { const y = f(cx) - 2; L.dibujo(cx - 3, y - 2, ['bb...bb', 'bbb.bbb', '.bbdbb.'], { b: p.b, d: p.d }); L.contorno(p.o); }
+        break;
+      }
+      case 'pinzaMono': L.sobre(mono(G, cx + 6, y0 + 1, c)); break;
+      case 'mariposas': for (const [x, y] of [[cx + 5, y0 + 2], [cx + 8, y0 + 6], [cx - 9, y0 + 4]]) { L.dibujo(x - 1, y - 1, ['b.b', 'ldl', 's.s'], { b: p.b, l: p.l, d: p.d, s: p.s }); } L.contorno(p.o); break;
+      case 'pasador': for (let i = 0; i < 6; i++) { L.px(cx + 4 + i, y0 + 4 - (i >> 1), i & 1 ? p.l : p.b); L.px(cx + 4 + i, y0 + 5 - (i >> 1), i & 1 ? p.b : p.s); } L.contorno(p.o); break;
+      case 'miniPinzas': for (const [x, y] of [[cx - 9, y0 + 5], [cx - 7, y0 + 2], [cx - 4, y0 + 1]]) { L.hl(x, x + 2, y, p.b); L.px(x + 1, y + 1, p.s); } L.contorno(p.o); break;
+      case 'pedreria': for (const [x, y] of [[cx + 5, y0 + 2], [cx + 7, y0 + 5]]) for (let i = 0; i < 4; i++) L.px(x + i, y + i, i & 1 ? PERLA : sk(p.l)); L.px(cx + 5, y0 + 2, '#ffffff'); break;
+      /* ----- lentes ----- */
+      case 'antifaz': { const y = y0 + 11; L.rect(cx - 10, y, 21, 5, p.b); L.rect(cx - 11, y + 1, 23, 3, p.b); L.encima(m => { m.hl(cx - 9, cx + 9, y, p.l); m.px(cx - 6, y + 1, sk(p.l)); m.px(cx + 5, y + 1, sk(p.l)); m.hl(cx - 1, cx, y + 4, p.s); }); fin(L); L.hl(cx - 13, cx - 12, y + 2, p.s); L.hl(cx + 12, cx + 13, y + 2, p.s); break; }
+      case 'sol': case 'corazon': {
+        const y = y0 + 12, vidrio = t === 'corazon' ? mix(c, '#d2485a', .55) : mix(p.d, '#2b1d26', .55);
+        for (const x of [cx - 8, cx + 1]) {
+          if (t === 'corazon') L.dibujo(x, y, ['vv.vv.', 'vvvvvv', '.vvvv.', '..vv..'], { v: vidrio });
+          else { L.rect(x, y, 6, 5, vidrio); L.hl(x, x + 5, y, p.b); }
+          L.px(x + 1, y + 1, '#ffffff');
+        }
+        L.contorno(p.o); L.hl(cx - 2, cx, y + 1, p.b); L.hl(cx - 10, cx - 9, y + 1, p.b); L.hl(cx + 7, cx + 9, y + 1, p.b);
+        break;
+      }
+      /* ----- gorros ----- */
+      case 'bucket': { L.elipse(cx + .5, y0 - 1, 11.5, 7.5, p.b); L.rect(cx - 11, y0 - 1, 23, 4, p.b); L.elipse(cx + .5, y0 + 3.5, 15, 2.6, p.b); fin(L); L.encima(m => { m.hl(cx - 11, cx + 11, y0 + 2, p.d); for (let x = cx - 14; x <= cx + 14; x += 2) m.px(x, y0 + 5, p.s); }); break; }
+      case 'sombrero': { L.elipse(cx + .5, y0 - 2, 10, 6, p.b); L.elipse(cx + .5, y0 + 2.5, 21, 3, p.b); fin(L); L.encima(m => m.hl(cx - 10, cx + 10, y0, mix(c, '#3d2a45', .25))); L.sobre(mono(G, cx + 14, y0, mix(c, '#fffaf5', .35))); break; }
+      case 'beanie': { L.elipse(cx + .5, y0 + .5, 13, 9.5, p.b); const M = capa(); M.rect(0, y0 + 5, E.W, 40, 1); L.quitar(M); L.rect(cx - 13, y0 + 2, 27, 4, p.b); peludo(L); fin(L); L.encima(m => m.hl(cx - 13, cx + 13, y0 + 2, p.s)); break; }
+      /* ----- bufandas ----- */
+      case 'bufanda': case 'bufandaPeluda': {
+        const n = G.C.cuello + 3; L.rect(r(cc - n), yHom - 3, r(2 * n), 6, p.b); L.rect(r(cc - n) + 1, yHom - 4, r(2 * n) - 2, 1, p.b);
+        L.poli([[cc + 1, yHom + 1], [cc + 6, yHom + 1], [cc + 7, yBusto + 9], [cc + 2, yBusto + 9]], p.b);
+        if (t === 'bufandaPeluda') peludo(L); else L.encima(m => { for (let x = 0; x < E.W; x += 2) m.vl(x, yHom - 4, yBusto + 9, p.s); m.hl(0, E.W, yHom - 1, p.d); });
+        fin(L); for (let x = cc + 2; x <= cc + 7; x += 2) L.vl(x, yBusto + 10, yBusto + 12, p.b);
+        break;
+      }
+      case 'estola': { L.perfil(yHom - 3, yHom + 7, [[yHom - 3, cc - 6], [yHom + 1, cc - hx - 2], [yHom + 7, cc - hx - 1]], [[yHom - 3, cc + 6], [yHom + 1, cc + hx + 2], [yHom + 7, cc + hx + 1]], p.b); const M = capa(); M.elipse(cc, yHom + 7, 6, 5, 1); L.quitar(M); peludo(L); fin(L); const B = L.copia(); B.contorno(p.l); B.quitar(L); B.cada((x, y) => ((x * 5 + y * 3) % 3 === 0 ? p.l : null)); L.sobre(B); break; }
+      /* ----- cuello ----- */
+      case 'panuelo': { const n = G.C.cuello; L.hl(r(cc - n), r(cc + n) - 1, yHom - 2, p.b); L.hl(r(cc - n), r(cc + n) - 1, yHom - 1, p.s); L.dibujo(r(cc + n) - 2, yHom - 3, ['bb.', 'bdb', '.bs', '.b.s', 'b...s'], { b: p.b, d: p.d, s: p.s }); L.contorno(p.o); break; }
+      case 'gafete': { const n = G.C.cuello; L.linea(r(cc - n), yHom - 1, cc - 1, yBusto + 2, p.b); L.linea(r(cc + n) - 1, yHom - 1, cc, yBusto + 2, p.b); L.rect(cc - 2, yBusto + 3, 5, 6, '#fffaf5'); L.hl(cc - 2, cc + 2, yBusto + 3, p.b); L.hl(cc - 1, cc + 1, yBusto + 6, '#c4bccf'); L.hl(cc - 1, cc, yBusto + 7, '#c4bccf'); L.contorno(p.o); break; }
+      /* ----- en la mano ----- */
+      case 'telefono': { const [x, y] = G.bD[2], X = r(x - 2), Y = r(y - 3); L.rect(X, Y, 4, 8, p.b); L.px(X, Y, p.l); L.px(X + 1, Y + 1, p.d); L.px(X + 1, Y + 2, p.d); L.vl(X + 3, Y + 1, Y + 7, p.s); L.contorno(p.o); break; }
+      case 'paraguas': {
+        const [x, y] = G.bD[2], X = r(x), top = y0 - 12, D = capa();
+        D.elipse(cx + 2.5, top + 13, 20, 13, 1); const M = capa(); M.rect(0, top + 13, E.W, 30, 1); D.quitar(M);
+        D.cada((i, j) => ((i + j) % 3 === 0 ? mix(c, '#ffffff', .6) : null)); L.sobre(D);
+        const B = capa(); B.elipse(cx + 2.5, top + 13, 20, 13, 1); B.quitar(M); const O = B.copia(); O.contorno(p.b); O.quitar(B); L.sobre(O); L.hl(cx - 17, cx + 22, top + 12, p.b);
+        for (const dx of [-10, 0, 10]) L.linea(cx + 2 + dx * .4, top, cx + 2 + dx, top + 12, mix(c, '#ffffff', .3));
+        L.vl(X, top, r(y) + 6, p.d); L.px(X - 1, r(y) + 7, p.d); L.px(X - 2, r(y) + 6, p.d);
+        break;
+      }
+      /* ----- cintura ----- */
+      case 'cinturon': { const y = r(G.yCad - 3), a = r(G.tI(y + .5)) - 1, b = r(G.tD(y + .5)) + 1, m = r(G.cen(y)); L.rect(a, y, b - a, 2, p.b); L.encima(k => k.hl(a, b, y, p.l)); L.rect(m - 1, y - 1, 4, 4, ORO); L.rect(m, y, 2, 2, p.d); L.contorno(p.o); for (const x of [a + 3, b - 4]) L.vl(x, y, y + 1, p.s); break; }
+      /* ----- orejas ----- */
+      case 'audifonos': case 'orejeras': {
+        const f = arco(y0 - 3, 12, 15); for (let x = cx - 13; x <= cx + 12; x++) { const yy = f(x); if (yy < y0 + 12) S.vl(x, yy, yy + (t === 'audifonos' ? 1 : 0), t === 'audifonos' ? p.d : mix(c, '#c4bccf', .4)); }
+        for (const x of [cx - 15, cx + 11]) { if (t === 'audifonos') { S.rect(x, y0 + 11, 5, 8, p.b); S.rect(x + (x < cx ? 3 : 0), y0 + 12, 2, 6, p.s); } else S.elipse(x + 2.5, y0 + 15, 3.6, 4.2, p.b); }
+        if (t === 'orejeras') peludo(S); fin(S); L.px(cx - 13, y0 + 15, p.b);
+        return { cuerpo: L, sobrePelo: S };
+      }
+      case 'cable': { for (const x of [cx - 13, cx + 11]) { L.rect(x, y0 + 16, 2, 2, p.b); L.px(x, y0 + 16, sk(p.l)); } L.linea(cx - 12, y0 + 18, cc - 1, yBusto - 2, p.s); L.linea(cx + 11, y0 + 18, cc, yBusto - 2, p.s); L.vl(cc, yBusto - 1, yCint + 6, p.s); L.px(cc, yBusto - 2, p.d); break; }
+      /* ----- guantes y liga ----- */
+      case 'guantes': {
+        const [dx, dy, dd] = G.bD[2], [ix, iy, id] = G.bI[2], pal = { s: p.b, d: p.s, n: p.b, a: p.s };
+        L.dibujo(r(dx - 2.6), r(dy + .4), ['.sss.', 'sssss', 'sssss', 'ssssd', 's.sdd', 's.sds', '..sdd'], pal); L.dibujo(r(ix - 1.4), r(iy - 2.4), ['.sss..', 'sssss.', 'ssssss', '.sssdd', '..sssd'], pal);
+        L.rect(r(dx - dd / 2) - 1, r(dy) - 2, r(dd) + 2, 3, p.b); L.rect(r(ix - id / 2) - 1, r(iy) - 3, r(id) + 2, 2, p.b);
+        L.encima(m => { for (let x = 0; x < E.W; x += 2) m.vl(x, r(dy) - 2, r(dy), p.s); for (let x = 0; x < E.W; x += 2) m.vl(x, r(iy) - 3, r(iy) - 2, p.s); m.px(r(dx) - 1, r(dy) + 3, p.l); });
+        L.contorno(p.o); break;
+      }
+      case 'liga': { const [x, y, d] = G.bI[2], w = d / 2; for (let i = r(x - w); i <= r(x + w - 1); i++) { L.px(i, r(y - 1), (i & 1) ? p.b : p.s); L.px(i, r(y), (i & 1) ? p.s : p.b); } L.px(r(x + w), r(y - 1), p.b); break; }
+    }
+    return S.colores() ? { cuerpo: L, sobrePelo: S } : { cuerpo: L };
+  }
+
   // la miniatura de cada joya, dibujada a mano según su tipo (b metal, l luz, s sombra, d oscuro, w perla, g oro)
   const par = f => f.map(x => x + '..' + x);
   const ARETES_I = { aro: ['.b.', 'b.b', 'b.b', 'sbs'], huggie: ['bb', 'b.', 'sb'], colgante: ['.g.', '.g.', '.l.', 'lbs', '.s.'], broquel: ['lb', 'bs'], flor: ['.b.', 'bgb', '.s.'], mono: ['b.b', 'bdb', 's.s'], pompon: ['.g.', 'lbb', 'bbs', '.s.'], grande: ['.b.', '.w.', 'bbb', 'w.w', '.w.'], piercings: ['b.', '.b', '..', 'lb'] };
@@ -593,7 +686,7 @@
 
   const conCubre = (fn, cubre) => (G, c, q, o) => { const v = fn(G, c, o); v.cubre = cubre(G); v.yCuello = G.yHom + 2; return v; };
   BB.VESTIR = {
-    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, bolso, joya, ...ACC,
+    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, bolso, joya, acc, ...ACC,
     // los dibujos aprobados en la prueba de arte, tal cual
     hoodie: conCubre(PRENDAS.hoodie, G => ({ torso: [G.yHom + 9, G.yEntre - 1], piernas: [G.yEntre, G.yEntre + 3], brazos: 1 })),
     sueterHombro: conCubre(PRENDAS.sueter, G => ({ torso: [G.yHom + 12, G.yCint], brazos: 0 })),
@@ -611,7 +704,7 @@
     const d = BB.CATALOGO[id];
     if (d.icono || d.dibujo === 'joya') { const p = rampa(color), L = new BB.Capa(16, 16), f = d.icono || iconoJoya(d.q), m = Math.max(...f.map(s => s.length)); L.dibujo(Math.floor((16 - m) / 2), Math.floor((16 - f.length) / 2), f, { b: p.b, l: p.l, h: p.h, s: p.s, o: p.o, d: p.d, g: ORO, w: PERLA }); return L; }
     const v = BB.VESTIR[d.dibujo](Gm(), color, d.q || {}, { ...BB.APARIENCIA }), L = capa();
-    for (const k of ['atras', 'cuerpo', 'mangas', 'frente']) if (v[k]) L.sobre(v[k]);
+    for (const k of ['atras', 'cuerpo', 'mangas', 'frente', 'sobrePelo']) if (v[k]) L.sobre(v[k]);
     let a = W, b = -1, y0 = L.h, y1 = -1;
     for (let y = 0; y < L.h; y++) for (let x = 0; x < W; x++) if (L.hay(x, y)) { a = Math.min(a, x); b = Math.max(b, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     return L.recorte(a, y0, b - a + 1, y1 - y0 + 1);

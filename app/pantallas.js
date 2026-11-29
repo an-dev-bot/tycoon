@@ -83,7 +83,7 @@
     return el('div', 'hoja', subtabs(tabs, t, x => { ui.ella = x; }, 'ella'), cuerpo);
   };
   function mosaico(tipo, id, color, o) {
-    const b = boton('', o.fn, 'mosaico', { on: o.on, k: o.k }); b.append(el('span', 'mini', tipo === 'mueble' ? con('depa', 60, 60, () => U.mini(tipo, id, color, 66)) : U.mini(tipo, id, color, 66)), el('span', 'nom', N(tipo === 'ropa' ? BB.CATALOGO[id] : BB.MUEBLES[id])), o.sub ? el('small', '', o.sub) : '');
+    const b = boton('', o.fn, 'mosaico', { on: o.on, k: o.k }); b.append(el('span', 'mini', tipo === 'mueble' ? con('depa', 60, 60, () => U.mini(tipo, id, color, 66)) : U.mini(tipo, id, color, 66, tipo === 'ropa')), el('span', 'nom', N(tipo === 'ropa' ? BB.CATALOGO[id] : BB.MUEBLES[id])), o.sub ? el('small', '', o.sub) : '');
     if (o.t) b.dataset.t = o.t; if (o.fav) b.append(el('span', 'estrella', U.icono('favorito', 1)));
     return b;
   }
@@ -94,6 +94,15 @@
   // la ropa: todo el catálogo, en todos sus colores; tocar una prenda se la pone o se la quita.
   // Con cientos de piezas: búsqueda, categorías (y favoritos) y familias de color
   const ultimoColor = (s, id) => { const l = s.closet.filter(p => p.id === id); return l.length ? l[l.length - 1].color : BB.CATALOGO[id].colores[0]; };
+  // con cientos de piezas, rehacer cada mosaico al tocar uno es lento: se guarda cada uno y se reusa mientras no cambie
+  const mosRopa = new WeakMap();
+  function mosaicoRopa(s, id, color, p, fav, o) {
+    let M = mosRopa.get(s); if (!M || M.idioma !== BB.I.cual()) { M = new Map(); M.idioma = BB.I.cual(); mosRopa.set(s, M); }
+    const firma = color + (p ? '|1' : '|0') + (fav ? '|1' : '|0'), v = M.get(id), vu = U.vuelta;
+    const cv = v && v.mini.firstElementChild;   // (si otra pantalla se llevó su dibujo, se rehace)
+    if (v && v.firma === firma && v.vu !== vu && cv) { v.vu = cv._v = vu; return v.b; }
+    const b = mosaico('ropa', id, color, o), mini = b.querySelector('.mini'); if (v && v.b.isConnected) { const h = v.b.offsetHeight; if (h) b.style.containIntrinsicSize = 'auto ' + h + 'px'; } M.set(id, { firma, b, vu, mini }); return b;
+  }
   function ropa() {
     const s = A.s, C = BB.CATALOGO, cat = ui.cat, cats = [['todo', T('ropa_todo')], ['favs', T('ropa_favs')], ...Object.keys(BB.CATEGORIAS).map(c => [c, N(BB.CATEGORIAS[c])])];
     const enCat = id => cat === 'todo' || (cat === 'favs' ? s.favoritos.includes(id) : C[id].cat === cat), deFam = (id, f) => C[id].colores.some(c => BB.familia(c) === f);
@@ -110,7 +119,7 @@
     tonos.setAttribute('aria-label', T('ropa_colores'));
     const rej = el('div', 'rejilla', ids.map(id => {
       const p = L.puesta(s, id), color = colorDe(id);
-      return mosaico('ropa', id, color, { on: !!p, k: 'r' + id, sub: p ? T('puesto') : null, fav: s.favoritos.includes(id), t: sinAcento(C[id].nombre + ' ' + C[id].en), fn: () => { ui.selRopa = id; hace(p ? L.quitarse(s, C[id].capa) : L.poner(s, id, color), estrena); } });
+      return mosaicoRopa(s, id, color, p, s.favoritos.includes(id), { on: !!p, k: 'r' + id, sub: p ? T('puesto') : null, fav: s.favoritos.includes(id), t: sinAcento(C[id].nombre + ' ' + C[id].en), fn: () => { ui.selRopa = id; hace(p ? L.quitarse(s, C[id].capa) : L.poner(s, id, color), estrena); } });
     }));
     const cuenta = el('p', 'nota cuenta'), vacio = nota(cat === 'favs' && !s.favoritos.length ? T('ropa_sin_favs') : T('ropa_nada'));
     cuenta.setAttribute('aria-live', 'polite'); vacio.dataset.k = 'ropaVacia';
