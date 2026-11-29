@@ -135,6 +135,8 @@
     if (q.bolsillos) L.encima(t => { const y = r(yCint + 5); t.hl(r(cc - C.busto - 1), cc - 5, y, p.d); t.hl(cc + 4, r(cc + C.busto), y, p.d); t.hl(r(cc - C.busto - 1), cc - 5, y + 1, p.l); t.hl(cc + 4, r(cc + C.busto), y + 1, p.l); });
     if (q.canguro) L.encima(t => { const x0 = r(G.cen(G.yCad)), by = r(yCint + 1), bh = Math.min(r(G.yCad + 3), hem - 4) - by; t.hl(x0 - 5, x0 + 5, by, p.d); t.linea(x0 - 5, by, x0 - 8, by + bh, p.d); t.linea(x0 + 5, by, x0 + 8, by + bh, p.d); t.hl(x0 - 8, x0 + 8, by + bh, p.d); });
     if (q.orilla) L.encima(t => { const o2 = col(q.orilla); for (let x = 0; x < W; x++) { t.px(x, hem - 1, o2); if (x & 1) t.px(x, hem - 2, o2); } if (tir) for (let x = 0; x < W; x++) for (let y = r(yBusto - 6); y < yBusto + 1; y++) if (!L.hay(x, y - 1) || (!L.hay(x, y - 2) && (x & 1))) t.px(x, y, o2); });
+    // cinta de tela en la cintura (batas y kimonos): una banda que se amarra a un lado
+    if (q.cinta) L.encima(t => { const y = r(yCint); for (let x = 0; x < W; x++) if (L.hay(x, y)) { t.px(x, y, p.s); t.px(x, y + 1, p.d); } });
     if (q.peplum) L.encima(t => t.hl(0, W, r(yCint - 1), p.d));
     // hombros recortados: un óvalo abierto sobre cada hombro, en el cuerpo y en la manga
     const hueco = (x, y) => q.hombrosFuera && [G.bI[0], G.bD[0]].some(([bx]) => ((x - bx) / 3.4) ** 2 + ((y - yHom - 4) / 2.6) ** 2 < 1);
@@ -178,6 +180,7 @@
     // lazo al frente (o a un lado, en los cruzados de ballet)
     if (q.lazo) { fr = fr || capa(); fr.sobre(mono(G, cc, r(yBusto + 1), q.lazo === true ? p.s : q.lazo)); }
     if (q.lazoLado) { fr = fr || capa(); fr.sobre(mono(G, r(cc + C.cintura - 1), hem - 4, q.lazoLado === true ? p.s : q.lazoLado)); }
+    if (q.cinta) { fr = fr || capa(); fr.sobre(mono(G, r(cc + C.cintura - 1), r(yCint) - 1, p.s)); }
     // moño de terciopelo atrás del cuello (espalda abierta): se asoman los lazos a los lados
     if (q.monoAtras) { const p2 = rampa(q.monoAtras); L.encima(t => { for (let x = cc - 9; x <= cc + 9; x++) { let y = r(yHom - 4); while (y < yHom + 6 && !L.hay(x, y)) y++; if (y < yHom + 6) { t.px(x, y, p2.b); t.px(x, y + 1, (x & 1) ? p2.l : p2.b); } } }); }
     return { atras, cuerpo: L, mangas: mg, frente: fr, hem, yCuello: yHom + 2, aplasta: [yHom + 9, hem], cubre: { torso: q.abierto ? null : [r(tir ? yBusto - 1 : caido ? yHom + 10 : uno ? yBusto + 1 : yHom + 9), Math.min(hem - 1, yEntre - 1)], piernas: hem > yEntre + 2 && !q.abierto ? [yEntre, hem - 1] : null, brazos: caido ? 0 : uno ? Math.min(cubreB, .9) : cubreB } };
