@@ -119,7 +119,8 @@
     C.encima(t => { t.hl(cx - 22, cx - 12, 90, p.s); t.hl(cx + 12, cx + 22, 90, p.s); });
     const top = rampa('#fffaf5');
     for (const s of [-1, 1]) { C.linea(cx + s * 16, 87, cx + s * 19, 96, top.o); C.linea(cx + s * 17, 87, cx + s * 20, 96, top.b); C.linea(cx + s * 18, 87, cx + s * 21, 96, top.o); }
-    if (ropa ? ropa.cuello && ropa.cuello.id === 'cadenita' : o.collar !== false) { const f = x => 84 + 6 * (1 - Math.pow((x - cx) / 9, 2)); for (let x = cx - 9; x <= cx + 9; x++) C.px(x, r(f(x)), (x & 1) ? ORO : ORO_O); C.rect(cx - 1, 91, 2, 2, PERLA); C.px(cx, 92, '#e8dccb'); }
+    const cu = ropa ? ropa.cuello : o.collar !== false ? { id: 'cadenita' } : null, dc = cu && BB.CATALOGO[cu.id];
+    if (cu && cu.id !== 'perlas') collarCerca(C, cx, cu.id === 'cadenita' && !ropa ? ORO : cu.color, dc && dc.dibujo === 'joya' ? dc.q : {});
     if (ropa && ropa.cuello && ropa.cuello.id === 'perlas') for (let x = cx - 9; x <= cx + 9; x += 3) { const y = r(83 + 5 * (1 - Math.pow((x - cx) / 9, 2))); C.rect(x - 1, y, 3, 3, ropa.cuello.color); C.px(x - 1, y, '#ffffff'); C.px(x + 1, y + 2, '#d8cabb'); }
     if (o.forma && BB.PECAS[o.pecas].hombros) for (const [x, y] of [[-30, 93], [-26, 91], [-22, 94], [-34, 95], [24, 91], [28, 94], [32, 92], [20, 94]]) C.px(cx + x, y, mix(p.b, p.d, .45));
     // ropa que se alcanza a ver en los hombros
@@ -177,8 +178,36 @@
     // aretes: gancho de oro y perla
     if (ropa && ropa.lentes) { const q = rampa(ropa.lentes.color); for (const s of [-1, 1]) { const M = new Capa(W, H); M.elipse(cx + s * dx, ey, 8.4, 7.4, q.b); const m = new Capa(W, H); m.elipse(cx + s * dx, ey, 7.2, 6.2, 1); M.quitar(m); L.sobre(M); L.linea(cx + s * dx - 4, ey - 2, cx + s * dx - 2, ey - 4, '#ffffff'); } L.hl(cx - 3, cx + 2, ey - 2, q.b); }
     if (ropa && ropa.pelo) { if (ropa.pelo.id === 'mono') BB.ELLA.mono(L, cx - 22, 0, ropa.pelo.color, 2.6); else { const q = rampa(ropa.pelo.color), M = new Capa(W, H); M.dibujo(cx + 14, y0 + 2, ['.bbbbbbbbbb.', 'bblllllllbbb', 'bbbbbbbbbbbb', 'b.bb.bb.bb.b', 'b.b..b..b..b'], { b: q.b, l: q.h }); M.contorno(q.o); L.sobre(M); } }
-    if (ropa ? ropa.orejas : o.aretes !== false) for (const s of [-1, 1]) { const x = Math.floor(cx + s * (xo + .6)), y = yo + 5; if (!pel.frente.hay(x, y - 2)) { L.px(x, y, ORO); L.px(x, y + 1, ORO_O); const q = new Capa(W, H); q.elipse(x + .5, y + 4, 2, 2, PERLA); q.contorno('#cfc3b4'); L.sobre(q); L.px(x - 1, y + 3, '#ffffff'); L.px(x + 1, y + 5, '#e8dccb'); } }
+    if (ropa ? ropa.orejas : o.aretes !== false) { const oj = ropa && ropa.orejas, d = oj && BB.CATALOGO[oj.id], q = d && d.dibujo === 'joya' ? d.q : {}; for (const s of [-1, 1]) { const x = Math.floor(cx + s * (xo + .6)), y = yo + 5; if (!pel.frente.hay(x, y - 2)) areteCerca(L, x, y, s, q, oj ? oj.color : ORO); } }
     return L;
+  }
+
+  // collar de cerca: la cadena en curva y su dije (los dijes son los mismos dibujitos que de lejos, al doble)
+  function collarCerca(C, cx, color, q) {
+    const p = rampa(color), t = q.tipo;
+    const cad = (w, d, f) => { for (let x = -w; x <= w; x++) { const y = r(84 + d * (1 - (x / w) ** 2)); if (f) f(x, y); else C.px(cx + x, y, (x & 1) ? p.b : p.s); } };
+    const dij = (k, x, y) => BB.DIJES[k].forEach((fila, j) => { for (let i = 0; i < fila.length; i++) { const c = { h: p.b, d: p.d, w: PERLA, s: '#e8dccb' }[fila[i]]; if (c) C.rect(x + i * 2, y + j * 2, 2, 2, c); } });
+    if (t === 'gargantilla') { C.hl(cx - 7, cx + 7, 78, p.b); C.hl(cx - 7, cx + 7, 79, p.s); if (q.dije) dij(q.dije, cx - 3, 80); }
+    else if (t === 'capas') { cad(9, 4); cad(12, 10); C.rect(cx - 1, 95, 2, 1, PERLA); }
+    else if (t === 'largo') cad(12, 11);
+    else if (t === 'chaquira') cad(10, 6, (x, y) => { if (!(x & 1)) C.rect(cx + x - 1, y - 1, 2, 2, (x >> 1) & 1 ? color : BB.PIEDRAS[((x >> 1) + 10) % 5]); });
+    else if (t === 'ramitas') cad(10, 6, (x, y) => { C.px(cx + x, y, p.d); if (x % 3 === 0) { C.px(cx + x, y + 1, '#f6c3d2'); C.px(cx + x + 1, y + 1, '#f58fb0'); C.px(cx + x, y - 1, '#9ccf9a'); } });
+    else if (t === 'dijes') { cad(10, 6); for (const [x, k] of [[-5, '#f58fb0'], [0, PERLA], [5, '#8fc3e8']]) { const y = r(84 + 6 * (1 - (x / 10) ** 2)); C.vl(cx + x, y + 1, y + 2, p.d); C.rect(cx + x - 1, y + 3, 2, 2, k); } }
+    else if (t === 'gruesa') cad(9, 6, (x, y) => { C.rect(cx + x, y, 1, 2, (x & 1) ? p.l : p.s); C.px(cx + x, y + 2, p.d); });
+    else { cad(9, 6); if (q.dije) dij(q.dije, cx - BB.DIJES[q.dije][0].length, 91); else { C.rect(cx - 1, 91, 2, 2, PERLA); C.px(cx, 92, '#e8dccb'); } }
+  }
+  // arete de cerca, según su tipo (sin tipo: el gancho de oro con perla)
+  function areteCerca(L, x, y, s, q, color) {
+    const p = rampa(color), t = q.tipo, M = new Capa(L.w, L.h), hueco = new Capa(L.w, L.h);
+    if (t === 'aro' || t === 'huggie') { const [cy, rx, ry, ix, iy] = t === 'aro' ? [y + 4, 3, 3.6, 1.7, 2.3] : [y + 1.5, 2, 2, 1, 1]; M.elipse(x + .5, cy, rx, ry, p.b); hueco.elipse(x + .5, cy, ix, iy, 1); M.quitar(hueco); M.sombrear(1, 0, 1, p.b, p.s); M.contorno(p.o); L.sobre(M); L.px(x - 1, r(cy) - 2, mix(p.l, '#ffffff', .55)); }
+    else if (t === 'colgante') { L.px(x, y, ORO); L.px(x, y + 1, ORO_O); M.elipse(x + .5, y + 4.5, 1.8, 2.6, p.b); M.sombrear(1, 1, 1, p.b, p.s); M.contorno(p.o); L.sobre(M); L.px(x, y + 3, mix(p.l, '#ffffff', .55)); }
+    else if (t === 'broquel') { L.rect(x, y, 2, 2, p.b); L.px(x, y, mix(p.l, '#ffffff', .55)); }
+    else if (t === 'flor') { for (const [i, j] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) L.rect(x + i, y + j, 2, 2, p.b); L.rect(x, y, 2, 2, ORO); L.px(x - 2, y, mix(p.l, '#ffffff', .55)); }
+    else if (t === 'mono') { M.dibujo(x - 2, y, ['bb.bb', 'bbdbb', '.b.b.'], { b: p.b, d: p.d }); M.contorno(p.o); L.sobre(M); }
+    else if (t === 'pompon') { L.px(x, y, ORO); M.elipse(x + .5, y + 5, 3, 3, p.b); M.encima(k => { for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) if ((i * 7 + j * 5) % 4 === 0) k.px(x - 3 + i, y + 1 + j, p.l); }); M.contorno(p.s); L.sobre(M); }
+    else if (t === 'grande') { L.px(x, y, ORO); L.px(x, y + 1, ORO_O); M.poli([[x, y + 2], [x - 3, y + 10], [x + 4, y + 10]], p.b); M.contorno(p.o); M.px(x, y + 5, '#cbe4f2'); M.px(x - 1, y + 8, '#cbe4f2'); M.px(x + 2, y + 8, '#cbe4f2'); M.px(x, y + 11, '#cbe4f2'); L.sobre(M); }
+    else if (t === 'piercings') { for (const [i, j] of [[0, 0], [s, -5], [s * 2, -9]]) { L.rect(x + i, y + j, 2, 2, p.b); L.px(x + i, y + j, mix(p.l, '#ffffff', .55)); } }
+    else { L.px(x, y, ORO); L.px(x, y + 1, ORO_O); M.elipse(x + .5, y + 4, 2, 2, t ? p.b : PERLA); M.contorno('#cfc3b4'); L.sobre(M); L.px(x - 1, y + 3, '#ffffff'); L.px(x + 1, y + 5, '#e8dccb'); }
   }
 
   /* ================= manos ================= */

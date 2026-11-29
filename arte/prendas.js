@@ -506,9 +506,94 @@
     return { cuerpo: L, correa: K };
   }
 
+  /* ---------- joyería ----------
+     Una función para todas: q.donde (cuello, orejas, munecas, manos, piesAcc) y q.tipo dicen qué dibujar.
+     Los dijes (corazón, trébol, moño...) son dibujos chiquitos que también usa el acercamiento de la cara. */
+  BB.DIJES = {
+    corazon: ['h.h', 'hhh', '.h.'], trebol: ['.h.', 'hwh', '.h.'], mono: ['h.h', '.d.', 'h.h'], cruz: ['.h.', 'hhh', '.h.', '.h.'],
+    luna: ['.hh', 'h..', '.hh'], perla: ['ww', 'ws'], punto: ['w'], aro: ['.h.', 'h.h', '.h.'],
+  };
+  const PIEDRAS = BB.PIEDRAS = ['#f58fb0', '#8fc3e8', '#f7d26a', '#9ccf9a', '#cbb7ee'];
+  function joya(G, c, q, o) {
+    const L = capa(), p = rampa(c), { cc, yHom, cx, y0 } = G, met = i => (i & 1 ? p.b : p.l), pal = { h: p.b, d: p.d, w: PERLA, s: mix(PERLA, '#bfae9c', .5) }, t = q.tipo;
+    // collares: una cadena en curva (w: medio ancho, d: cuánto baja)
+    const cadena = (w, d, f) => { for (let x = -w; x < w; x++) { const y = yHom + r(d * (1 - ((x + .5) / (w + .5)) ** 2)); (f || ((X, Y, i) => L.px(X, Y, met(i))))(cc + x, y, x + w); } };
+    if (q.donde === 'cuello') {
+      const fondoV = (w, d) => yHom + r(d * (1 - (.5 / (w + .5)) ** 2));
+      if (t === 'gargantilla') { const n = G.C.cuello; L.hl(r(cc - n), r(cc + n) - 1, yHom - 2, p.b); L.hl(r(cc - n) + 1, r(cc + n) - 2, yHom - 1, p.s); if (q.dije) L.dibujo(cc - 1, yHom, BB.DIJES[q.dije], pal); }
+      else if (t === 'capas') { cadena(4, 2); cadena(5, 6); L.px(cc - 1, fondoV(5, 6) + 1, PERLA); L.px(cc, fondoV(5, 6) + 1, PERLA); }
+      else if (t === 'largo') { cadena(5, 10); L.dibujo(cc - 2, fondoV(5, 10) + 1, ['.hh.', 'h..h', 'h..h', '.hh.'], pal); }
+      else if (t === 'chaquira') cadena(5, 4, (X, Y, i) => L.px(X, Y, i % 2 ? c : PIEDRAS[(i >> 1) % PIEDRAS.length]));
+      else if (t === 'ramitas') { cadena(5, 4, (X, Y, i) => { L.px(X, Y, p.d); if (i % 3 === 1) { L.px(X, Y + 1, '#f6c3d2'); L.px(X, Y - 1, '#9ccf9a'); } }); }
+      else if (t === 'dijes') { cadena(5, 4); for (const [x, k] of [[-3, '#f58fb0'], [0, PERLA], [3, '#8fc3e8']]) { const y = yHom + r(4 * (1 - ((x + .5) / 5.5) ** 2)); L.px(cc + x, y + 1, p.d); L.px(cc + x, y + 2, k); } }
+      else if (t === 'gruesa') { cadena(5, 4, (X, Y, i) => { L.px(X, Y, i & 1 ? p.l : p.s); L.px(X, Y + 1, i & 1 ? p.s : p.d); }); }
+      else { cadena(4, 3); if (q.dije) { const f = BB.DIJES[q.dije]; L.dibujo(cc - (f[0].length >> 1), yHom + 4, f, pal); } }
+    } else if (q.donde === 'orejas') {
+      for (const s of [-1, 1]) {
+        const x = s < 0 ? cx - 13 : cx + 11, y = y0 + 17, fuera = x + s;
+        if (t === 'aro') { L.px(x, y, p.b); L.px(fuera, y + 1, p.b); L.px(fuera, y + 2, p.s); L.px(x, y + 3, p.s); L.px(x - s, y + 2, p.l); L.px(x - s, y + 1, p.l); }
+        else if (t === 'huggie') { L.px(x, y, p.l); L.px(fuera, y, p.b); L.px(x, y + 1, p.s); }
+        else if (t === 'colgante') { L.px(x, y, ORO); L.px(x, y + 1, p.l); L.px(x, y + 2, p.b); L.px(x, y + 3, p.s); }
+        else if (t === 'broquel') { L.px(x, y, p.l); }
+        else if (t === 'flor') { L.px(x, y, ORO); L.px(fuera, y, p.b); L.px(x, y + 1, p.b); L.px(x - s, y, p.b); L.px(x, y - 1, p.l); }
+        else if (t === 'mono') { L.px(x - 1, y, p.b); L.px(x + 1, y, p.b); L.px(x, y, p.d); L.px(x - 1, y + 1, p.s); L.px(x + 1, y + 1, p.s); }
+        else if (t === 'pompon') { L.px(x, y, ORO); L.rect(x - 1, y + 1, 3, 2, p.b); L.px(x, y + 3, p.s); L.px(x - 1, y + 1, p.l); }
+        else if (t === 'grande') { L.px(x, y, p.b); L.px(x, y + 1, PERLA); L.hl(x - 1, x + 1, y + 2, p.b); L.px(x - 1, y + 3, '#cbe4f2'); L.px(x + 1, y + 3, '#cbe4f2'); L.px(x, y + 3, p.s); L.px(x, y + 4, '#cbe4f2'); }
+        else if (t === 'piercings') { const xe = s < 0 ? cx - 13 : cx + 11; L.px(xe, y0 + 13, p.l); L.px(xe, y0 + 15, p.b); L.px(x, y, p.l); }
+      }
+    } else if (q.donde === 'munecas') {
+      for (const b of [G.bD, G.bI]) {
+        if (q.soloUna && b === G.bD) continue;
+        const [x, y, d] = b[2], w = d / 2, a = r(x - w), z = r(x + w - 1), Y = r(y - 1);
+        if (t === 'brazaletes') { L.hl(a, z, Y, p.l); L.hl(a, z, Y - 2, p.b); L.px(r(x), Y - 1, p.s); }
+        else if (t === 'reloj') { if (b === G.bD) continue; L.hl(a, z, Y, p.d); L.rect(r(x) - 1, Y - 1, 2, 2, PERLA); L.px(r(x), Y, '#bfae9c'); }
+        else if (t === 'perlas') { for (let i = a; i <= z; i++) L.px(i, Y, (i & 1) ? PERLA : mix(PERLA, c, .5)); L.px(r(x), Y + 1, mix(PERLA, '#bfae9c', .5)); }
+        else if (t === 'tennis') { for (let i = a; i <= z; i++) L.px(i, Y, (i & 1) ? '#ffffff' : p.b); }
+        else if (t === 'dijes') { L.hl(a, z, Y, p.b); L.px(a + 1, Y + 1, '#f58fb0'); L.px(z - 1, Y + 1, PERLA); }
+      }
+      if (t === 'brazo') { const [ax, ay] = G.bD[0], [ex, ey] = G.bD[1], x = r(ax + (ex - ax) * .4), y = r(ay + (ey - ay) * .4), n = Math.ceil(G.C.brazo / 2); for (let i = -n; i < n; i++) L.px(x + i, y, (i & 1) ? PERLA : mix(PERLA, '#bfae9c', .5)); L.dibujo(x - 1, y - 1, ['h.h', '.d.', 'h.h'], { h: p.b, d: p.d }); }
+    } else if (q.donde === 'manos') {
+      const [x, y] = G.bD[2], [a, b] = G.bI[2], X = r(x - 1), Y = r(y + 5), A = r(a + 2), B = r(b);
+      if (t === 'mono') { L.px(X - 1, Y, p.b); L.px(X, Y, p.d); L.px(X + 1, Y, p.b); L.px(X - 1, Y - 1, p.l); L.px(X + 1, Y - 1, p.l); }
+      else if (t === 'flor') { L.px(X, Y, ORO); L.px(X - 1, Y, p.b); L.px(X + 1, Y, p.b); L.px(X, Y - 1, p.l); L.px(X, Y + 1, p.s); }
+      else if (t === 'solitario') { L.px(X, Y, p.b); L.px(X, Y - 1, '#ffffff'); L.px(A, B, p.b); }
+      else if (t === 'perla') { L.px(X, Y, p.b); L.px(X, Y - 1, PERLA); L.px(X + 1, Y - 1, mix(PERLA, '#bfae9c', .5)); }
+      else if (t === 'filigrana') { L.px(X - 1, Y, p.s); L.px(X, Y, p.l); L.px(X + 1, Y, p.s); L.px(X, Y + 1, p.b); L.px(A, B, p.l); L.px(A + 1, B, p.s); }
+      else if (t === 'gruesos') { L.rect(X - 1, Y, 2, 2, p.b); L.px(X - 1, Y, p.l); L.rect(X + 1, Y + 1, 2, 1, p.s); L.rect(A, B, 2, 2, p.b); L.px(A, B, p.l); }
+    } else if (q.donde === 'piesAcc') {
+      const xa = r(G.aI), k = G.C.tob / 4;
+      for (let i = 0; i <= 5; i++) L.px(r(xa - 2.5 * k + i * .9), r(G.yTob + 1 + i), met(i));
+      for (let i = 0; i <= 5; i++) L.px(r(xa + 2.5 * k - i * .5), r(G.yTob + 1 + i), met(i + 1));
+      L.px(xa - 2, SUELO - 3, p.b); L.px(r(xa - 2.5 * k + 5 * .9) - 1, SUELO - 4, PERLA);
+    }
+    return { cuerpo: L };
+  }
+  // la miniatura de cada joya, dibujada a mano según su tipo (b metal, l luz, s sombra, d oscuro, w perla, g oro)
+  const par = f => f.map(x => x + '..' + x);
+  const ARETES_I = { aro: ['.b.', 'b.b', 'b.b', 'sbs'], huggie: ['bb', 'b.', 'sb'], colgante: ['.g.', '.g.', '.l.', 'lbs', '.s.'], broquel: ['lb', 'bs'], flor: ['.b.', 'bgb', '.s.'], mono: ['b.b', 'bdb', 's.s'], pompon: ['.g.', 'lbb', 'bbs', '.s.'], grande: ['.b.', '.w.', 'bbb', 'w.w', '.w.'], piercings: ['b.', '.b', '..', 'lb'] };
+  const RING = ['..bbbbbb..', '.b......b.', 'b........b', 'b........b', '.s......s.', '..ssssss..'];
+  const PULSERAS_I = { brazaletes: ['..bbbbbb..', '.llllllll.', 'b........b', 'b........b', '.s......s.', '..ssssss..'], reloj: ['..dddddd..', '.d......d.', 'd...ww...d', 'd...ws...d', '.d......d.', '..dddddd..'], perlas: ['..wswsws..', '.s......s.', 'w........w', 's........s', '.w......w.', '..swswsw..'], tennis: ['..blblbl..', '.l......l.', 'b........b', 'l........l', '.b......b.', '..lblblb..'], dijes: [...RING, '...w..l...'], brazo: ['..wswsws..', '.s.b.b..s.', 'w...d....w', 's..b.b...s', '.w......w.', '..swswsw..'] };
+  const ANILLOS_I = { mono: ['b.b', 'bdb'], flor: ['.l.', 'lgl', '.s.'], solitario: ['.w.', 'www'], perla: ['ww', 'ws'], filigrana: ['lsl', 'sls'], gruesos: ['bbbb', 'llll'] };
+  function iconoJoya(q) {
+    const t = q.tipo;
+    if (q.donde === 'orejas') return par(ARETES_I[t] || ARETES_I.broquel);
+    if (q.donde === 'munecas') return PULSERAS_I[t] || RING;
+    if (q.donde === 'manos') { const top = ANILLOS_I[t] || ['.b.']; return [...top.map(x => '.'.repeat((8 - x.length) >> 1) + x), '..bbbb..', '.b....b.', '.b....b.', '..ssss..']; }
+    if (q.donde === 'piesAcc') return ['b.........', '.l........', '..b...b...', '...l.l.l..', '....b...w.', '.........b'];
+    const V = ['b........b', 'b........b', '.b......b.', '..b....b..', '...bbbb...'];
+    if (t === 'gargantilla') return ['bbbbbbbbbb', 'ssssssssss', '....w.....'];
+    if (t === 'capas') return ['b..........b', '.b........b.', '..bbbbbbbb..', '.b........b.', '..b......b..', '...bbbbbb...', '.....w......'];
+    if (t === 'largo') return ['b......b', 'b......b', '.b....b.', '.b....b.', '..b..b..', '..b..b..', '...bb...', '..b..b..', '...bb...'];
+    if (t === 'chaquira') return ['w........l', 'b........w', '.l......b.', '..w....l..', '...blwb...'];
+    if (t === 'ramitas') return ['d........d', 'd........d', '.w......l.', '..l....w..', '...dwld...'];
+    if (t === 'dijes') return [...V, '..w..l..w.'];
+    if (t === 'gruesa') return ['bl......bl', 'ls......ls', '.bl....bl.', '..ls..ls..', '...blbl...'];
+    const d = BB.DIJES[q.dije]; return d ? [...V, ...d.map(x => '....' + x.replace(/h/g, 'b'))] : V;
+  }
+
   const conCubre = (fn, cubre) => (G, c, q, o) => { const v = fn(G, c, o); v.cubre = cubre(G); v.yCuello = G.yHom + 2; return v; };
   BB.VESTIR = {
-    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, bolso, ...ACC,
+    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, bolso, joya, ...ACC,
     // los dibujos aprobados en la prueba de arte, tal cual
     hoodie: conCubre(PRENDAS.hoodie, G => ({ torso: [G.yHom + 9, G.yEntre - 1], piernas: [G.yEntre, G.yEntre + 3], brazos: 1 })),
     sueterHombro: conCubre(PRENDAS.sueter, G => ({ torso: [G.yHom + 12, G.yCint], brazos: 0 })),
@@ -524,7 +609,7 @@
   const Gm = () => E.rig('promedio', 'media');
   BB.miniatura = function (id, color) {
     const d = BB.CATALOGO[id];
-    if (d.icono) { const p = rampa(color), L = new BB.Capa(16, 16), f = d.icono, m = Math.max(...f.map(s => s.length)); L.dibujo(Math.floor((16 - m) / 2), Math.floor((16 - f.length) / 2), f, { b: p.b, l: p.l, h: p.h, s: p.s, o: p.o, d: p.d, g: ORO, w: PERLA }); return L; }
+    if (d.icono || d.dibujo === 'joya') { const p = rampa(color), L = new BB.Capa(16, 16), f = d.icono || iconoJoya(d.q), m = Math.max(...f.map(s => s.length)); L.dibujo(Math.floor((16 - m) / 2), Math.floor((16 - f.length) / 2), f, { b: p.b, l: p.l, h: p.h, s: p.s, o: p.o, d: p.d, g: ORO, w: PERLA }); return L; }
     const v = BB.VESTIR[d.dibujo](Gm(), color, d.q || {}, { ...BB.APARIENCIA }), L = capa();
     for (const k of ['atras', 'cuerpo', 'mangas', 'frente']) if (v[k]) L.sobre(v[k]);
     let a = W, b = -1, y0 = L.h, y1 = -1;
