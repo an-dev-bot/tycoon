@@ -8,8 +8,8 @@ import { RAIZ, cargarArte, png } from './png.mjs';
 const BB = await cargarArte(), en = f => path.join(RAIZ, f);
 fs.mkdirSync(en('iconos'), { recursive: true });
 for (const [n, navidad] of [['icono', false], ['navidad', true]]) {
-  const c = BB.ESCENAS.icono({ navidad });
-  fs.writeFileSync(en(`iconos/${n}-192.png`), png(c, 3)); fs.writeFileSync(en(`iconos/${n}-512.png`), png(c, 8));
+  // los de Navidad no se generan aquí: son imágenes fijas sacadas de logo/icono_navidad.svg
+  if (!navidad) { const c = BB.ESCENAS.icono(); fs.writeFileSync(en(`iconos/${n}-192.png`), png(c, 3)); fs.writeFileSync(en(`iconos/${n}-512.png`), png(c, 8)); }
   const m = { name: BB.JUEGO, short_name: BB.JUEGO, start_url: './index.html', scope: './', display: 'standalone', orientation: 'portrait', background_color: '#fdf1f5', theme_color: '#fdf1f5', icons: [{ src: `iconos/${n}-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: `iconos/${n}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
   fs.writeFileSync(en(n === 'icono' ? 'manifest.webmanifest' : 'manifest_navidad.webmanifest'), JSON.stringify(m, null, 2) + '\n');
 }
