@@ -192,6 +192,17 @@
     sobreRodilla: P('calcetas', 'piernas', 'Calcetas sobre la rodilla', 'Over-the-knee socks', [BLANCO, NEGRO, GRIS, CREMA], 'calceta', { altura: 'sobre', e: .7, tela: 'canale', mono: '#f58fb0' }),
     mediasNegras: P('medias', 'piernas', 'Medias', 'Tights', [NEGRO, '#6b4a3c', BLANCO], 'medias', { opaca: .72 }, { piel: true }),
     mediasPuntos: P('medias', 'piernas', 'Medias de puntitos', 'Dotted tights', [NEGRO, BLANCO, VINO], 'medias', { opaca: .4, patron: 'puntos' }, { piel: true }),
+    /* tanda 6: piernas (10) */
+    calcetasBasicas: P('calcetas', 'piernas', 'Calcetas básicas acanaladas', 'Basic crew socks', [BLANCO, CREMA, GRIS, NEGRO], 'calceta', { altura: 'media', e: .7, tela: 'canale' }),
+    calcetasCorazones: P('calcetas', 'piernas', 'Calcetas caladas de corazones con moño', 'Heart pointelle bow socks', [CREMA, BLANCO, ROSAP], 'calceta', { altura: 'media', e: .7, tela: 'corazones', mono: '#e58aa0' }),
+    calcetasListon: P('calcetas', 'piernas', 'Calcetas con listón atrás', 'Tie-back ribbon socks', [ROSAP, BLANCO, CREMA], 'calceta', { altura: 'media', e: .7, tela: 'canale', lazoLado: '#e9a3b5' }),
+    calcetasGrip: P('calcetas', 'piernas', 'Calcetas antiderrapantes con moño', 'Bow grip socks', [CAFE, CREMA, ROSA, GRIS], 'calceta', { altura: 'media', e: 1, tela: 'puntos', mono: '#fffaf5' }),
+    calcetasTul: P('calcetas', 'piernas', 'Calcetas de tul de puntitos', 'Tulle socks', [BLANCO, NEGRO, ROSA, GRIS], 'calceta', { altura: 'media', e: .5, tul: 1, holan: 1 }, { piel: true }),
+    calcetasFiguras: P('calcetas', 'piernas', 'Calcetas de osito', 'Character socks', [BLANCO, CAFE, CREMA], 'calceta', { altura: 'media', e: .7, figura: 1 }),
+    mediasTejidas: P('medias', 'piernas', 'Medias tejidas de trenza', 'Cable-knit tights', [CREMA, BLANCO, GRIS], 'medias', { opaca: .95, patron: 'trenza' }, { piel: true }),
+    mediasRed: P('medias', 'piernas', 'Medias de red', 'Fishnet tights', [NEGRO, BLANCO, VINO], 'medias', { opaca: .08, patron: 'red' }, { piel: true }),
+    mediasEncaje: P('medias', 'piernas', 'Medias de encaje floral', 'Floral lace tights', [BLANCO, NEGRO, CREMA], 'medias', { opaca: .5, patron: 'encaje' }, { piel: true }),
+    mediasMuslo: P('medias', 'piernas', 'Medias de red al muslo con holán y moño', 'Fishnet thigh-highs with lace ruffle and bow', [BLANCO, CREMA, ROSAP], 'medias', { opaca: .08, patron: 'red', muslo: 1, mono: '#f3b8c8' }, { piel: true }),
     calentadores: P('calentadores', 'piernas', 'Calentadores', 'Leg warmers', [CREMA, ROSA, GRIS, NEGRO], 'calentador', {}),
     /* calzado (12) */
     chanclas: P('pies', 'calzado', 'Chanclas', 'Flip-flops', ['#fff4ea', NEGRO, LILA], 'chanclas', {}),

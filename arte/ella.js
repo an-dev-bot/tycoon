@@ -674,7 +674,8 @@
   function acomodar(o, pr) {
     const def = s => BB.CATALOGO[o.ropa[s].id];
     // el pantalón va por fuera: botas y calcetas altas no asoman por los lados de la pierna
-    if (pr.abajo && pr.abajo.cubre.piernas) for (const s of ['pies', 'calcetas', 'calentadores']) if (pr[s]) { const z = pr.abajo.cubre.piernas; pr[s] = adentro(pr[s], pr.abajo.cuerpo, z[0], z[1]); }
+    if (pr.abajo && pr.abajo.cubre.piernas) for (const s of ['pies', 'calcetas', 'calentadores', 'medias']) if (pr[s]) { const z = pr.abajo.cubre.piernas; pr[s] = adentro(pr[s], pr.abajo.cuerpo, z[0], z[1]); }
+    if (pr.medias && pr.calcetas && pr.calcetas.cubre && pr.calcetas.cubre.piernas) { const z = pr.calcetas.cubre.piernas; pr.medias = adentro(pr.medias, pr.calcetas.cuerpo, z[0] - 2, z[1]); }
     for (const s of ['base', 'abajo', 'vestido']) if (pr[s] && pr.encima) {
       const z = pr.encima.aplasta || pr.encima.cubre.torso; pr[s] = aplastar(pr[s], pr.encima.cuerpo, z[0], z[1]);
       pr[s].mangas = null;

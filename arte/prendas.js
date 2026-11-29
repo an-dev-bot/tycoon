@@ -271,8 +271,10 @@
   }
 
   /* ---------- piernas ---------- */
-  function calceta(G, c, q) {
-    const p = rampa(c), { yRod, yTob } = G, out = capa(), top = r({ tobillo: yTob - 5, media: yRod + 14, alta: yRod + 6, sobre: yRod - 9 }[q.altura || 'media']), e = q.e || .6;
+  // tela transparente: el color de la prenda mezclado con la piel de ella
+  const velo = (sk, c, k) => ({ h: mix(sk.l, c, k * .8), l: mix(sk.l, c, k * .9), b: mix(sk.b, c, k), s: mix(sk.s, c, k + .08), d: mix(sk.d, c, k + .1), o: mix(sk.o, c, .6) });
+  function calceta(G, c, q, o) {
+    const p = q.tul && o && o.piel ? velo(BB.PIELES[o.piel], c, .45) : rampa(c), { yRod, yTob } = G, out = capa(), top = r({ tobillo: yTob - 5, media: yRod + 14, alta: yRod + 6, sobre: yRod - 9 }[q.altura || 'media']), e = q.e || .6;
     for (const l of ['D', 'I']) {
       const f = l === 'I' ? G.fI : G.fD, L = capa();
       L.perfil(top, yTob + 1, ex(f.i, -e), ex(f.d, e), p.b);
@@ -282,7 +284,10 @@
       if (q.holan) L.encima(t => { for (let x = 0; x < W; x++) { t.px(x, top, p.h); t.px(x, top + 1, (x & 1) ? p.s : p.l); t.px(x, top + 2, p.s); } });
       else { resorte(L, top, top + 2, p); L.encima(t => t.hl(0, W, top + 3, p.s)); }
       if (q.mono) L.encima(t => { const x = r(f.c(top)); t.dibujo(x - 2, top + 1, ['b...b', 'bbkbb', 'b...b'], { b: q.mono, k: '#ffffff' }); });
+      if (q.tul) L.encima(t => { for (let y = top + 4, i = 0; y < SUELO; y += 3, i++) for (let x = (i & 1) * 2; x < W; x += 4) t.px(x, y, c); });
+      if (q.figura) L.encima(t => { const y = top + 5, x = r(f.c(y)) - 2, b = lum(p.b) < 140 ? '#f1d9b8' : '#a8784f'; t.dibujo(x, y, ['b...b', 'bbbbb', 'bkbkb', 'bbnbb', '.bbb.'], { b, k: '#3d2a45', n: '#3d2a45' }); });
       L.contorno(p.o);
+      if (q.lazoLado) L.sobre(mono(G, r(l === 'I' ? f.i(top + 3) : f.d(top + 3)), top + 2, q.lazoLado));
       if (q.holan) for (let x = 0; x < W; x++) if (L.hay(x, top - 1) && (x & 1)) L.px(x, top - 1, 0);
       out.sobre(L);
     }
@@ -290,16 +295,20 @@
   }
   // medias transparentes: se mezclan con su piel
   function medias(G, c, q, o) {
-    const sk = BB.PIELES[o.piel], k = q.opaca || .7, t0 = { h: mix(sk.l, c, k * .8), l: mix(sk.l, c, k * .9), b: mix(sk.b, c, k), s: mix(sk.s, c, k + .08), d: mix(sk.d, c, k + .1), o: mix(sk.o, c, .6) }, { yEntre, yTob } = G, out = capa();
+    const sk = BB.PIELES[o.piel], k = q.opaca || .7, t0 = velo(sk, c, k), { yEntre, yTob } = G, out = capa(), top = q.muslo ? r(yEntre + 12) : yEntre - 3;
     for (const l of ['D', 'I']) {
       const f = l === 'I' ? G.fI : G.fD, L = capa();
-      L.perfil(yEntre - 3, yTob + 1, ex(f.i, -.1), ex(f.d, .1), t0.b); (l === 'I' ? pieI : pieD)(L, G, t0.b);
+      L.perfil(top, yTob + 1, ex(f.i, -.1), ex(f.d, .1), t0.b); (l === 'I' ? pieI : pieD)(L, G, t0.b);
       volumen(L, t0, G.C.rod >= 6 ? 2 : 1);
       if (q.patron === 'puntos') L.encima(t => { for (let y = yEntre + 2, i = 0; y < yTob; y += 4, i++) for (let x = (i & 1) * 2; x < W; x += 4) t.px(x, y, t0.d); });
       if (q.patron === 'encaje') L.encima(t => { for (let y = yEntre - 2; y < SUELO; y++) for (let x = 0; x < W; x++) { const a = (x + y) % 6, b = (x - y + 600) % 6; if (a === 0 || b === 0) t.px(x, y, t0.d); else if (a === 3 && b === 3) t.px(x, y, c); } });
-      L.contorno(t0.o); out.sobre(L);
+      if (q.patron === 'red') L.encima(t => { for (let y = top; y < SUELO; y++) for (let x = 0; x < W; x++) if ((x + y) % 4 === 0 || (x - y + 400) % 4 === 0) t.px(x, y, c); });
+      if (q.patron === 'trenza') L.encima(t => { for (let y = top; y < SUELO; y++) for (let x = 0; x < W; x++) { const u = (x + 600) % 6, v = y % 6; if (u === 0) t.px(x, y, t0.d); else if ((u === 2 && v < 3) || (u === 4 && v >= 3)) t.px(x, y, t0.h); else if ((u === 2 && v >= 3) || (u === 4 && v < 3)) t.px(x, y, t0.s); else if (u === 3 && (v === 0 || v === 3)) t.px(x, y, t0.s); } });
+      L.contorno(t0.o);
+      if (q.muslo) { const p2 = rampa(c); for (let x = 0; x < W; x++) if (L.hay(x, top + 1)) { L.px(x, top - 1, (x & 1) ? p2.l : 0); L.px(x, top, p2.h); L.px(x, top + 1, (x & 1) ? p2.s : p2.l); L.px(x, top + 2, p2.s); } L.sobre(mono(G, r(f.d(top + 3)) - 1, top + 1, q.mono || p2.s)); }
+      out.sobre(L);
     }
-    return { cuerpo: out, cubre: { piernas: [yEntre + 1, yTob] } };
+    return { cuerpo: out, cubre: { piernas: [q.muslo ? top + 3 : yEntre + 1, yTob] } };
   }
   function calentador(G, c, q) {
     const p = rampa(c), { yRod, yTob } = G, out = capa(), top = yRod + (q.alto || 8), y1 = yTob + 1;
