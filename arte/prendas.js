@@ -26,7 +26,29 @@
     mezclilla(t, p, q, z) { for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) if ((x + y * 2) % 7 === 0) t.px(x, y, p.l); },
     pana(t, p, q, z) { for (let x = 0; x < W; x += 2) t.vl(x, z.y0, z.y1, p.s); },
     encaje(t, p, q, z) { for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) if (((x + y) & 3) === 0 || ((x - y) & 3) === 0) t.px(x, y, p.s); },
+    rayasV(t, p, q, z) { const c = q.c2 ? col(q.c2) : p.d; for (let x = 1; x < W; x += q.paso || 4) t.vl(x, z.y0, z.y1, c); },
+    waffle(t, p, q, z) { for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) if (x % 3 === 0 || y % 3 === 0) { if ((x + y) & 1) t.px(x, y, p.s); } else if (x % 3 === 1 && y % 3 === 1) t.px(x, y, p.l); },
+    // crochet: tejido abierto dibujado opaco (puntos de la aguja y ondas cada tanto)
+    crochet(t, p, q, z) { for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) { const fila = (y - z.y0) % 6; if (fila === 5) { if ((x & 3) !== 2) t.px(x, y, p.l); } else if (x % 4 === (fila < 3 ? 0 : 2) && y % 3 === 1) { t.px(x, y, p.d); t.px(x + 1, y, p.s); } } },
+    // calado (pointelle): ojitos del tejido en tresbolillo, opacos
+    pointelle(t, p, q, z) { for (let y = z.y0 + 2, f = 0; y < z.y1 - 1; y += 3, f++) for (let x = (f & 1) * 2; x < W; x += 4) { t.px(x, y, p.d); t.px(x, y - 1, p.l); } },
+    // cuero: brillos largos a los lados y la costura del canesú
+    cuero(t, p, q, z) { t.hl(0, W, z.y0 + 7, p.d); for (let y = z.y0 + 1; y < z.y1 - 1; y++) { const c = z.cen(y); if (y % 11 < 7) t.px(r(c - 7), y, p.h); if (y % 11 < 4) t.px(r(c - 6), y, p.l); if (y % 9 > 4) t.px(r(c + 8), y, p.l); } },
+    // tweed: hilos de colores sueltos
+    tweed(t, p, q, z) { const c2 = col(q.c2 || '#ffffff'), c3 = col(q.c3 || p.d); for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) { const h = (x * 7 + y * 5 + ((x * y) & 3)) % 11; if (h === 0) t.px(x, y, c2); else if (h === 4) t.px(x, y, p.s); else if (h === 7 && (y & 1)) t.px(x, y, c3); } },
+    // acolchado: costuras horizontales y cada gajo inflado
+    acolchado(t, p, q, z) { for (let y = z.y0 + 4; y < z.y1 - 1; y += 6) { t.hl(0, W, y, p.d); t.hl(0, W, y + 1, p.s); t.hl(0, W, y - 2, p.l); } },
+    // pelaje: pelo largo y tupido (abrigo peludo)
+    pelaje(t, p, q, z) { for (let y = z.y0; y < z.y1; y++) for (let x = 0; x < W; x++) { const h = (Math.imul(x + 17, 73856093) ^ Math.imul(y + 5, 19349663)) >>> 0, k = h % 23; if (k === 0 || k === 11) { t.px(x, y, p.l); t.px(x + 1, y + 1, p.s); } else if (k === 7 || k === 18) { t.px(x, y, p.s); t.px(x - 1, y + 1, p.d); } } },
   };
+  // 'contraste': un color que se lee sobre la prenda (crema sobre oscuro, marino sobre claro)
+  const contraste = (v, p) => v === 'contraste' ? (lum(p.b) < 140 ? '#fff6ea' : '#4d5a86') : v;
+  // moño de listón: dos lazos con contorno y dos colitas
+  function mono(G, x, y, c) {
+    const k = capa(), p = rampa(c);
+    k.dibujo(x - 3, y - 1, ['bb...bb', 'bbb.bbb', 'bbbkbbb', 'bbb.bbb', 'bb...bb'], { b: p.b, k: p.d }); k.sombrear(0, 1, 1, p.b, p.s); k.contorno(p.o);
+    k.dibujo(x - 2, y + 3, ['.d.d.', '.d.d.', 'd...d'], { d: p.d }); return k;
+  }
   // adornos al frente: uno por prenda
   function adorno(t, G, p, q, hem) {
     const { cc, yBusto, yHom } = G, y = r(yBusto + 2), c = col(q.c3 || q.c2 || '#d2485a');
@@ -38,18 +60,27 @@
     if (q.adorno === 'letras') t.dibujo(cc - 7, y, ['b...bb..b.b..b', 'b..b..b.bb.b.b'.replace('.b', 'b.'), 'bb..bb..b..bb.'], { b: c });
     if (q.adorno === 'botones') for (let yy = yHom + 6; yy < hem - 2; yy += 5) t.px(cc, r(yy), c);
     if (q.adorno === 'cierre') { t.vl(cc, yHom - 2, r(yBusto + 1), '#b9b3c4'); t.px(cc, r(yBusto + 2), ORO); }
+    // henley: tapeta corta con tres botones
+    if (q.adorno === 'henley') { t.vl(cc - 1, r(yHom + 1), r(yHom + 9), p.s); t.vl(cc + 1, r(yHom + 1), r(yHom + 9), p.s); for (let k = 0; k < 3; k++) t.px(cc, r(yHom + 2 + k * 3), c); }
+    // cruzado: la tela de un lado pasa sobre la otra en diagonal, hasta la cintura
+    if (q.adorno === 'cruzado') { const a = [cc - G.C.busto - 1, yHom + 7], b = [cc + G.C.cintura + 1, G.yCint + 1]; t.linea(a[0], r(a[1]), b[0], r(b[1]), p.d); t.linea(a[0], r(a[1]) + 1, b[0], r(b[1]) + 1, p.l); }
+    // botones de flor de perla, con su tapeta
+    if (q.adorno === 'flores') { t.vl(cc + 2, r(yHom + 3), hem - 1, p.s); for (let yy = yHom + 6; yy < hem - 3; yy += 6) t.dibujo(cc - 1, r(yy) - 1, ['.p.', 'pkp', '.p.'], { p: PERLA, k: ORO }); }
+    // cierre de arriba a abajo, con su jalador
+    if (q.adorno === 'cierreLargo') { for (let y = r(yHom); y < hem; y++) t.px(cc, y, y & 1 ? '#b9b3c4' : '#8f88a0'); t.vl(cc + 1, r(yHom + 1), r(yHom + 4), '#d9d4e2'); }
   }
-  function tela(L, G, p, q, y0, y1, cen, hem) {
-    const z = { y0: r(y0), y1: r(y1), cen };
+  function tela(L, G, p, q0, y0, y1, cen, hem) {
+    const q = { ...q0, c2: contraste(q0.c2, p), c3: contraste(q0.c3, p) }, z = { y0: r(y0), y1: r(y1), cen };
     L.encima(t => { for (const k of q.tela ? [].concat(q.tela) : []) TEJIDOS[k](t, p, q, z); if (q.adorno) adorno(t, G, p, q, hem === undefined ? y1 : hem); });
     return L;
   }
 
   /* ---------- arriba: bases, suéteres, sudaderas, cárdigans, abrigos ---------- */
-  const LARGOS = G => ({ crop: G.yCint - 3, cintura: G.yCint + 3, cadera: G.yCad + 2, largo: G.yEntre + 4, tunica: G.yEntre + 11, abrigo: G.yRod - 4 });
+  const LARGOS = G => ({ bolero: G.yBusto + 4, crop: G.yCint - 3, cintura: G.yCint + 3, cadera: G.yCad + 2, largo: G.yEntre + 4, tunica: G.yEntre + 11, abrigo: G.yRod - 4 });
   function lados(G, q, hem) {
     const { yBusto, yCint, yEntre } = G, e = q.e === undefined ? .9 : q.e, caja = q.caja || 0;
-    const ext = y => e + caja * Math.max(0, 1 - Math.abs(y - yCint) / 16) * 2.4 + (y > yBusto ? (q.vuelo || 0) * (y - yBusto) / (hem - yBusto) : 0);
+    // el vuelo abre desde el busto; con peplum, desde la cintura
+    const yv = q.peplum ? yCint : yBusto, ext = y => e + caja * Math.max(0, 1 - Math.abs(y - yCint) / 16) * 2.4 + (y > yv ? (q.vuelo || 0) * (y - yv) / Math.max(1, hem - yv) : 0);
     return [
       y => y <= yEntre ? G.tI(y) - ext(y) : Math.min(G.tI(yEntre) - ext(yEntre), G.fI.i(y) - Math.max(1, e)),
       y => y <= yEntre ? G.tD(y) + ext(y) : Math.max(G.tD(yEntre) + ext(yEntre), G.fD.d(y) + Math.max(1, e)),
@@ -82,15 +113,21 @@
   }
   function arriba(G, c, q) {
     const p = rampa(c), { C, cc, yHom, yBusto, yCint, yEntre } = G, hem = r(LARGOS(G)[q.largo || 'cintura']), L = capa(), [iz, de] = lados(G, q, hem);
-    const tir = q.escote === 'tirantes', caido = q.escote === 'caido', y0 = tir ? yBusto - 5 : caido ? yHom + 6 : yHom - 1.5;
+    const tir = q.escote === 'tirantes', caido = q.escote === 'caido', uno = q.escote === 'unHombro', y0 = tir ? yBusto - 5 : caido ? yHom + 6 : yHom - 1.5;
+    // un hombro: la orilla baja en diagonal del cuello hasta la axila del brazo izquierdo
+    const sI = Math.sign(G.bI[0][0] - cc) || -1, xa = cc - sI * 3, ya = yHom - 2, xb = cc + sI * (C.hom + 3), yb = yBusto - 2, linea = x => ya + (yb - ya) * (x - xa) / (xb - xa);
+    const fueraUno = (x, y) => uno && (x - xa) * sI > -1 && y < linea(x);
     L.perfil(y0, hem, iz, de, p.b);
-    if (q.hombreras || (q.caja && !tir && !caido)) L.perfil(yHom - 1.5, yHom + 12, borde([[yHom - 1.5, cc - 5], [yHom + 3, cc - C.hom - .4], [yHom + 12, cc - C.hom + 2]]), borde([[yHom - 1.5, cc + 5], [yHom + 3, cc + C.hom], [yHom + 12, cc + C.hom - 2]]), p.b);
-    if (!tir && !caido) escote(L, G, q.escote || 'redondo');
+    if (q.hombreras || (q.caja && !tir && !caido && !uno)) L.perfil(yHom - 1.5, yHom + 12, borde([[yHom - 1.5, cc - 5], [yHom + 3, cc - C.hom - .4], [yHom + 12, cc - C.hom + 2]]), borde([[yHom - 1.5, cc + 5], [yHom + 3, cc + C.hom], [yHom + 12, cc + C.hom - 2]]), p.b);
+    if (uno) { const m = capa(); m.elipse(cc, yHom - 1.4, 3.6, 2.6, 1); L.quitar(m); L.cada((x, y) => fueraUno(x, y) ? null : undefined); }
+    else if (!tir && !caido) escote(L, G, q.escote || 'redondo');
     if (tir) { const m = capa(); m.elipse(cc, yBusto - 6, 4, 2.8, 1); L.quitar(m); }
     if (q.abierto) { const m = capa(); m.poli([[cc - 3.4, yHom - 3], [cc + 3.4, yHom - 3], [cc + 3, yBusto + 4], [G.cen(Math.min(hem, yEntre)) + 4, hem + 2], [G.cen(Math.min(hem, yEntre)) - 3, hem + 2], [cc - 3, yBusto + 4]], 1); L.quitar(m); }
     volumen(L, p, q.caja ? 2 : 1);
     tela(L, G, p, q, y0, hem, y => G.cen(Math.min(y, yEntre)), hem);
     if (q.resorte) resorte(L, hem - q.resorte, hem, p);
+    const franja = q.franjas && col(contraste(q.franjas, p));
+    if (franja) L.encima(t => { t.hl(0, W, hem - 2, franja); t.hl(0, W, hem - 5, franja); });
     if (q.bolsillos) L.encima(t => { const y = r(yCint + 5); t.hl(r(cc - C.busto - 1), cc - 5, y, p.d); t.hl(cc + 4, r(cc + C.busto), y, p.d); t.hl(r(cc - C.busto - 1), cc - 5, y + 1, p.l); t.hl(cc + 4, r(cc + C.busto), y + 1, p.l); });
     if (q.canguro) L.encima(t => { const x0 = r(G.cen(G.yCad)), by = r(yCint + 1), bh = Math.min(r(G.yCad + 3), hem - 4) - by; t.hl(x0 - 5, x0 + 5, by, p.d); t.linea(x0 - 5, by, x0 - 8, by + bh, p.d); t.linea(x0 + 5, by, x0 + 8, by + bh, p.d); t.hl(x0 - 8, x0 + 8, by + bh, p.d); });
     if (q.orilla) L.encima(t => { const o2 = col(q.orilla); for (let x = 0; x < W; x++) { t.px(x, hem - 1, o2); if (x & 1) t.px(x, hem - 2, o2); } if (tir) for (let x = 0; x < W; x++) for (let y = r(yBusto - 6); y < yBusto + 1; y++) if (!L.hay(x, y - 1) || (!L.hay(x, y - 2) && (x & 1))) t.px(x, y, o2); });
@@ -107,6 +144,7 @@
         const eM = q.eManga === undefined ? Math.max(1.4, (q.e || 0) + .9) : q.eManga;
         const M = q.manga === 'corta' ? manga(G, l, eM, p, { hasta: .6, vuelo: .8 }) : manga(G, l, eM, p, { largo: q.mangaLargo === undefined ? .6 : q.mangaLargo, boca: q.boca || 0, puno: q.puno || 0 });
         if (caido) M.cada((x, y) => y < yHom + 6 ? null : undefined);
+        if (uno && l === 'I') M.cada((x, y) => fueraUno(x, y) || ((x - xa) * sI > -1 && y < linea(x) + 2 && y < yBusto) ? null : undefined);
         volumen(M, p, 1);
         tela(M, G, p, { ...q, adorno: null }, yHom, G.yCad + 6, y => l === 'I' ? G.bI[1][0] : G.bD[1][0]);
         if (q.puno) { const a = l === 'I' ? G.bI : G.bD; M.encima(t => { const [qx, qy, qd] = a[2], [bx, by] = a[1], n = Math.hypot(qx - bx, qy - by), ux = (qx - bx) / n, uy = (qy - by) / n; t.tubo([[qx - ux * .4, qy - uy * .4, qd + 5], [qx + ux * 3, qy + uy * 3, qd + 5]], p.s); }); }
@@ -119,9 +157,20 @@
     if (q.cuello === 'alto' || q.cuello === 'doblado') fr = cuelloAlto(G, p, q.cuello === 'doblado');
     if (q.cuello === 'capucha') { const k = capucha(G, p, q.cordon === undefined ? (lum(c) > 215 ? p.s : col('#fffaf4')) : q.cordon); atras = k.atras; fr = k.fr; }
     if (q.cuello === 'camisa') { fr = capa(); for (const s of [-1, 1]) { const k = capa(); k.poli([[cc + s * 6, yHom - 1.5], [cc + s * 3.2, yHom - 2], [cc + s * .8, yHom + 5], [cc + s * 3, yHom + 6.4], [cc + s * 6.6, yHom + 2]], p.l); fr.sobre(k.contorno(p.o)); } }
+    // cuello de holán: un olán ondulado alrededor del escote
+    if (q.cuello === 'holan') { fr = capa(); const k = capa(), p2 = rampa(q.cuelloColor || c); k.elipse(cc, yHom + .6, 7.2, 4.4, p2.b); const m = capa(); m.elipse(cc, yHom - 1, 4.4, 3, 1); m.rect(0, 0, W, r(yHom - 1.5), 1); k.quitar(m); k.encima(t => { for (let x = cc - 8; x <= cc + 8; x += 3) t.vl(x, r(yHom), r(yHom + 4), p2.s); }); k.sombrear(0, 1, 1, p2.b, p2.s); const yb = r(yHom + 4.6); for (let x = cc - 8; x <= cc + 8; x++) if (x % 3 === 0) { k.px(x, yb, 0); k.px(x, yb - 1, 0); } fr.sobre(k.contorno(p2.o)); }
     if (q.cuello === 'mono') { fr = capa(); const k = capa(); k.dibujo(cc - 6, yHom + 1, ['.bb.......bb', 'bbbb.....bbbb', 'bbbbbbkbbbbbb', '.bbb.bkb.bbb.', '....bb.bb....', '....bb.bb....', '...bb...bb...', '...bb...bb...', '...b.....b...'], { b: p.b, k: p.s }); k.sombrear(0, 1, 1, p.b, p.s); fr.sobre(k.contorno(p.o)); }
     if (q.cuello === 'peludo') { fr = capa(); const k = capa(), p2 = rampa(q.solapa || '#fff6ea'); for (const s of [-1, 1]) { k.tubo([[cc + s * 5.5, yHom - 1, 5], [cc + s * 5.4, yHom + 5, 5.4], [cc + s * 4.6, yHom + 12, 4]], p2.b); } volumen(k, p2, 1); TEJIDOS.borrega && k.encima(t => TEJIDOS.borrega(t, p2, q, { y0: r(yHom - 4), y1: r(yHom + 16) })); fr.sobre(k.contorno(p2.o)); }
-    return { atras, cuerpo: L, mangas: mg, frente: fr, hem, yCuello: yHom + 2, aplasta: [yHom + 9, hem], cubre: { torso: q.abierto ? null : [r(tir ? yBusto - 1 : caido ? yHom + 10 : yHom + 9), Math.min(hem - 1, yEntre - 1)], piernas: hem > yEntre + 2 && !q.abierto ? [yEntre, hem - 1] : null, brazos: caido ? 0 : cubreB } };
+    // bufanda tejida de la misma tela: rollo alrededor del cuello y una punta con flecos
+    if (q.bufanda) { fr = fr || capa(); const k = capa(); for (let y = r(G.yMenton + 1); y <= yHom + 3; y++) k.tramo(y, cc - C.cuello - 4, cc + C.cuello + 4, p.b); k.tubo([[cc + 3, yHom + 2, 5.4], [cc + 4, yBusto + 3, 5], [cc + 4.5, yBusto + 9, 4.6]], p.b); resorte(k, 0, E.H, p); k.sombrear(0, 1, 1, p.b, p.s); k.contorno(p.o); const yf = r(yBusto + 11); for (let x = cc + 2; x <= cc + 7; x += 2) k.vl(x, yf, yf + 2, p.s); fr.sobre(k); }
+    // pompones en las puntas del cordón
+    if (q.pompones) { fr = fr || capa(); const k = capa(), p2 = rampa(q.pompones === 1 ? c : q.pompones); k.vl(cc - 3, r(yHom + 6), r(yHom + 12), p2.s); k.vl(cc + 3, r(yHom + 6), r(yHom + 13), p2.s); for (const [x, y] of [[cc - 3, yHom + 14], [cc + 3, yHom + 15]]) { k.elipse(x, y, 1.8, 1.8, p2.l); k.px(r(x) - 1, r(y) - 1, p2.h); } k.contorno(p2.d); fr.sobre(k); }
+    // lazo al frente (o a un lado, en los cruzados de ballet)
+    if (q.lazo) { fr = fr || capa(); fr.sobre(mono(G, cc, r(yBusto + 1), q.lazo === true ? p.s : q.lazo)); }
+    if (q.lazoLado) { fr = fr || capa(); fr.sobre(mono(G, r(cc + C.cintura - 1), hem - 4, q.lazoLado === true ? p.s : q.lazoLado)); }
+    // moño de terciopelo atrás del cuello (espalda abierta): se asoman los lazos a los lados
+    if (q.monoAtras) { const p2 = rampa(q.monoAtras); L.encima(t => { for (let x = cc - 9; x <= cc + 9; x++) { let y = r(yHom - 4); while (y < yHom + 6 && !L.hay(x, y)) y++; if (y < yHom + 6) { t.px(x, y, p2.b); t.px(x, y + 1, (x & 1) ? p2.l : p2.b); } } }); }
+    return { atras, cuerpo: L, mangas: mg, frente: fr, hem, yCuello: yHom + 2, aplasta: [yHom + 9, hem], cubre: { torso: q.abierto ? null : [r(tir ? yBusto - 1 : caido ? yHom + 10 : uno ? yBusto + 1 : yHom + 9), Math.min(hem - 1, yEntre - 1)], piernas: hem > yEntre + 2 && !q.abierto ? [yEntre, hem - 1] : null, brazos: caido ? 0 : uno ? Math.min(cubreB, .9) : cubreB } };
   }
 
   /* ---------- abajo ---------- */
@@ -134,6 +183,8 @@
       if (corte === 'recto') return Math.max(1.8, C.rod + 3.4 - w);
       if (corte === 'ancho') return Math.max(2.6, C.muslo + 2.4 + u * 1.5 - w);
       if (corte === 'campana') return y < yRod ? 1.6 : Math.max(1.6, entre(C.rod + 1.6, C.rod + 7, (y - yRod) / (yf - yRod)) - w);
+      // globo: se infla hacia la rodilla y se cierra en el tobillo
+      if (corte === 'globo') { const k = Math.min(1, Math.max(0, u)), wf = 1 - .45 * Math.min(1, Math.max(0, (k - .05) / .4)); return Math.max(1.4, C.muslo + 1 + Math.sin(Math.PI * Math.min(1, k * 1.12)) * 6.5 - w * wf); }
       return y < yRod ? 2.4 : Math.max(2.4, C.rod + 2.6 - w);
     };
     for (const l of ['D', 'I']) {
@@ -144,7 +195,7 @@
       tela(L, G, p, q, ytop, yf, y => f.c(y));
       if (q.jeans) L.encima(t => { const x = r(l === 'I' ? f.d(yf - 4) : f.i(yf - 4)); t.hl(0, W, yf - 2, p.s); for (let y = yEntre + 12; y < yRod + 4; y++) if ((y + (l === 'I' ? 0 : 1)) % 3) t.px(r(f.c(y)), y, p.l); for (let y = yEntre + 14; y < yRod; y += 2) t.px(r(f.c(y)) - 1, y, p.l); void x; });
       if (q.puno) resorte(L, yf - 3, yf, p);
-      L.encima(t => { const xk = r(f.c(yRod)); if (corte !== 'ajustado') { t.hl(xk - 2, xk + 1, yRod + 1, p.s); t.px(xk + 2, yRod, p.s); } });
+      L.encima(t => { const xk = r(f.c(yRod)); if (corte !== 'ajustado') { t.hl(xk - 2, xk + 1, yRod + 1, p.s); t.px(xk + 2, yRod, p.s); } if (q.raya) for (let y = yEntre + 3; y < yf - 2; y++) t.px(r(f.c(y)), y, (y & 3) ? p.l : p.b); });
       if (l === 'I') L.encima(t => {
         if (q.resorteCintura) { for (let x = 0; x < W; x++) { t.px(x, ytop, (x & 1) ? p.s : p.b); t.px(x, ytop + 1, (x & 1) ? p.s : p.b); } t.hl(0, W, ytop + 2, p.s); const x = r(G.cen(ytop)); t.px(x, ytop + 3, p.l); t.px(x - 1, ytop + 4, p.l); t.px(x + 1, ytop + 4, p.l); }
         else { t.hl(0, W, ytop + 3, p.s); const x = r(G.cen(ytop + 4)); t.vl(x, ytop + 4, ytop + 9, p.s); t.px(x, ytop + 1, q.jeans ? ORO : p.d); if (q.jeans) { t.linea(x - 8, ytop + 4, x - 5, ytop + 8, p.s); t.linea(x + 8, ytop + 4, x + 5, ytop + 8, p.s); } }
@@ -156,31 +207,37 @@
     return { cuerpo: out, cubre: { torso: [ytop + 1, yEntre - 1], piernas: [yEntre, Math.min(yf - 1, yTob - 3)] } };
   }
   function corto(G, c, q) {
-    const p = rampa(c), { yCint, yEntre } = G, L = capa(), y1 = yEntre + (q.alto || 9), ytop = r(yCint + 2), e = q.e || 1;
+    const p = rampa(c), { yCint, yEntre } = G, L = capa(), y1 = yEntre + (q.alto || 9), ytop = r(yCint + 2), e = q.e || 1, abre = q.pegado ? 0 : .12;
     L.perfil(ytop, yEntre + 1, ex(G.tI, -.9), ex(G.tD, .9), p.b);
-    L.perfil(G.yCad - 1, y1, y => G.fI.i(y) - e - (y - yEntre) * .12, ex(G.fI.d, .4), p.b);
-    L.perfil(G.yCad - 1, y1, ex(G.fD.i, -.2), y => G.fD.d(y) + e + (y - yEntre) * .12, p.b);
+    L.perfil(G.yCad - 1, y1, y => G.fI.i(y) - e - (y - yEntre) * abre, ex(G.fI.d, .4), p.b);
+    L.perfil(G.yCad - 1, y1, ex(G.fD.i, -.2), y => G.fD.d(y) + e + (y - yEntre) * abre, p.b);
     volumen(L, p, 1); tela(L, G, p, q, ytop, y1, y => G.cen(Math.min(y, yEntre)));
-    L.encima(t => { t.hl(0, W, ytop + 3, p.s); t.vl(r(G.pc), yEntre - 2, r(y1), p.s); if (q.jeans) { t.px(r(G.cen(ytop)), ytop + 1, ORO); t.vl(r(G.cen(ytop)), ytop + 4, ytop + 8, p.s); for (let x = 0; x < W; x += 2) t.px(x, r(y1) - 1, p.h); } if (q.orilla) { t.hl(0, W, r(y1) - 1, q.orilla); for (let x = 0; x < W; x += 2) t.px(x, r(y1) - 2, q.orilla); } if (q.resorteCintura) { for (let x = 0; x < W; x += 2) { t.px(x, ytop, p.s); t.px(x, ytop + 1, p.s); } const x = r(G.cen(ytop)); t.px(x - 1, ytop + 4, p.l); t.px(x + 1, ytop + 4, p.l); t.px(x, ytop + 3, p.l); } });
+    L.encima(t => { t.hl(0, W, ytop + 3, p.s); t.vl(r(G.pc), yEntre - 2, r(y1), p.s); if (q.jeans) { t.px(r(G.cen(ytop)), ytop + 1, ORO); t.vl(r(G.cen(ytop)), ytop + 4, ytop + 8, p.s); for (let x = 0; x < W; x += 2) t.px(x, r(y1) - 1, p.h); } if (q.orilla) { t.hl(0, W, r(y1) - 1, q.orilla); for (let x = 0; x < W; x += 2) t.px(x, r(y1) - 2, q.orilla); } if (q.resorteCintura) { for (let x = 0; x < W; x += 2) { t.px(x, ytop, p.s); t.px(x, ytop + 1, p.s); } const x = r(G.cen(ytop)); t.px(x - 1, ytop + 4, p.l); t.px(x + 1, ytop + 4, p.l); t.px(x, ytop + 3, p.l); }
+      if (q.holan) for (let x = 0; x < W; x++) { t.px(x, r(y1) - 3, p.s); t.px(x, r(y1) - 2, (x & 1) ? p.l : p.s); t.px(x, r(y1) - 1, p.h); } });
     L.contorno(p.o);
+    if (q.holan) for (let x = 0; x < W; x++) if (L.hay(x, r(y1)) && (x & 1)) L.px(x, r(y1), 0);
     return { cuerpo: L, cubre: { torso: [ytop + 1, yEntre - 1], piernas: [yEntre, r(y1) - 2] } };
   }
   function falda(G, c, q) {
     const p = rampa(c), { C, pc, yCint, yCad, yEntre, yRod } = G, L = capa(), y0 = r(yCint - 1), forma = q.forma || 'plisada';
-    const hem = q.largo === 'midi' ? yRod + 14 : yEntre + (q.alto || 13), v = forma === 'tubo' ? 1.2 : forma === 'recta' ? 2 : forma === 'holanes' ? 6 : 4.6;
-    const hw = C.cadera + v;
-    const iz = borde([[y0, G.cen(yCint) - C.cintura - .8], [yCad - 3, pc - C.cadera - 1.5], [hem, pc - hw - .6]]), de = borde([[y0, G.cen(yCint) + C.cintura + .8], [yCad - 1, pc + C.cadera + 1.4], [hem, pc + hw]]);
+    const hem = q.largo === 'maxi' ? G.yTob - 3 : q.largo === 'midi' ? yRod + 14 : yEntre + (q.alto || 13), v = forma === 'tubo' ? 1.2 : forma === 'recta' ? 2 : forma === 'holanes' ? 6 : forma === 'globo' ? 2 : 4.6;
+    const hw = C.cadera + v, panza = forma === 'globo' ? 5 : 0, ym = (yCad + hem) / 2;
+    // globo: se abomba a media pierna y se cierra un poco en la orilla
+    const iz = borde([[y0, G.cen(yCint) - C.cintura - .8], [yCad - 3, pc - C.cadera - 1.5], ...(panza ? [[ym, pc - hw - panza]] : []), [hem, pc - hw - .6]]), de = borde([[y0, G.cen(yCint) + C.cintura + .8], [yCad - 1, pc + C.cadera + 1.4], ...(panza ? [[ym, pc + hw + panza]] : []), [hem, pc + hw]]);
     L.perfil(y0, hem, iz, de, p.b);
+    // pareo: la orilla sube en diagonal hacia el nudo de la cadera
+    if (q.nudo) L.cada((x, y) => y > hem - 1 - (x - (pc - hw)) / (hw * 2) * 7 ? null : undefined);
     const n = Math.max(6, r(hw * 2 / 3.6));
     if (forma === 'plisada') L.encima(t => { for (let k = 1; k < n; k++) { const u = k / n, xa = G.cen(yCint) - C.cintura + u * C.cintura * 2, xb = pc - hw + u * hw * 2; t.linea(xa, y0 + 3, xb, hem, p.s); t.linea(xa + 1, y0 + 6, xb + 1, hem, k % 2 ? p.l : p.b); } });
     if (forma === 'campana' || forma === 'midi') L.encima(t => { for (let k = 1; k < 6; k++) { const xb = pc - hw + k / 6 * hw * 2; t.linea(G.cen(yCint) - C.cintura + k / 6 * C.cintura * 2, y0 + 8, xb, hem, k % 2 ? p.s : p.l); } });
     volumen(L, p, 2); tela(L, G, p, q, y0 + 2, hem, y => G.cen(Math.min(y, yEntre)));
     if (forma === 'holanes') L.encima(t => { const pasos = 3; for (let i = 1; i <= pasos; i++) { const y = r(y0 + 3 + (hem - y0 - 3) * i / pasos); for (let x = 0; x < W; x++) { const k = [0, 0, 1, 1][x & 3]; if (i < pasos) { t.px(x, y - 1 + k, p.d); t.px(x, y + k, p.l); } if (!(x & 3)) t.vl(x, y - 4, y - 2, p.s); } } });
     if (q.orilla) L.encima(t => { for (let x = 0; x < W; x++) { t.px(x, hem - 1, q.orilla); t.px(x, hem - 2, (x & 1) ? q.orilla : p.s); } });
-    L.encima(t => { t.rect(0, y0, W, 2, p.b); t.hl(0, W, y0 + 2, p.s); if (q.botones) for (let y = y0 + 5; y < hem - 2; y += 5) t.px(r(G.cen(Math.min(y, yEntre))), y, q.botones); });
+    L.encima(t => { t.rect(0, y0, W, 2, p.b); t.hl(0, W, y0 + 2, p.s); if (q.botones) for (let y = y0 + 5; y < hem - 2; y += 5) t.px(r(G.cen(Math.min(y, yEntre))), y, q.botones); if (q.jareta) { for (let x = 0; x < W; x += 2) { t.px(x, y0, p.s); t.px(x, y0 + 1, p.s); } const x = r(G.cen(y0)); t.vl(x - 1, y0 + 2, y0 + 6, p.l); t.vl(x + 1, y0 + 2, y0 + 5, p.l); } if (forma === 'globo') for (const k of [-1, 1]) t.linea(r(G.cen(yCint) + k * C.cintura * .5), y0 + 4, r(pc + k * hw * .45), hem - 2, p.s); });
     if (forma === 'plisada' || forma === 'holanes') for (let k = 0; k < n; k++) { const xb = r(pc - hw + (k + .5) / n * hw * 2); if (k % 2) L.px(xb, r(hem) - 1, 0); }
+    if (q.nudo) { const x = r(pc + C.cadera * .45), y = r(yCad); L.dibujo(x - 2, y - 2, ['.dd.', 'dkld', 'dlkd', '.dd.', '.d.d', 'd..d', 'd...'], { d: p.d, k: p.l, l: p.h }); }
     L.contorno(p.o);
-    return { cuerpo: L, hem, cubre: { torso: [y0 + 1, yEntre - 1], piernas: [yEntre, Math.min(hem - 3, yRod + 10)] } };
+    return { cuerpo: L, hem, cubre: { torso: [y0 + 1, yEntre - 1], piernas: [yEntre, Math.min(hem - (q.nudo ? 10 : 3), yRod + 10)] } };
   }
   // vestido: blusa y falda en una sola prenda
   function vestido(G, c, q) {

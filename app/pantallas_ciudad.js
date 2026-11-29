@@ -1,7 +1,8 @@
-/* Su ciudad: el mapa (se toca un lugar y ella camina directo adentro) y cada lugar por dentro, que también se toca. */
+/* Su ciudad: el mapa (se toca un lugar y ella camina directo adentro) y cada lugar por dentro, que también se toca.
+   Ir a un lugar mueve el reloj, le sube el ánimo y deja un momento en su álbum. */
 (function (root) {
   'use strict';
-  const BB = root.BB, { T, $$ } = BB.I, U = BB.UI, { el, boton, botonI, nota } = U, E = BB.ECO, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, doc = root.document;
+  const BB = root.BB, { T } = BB.I, U = BB.UI, { el, boton, botonI } = U, E = BB.ECO, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, doc = root.document;
   const MW = 160, MH = 200, LW = 160, LH = 184;
   const cargando = (w, h) => P.con('ciudad', w, h, () => { setTimeout(() => A.dibuja()); return el('div', 'hueco'); });
   const sitio = (p, c, e) => { c.style.left = Math.round(p[0] - 7.5) * e + 'px'; c.style.top = Math.round(p[1] - 32) * e + 'px'; };
@@ -26,7 +27,7 @@
   // ir a un lugar: se revisa que se pueda, se ve el mapa, camina y entra
   P.viaja = lugar => {
     const s = A.s, de = s.lugar; if (U.ocupada) return; const r = L.ir(L.copia(s), lugar); if (!r.ok) { U.aviso(T(r.error)); return; }
-    const llega = () => P.hace(L.ir(A.s, lugar), () => { ui.mapa = false; if (lugar === 'casa') { ui.tab = 'casa'; ui.decorar = false; } else ui.tab = 'ciudad'; });
+    const llega = () => P.hace(L.ir(A.s, lugar), q => { ui.mapa = false; if (lugar === 'casa') { ui.tab = 'casa'; ui.decorar = false; } else { ui.tab = 'ciudad'; if (q.nueva) U.aviso(T('al_visita_' + lugar)); } });
     if (!BB.CIUDAD) { P.actua(T('act_viaje'), 'ciudad', q => L.ir(q, lugar), () => { ui.mapa = false; ui.tab = lugar === 'casa' ? 'casa' : 'ciudad'; }); return; }
     if (!doc.querySelector('.escena.mapa .encima')) { ui.tab = 'ciudad'; ui.mapa = true; A.dibuja(true); }
     camina(de, lugar, llega);
@@ -45,30 +46,25 @@
     return el('div', 'hoja cuadro', el('div', 'fila nav', el('b', 'crece', T('aqui') + ': ' + T('l_' + s.lugar)), s.lugar !== 'casa' ? botonI('regresar', T('ver_lugar'), () => { ui.mapa = false; A.dibuja(true); }, 'bt', { k: 'verlugar' }) : el('small', '', T('viaje_h'))), mapa);
   };
 
-  /* ---------- adentro de cada lugar ---------- */
-  const compra = k => P.actua(T('act_super'), k, q => L.surtir(q, k)), pide = k => P.actua(T('act_' + k), k, q => L.comer(q, k));
-  const salon = k => { ui.prev = null; ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
-  const catalogo = () => U.hoja(T('l_tienda'), () => P.catalogo('tienda'), { alta: true });
-  const bazar = () => U.hoja(T('l_bazar'), () => { const s = A.s; return [nota(T('bazar_cambia', { n: Math.max(1, E.bazar.dias - (s.dia - s.bazar.dia)) })), s.bazar.piezas.length ? el('div', 'rejilla tres', s.bazar.piezas.map(p => P.mosaico('ropa', p.id, p.color, { sub: $$(p.precio), k: 'b' + p.n, fn: () => P.ficha(p.id, { donde: 'bazar', n: p.n, color: p.color, precio: p.precio }) }))) : nota(T('bazar_vacio'))]; }, { alta: true });
-  const trabaja = () => U.hoja(T('app_trabajos'), () => [nota(T('cafe_trabajar')), P.trabajos(A.s)], { alta: true });
-  const grandota = (ico, t, sub, fn, o) => { const b = boton('', () => { U.cierraHoja(); fn(); }, 'bt grandota', o); b.append(U.icono(ico, 3), el('span', 'crece', el('b', '', t), el('small', '', sub))); return b; };
-  const menu = () => U.hoja(T('z_menu'), () => el('div', 'acciones', ['cafe', 'desayunoCafe'].map(k => grandota(k, T('act_' + k), $$(E.comida[k].precio), () => pide(k), { k: 'm' + k, no: !L.puede(A.s, E.comida[k].precio) }))));
-  const despensa = () => U.hoja(T('l_super'), () => [nota(T('raciones', { n: A.s.raciones })), el('div', 'acciones', ['super', 'superRico'].map(k => grandota(k, T('sup_' + k), $$(E.comida[k].precio) + ' · ' + T('sup_d', { n: E.comida[k].raciones }), () => compra(k), { k: 'm' + k, no: !L.puede(A.s, E.comida[k].precio) })))]);
-  const TOCA = { ropa: ['ropa', catalogo], bazar: ['bazar', bazar], super: ['super', () => despensa()], superRico: ['superRico', () => despensa()], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], menu: ['cafe', menu], laptop: ['trabajar', trabaja], ella: ['ropa', () => P.verla()] };
+  /* ---------- adentro de cada lugar: cada uno tiene sus actividades ---------- */
+  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir'], parque: ['pasear', 'picnic', 'leer'], probador: ['probarse'], salon: ['consentirse'] };
+  const hazlo = k => P.actua(T('act_' + k), k, q => L.actividad(q, k));
+  const salon = k => { ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
+  const ropa = () => U.hoja(T('z_ropa'), () => P.ropa(), { alta: true });
+  const grandota = (k, fn) => { const b = boton('', () => { U.cierraHoja(); fn(); }, 'bt grandota', { k: 'm' + k, no: !P.puedeHacer(q => L.actividad(q, k)) }); b.append(U.icono(k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: E.actividades[k].horas })))); return b; };
+  const menu = () => U.hoja(T('z_menu'), () => el('div', 'acciones', ['cafe', 'desayunoCafe'].map(k => grandota(k, () => hazlo(k)))));
+  const TOCA = { menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
   function barra(s, id) {
-    const ac = (ico, t, sub, fn, k, no) => U.accion(ico, t, sub, fn, { k, no });
-    if (id === 'tienda') return U.barraAcc(ac('ropa', T('z_ropa'), '', catalogo, 'verropa'));
-    if (id === 'bazar') return U.barraAcc(ac('bazar', T('z_bazar'), '', bazar, 'verbazar'));
-    if (id === 'super') return U.barraAcc(['super', 'superRico'].map(k => ac(k, T('sup_' + k), $$(E.comida[k].precio) + ' · ' + T('sup_d', { n: E.comida[k].raciones }), () => compra(k), k, !L.puede(s, E.comida[k].precio))));
-    if (id === 'salon') return U.barraAcc(['pelo', 'unas'].map(k => ac(k, T('salon_' + k), '', () => salon(k), 's' + k)));
-    return U.barraAcc(['cafe', 'desayunoCafe'].map(k => ac(k, T('act_' + k), $$(E.comida[k].precio), () => pide(k), k, !L.puede(s, E.comida[k].precio))), ac('trabajar', T('b_trabajar'), T('b_encargos', { n: s.ofertas.length }), trabaja, 'atrabajar'));
+    const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
+    const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
+    return U.barraAcc((QUE[id] || []).map(ac), extra);
   }
   function lugar(s, noche) {
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
-      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: '#c9a98f' }, e); f.style.left = (40 + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-      for (const z of BB.CIUDAD.toca(id)) r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : z.k === 'laptop' ? T('z_laptop') : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
+      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = (40 + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+      for (const z of BB.CIUDAD.toca(id)) r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
       return r;
     }) : cargando(320, 368);
-    return el('div', 'hoja cuadro', barra(s, id), esc, el('div', 'fila nav', el('b', 'crece', T('l_' + id), id === 'super' ? el('small', '', ' · ' + T('raciones', { n: s.raciones })) : null), botonI('mapa', T('ver_mapa_c'), () => { ui.mapa = true; A.dibuja(true); }, 'bt', { nombre: T('ver_mapa'), k: 'vermapa' }), botonI('casa', T('ir_casa_c'), () => P.viaja('casa'), 'bt', { nombre: T('ir_casa'), k: 'ircasa' })));
+    return el('div', 'hoja cuadro', barra(s, id), esc, el('div', 'fila nav', el('b', 'crece', T('l_' + id)), botonI('mapa', T('ver_mapa_c'), () => { ui.mapa = true; A.dibuja(true); }, 'bt', { nombre: T('ver_mapa'), k: 'vermapa' }), botonI('casa', T('ir_casa_c'), () => P.viaja('casa'), 'bt', { nombre: T('ir_casa'), k: 'ircasa' })));
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

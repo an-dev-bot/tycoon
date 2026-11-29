@@ -5,13 +5,14 @@
   const CUERPOS = Object.keys(BB.CUERPOS), EST = [-5, 0, 5];
   const base = { ...BB.APARIENCIA, pelo: 'chongo' };
   function junta(v, partes) { const L = E.util.capa(); for (const k of partes) if (v[k]) L.sobre(v[k]); return L; }
+  // solo: lista opcional de prendas a revisar (una tanda); sin ella, todo el catálogo
   // ¿la piel asoma por donde la prenda debe tapar?
-  function piel(prop) {
+  function piel(prop, solo) {
     const mal = [];
     for (const cuerpo of CUERPOS) for (const estatura of EST) {
       const o = { ...base, cuerpo, estatura, prop: prop || base.prop }, G = E.rig(cuerpo, estatura, o.prop), p = E.tonos(BB.PIELES.clara);
       const tr = E.torso(G, p, o), pi = E.piernas(G, p, o), br = E.brazos(G, p, o);
-      for (const id in BB.CATALOGO) {
+      for (const id of solo || Object.keys(BB.CATALOGO)) {
         const d = BB.CATALOGO[id], v = BB.VESTIR[d.dibujo](G, d.colores[0], d.q || {}, o), c = v.cubre;
         if (!c) continue;
         const M = junta(v, ['cuerpo', 'frente', 'mangas']), B = junta(v, ['mangas']);
@@ -34,9 +35,10 @@
   function duenos(o) { const { G, capas, pr } = E.capasDe(o), D = new Array(E.W * E.H).fill(null); for (const c of capas) for (let i = 0; i < c.capa.d.length; i++) if (c.capa.d[i]) D[i] = c.id; return { G, D, pr, capas }; }
   const R = id => ({ id, color: BB.CATALOGO[id].colores[0] }), deCapa = k => Object.keys(BB.CATALOGO).filter(id => BB.CATALOGO[id].capa === k);
   // dos prendas puestas a la vez: la de abajo no debe asomar por encima de la que la tapa
-  function cruces() {
+  function cruces(solo) {
     const mal = [];
     const prueba = (a, b, filas, quien) => {
+      if (solo && !solo.includes(a) && !solo.includes(b)) return;
       for (const cuerpo of CUERPOS) for (const estatura of [-5, 5]) {
         const o = { ...base, cuerpo, estatura, ropa: { [BB.CATALOGO[a].capa]: R(a), [BB.CATALOGO[b].capa]: R(b) } }, { G, D, pr } = duenos(o), z = filas(pr, G);
         if (!z) continue; let k = 0, donde;
@@ -57,9 +59,9 @@
     return mal;
   }
   // la capa básica está siempre, va sobre la piel y bajo todo lo demás
-  function basica() {
+  function basica(solo) {
     const mal = [];
-    for (const cuerpo of CUERPOS) for (const estatura of EST) for (const id of [null, ...Object.keys(BB.CATALOGO)]) {
+    for (const cuerpo of CUERPOS) for (const estatura of EST) for (const id of [null, ...(solo || Object.keys(BB.CATALOGO))]) {
       const o = { ...base, cuerpo, estatura, ropa: id ? { [BB.CATALOGO[id].capa]: R(id) } : {} }, { capas } = E.capasDe(o), bs = capas.filter(c => c.id === 'basica');
       if (bs.length !== 2) { mal.push(id + ' sin capa básica'); continue; }
       const ib = capas.indexOf(bs[0]), it = capas.findIndex(c => c.id === 'cabeza'), medias = capas.findIndex(c => c.id === 'medias');

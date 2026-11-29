@@ -12,17 +12,18 @@ try {
   await N.js(`BB.app.empieza(BB.L.nueva({},'Mía',5))`); await f('ella_inicio'); await N.js("BB.app.tab('casa')"); await f('casa_inicio');
   await N.js(`(BB.app.s=${PARTIDA},BB.app.cambio())`);
   for (const t of ['ropa', 'looks', 'cara', 'cuerpo', 'pelo', 'mk', 'unas']) { await N.js(`(BB.app.ui.ella='${t}',BB.app.tab('ella'))`); await f('ella_' + t); }
+  await N.js("(BB.app.ui.ella='ropa',BB.app.ui.selRopa='abrigo',BB.app.tab('ella'))"); await f('ella_ropa_colores'); await N.js('BB.app.ui.selRopa=null');
   for (const v of ['cuarto', 'cocina', 'entrada', 'bano']) { await N.js(`(BB.app.ui.vista='${v}',BB.app.tab('casa'))`); await f('casa_' + v); }
   await N.js("(BB.app.ui.vista='cuarto',BB.app.dibuja(),document.querySelector('[data-k=tcama]').click())"); await f('casa_tocar_cama'); await N.js("(BB.UI.cierraHoja(),document.querySelector('[data-k=decorar]').click())"); await f('decorar_muebles'); await N.js("document.querySelector('[data-k=dpared]').click()"); await f('decorar_paredes'); await N.js("document.querySelector('[data-k=dlisto]').click()");
   await N.js("(BB.app.s.hora=21,BB.app.ui.vista='cuarto',BB.app.s.casa.suciedad=80,BB.app.tab('casa'))"); await f('casa_noche_sucia'); await N.js("(BB.app.s.hora=10,BB.app.s.casa.suciedad=5)");
+  await N.js("document.querySelector('[data-k=misiones]').click()"); await f('misiones'); await N.js('BB.UI.cierraHoja()');
   await N.js("BB.app.tab('ciudad')"); await f('ciudad');
-  for (const l of ['bazar', 'tienda', 'super', 'salon', 'cafe']) { await N.js(`(BB.app.s.lugar='${l}',BB.app.tab('ciudad'))`); await f('lugar_' + l); }
+  for (const l of ['cafe', 'parque', 'probador', 'salon']) { await N.js(`(BB.app.s.lugar='${l}',BB.app.tab('ciudad'))`); await f('lugar_' + l); }
   await N.js("(BB.app.s.lugar='salon',BB.app.tab('ciudad'),document.querySelector('[data-k=spelo]').click())"); await f('salon_pelo'); await N.js("BB.UI.cierraHoja()");
-  await N.js("(BB.app.s.lugar='tienda',BB.app.dibuja(),BB.P.ficha('chamarra',{donde:'tienda',precio:128}))"); await f('ficha'); await N.js("document.querySelector('[data-k=comprar]').click()"); await espera(1800); await f('estreno'); await N.js("(document.querySelector('.velo').remove(),BB.app.s.lugar='casa',BB.app.tab('telefono'))"); await f('telefono');
-  for (const a of ['banco', 'mensajes', 'trabajos', 'tienda', 'ventas', 'calendario', 'fotos', 'notas', 'ajustes']) { await N.js(`(BB.app.ui.appTel='${a}',BB.app.dibuja(true))`); await f('tel_' + a); }
-  await N.js("(BB.app.ui.appTel='tienda',BB.app.ui.tienda='muebles',BB.app.dibuja(true))"); await f('tel_muebles');
+  await N.js("(BB.app.s.lugar='probador',BB.app.tab('ciudad'),document.querySelector('[data-k=verropa]').click())"); await f('probador_ropa'); await N.js("(BB.UI.cierraHoja(),BB.app.s.lugar='casa',BB.app.tab('telefono'))"); await f('telefono');
+  for (const a of ['mensajes', 'calendario', 'fotos', 'notas', 'ajustes']) { await N.js(`(BB.app.ui.fotos='fotos',BB.app.ui.appTel='${a}',BB.app.dibuja(true))`); await f('tel_' + a); }
+  await N.js("(BB.app.ui.appTel='fotos',BB.app.ui.fotos='momentos',BB.app.dibuja(true))"); await f('tel_momentos');
   await N.js("(BB.app.s.ultimaVez=Date.now()-9.5*3600e3,BB.app.regresa())"); await f('mientras'); await N.js("document.querySelector('.velo').remove()");
-  for (const t of ['compartido', 'sofa']) { await N.js(`(BB.app.s.casa.tipo='${t}',BB.app.s.animo=20,BB.app.s.deudaVieja=180,BB.app.tab('casa'))`); await f(t); }
   await N.js(`(BB.app.s=${PARTIDA},BB.TEMA.pon('oscuro'),BB.app.ui.vista='cuarto',BB.app.tab('casa'))`); await f('oscuro_casa'); await N.js("BB.app.tab('ciudad')"); await f('oscuro_ciudad'); await N.js("(BB.app.ui.ella='cara',BB.app.tab('ella'))"); await f('oscuro_cara'); await N.js("BB.app.tab('telefono')"); await f('oscuro_telefono'); await N.js("BB.TEMA.pon('auto')");
   if (N.errores.length) console.log('ERRORES', N.errores); console.log(i + ' capturas');
 } finally { await N.cierra(); }

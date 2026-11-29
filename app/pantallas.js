@@ -2,7 +2,7 @@
    Casa está en pantallas_casa.js, Ciudad en pantallas_ciudad.js y el teléfono en pantallas_telefono.js. */
 (function (root) {
   'use strict';
-  const BB = root.BB, { T, N, $$ } = BB.I, U = BB.UI, { el, boton, botonI, h, nota, fila, chips, panel } = U, E = BB.ECO, L = BB.L;
+  const BB = root.BB, { T, N } = BB.I, U = BB.UI, { el, boton, botonI, nota, fila, chips } = U, E = BB.ECO, L = BB.L;
   const A = BB.app, P = BB.P = {};
   const hay = { cerca: () => !!BB.CERCA, depa: () => !!BB.DEPA, ciudad: () => !!BB.CIUDAD }, PARTES = { cerca: ['cerca'], depa: ['escenas', 'depa'], ciudad: ['escenas', 'ciudad'] };
   // escenas necesita cargarse antes que depa y ciudad
@@ -15,7 +15,7 @@
     if (U.ocupada) return; const prueba = L.copia(A.s), r = fn(prueba); if (!r.ok) { U.aviso(T(r.error)); return; }
     U.haciendo(texto, r.horas, () => hace(fn(A.s), bien), ico);
   };
-  // ¿le alcanza el tiempo, la energía y el dinero? (se prueba en una copia)
+  // ¿le alcanza el tiempo? (se prueba en una copia)
   P.puedeHacer = fn => fn(L.copia(A.s)).ok;
   const colorChip = (c, nombre, on, fn, k) => { const b = boton('', fn, 'chip color', { on, nombre, k }); const i = el('i'); i.style.background = c; b.append(i); return b; };
   const chip = (txt, on, fn, k, sub) => { const b = boton(txt, fn, 'chip', { on, k }); if (sub) b.append(el('small', '', sub)); return b; };
@@ -70,7 +70,7 @@
     const d = ui.crear, v = { ...d.ap, ropa: { encima: { id: 'hoodie', color: BB.INICIO_ROPA[0][1] }, abajo: { id: 'pants', color: BB.INICIO_ROPA[1][1] }, pies: { id: 'chanclas', color: BB.INICIO_ROPA[2][1] } } };
     const pon = (k, x) => { if (k === 'prop') d.ap.prop = { ...d.ap.prop, ...x }; else d.ap[k] = x; A.dibuja(); };
     const inp = el('input', 'texto'); inp.maxLength = 16; inp.value = d.nombre; inp.placeholder = T('crear_nombre'); inp.dataset.k = 'nombre'; inp.setAttribute('aria-label', T('crear_nombre')); inp.autocomplete = 'off'; inp.addEventListener('input', () => { d.nombre = inp.value; });
-    const cab = [fila(el('h1', 'crece', BB.JUEGO), ['es', 'en'].map(i => boton(i.toUpperCase(), () => A.idioma(i), 'chip', { on: BB.I.cual() === i, k: 'id' + i, nombre: T('idioma_' + i) }))), inp, subtabs([['cara', T('s_cara'), 'cara'], ['cuerpo', T('s_cuerpo'), 'cuerpo'], ['pelo', T('s_pelo'), 'pelo']], d.tab, x => { d.tab = x; }, 'crear')];
+    const cab = [el('div', 'tutorial', el('b', '', T('tu_titulo', { n: 1, t: L.PASOS })), el('span', '', T('tu_1'))), fila(el('h1', 'crece', BB.JUEGO), ['es', 'en'].map(i => boton(i.toUpperCase(), () => A.idioma(i), 'chip', { on: BB.I.cual() === i, k: 'id' + i, nombre: T('idioma_' + i) }))), inp, subtabs([['cara', T('s_cara'), 'cara'], ['cuerpo', T('s_cuerpo'), 'cuerpo'], ['pelo', T('s_pelo'), 'pelo']], d.tab, x => { d.tab = x; }, 'crear')];
     const pelo = () => ctlPelo(v, ['pelo', 'colorPelo'], k => d.ap[k], (k, id) => () => pon(k, id));
     const empieza = botonI('listo', T('crear_empezar'), () => { const n = d.nombre.trim(); if (!n) { U.aviso(T('crear_nombre_falta')); return; } A.empieza(L.nueva(d.ap, n)); }, 'bt fuerte ancho', { k: 'empezar' });
     return el('div', 'hoja', cab, d.tab === 'cara' ? [tarima('cara', v), ctlCara(d.ap, pon)] : conFig(v, d.tab === 'cuerpo' ? ctlCuerpo(d.ap, pon) : pelo()), empieza, botonI('importar', T('crear_importar'), () => A.importar(), 'bt ancho'));
@@ -79,19 +79,48 @@
   /* ---------- Ella ---------- */
   P.ella = () => {
     const s = A.s, t = ui.ella, v = L.vista(s), tabs = ['ropa', 'looks', 'cara', 'cuerpo', 'pelo', 'mk', 'unas'].map(k => [k, T('s_' + k), k]);
-    const cuerpo = { ropa: ropa, looks, cara: () => [tarima('cara', v), nota(T('cara_gratis')), ctlCara(s.ap, (k, x) => hace(L.cara(s, k, x)))], cuerpo: () => conFig(v, nota(T('cara_gratis')), ctlCuerpo(s.ap, (k, x) => hace(L.cara(s, k, x)))), pelo, mk, unas }[t]();
-    return el('div', 'hoja', subtabs(tabs, t, x => { ui.ella = x; ui.prev = null; }, 'ella'), cuerpo);
+    const cuerpo = { ropa: ropa, looks, cara: () => [tarima('cara', v), nota(T('cara_como')), ctlCara(s.ap, (k, x) => hace(L.cara(s, k, x)))], cuerpo: () => conFig(v, nota(T('cara_como')), ctlCuerpo(s.ap, (k, x) => hace(L.cara(s, k, x)))), pelo, mk, unas }[t]();
+    return el('div', 'hoja', subtabs(tabs, t, x => { ui.ella = x; }, 'ella'), cuerpo);
   };
-  function mosaico(tipo, id, color, o) { const b = boton('', o.fn, 'mosaico', { on: o.on, k: o.k }); b.append(el('span', 'mini', tipo === 'mueble' ? con('depa', 60, 60, () => U.mini(tipo, id, color, 66)) : U.mini(tipo, id, color, 66)), el('span', 'nom', N(tipo === 'ropa' ? BB.CATALOGO[id] : BB.MUEBLES[id])), o.sub ? el('small', '', o.sub) : ''); return b; }
-  P.mosaico = mosaico;
-  function ropa() {
-    const s = A.s, cat = ui.cat, cats = [['todo', T('ropa_todo')], ...Object.keys(BB.CATEGORIAS).filter(c => s.closet.some(p => BB.CATALOGO[p.id].cat === c)).map(c => [c, N(BB.CATEGORIAS[c])])];
-    const l = s.closet.filter(p => cat === 'todo' || BB.CATALOGO[p.id].cat === cat);
-    return conFig(L.vista(s), el('div', 'chips', cats.map(([id, n]) => chip(n, cat === id, () => { ui.cat = id; A.dibuja(); }, 'cat' + id))), l.length ? el('div', 'rejilla', l.map(p => {
-      const c = BB.CATALOGO[p.id].capa, on = s.ropa[c] === p.uid;
-      return mosaico('ropa', p.id, p.color, { on, k: 'r' + p.uid, sub: on ? T('puesto') : null, fn: () => hace(on ? L.quitarse(s, c) : L.ponerse(s, p.uid), r => { if (r.estreno) U.aviso(T('bo_estreno')); }) });
-    })) : nota(T('ropa_vacia')), nota(T('ropa_capa')));
+  function mosaico(tipo, id, color, o) {
+    const b = boton('', o.fn, 'mosaico', { on: o.on, k: o.k }); b.append(el('span', 'mini', tipo === 'mueble' ? con('depa', 60, 60, () => U.mini(tipo, id, color, 66)) : U.mini(tipo, id, color, 66)), el('span', 'nom', N(tipo === 'ropa' ? BB.CATALOGO[id] : BB.MUEBLES[id])), o.sub ? el('small', '', o.sub) : '');
+    if (o.t) b.dataset.t = o.t; if (o.fav) b.append(el('span', 'estrella', U.icono('favorito', 1)));
+    return b;
   }
+  P.mosaico = mosaico;
+  // para buscar: sin acentos ni mayúsculas, en los dos idiomas a la vez
+  const sinAcento = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  P.sinAcento = sinAcento;
+  // la ropa: todo el catálogo, en todos sus colores; tocar una prenda se la pone o se la quita.
+  // Con cientos de piezas: búsqueda, categorías (y favoritos) y familias de color
+  const ultimoColor = (s, id) => { const l = s.closet.filter(p => p.id === id); return l.length ? l[l.length - 1].color : BB.CATALOGO[id].colores[0]; };
+  function ropa() {
+    const s = A.s, C = BB.CATALOGO, cat = ui.cat, cats = [['todo', T('ropa_todo')], ['favs', T('ropa_favs')], ...Object.keys(BB.CATEGORIAS).map(c => [c, N(BB.CATEGORIAS[c])])];
+    const enCat = id => cat === 'todo' || (cat === 'favs' ? s.favoritos.includes(id) : C[id].cat === cat), deFam = (id, f) => C[id].colores.some(c => BB.familia(c) === f);
+    const enCategoria = Object.keys(C).filter(enCat), familias = Object.keys(BB.FAMILIAS).filter(f => enCategoria.some(id => deFam(id, f)));
+    if (ui.famRopa && !familias.includes(ui.famRopa)) ui.famRopa = null;
+    const fam = ui.famRopa, ids = enCategoria.filter(id => !fam || deFam(id, fam)), estrena = r => { if (r.estreno) U.aviso(T('bo_estreno')); };
+    // con un color elegido, cada prenda se enseña (y se pone) en un tono de esa familia
+    const colorDe = id => { const p = L.puesta(s, id); if (p) return p.color; const u = ultimoColor(s, id); return !fam || BB.familia(u) === fam ? u : C[id].colores.find(c => BB.familia(c) === fam) || u; };
+    const sel = C[ui.selRopa] ? ui.selRopa : null, d = sel && C[sel], ps = sel && L.puesta(s, sel), esFav = sel && s.favoritos.includes(sel);
+    const colores = sel ? el('div', 'panel colores', fila(el('b', 'crece', N(d)), boton(U.icono(esFav ? 'favorito' : 'noFavorito', 3), () => hace(L.favorito(s, sel)), 'bt chico icono', { on: esFav, nombre: T(esFav ? 'ropa_fav_quitar' : 'ropa_fav_poner'), k: 'fav' })),
+      chips(d.colores.map((c, i) => colorChip(c, N(d) + ' · ' + T('g_color') + ' ' + (i + 1), !!ps && ps.color === c, () => hace(L.poner(s, sel, c), estrena), 'rc' + i)))) : null;
+    const tira = el('div', 'chips', cats.map(([id, n]) => chip(n, cat === id, () => { ui.cat = id; A.dibuja(); }, 'cat' + id)));
+    const tonos = el('div', 'chips tonos', familias.map(f => colorChip(BB.FAMILIAS[f].muestra, N(BB.FAMILIAS[f]), fam === f, () => { ui.famRopa = fam === f ? null : f; A.dibuja(); }, 'fam' + f)));
+    tonos.setAttribute('aria-label', T('ropa_colores'));
+    const rej = el('div', 'rejilla', ids.map(id => {
+      const p = L.puesta(s, id), color = colorDe(id);
+      return mosaico('ropa', id, color, { on: !!p, k: 'r' + id, sub: p ? T('puesto') : null, fav: s.favoritos.includes(id), t: sinAcento(C[id].nombre + ' ' + C[id].en), fn: () => { ui.selRopa = id; hace(p ? L.quitarse(s, C[id].capa) : L.poner(s, id, color), estrena); } });
+    }));
+    const cuenta = el('p', 'nota cuenta'), vacio = nota(cat === 'favs' && !s.favoritos.length ? T('ropa_sin_favs') : T('ropa_nada'));
+    cuenta.setAttribute('aria-live', 'polite'); vacio.dataset.k = 'ropaVacia';
+    const busca = el('input', 'texto busca'); busca.type = 'search'; busca.value = ui.buscaRopa || ''; busca.placeholder = T('ropa_buscar'); busca.setAttribute('aria-label', T('ropa_buscar')); busca.dataset.k = 'buscar'; busca.autocomplete = 'off';
+    // filtra en su lugar (sin volver a dibujar) para no perder el teclado
+    const filtra = () => { ui.buscaRopa = busca.value; const q = sinAcento(busca.value.trim()); let n = 0; for (const m of rej.children) { const ok = !q || q.split(/\s+/).every(w => m.dataset.t.includes(w)); m.hidden = !ok; if (ok) n++; } cuenta.textContent = n === 1 ? T('ropa_una') : T('ropa_cuantas', { n }); vacio.hidden = n > 0; };
+    busca.addEventListener('input', filtra); filtra();
+    return conFig(L.vista(s), el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
+  }
+  P.ropa = ropa;
   function looks() {
     const s = A.s;
     const nuevo = botonI('guardar', T('look_nuevo'), () => { const inp = el('input', 'texto'); inp.maxLength = 20; inp.value = T('look_default', { n: s.looks.length + 1 }); inp.setAttribute('aria-label', T('look_nombre')); const v = U.ventana(T('look_nombre'), inp, boton(T('guardar'), () => { v.cerrar(); hace(L.guardaLook(s, inp.value.trim() || T('look_default', { n: s.looks.length + 1 }))); }, 'bt fuerte ancho'), { opciones: 1 }); }, 'bt fuerte ancho');
@@ -101,51 +130,30 @@
   function revealCerca(tipo) { U.momento(T('bo_hecho'), null, con('cerca', tipo === 'cara' ? 192 : 256, 160, () => U.cerca(tipo, L.vista(A.s), 2))); }
   P.reveal = reveal;
   function pelo() {
-    const s = A.s, pr = ui.prev, v = { ...L.vista(s), ...(pr ? { [pr.k]: pr.v } : {}) }, D = { pelo: BB.PEINADOS, colorPelo: BB.PELOS_COLOR, luces: BB.LUCES };
-    const toca = (k, x) => () => { ui.prev = s.ap[k] === x ? null : { k, v: x }; A.dibuja(); }, sel = k => pr && pr.k === k ? pr.v : s.ap[k], suyo = (k, x) => L.precioPelo(s, k, x, 'salon') === 0;
-    const haz = donde => () => { const { k, v: x } = pr, p = L.precioPelo(s, k, x, donde), fin = r => { ui.prev = null; if (r.nuevo) setTimeout(() => reveal(T('bo_hecho'), null, false)); }; if (p > 0) actua(T('act_pelo'), 'ella', q => L.pelo(q, k, x, donde), fin); else hace(L.pelo(s, k, x, donde), fin); };
-    let acc = [nota(T('pelo_como'))];
-    if (pr) { const pc = L.precioPelo(s, pr.k, pr.v, 'casa'), ps = L.precioPelo(s, pr.k, pr.v, 'salon'); acc = [el('b', '', N(D[pr.k][pr.v])), ps === 0 ? botonI('listo', T('pelo_usar'), haz('casa'), 'bt fuerte ancho', { k: 'usar' }) : [pc === null ? nota(T('solo_salon')) : botonI('casa', T('pelo_casa') + ' · ' + $$(pc), haz('casa'), 'bt ancho', { no: s.lugar !== 'casa' || !L.puede(s, pc), k: 'pcasa' }), botonI('pelo', T('pelo_salon') + ' · ' + $$(ps), haz('salon'), 'bt ancho', { no: s.lugar !== 'salon' || !L.puede(s, ps), k: 'psalon' }), s.lugar !== 'salon' ? nota(T('ir_salon')) : null]]; }
-    return conFig(v, el('div', 'panel', acc), ctlPelo(L.vista(s), ['pelo', 'colorPelo', 'luces'], sel, toca, (k, id) => suyo(k, id) ? '✓' : null));
+    const s = A.s;
+    return conFig(L.vista(s), nota(T('pelo_como')), ctlPelo(L.vista(s), ['pelo', 'colorPelo', 'luces'], k => s.ap[k], (k, id) => () => hace(L.pelo(s, k, id))));
   }
   function mk() {
     const s = A.s, m = s.ap.mk, D = { delineado: BB.DELINEADOS, pestanas: BB.PESTANAS_MK, rubor: BB.RUBORES, labios: BB.LABIALES };
-    const toca = (k, v) => () => { if (L.tieneMk(s, k, v)) { hace(L.ponerMk(s, k, v)); return; } const p = L.precioMk(k, v), nom = D[k] ? N(D[k][v]) : T('g_' + k); U.confirma(nom + ' · ' + $$(p), T('comprar'), () => hace(L.comprarMk(s, k, v), () => setTimeout(() => revealCerca('cara')))); };
     const limpia = { ...sinRopa(s.ap), mk: {} }, con1 = (k, v) => ({ ...limpia, mk: k === 'brillo' || k === 'glow' ? { [k]: true } : k === 'acabado' ? { labios: m.labios || 'rosado', acabado: v } : k === 'labios' ? { labios: v, acabado: m.acabado || 'gloss' } : { [k]: v } });
-    const uno = (k, v, nombre) => { const on = D[k] ? m[k] === v : !!m[k], suyo = L.tieneMk(s, k, v); return opcion(nombre + ' · ' + (suyo ? T('tienes') : $$(L.precioMk(k, v))), deCerca('cara', 'mk' + k, con1(k, v)), on, toca(k, v), 'mk' + k + v, suyo ? '✓' : $$(L.precioMk(k, v))); };
+    const uno = (k, v, nombre) => opcion(nombre, deCerca('cara', 'mk' + k, con1(k, v)), D[k] ? m[k] === v : !!m[k], () => hace(L.ponerMk(s, k, v)), 'mk' + k + v);
     const g = (k, t) => [k, T(t), () => opciones(T(t), m[k] ? N(D[k][m[k]]) : null, Object.keys(D[k]).map(v => uno(k, v, N(D[k][v]))))];
-    const p = E.maquillaje.kitSkincare;
+    const sk = s.skincare;
     return [tarima('cara', L.vista(s)), fila(botonI('guardar', T('mk_guardar_c'), () => hace(L.guardaMk(s), () => U.aviso(T('ok'))), 'bt crece', { nombre: T('mk_guardar') }), botonI('mk', T('mk_poner_c'), () => hace(L.poneMkLook(s)), 'bt crece', { k: 'mkp', nombre: T('mk_poner') }), botonI('skincare', T('mk_quitar_c'), () => { s.ap.mk = {}; A.cambio(); }, 'bt crece', { k: 'mkq', nombre: T('mk_quitar') })),
       grupos('mk', [g('delineado', 'g_delineado'), g('pestanas', 'g_pestanas'), g('rubor', 'g_rubor'), g('labios', 'g_labial'), ['acabado', T('g_acabado'), () => opciones(T('g_acabado'), N(BB.ACABADOS_LABIO[m.acabado || 'gloss']), Object.keys(BB.ACABADOS_LABIO).map(a => opcion(N(BB.ACABADOS_LABIO[a]), deCerca('cara', 'mkacabado', con1('acabado', a)), (m.acabado || 'gloss') === a, () => hace(L.ponerMk(s, 'acabado', a)), 'ac' + a)))],
         ['brillos', T('g_brillos'), () => opciones(T('g_brillos'), null, uno('brillo', true, T('g_brillo')), uno('glow', true, T('g_glow')))],
-        ['sk', T('sk_titulo'), () => el('div', 'panel', nota(T('sk_quedan', { n: s.skincare.usos })), botonI('skincare', T('sk_comprar') + ' · ' + $$(p), () => hace(L.comprarSkincare(s)), 'bt ancho', { no: !L.puede(s, p), k: 'sk' }))]]), nota(T('mk_como'))];
+        ['sk', T('sk_titulo'), () => el('div', 'panel', nota(T('sk_como')), nota(sk.racha >= E.skincareGlow ? T('sk_glow') : T('sk_racha', { n: sk.racha })))]]), nota(T('mk_como'))];
   }
   function unas() {
     const s = A.s, z = ui.zona, u = ui.unas = ui.unas || { color: 'rosa', forma: 'squoval', largo: 'corta', acabado: 'brillante', diseno: 'ninguno' }, zonas = ui.iguales ? ['manos', 'pies'] : [z], v = { ...L.vista(s), ...(ui.pruebaUnas ? { [z]: u } : {}) };
     const pon = (k, x) => () => { u[k] = x; ui.pruebaUnas = true; A.dibuja(); }, D = [['color', 'g_color', BB.UNAS_COLOR], ['forma', 'g_forma_unas', BB.UNAS_FORMA], ['largo', 'g_largo', BB.UNAS_LARGO], ['acabado', 'g_acabado', BB.UNAS_ACABADO], ['diseno', 'g_diseno', BB.UNAS_DISENO]];
-    const pc = L.costoUnas(s, zonas, u, 'casa'), ps = L.costoUnas(s, zonas, u, 'salon'), haz = d => () => actua(T('act_unas'), 'animo', q => L.unas(q, zonas, { ...u }, d), () => { ui.pruebaUnas = false; setTimeout(() => revealCerca(z)); });
-    const tiene = s.unas[z];
-    const limpia = { ...sinRopa(s.ap), mk: {} };
+    const haz = () => hace(L.unas(s, zonas, { ...u }), () => { ui.pruebaUnas = false; setTimeout(() => revealCerca(z)); });
+    const tiene = s.unas[z], limpia = { ...sinRopa(s.ap), mk: {} };
     return [el('div', 'tarima', con('cerca', 256, 160, () => U.cerca(z, v, 2))), fila(['manos', 'pies'].map(k => chip(T('unas_' + k), z === k, () => { ui.zona = k; A.dibuja(); }, 'z' + k)), chip(T('unas_iguales'), ui.iguales, () => { ui.iguales = !ui.iguales; A.dibuja(); }, 'ig')),
       grupos('unas', D.map(([k, t, d]) => [k, T(t), () => opciones(T(t), N(d[u[k]]), Object.keys(d).map(id => opcion(N(d[id]), deCerca(z, z, { ...limpia, [z]: { ...u, [k]: id, rota: false } }), u[k] === id, pon(k, id), 'u' + k + id)))])),
-      el('div', 'panel', botonI('casa', T('unas_casa') + ' · ' + (pc === null ? T('solo_salon') : pc ? $$(pc) : T('gratis')), haz('casa'), 'bt ancho', { no: pc === null || s.lugar !== 'casa' || !L.puede(s, pc), k: 'ucasa' }), botonI('unas', T('unas_salon') + ' · ' + $$(ps), haz('salon'), 'bt ancho', { no: s.lugar !== 'salon' || !L.puede(s, ps), k: 'usalon' }), s.lugar !== 'salon' ? nota(T('ir_salon')) : null),
+      botonI('unas', T('unas_poner'), haz, 'bt fuerte ancho', { k: 'uponer' }),
       tiene ? fila(el('span', 'crece', tiene.rota ? T('unas_rotas') : T('unas_dias', { n: Math.max(0, E.unasDias - tiene.dias) })), botonI('quitar', T('unas_quitar'), () => hace(L.quitarUnas(s, z)), 'bt')) : nota(T('unas_como'))];
   }
   P.pelo = pelo; P.unas = unas;
 
-  /* ---------- catálogo y ficha de una pieza ---------- */
-  P.catalogo = donde => {
-    const cats = Object.keys(BB.CATEGORIAS).filter(c => Object.values(BB.CATALOGO).some(d => d.cat === c && d.tiendas.includes(donde))), cat = cats.includes(ui.catT) ? ui.catT : cats[0];
-    return [chips(cats.map(c => chip(N(BB.CATEGORIAS[c]), c === cat, () => { ui.catT = c; A.dibuja(); }, 'ct' + c))), el('div', 'rejilla tres', Object.keys(BB.CATALOGO).filter(k => BB.CATALOGO[k].cat === cat && BB.CATALOGO[k].tiendas.includes(donde)).map(k => mosaico('ropa', k, BB.CATALOGO[k].colores[0], { sub: $$(BB.CATALOGO[k].precio), k: 'c' + k, fn: () => P.ficha(k, { donde, precio: BB.CATALOGO[k].precio }) })))];
-  };
-  P.ficha = (id, o) => {
-    const s = A.s, d = BB.CATALOGO[id]; let color = o.color || d.colores[0]; const izq = el('div', 'izq'), der = el('div', 'der');
-    const prueba = () => { const v = L.vista(s), ropa = { ...v.ropa }; for (const x of BB.CHOCA[d.capa] || []) delete ropa[x]; ropa[d.capa] = { id, color }; if (d.capa === 'base') delete ropa.encima; return { ...v, ropa }; };
-    const pinta = () => {
-      izq.replaceChildren(['manos', 'munecas'].includes(d.capa) ? con('cerca', 96, 60, () => { const c = U.cerca('manos', prueba(), 1); return c; }) : U.figura(prueba(), 2, false, true));
-      der.replaceChildren(el('b', 'grande', N(d)), el('p', 'precio', $$(o.precio)), o.color ? '' : chips(d.colores.map(c => colorChip(c, c, c === color, () => { color = c; pinta(); }))), o.donde === 'linea' ? nota(T('ti_envio', { monto: E.linea.envio })) : '', botonI('tienda', T('comprar'), compra, 'bt fuerte ancho', { no: !L.puede(s, o.precio + (o.donde === 'linea' ? E.linea.envio : 0)), k: 'comprar' }));
-    };
-    const compra = () => { const r = L.comprar(s, id, color, o.donde, o.n); if (!r.ok) { U.aviso(T(r.error)); return; } v.cerrar(); if (r.pieza) { L.ponerse(s, r.pieza.uid); A.cambio(); reveal(T('bo_nuevo'), N(d) + ' · ' + T('bo_estreno'), true); } else { A.cambio(); U.aviso(T('ti_pedido') + ' · ' + T('ti_llega', { n: r.paquete.llega })); } };
-    pinta(); const v = U.ventana(null, el('div', 'dos', izq, der));
-  };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

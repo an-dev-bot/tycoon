@@ -3,16 +3,41 @@
   'use strict';
   const BB = root.BB, CLAVE = 'bb_partida', COPIA = 'bb_respaldo';
   const caja = () => { try { return root.localStorage || null; } catch (e) { return null; } };
+  // lo de las versiones viejas que ya no existe en el juego
+  const FUERA = ['dinero', 'raciones', 'rico', 'energia', 'hambre', 'cuentas', 'deudaVieja', 'desalojos', 'hab', 'rep', 'hechos', 'sabe', 'ofertas', 'ofertasDia', 'bazar', 'paquetes', 'ventas', 'movs', 'movimientos', 'empresaAvisada', 'estadisticas', 'propio', 'ultVence', 'ultimoDesalojo', 'pasoComer'];
+  const LUGAR = { casa: 'casa', cafe: 'cafe', salon: 'salon', tienda: 'probador' };
   // cada migración deja la partida lista para la versión siguiente; nunca se borra una
   const MIGRACIONES = {
     // v1: la ropa puesta se guardaba por pieza del catálogo, sin closet con dueño; uñas como color suelto
     1(v) {
       const s = { ...v, closet: [], uid: v.uid || 1, ropa: {} };
-      for (const p of v.closet || []) s.closet.push({ uid: s.uid++, id: p.id, color: p.color, pagado: p.pagado !== undefined ? p.pagado : BB.CATALOGO[p.id].precio, estrenada: true, dia: 1 });
+      for (const p of v.closet || []) s.closet.push({ uid: s.uid++, id: p.id, color: p.color, estrenada: true, dia: 1 });
       for (const c in v.ropa || {}) { const p = s.closet.find(x => x.id === v.ropa[c].id && x.color === v.ropa[c].color); if (p) s.ropa[c] = p.uid; }
       const u = k => v.unas && v.unas[k] ? { color: v.unas[k], forma: 'squoval', largo: 'corta', acabado: 'brillante', diseno: 'ninguno', dias: 0, rota: false } : null;
       s.unas = { manos: u('manos'), pies: u('pies') }; s.ap = { ...v.ap, manos: s.unas.manos, pies: s.unas.pies };
       s.version = 2; return s;
+    },
+    // v2: tenía dinero, cuentas, energía y hambre. Se queda todo lo suyo (y lo que venía en camino); lo demás del catálogo ya está abierto
+    2(v) {
+      const s = { ...v }; for (const k of FUERA) delete s[k];
+      s.uid = v.uid || 1;
+      s.closet = (v.closet || []).filter(p => BB.CATALOGO[p.id]).map(p => ({ uid: p.uid, id: p.id, color: p.color, estrenada: !!p.estrenada, dia: p.dia || 1 }));
+      const casa = v.casa || {}, tengo = (casa.tengo || []).filter(t => BB.MUEBLES[t.id]).map(t => ({ uid: t.uid, id: t.id }));
+      for (const p of v.paquetes || []) {
+        if (p.tipo === 'ropa' && BB.CATALOGO[p.id]) s.closet.push({ uid: s.uid++, id: p.id, color: p.color, estrenada: false, dia: v.dia || 1 });
+        if (p.tipo === 'mueble' && BB.MUEBLES[p.id] && !tengo.some(t => t.id === p.id)) tengo.push({ uid: s.uid++, id: p.id });
+      }
+      s.casa = { ...casa, tipo: 'estudio', tengo, muebles: { ...(casa.muebles || {}) } }; delete s.casa.deposito;
+      s.animo = Math.max(BB.ECO.animo.piso, Math.min(100, Number(v.animo) || 0));
+      s.skincare = { racha: 0, sin: 0, hoy: [], ...(v.skincare || {}) }; delete s.skincare.usos;
+      s.lugar = LUGAR[v.lugar] || 'casa'; s.usosHoy = {};
+      s.fotos = (v.fotos || []).map(f => ({ ...f, lugar: LUGAR[f.lugar] || 'casa', casa: f.casa ? { ...f.casa, tipo: 'estudio' } : f.casa }));
+      // solo los mensajes de la mentora y los recordatorios que siguen teniendo sentido
+      s.mensajes = (v.mensajes || []).filter(m => ['m_bienvenida', 'm_unas_manos', 'm_unas_pies'].includes(m.llave));
+      s.mensajes.unshift({ de: 'mentora', llave: 'm_novedad', datos: {}, dia: v.dia || 1, leido: false });
+      // tutorial viejo de 5 pasos → nuevo de 4 (crear, vestirse, decorar, un día)
+      s.tutorial = !v.tutorial ? 0 : v.tutorial === 1 ? 2 : v.tutorial >= 5 ? 4 : 3;
+      s.version = 3; return s;
     },
   };
   // lo que falte (por venir de una versión anterior) toma su valor de una partida nueva
@@ -20,7 +45,10 @@
     const base = BB.L.nueva({}, s.nombre, s.semilla, s.uid);
     const llena = (d, b) => { for (const k in b) if (d[k] === undefined) d[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && d[k] && typeof d[k] === 'object' && !['ropa', 'mk', 'mkLook', 'muebles', 'pos', 'usosHoy', 'unas'].includes(k)) llena(d[k], b[k]); return d; };
     llena(s, base); s.ap.manos = s.unas.manos; s.ap.pies = s.unas.pies;
-    s.uid = Math.max(s.uid, 1 + Math.max(0, ...[s.closet, s.cuentas, s.paquetes, s.ventas, s.fotos, s.notas, s.ofertas, s.casa.tengo, s.bazar.piezas].flatMap(l => l.map(x => Math.max(x.uid || 0, x.n || 0)))));
+    s.favoritos = [...new Set((Array.isArray(s.favoritos) ? s.favoritos : []).filter(id => BB.CATALOGO[id]))];
+    s.animo = Math.max(BB.ECO.animo.piso, s.animo);
+    s.uid = Math.max(s.uid, 1 + Math.max(0, ...[s.closet, s.fotos, s.notas, s.album, s.casa.tengo].flatMap(l => l.map(x => Math.max(x.uid || 0, x.n || 0)))));
+    BB.L.misiones(s);
     return s;
   }
   function abrir(txt) {

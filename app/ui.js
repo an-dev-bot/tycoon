@@ -1,7 +1,7 @@
 /* Piezas de la pantalla: elementos, botones, dibujos, ventanas, avisos y la animación en reposo. */
 (function (root) {
   'use strict';
-  const BB = root.BB, { T, N, $$ } = BB.I, doc = root.document;
+  const BB = root.BB, { T, N } = BB.I, doc = root.document;
   function el(tag, cls, ...hijos) { const e = doc.createElement(tag); if (cls) e.className = cls; for (const h of hijos.flat(Infinity)) if (h !== null && h !== undefined && h !== false) e.append(h); return e; }
   function boton(txt, fn, cls, o) {
     const b = el('button', cls || 'bt', txt); b.type = 'button'; b.addEventListener('click', fn);
@@ -79,7 +79,7 @@
   let ocupada = false;
   function haciendo(txt, horas, luego, ico, cls) {
     if (ocupada) return; ocupada = true; BB.UI.cierraHoja();
-    const ms = menosMov.matches ? 1000 : 1300, i = el('i'), esc = doc.querySelector('#main .escena.libre .encima'), caja = el('div', 'ventana mini', el('div', 'salta', icono(ico || 'energia', 4)), el('p', 'grande', txt, horas ? el('small', '', ' · ' + T('horas', { n: horas })) : null), el('div', 'avance', i));
+    const ms = menosMov.matches ? 1000 : 1300, i = el('i'), esc = doc.querySelector('#main .escena.libre .encima'), caja = el('div', 'ventana mini', el('div', 'salta', icono(ico || 'animo', 4)), el('p', 'grande', txt, horas ? el('small', '', ' · ' + T('horas', { n: horas })) : null), el('div', 'avance', i));
     const v = el('div', esc ? 'freno' : 'velo haciendo', esc ? null : caja), g = esc ? el('div', 'hace' + (cls ? ' ' + cls : ''), caja) : null;
     v.setAttribute('role', 'status'); doc.body.append(v); if (g) { v.setAttribute('aria-label', txt); esc.append(g); } i.style.transition = `width ${ms - 80}ms linear`; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = '100%'; }));
     setTimeout(() => { ocupada = false; v.remove(); if (g) g.remove(); luego && luego(); }, root.BB_RAPIDO ? 10 : ms);

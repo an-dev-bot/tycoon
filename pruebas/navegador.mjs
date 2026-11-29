@@ -37,11 +37,9 @@ export async function abrir({ ancho = 375, alto = 667 } = {}) {
   };
 }
 // una partida avanzada y con de todo, para ver cada pantalla llena
-export const PARTIDA = `(() => { const L = BB.L, s = L.nueva({ pelo: 'ondas', colorPelo: 'ceniza', iris: 'avellana', pecas: 'ligeras' }, 'Mía', 77); s.ajustes.idioma = BB.I.cual(); s.tutorial = 0; s.dia = 9; s.dinero = 1284.5; s.hora = 10; s.ofertasDia = 0; L.ofertas(s);
-  for (const id of ['playera','sueterHombro','faldaPlisada','jeans','calcetasAltas','flats','vestidoPunto','botasAltas','pijamaSatin','pantuflas','mono','cadenita','bolsa','tenis']) L.pieza(s, id, BB.CATALOGO[id].colores[0], BB.CATALOGO[id].precio);
-  const pon = id => L.ponerse(s, s.closet.find(p => p.id === id).uid); pon('sueterHombro'); delete s.ropa.encima; pon('sueterHombro'); pon('faldaPlisada'); pon('calcetasAltas'); pon('flats'); pon('cadenita');
-  s.casa.pared = 'rosa'; s.casa.piso = 'claro'; s.casa.paredes.push('rosa'); s.casa.pisos.push('claro'); const v = {}; for (const id in BB.MUEBLES) { const l = BB.MUEBLES[id].lugar; if (v[l]) continue; v[l] = id; s.casa.tengo.push({ uid: s.uid++, id, pagado: BB.MUEBLES[id].precio }); s.casa.muebles[l] = id; }
-  s.unas.manos = { color: 'rosa', forma: 'almendra', largo: 'media', acabado: 'jelly', diseno: 'corazones', dias: 3, rota: false }; s.ap.manos = s.unas.manos; s.unas.pies = { ...s.unas.manos, forma: 'squoval', largo: 'corta', diseno: 'ninguno' }; s.ap.pies = s.unas.pies;
-  for (const [k, w] of [['delineado','fino'],['pestanas','wispy'],['rubor','frio'],['labios','rosado'],['brillo',true]]) { s.propio.mk.push(L.idMk(k, w)); s.ap.mk[k] = w; }
-  s.paquetes.push({ n: s.uid++, tipo: 'ropa', id: 'abrigo', color: BB.CATALOGO.abrigo.colores[0], pagado: 260, llega: 9 }, { n: s.uid++, tipo: 'mueble', id: 'puff', pagado: 74, llega: 10 }); L.guardaLook(s, 'Otoño');
-  L.publicar(s, 'ropa', s.closet.find(p => p.id === 'tenis').uid); s.ventas[0].oferta = 44; L.cuentasDelDia(s, false); L.foto(s); L.nota(s, 'Hoy estrené mis flats.'); L.trabajar(s, s.ofertas[0].n); L.mensaje(s, 'mentora', 'm_empresa'); s.cuentas[0].atraso = 0; return s; })()`;
+export const PARTIDA = `(() => { const L = BB.L, s = L.nueva({ pelo: 'ondas', colorPelo: 'ceniza', iris: 'avellana', pecas: 'ligeras' }, 'Mía', 77); s.ajustes.idioma = BB.I.cual(); s.tutorial = 0; s.dia = 9; s.hora = 10; L.misiones(s);
+  for (const id of ['sueterHombro', 'faldaPlisada', 'calcetasAltas', 'flats', 'cadenita']) L.poner(s, id, BB.CATALOGO[id].colores[0]);
+  L.pintar(s, 'pared', 'rosa'); L.pintar(s, 'piso', 'claro'); const v = {}; for (const id in BB.MUEBLES) { const l = BB.MUEBLES[id].lugar; if (v[l]) continue; v[l] = id; L.ponerMueble(s, id); }
+  L.unas(s, ['manos'], { color: 'rosa', forma: 'almendra', largo: 'media', acabado: 'jelly', diseno: 'corazones' }); L.unas(s, ['pies'], { color: 'rosa', forma: 'squoval', largo: 'corta', acabado: 'jelly', diseno: 'ninguno' }); s.unas.manos.dias = 3;
+  for (const [k, w] of [['delineado', 'fino'], ['pestanas', 'wispy'], ['rubor', 'frio'], ['labios', 'rosado'], ['brillo', true]]) L.ponerMk(s, k, w);
+  L.guardaLook(s, 'Otoño'); L.foto(s); L.nota(s, 'Hoy estrené mis flats.'); L.ir(s, 'parque'); L.actividad(s, 'leer'); L.ir(s, 'cafe'); L.actividad(s, 'cafe'); L.ir(s, 'casa'); L.cumplidas(s); s.tutorial = 0; return s; })()`;

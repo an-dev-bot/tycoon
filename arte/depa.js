@@ -1,5 +1,5 @@
-/* El depa del juego (160×192): recámara, cocina con rincón de trabajo, y baño; más el cuarto compartido y el sofá de
-   la mentora. Cada mueble comprado se dibuja con la función de su mismo nombre; lo que no tiene, no está. */
+/* El depa del juego (160×192): recámara, cocina con escritorio, entrada y baño.
+   Cada mueble que pone se dibuja con la función de su mismo nombre; lo que no puso, no está. */
 (function (root) {
   'use strict';
   const BB = root.BB, { Capa, col, mix, mult, rampa, trama, acl } = BB, U = BB.ESCENAS.util, r = Math.round;
@@ -75,13 +75,12 @@
     puff(L) { pone(L, t => { const c = rampa('#fff0f4'); t.elipse(20, 166, 17, 10, c.b); t.elipse(20, 160, 14, 8, c.b); for (let a = 0; a < 360; a += 18) t.elipse(20 + Math.cos(a * Math.PI / 180) * 16, 165 + Math.sin(a * Math.PI / 180) * 10, 2.2, 2, c.b); t.sombrear(0, 1, 2, c.b, c.s); t.sombrear(1, 0, 2, c.b, c.s); t.encima(q => { for (let y = 154; y < 176; y += 4) for (let x = 6 + (y & 4); x < 36; x += 7) { q.px(x, y, c.s); q.px(x + 1, y + 1, c.s); } q.px(20, 156, '#f58fb0'); }); }, rampa('#fff0f4').o); },
     tapetePeludo(L) { pone(L, t => { const c = rampa('#fff6ee'); t.elipse(88, 177, 62, 12, c.b); for (let a = 0; a < 360; a += 8) t.elipse(88 + Math.cos(a * Math.PI / 180) * 61, 177 + Math.sin(a * Math.PI / 180) * 11.4, 2.6, 1.8, c.b); t.encima(q => { q.elipse(88, 177, 53, 9, '#fbd3df'); q.elipse(88, 177, 50, 7.6, c.b); for (let y = 170; y < 186; y += 4) for (let x = 44 + (y % 8) * 2; x < 134; x += 11) q.px(x, y, c.s); }); t.sombrear(0, 1, 1, c.b, c.s); }, '#d8bfd0'); },
     tapeteCorazon(L) { pone(L, t => { const c = rampa('#f9b9cb'); t.elipse(66, 172, 25, 10, c.b); t.elipse(112, 172, 25, 10, c.b); t.poli([[42, 174], [136, 174], [112, 185], [89, 191], [66, 185]], c.b); t.encima(q => { for (let y = 164; y < 191; y += 4) for (let x = 42 + (y & 4); x < 138; x += 9) { q.px(x, y, c.l); q.px(x + 1, y + 1, c.s); } }); t.sombrear(0, 1, 1, c.b, c.s); }, rampa('#f9b9cb').o); },
-    /* cocina y rincón de trabajo */
+    /* cocina y escritorio */
     mesaPlegable(L) { pone(L, t => { const c = rampa('#b9aeb6'); t.rect(6, 112, 46, 3, c.b); t.linea(12, 115, 20, 138, c.s); t.linea(13, 115, 21, 138, c.s); t.linea(44, 115, 36, 138, c.s); t.linea(45, 115, 37, 138, c.s); }, '#8d8090'); },
     escritorio(L) { pone(L, t => { const c = rampa('#fffaf5'); t.rect(4, 110, 50, 4, c.b); t.rect(6, 114, 3, 24, c.b); t.rect(34, 114, 18, 22, c.b); t.rect(35, 136, 3, 3, '#d9b99a'); t.rect(48, 136, 3, 3, '#d9b99a'); t.sombrear(1, 0, 1, c.b, c.s); t.encima(q => { q.hl(35, 51, 121, c.s); q.hl(35, 51, 128, c.s); for (const y of [117, 124, 131]) { q.rect(42, y, 3, 1, oro.b); } }); }, MALVA); },
     banquito(L) { pone(L, t => { const c = rampa('#c9a67c'); t.rect(20, 134, 16, 3, c.b); t.rect(22, 137, 2, 12, c.s); t.rect(32, 137, 2, 12, c.s); t.hl(23, 32, 143, c.s); }, rampa('#c9a67c').o); },
     silla(L) { pone(L, t => { const c = rampa('#f9c4d4'); t.elipse(28, 128, 11, 11, c.b); t.rect(17, 128, 23, 8, c.b); t.elipse(28, 138, 12, 4, c.l); t.encima(q => { for (const x of [20, 24, 28, 32, 36]) q.linea(28, 136, x, 118, c.s); q.hl(18, 38, 136, c.s); }); t.rect(27, 141, 2, 7, oro.b); t.rect(21, 148, 14, 2, oro.b); }, rampa('#f9c4d4').o); },
     laptop(L, o) { pone(L, t => { t.rect(18, 96, 22, 14, '#e9d6e4'); t.rect(20, 98, 18, 10, o.noche ? '#cfe0ff' : '#b9cdf0'); t.hl(22, 32, 101, '#ffffff'); t.hl(22, 29, 103, '#ffffff'); t.rect(31, 104, 5, 3, '#f58fb0'); t.rect(15, 110, 28, 2, '#d9c3d4'); }, '#8d7394'); pone(L, t => { t.rect(45, 105, 5, 6, '#fff4ea'); t.px(46, 104, '#8f5f48'); t.px(48, 104, '#8f5f48'); }, MALVA); },
-    laptopSola(L, o) { const t = new Capa(DW, DH), q = new Capa(DW, DH); D.laptop(t, o); for (let y = 90; y < 114; y++) for (let x = 13; x < 44; x++) q.px(x, y, t.get(x, y)); L.sobre(q, o.lx - 14, o.ly - 113); },
     cuadroFrase(L) { pone(L, t => { t.rect(14, 58, 28, 22, CREMA); t.rect(16, 60, 24, 18, '#fbe3ea'); t.dibujo(22, 63, ['b.b.bbb.b.b', 'bbb.b.b.bbb', '.b..bbb..b.'], { b: '#b98096' }); t.dibujo(25, 70, ['.h.h.', 'hhhhh', '.hhh.', '..h..'], { h: '#f58fb0' }); }, MALVA); },
     plantaColgante(L) { const v = rampa('#8fc99c'); L.vl(50, 18, 34, '#c9a66a'); pone(L, t => { t.rect(45, 34, 11, 7, '#fff4ea'); t.hl(45, 55, 40, '#ead9cf'); }, MALVA); for (const [x, y] of [[43, 36], [58, 37], [46, 44], [55, 46], [42, 46], [58, 50], [45, 53], [54, 56]]) pone(L, t => { t.elipse(x, y, 2.6, 2.6, v.b); t.sombrear(1, 0, 1, v.b, v.s); t.px(x - 1, y - 1, v.l); }, v.o); },
     tocador(L, o) { pone(L, t => { const c = rampa('#fffaf5'); t.rect(60, 112, 32, 4, c.b); t.rect(62, 116, 28, 10, c.b); t.rect(63, 126, 3, 12, c.b); t.rect(86, 126, 3, 12, c.b); t.encima(q => { q.vl(76, 117, 125, c.s); q.rect(68, 120, 3, 1, oro.b); q.rect(81, 120, 3, 1, oro.b); q.hl(62, 89, 125, c.s); }); t.rect(62, 78, 28, 30, c.b); t.rect(66, 82, 20, 22, '#dce9f6'); t.encima(q => { q.linea(69, 96, 78, 83, '#f6fbff'); q.linea(72, 100, 82, 86, '#f6fbff'); }); for (const [x, y] of [[63, 80], [63, 88], [63, 96], [63, 104], [87, 80], [87, 88], [87, 96], [87, 104], [71, 79], [79, 79]]) t.rect(x, y, 2, 2, o.noche ? '#fff3b0' : '#ffe9c8'); t.rect(74, 108, 4, 4, c.s); }, MALVA); },
@@ -126,26 +125,6 @@
     pone(L, t => { t.elipse(27, 109.5, 6, 1.8, '#f7cfd8'); t.px(25, 108, oro.b); t.px(26, 108, oro.b); t.px(28, 108, oro.l); }, rampa('#f7cfd8').o);
     pone(L, t => { const c = o.noche ? '#fff3b0' : '#fff1d2'; t.perfil(52, 61, [[52, 36], [61, 34]], [[52, 40], [61, 42]], c); t.rect(37, 61, 2, 5, oro.b); }, '#c9a66a');
     tapetito(L, 41, 144, 34);
-  }
-  // la caja de un paquete (la pantalla la pone encima de la escena)
-  function paquete() { const L = new Capa(24, 22), c = rampa('#dcb78b'); L.rect(2, 8, 20, 12, c.b); L.rect(1, 5, 22, 4, c.l); L.sombrear(1, 0, 3, c.b, c.s); L.encima(q => { q.rect(10, 5, 4, 15, '#f58fb0'); q.vl(13, 5, 19, '#d96f93'); q.hl(2, 21, 9, c.s); }); L.dibujo(6, 1, ['.oo......oo.', 'oaao....oaao', 'oooookkooooo', '.oo.okko.oo.'], { o: '#f58fb0', a: '#ffd9e4', k: '#d96f93' }); L.contorno('#8f6a48'); return L; }
-  /* ---------- cuando pierde su depa ---------- */
-  function compartido(L, o) {
-    pone(L, t => { const c = rampa('#9aa0ab'); t.rect(96, 60, 3, 80, c.b); t.rect(154, 60, 3, 80, c.b); t.rect(96, 82, 61, 4, c.b); t.rect(96, 124, 61, 4, c.b); t.vl(102, 86, 124, c.s); for (let y = 92; y < 124; y += 8) t.hl(98, 104, y, c.s); }, '#5f6672');
-    for (const [y, c] of [[74, '#c9c3b8'], [116, '#b8c3c9']]) pone(L, t => { const q = rampa(c); t.rect(99, y, 55, 8, q.b); t.rect(140, y - 4, 13, 5, '#eeeae6'); t.encima(m => { for (let x = 101; x < 138; x += 5) m.vl(x, y, y + 7, q.s); }); }, '#6c6878');
-    puertaEn(L, -60);
-    pone(L, t => { const c = rampa('#c9a67c'); t.rect(31, 118, 26, 20, c.b); t.encima(q => { q.vl(43, 118, 138, c.s); q.vl(45, 118, 138, c.s); q.hl(31, 56, 119, c.l); }); }, rampa('#c9a67c').o);
-    D.laptopSola(L, { noche: o.noche, lx: 29, ly: 118 });
-    pone(L, t => { t.rect(58, 88, 16, 50, '#a3a9b3'); t.rect(60, 92, 12, 2, '#878d98'); t.rect(60, 96, 12, 2, '#878d98'); t.rect(70, 110, 2, 5, '#6c7280'); }, '#5f6672');
-    for (const [x, y, w, h] of [[14, 20, 16, 9], [120, 24, 22, 8], [84, 100, 8, 14]]) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (Math.hypot((i - w / 2) / w * 2, (j - h / 2) / h * 2) < 1 && trama(i, j) > .4) L.px(x + i, y + j, '#d2cbc8');
-  }
-  function sofa(L, o) {
-    pone(L, t => { const c = rampa('#cfc5b4'); t.rect(16, 92, 128, 26, c.b); t.rect(8, 102, 14, 36, c.b); t.rect(138, 102, 14, 36, c.b); t.rect(20, 116, 120, 20, c.l); t.sombrear(0, 1, 1, c.b, c.s); t.encima(q => { q.vl(60, 94, 134, c.s); q.vl(100, 94, 134, c.s); q.hl(20, 140, 116, c.s); }); t.rect(14, 138, 4, 4, '#8f5f48'); t.rect(142, 138, 4, 4, '#8f5f48'); }, rampa('#cfc5b4').o);
-    pone(L, t => { const c = rampa('#b7a3c9'); t.perfil(112, 136, () => 22, y => 86 + (y > 130 ? -2 : 0), c.b); t.encima(q => { for (let y = 114; y < 136; y += 5) q.hl(22, 86, y, c.s); }); }, rampa('#b7a3c9').o);
-    pone(L, t => { const c = rampa('#ffffff'); t.elipse(126, 110, 11, 6, c.b); t.sombrear(0, 1, 1, c.b, c.s); }, MALVA);
-    D.laptopSola(L, { noche: o.noche, lx: 30, ly: 118 }); tapetito(L, 4, 174, 30, '#cfe0ee');
-    pone(L, t => { t.rect(60, 40, 40, 26, '#e9d6b4'); t.rect(63, 43, 34, 20, '#bcd0f4'); t.elipse(80, 60, 14, 6, '#8fb894'); t.elipse(72, 50, 5, 2, '#ffffff'); }, '#a8875a');
-    pone(L, t => { t.vl(148, 60, 100, '#8f7a68'); t.perfil(50, 62, [[50, 144], [62, 139]], [[50, 152], [62, 157]], '#fff1d2'); }, '#b89868');
   }
   /* ---------- tiradero: lo que aparece con los días ---------- */
   function tiradero(L, s, vista) {
@@ -205,28 +184,23 @@
   /* ---------- qué se toca en cada cuarto: k y su caja (x, y, ancho, alto) ---------- */
   const DX = { cocina: 4, bano: -22, entrada: 4 };      // cuánto se recorre ella en cada cuarto
   function toca(o) {
-    const tipo = o.tipo || 'estudio', v = tipo === 'estudio' ? (o.vista || 'cuarto') : tipo, l = [], pon = (k, x, y, w, h) => l.push({ k, x, y, w, h });
+    const v = o.vista || 'cuarto', l = [], pon = (k, x, y, w, h) => l.push({ k, x, y, w, h });
     if (v === 'cuarto') { const c = mueveDe(o, 'cama'); pon('cama', 102 + c[0], 96 + c[1], 58, 46); }
     if (v === 'cocina') { const e = mueveDe(o, 'escritorio'); pon('laptop', 8 + e[0], 88 + e[1], 44, 46); pon('cocina', 98, 74, 62, 64); }
     if (v === 'bano') pon('regadera', 3, 36, 62, 102);
     if (v === 'entrada') pon('puerta', 42, 64, 30, 88);
-    if (v === 'compartido') { pon('puerta', 2, 64, 28, 76); pon('laptop', 30, 94, 30, 42); pon('cama', 98, 70, 58, 66); }
-    if (v === 'sofa') { pon('laptop', 22, 92, 40, 34); pon('cama', 112, 94, 36, 42); pon('puerta', 2, 164, 34, 26); }
     if ((o.suciedad || 0) >= 20) pon('tiradero', ...(v === 'cocina' ? [30, 164, 30, 26] : v === 'bano' ? [106, 142, 32, 22] : [124, 142, 28, 22]));
-    if (o.paquete) pon('paquete', ...(v === 'entrada' ? [46, 164, 24, 22] : [116, 168, 24, 22]));
     if (o.ella) pon('ella', 72 + (DX[v] || 0), 40, 38, 144);
     return l;
   }
   // o.arriba y o.abajo: filas de más de pared y de piso. Todo lo demás se dibuja donde siempre y solo baja o.arriba
   // filas; lo que cuelga del techo (las lucecitas y el foco) sigue colgando del techo de verdad.
   function casa(o) {
-    const noche = !!o.noche, m = o.muebles || {}, tipo = o.tipo || 'estudio', vista = tipo === 'estudio' ? (o.vista || 'cuarto') : 'cuarto', P = { noche }, ar = Math.max(0, o.arriba | 0), ab = Math.max(0, o.abajo | 0);
-    const fondo = tipo === 'compartido' ? { pared: 'gris', piso: 'gastado' } : tipo === 'sofa' ? { pared: 'crema', piso: 'claro' } : vista === 'bano' ? { ...o, piso: 'blanco' } : o, luces = [];
+    const noche = !!o.noche, m = o.muebles || {}, vista = o.vista || 'cuarto', P = { noche }, ar = Math.max(0, o.arriba | 0), ab = Math.max(0, o.abajo | 0);
+    const fondo = vista === 'bano' ? { ...o, piso: 'blanco' } : o, luces = [];
     let T = paredPiso(fondo);
     let V = null; const M = new Capa(DW, DH), va = k => { if (k !== o.sin) corrido(M, mueveDe(o, k), t => dibujaGrupo(t, k, o, P)); }, luz = (k, x, y, f) => { const p = lugarDe(o, k); luces.push([x + p[0], y + p[1], f]); };
-    if (tipo === 'compartido') { compartido(M, P); luces.push([80, 8, .8]); }
-    else if (tipo === 'sofa') { sofa(M, P); luces.push([148, 56]); }
-    else if (vista === 'cuarto') {
+    if (vista === 'cuarto') {
       const w = U.ventana(noche); V = w.V; T.sobre(w.F); if (!noche) sol(T);
       if (m.cortinas) { const C = U.cortinas(); T.sobre(C); V.quitar(C); }
       G.cuarto.pared.forEach(va); ordenPiso('cuarto', o).forEach(va);
@@ -242,8 +216,8 @@
     if (ar || ab) { const alta = paredPiso(fondo, ar, ab); alta.sobre(T, 0, ar); T = alta; for (const l of luces) l[1] += ar; }
     if (noche) penumbra(T, luces);
     if (V) { V.quitar(M); T.sobre(V, 0, ar); }
-    if (tipo === 'estudio' && m.luces) U.luces(T, noche, m.luces === 'lucesCalidas');
-    if (vista === 'entrada' || ((tipo !== 'estudio' || !m.lampara) && vista === 'cuarto' && tipo !== 'sofa')) { T.vl(80, 0, ar + 5, '#6c6878'); T.elipse(80.5, ar + 8, 2.6, 3, noche ? '#fff3b0' : '#f3ead0'); }
+    if (m.luces) U.luces(T, noche, m.luces === 'lucesCalidas');
+    if (vista === 'entrada' || (!m.lampara && vista === 'cuarto')) { T.vl(80, 0, ar + 5, '#6c6878'); T.elipse(80.5, ar + 8, 2.6, 3, noche ? '#fff3b0' : '#f3ead0'); }
     if (o.ella) {
       const dx = DX[vista] || 0, oy = ar + 183 - BB.ELLA.SUELO, sx = (noche ? 100 : 92) + dx, sy = ar + 184.5, rx = noche ? 22 : 16, ry = noche ? 2.6 : 2;
       for (let y = Math.floor(sy - ry); y <= sy + ry; y++) for (let x = Math.floor(sx - rx); x <= sx + rx; x++) if (Math.pow((x + .5 - sx) / rx, 2) + Math.pow((y + .5 - sy) / ry, 2) < 1) T.px(x, y, mix(T.get(x, y), noche ? '#241e4a' : '#8a6a9a', noche ? .45 : .22));
@@ -261,5 +235,5 @@
     let a = DW, b = 0, c = DH, d = 0; for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) if (L.hay(x, y)) { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }
     return L.recorte(a, c, b - a + 1, d - c + 1);
   }
-  BB.DEPA = { casa, mini, toca, movibles, pieza, padreDe, paquete, DX, DIBUJOS: D, DW, DH };
+  BB.DEPA = { casa, mini, toca, movibles, pieza, padreDe, DX, DIBUJOS: D, DW, DH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
