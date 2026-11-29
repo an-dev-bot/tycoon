@@ -58,7 +58,7 @@
   // peinado, color y luces: sel(k) = lo que se ve elegido; toca(k, id) = qué pasa al tocarlo; sub(k, id) = lo de abajo
   function ctlPelo(v, cuales, sel, toca, sub) {
     const D = { pelo: BB.PEINADOS, colorPelo: BB.PELOS_COLOR, luces: BB.LUCES }, t = { pelo: 'g_peinado', colorPelo: 'g_color', luces: 'g_luces' }, b = { ...v, estatura: 0, sinSombra: true, animo: 'normal', manos: null, pies: null }, y = BB.ELLA.rig(v.cuerpo, 0, v.prop).y0;
-    const cor = { pelo: [22, y - 8, 40, 70, 1.5], colorPelo: [22, y - 5, 40, 46, 1.5], luces: [22, y - 5, 40, 46, 1.5] };
+    const cor = { pelo: [22, y - 13, 40, 75, 1.5], colorPelo: [22, y - 5, 40, 46, 1.5], luces: [22, y - 5, 40, 46, 1.5] };
     return grupos('pelo', cuales.map(k => [k, T(t[k]), () => opciones(T(t[k]), N(D[k][sel(k)]), Object.keys(D[k]).map(id => opcion(N(D[k][id]), deLejos({ ...b, [k]: id }, ...cor[k]), sel(k) === id, toca(k, id), k + id, sub ? sub(k, id) : null)))]));
   }
   const conFig = (v, ...der) => el('div', 'dos', el('div', 'izq', U.figura(v, 2)), el('div', 'der', ...der));

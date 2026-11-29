@@ -570,7 +570,8 @@
   }
   /* ---------- accesorios (tanda 9) ----------
      q.tipo dice qué es. Lo del pelo va encima del pelo; audífonos y orejeras ponen su diadema en `sobrePelo`. */
-  const ATADO = { chongo: [0, -1.5, 11, 3], topknot: [0, .2, 9, 3], coleta: [3, -1.4, 5, 6], espacio: [9, 1.4, 7, 3] };
+  // dónde va la liga de cada peinado: [x, y desde la coronilla, ancho, alto, dos lados]
+  const ATADO = { chongo: [0, -1.5, 11, 3], topknot: [0, .2, 9, 3], coleta: [3, -1.4, 5, 6], espacio: [9, 1.4, 7, 3, 1], bailarina: [0, -.6, 9, 2.6], burbujas: [3.6, -1.2, 4, 5], coletaBaja: [9, 24.6, 6, 4.4], coletasBajas: [9.2, 24.6, 5, 3.6, 1], chongoLado: [10.4, 17, 6, 2.6], coletitas: [6.8, .8, 4, 3.2, 1], chongoRizado: [0, -1.6, 11, 3], coletaPulida: [3.4, -1.4, 4, 5], espacioFleco: [9, 1.4, 7, 3, 1], chongoLadoLiso: [10.2, 17.4, 6, 2.6] };
   function acc(G, c, q, o) {
     const L = capa(), S = capa(), p = rampa(c), { cx, y0, cc, yHom, yBusto, yCint, hx } = G, t = q.tipo, sk = x => mix(x, '#ffffff', .55);
     const arco = (y, ancho, baja) => x => y + r(baja * ((x - cx + .5) / (ancho + .5)) ** 2);
@@ -580,7 +581,7 @@
       /* ----- pelo ----- */
       case 'scrunchie': {
         const a = ATADO[o.pelo];
-        if (a) { for (const s of o.pelo === 'espacio' ? [-1, 1] : [1]) { const x = cx + s * a[0], y = y0 + a[1]; L.elipse(x + .5, y + .5, a[2] / 2 + .6, a[3] / 2 + .6, p.b); for (let i = 0; i < a[2]; i += 2) L.px(r(x - a[2] / 2 + i + 1), r(y - a[3] / 2), p.l); } fin(L); L.encima(m => { for (let x = 0; x < E.W; x += 2) m.vl(x, y0 - 6, y0 + 4, p.s); }); }
+        if (a) { for (const s of a[4] ? [-1, 1] : [1]) { const x = cx + s * a[0], y = y0 + a[1]; L.elipse(x + .5, y + .5, a[2] / 2 + .6, a[3] / 2 + .6, p.b); for (let i = 0; i < a[2]; i += 2) L.px(r(x - a[2] / 2 + i + 1), r(y - a[3] / 2), p.l); } fin(L); L.encima(m => { for (let x = 0; x < E.W; x += 2) m.vl(x, y0 - 6, y0 + 4, p.s); }); }
         else { const [x, y, d] = G.bI[2]; L.elipse(x, y - 1, d / 2 + 1.4, 1.8, p.b); fin(L); L.px(r(x) - 1, r(y) - 2, p.l); }
         break;
       }

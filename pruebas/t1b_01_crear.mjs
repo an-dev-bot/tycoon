@@ -5,7 +5,7 @@ export default async function () {
   const dib = o => [BB.ELLA.figura(o), BB.CERCA.cara(o)], distinto = (a, b) => !iguales(a[0], b[0]) || !iguales(a[1], b[1]);
   // cada opción se ve distinta de todas las demás de su grupo
   const grupo = (nombre, ids, con, dibuja = dib) => { const r = ids.map(id => dibuja(con(id))), mal = []; for (let i = 0; i < r.length; i++) for (let j = 0; j < i; j++) if (!distinto(r[i], r[j])) mal.push(ids[i] + '=' + ids[j]); revisa(!mal.length, `${nombre}: ${ids.length} opciones, todas distintas`, mal); };
-  const cs = { piel: ['PIELES', 10], forma: ['FORMAS', 5], ojos_: ['OJOS', 6], iris: ['IRIS', 8], cejas: ['CEJAS', 5], pestanas: ['PESTANAS', 4], nariz: ['NARICES', 5], labios: ['LABIOS', 5], lunar: ['LUNARES', 5], cuerpo: ['CUERPOS', 4], pelo: ['PEINADOS', 12], colorPelo: ['PELOS_COLOR', 12], luces: ['LUCES', 5] };
+  const cs = { piel: ['PIELES', 10], forma: ['FORMAS', 5], ojos_: ['OJOS', 6], iris: ['IRIS', 8], cejas: ['CEJAS', 5], pestanas: ['PESTANAS', 4], nariz: ['NARICES', 5], labios: ['LABIOS', 5], lunar: ['LUNARES', 5], cuerpo: ['CUERPOS', 4], pelo: ['PEINADOS', 48], colorPelo: ['PELOS_COLOR', 12], luces: ['LUCES', 5] };
   for (const k in cs) { const ids = Object.keys(BB[cs[k][0]]); revisa(ids.length === cs[k][1], `${k}: hay ${cs[k][1]}`, ids.length); grupo(k, ids, id => ({ ...base, [k]: id })); }
   grupo('pecas', Object.keys(BB.PECAS), id => ({ ...base, pecas: id }));
   grupo('piercing', [false, true], v => ({ ...base, piercing: v }));
