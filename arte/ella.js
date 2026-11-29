@@ -692,6 +692,7 @@
     const pon = (id, capa, n = 0, f = 0) => { if (capa) out.push({ id, capa, n, f }); };
     if (o.ropa) acomodar(o, pr);
     if (o.mecer) { const y1 = G.y0 + (RECOGIDOS.includes(o.pelo) ? 14 : 30); for (const k of ['atras', 'frente']) if (pel[k]) pel[k] = mecer(pel[k].copia(), y1, o.mecer); }
+    if (pr.bolsa && pr.bolsa.atras) pon('bolsa', pr.bolsa.atras);       // la mochila: detrás del cuerpo y del pelo
     pon('pelo', pel.atras);
     for (const s of orden) pon(s, pr[s].atras);
     pon('piel', fija('pi' + K, () => piernas(G, p, o))); pon('piel', fija('to' + K, () => torso(G, p, o)));
@@ -705,6 +706,7 @@
     pon('piel', fija('br' + K, () => brazos(G, p, o))); pon('piel', fija('ma' + K, () => manos(G, p, o)));
     for (const s of ['manos', 'munecas']) if (pr[s]) pon(s, pr[s].cuerpo);
     for (const s of orden) { pon(s + '.manga', pr[s].mangas); pon(s + '.cuello', pr[s].frente); }
+    if (pr.bolsa && pr.bolsa.correa) pon('bolsa', pr.bolsa.correa);     // la correa al hombro: sobre las mangas, bajo el pelo
     pon('cabeza', fija('cb' + K, () => cabeza(G, o, sk, p)), 2, .13);
     if (pr.orejas) pon('orejas', pr.orejas.cuerpo);
     if (pr.lentes) pon('lentes', pr.lentes.cuerpo);

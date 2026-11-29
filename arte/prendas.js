@@ -396,9 +396,119 @@
     boina: solo((L, G, p) => { const { cx, y0 } = G; L.elipse(cx + 1.5, y0 + 1.4, 14.4, 5.6, p.b); L.elipse(cx + 3, y0 - 1.6, 11, 4.4, p.b); L.rect(cx - 9, y0 + 4, 19, 2, p.b); volumen(L, p, 2); L.encima(t => { for (let x = cx - 9; x < cx + 11; x += 2) t.vl(x, y0 + 5, y0 + 6, p.s); TEJIDOS.peludo(t, p, {}, { y0: y0 - 7, y1: y0 + 4 }); }); L.contorno(p.o); L.px(cx + 3, y0 - 7, p.b); L.px(cx + 3, y0 - 8, p.o); }),
   };
 
+  /* ---------- bolsas ----------
+     q.forma: la silueta · q.lleva: mano (cuelga de la mano), puno (en el puño), hombro, cruzada, espalda (mochila)
+     q.asa: tira, cadena, perlas, corta (asa rígida), nudo · q.tela: textura · q.adorno: lista de detalles
+     La correa que sube al hombro va en `correa` (sobre las mangas y bajo el pelo de enfrente); la mochila va `atras`. */
+  const FORMA_B = {
+    solapa: [13, 9, (L, x, y, w, h, c) => { L.rect(x + 1, y, w - 2, h, c); L.rect(x, y + 1, w, h - 2, c); }],
+    lisa: [12, 9, (L, x, y, w, h, c) => { L.rect(x + 1, y, w - 2, h, c); L.rect(x, y + 1, w, h - 2, c); L.rect(x + 1, y + h - 1, w - 2, 1, c); }],
+    tote: [16, 13, (L, x, y, w, h, c) => L.poli([[x, y], [x + w, y], [x + w - 1, y + h], [x + 1, y + h]], c)],
+    trapecio: [13, 9, (L, x, y, w, h, c) => L.poli([[x + 2, y], [x + w - 2, y], [x + w, y + h], [x, y + h]], c)],
+    alas: [17, 9, (L, x, y, w, h, c) => { L.poli([[x + 4, y], [x + w - 4, y], [x + w - 2, y + h], [x + 2, y + h]], c); L.poli([[x, y], [x + 5, y], [x + 4, y + 5]], c); L.poli([[x + w - 5, y], [x + w, y], [x + w - 4, y + 5]], c); }],
+    hobo: [14, 10, (L, x, y, w, h, c) => L.perfil(y, y + h, t => x + w / 2 - (w / 2) * Math.sqrt(Math.max(0, 1 - ((t - y) / (h + .4)) ** 2)), t => x + w / 2 + (w / 2) * Math.sqrt(Math.max(0, 1 - ((t - y) / (h + .4)) ** 2)), c)],
+    luna: [16, 8, (L, x, y, w, h, c) => { const cx = x + w / 2; L.perfil(y, y + h, t => cx - (w / 2) * Math.sqrt(Math.max(0, 1 - ((t - y) / (h + .4)) ** 2)), t => cx + (w / 2) * Math.sqrt(Math.max(0, 1 - ((t - y) / (h + .4)) ** 2)), c); const M = capa(); M.elipse(cx, y - 1, w / 2 - 3, 4, c); L.quitar(M); }],
+    cubeta: [11, 11, (L, x, y, w, h, c) => { L.rect(x, y + 1, w, h - 3, c); L.rect(x + 1, y + h - 2, w - 2, 1, c); L.rect(x + 2, y + h - 1, w - 4, 1, c); L.rect(x + 1, y, w - 2, 1, c); }],
+    baguette: [15, 6, (L, x, y, w, h, c) => { L.rect(x + 1, y, w - 2, h, c); L.rect(x, y + 1, w, h - 2, c); }],
+    sobre: [12, 7, (L, x, y, w, h, c) => L.rect(x, y, w, h, c)],
+    cuadrada: [10, 8, (L, x, y, w, h, c) => { L.rect(x + 1, y, w - 2, h, c); L.rect(x, y + 1, w, h - 2, c); }],
+    pouch: [12, 8, (L, x, y, w, h, c) => { L.rect(x + 2, y, w - 4, h, c); L.rect(x + 1, y + 1, w - 2, h - 2, c); L.rect(x, y + 2, w, h - 4, c); }],
+    redonda: [10, 10, (L, x, y, w, h, c) => L.elipse(x + w / 2, y + h / 2, w / 2, h / 2, c)],
+    burbuja: [14, 9, (L, x, y, w, h, c) => { for (let i = 0; i < 4; i++) L.elipse(x + 2 + i * (w - 4) / 3, y + h / 2, 2.6, h / 2, c); L.rect(x + 2, y, w - 4, h, c); }],
+    silla: [12, 9, (L, x, y, w, h, c) => L.perfil(y, y + h, () => x, t => x + w - (t - y > h * .35 ? 4 * (1 - Math.sqrt(Math.max(0, 1 - ((t - y - h * .35) / (h * .65 + .3)) ** 2))) : 0), c)],
+    cartera: [9, 6, (L, x, y, w, h, c) => L.rect(x, y, w, h, c)],
+  };
+  const TELA_B = {
+    acolchada: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if ((i + j) % 4 === 0 || (i - j + 40) % 4 === 0) t.px(x + i, y + j, p.s); },
+    gamuza: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (i * 7 + j * 5 + ((i * j) & 1)) % 9; if (k === 0) t.px(x + i, y + j, p.s); else if (k === 4) t.px(x + i, y + j, p.l); } },
+    crochet: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { if (i % 3 === 1 && j % 3 === 1) t.px(x + i, y + j, p.d); else if ((i + j) % 3 === 0) t.px(x + i, y + j, p.l); } },
+    peludo: (t, x, y, w, h, p) => TEJIDOS.pelaje(t, p, {}, { y0: y, y1: y + h }),
+    perlas: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { if (!(i & 1) && !(j & 1)) t.px(x + i, y + j, p.h); else if ((i + j) & 1) t.px(x + i, y + j, p.s); } },
+    metal: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = ((i >> 1) + (j >> 1)) & 1; t.px(x + i, y + j, (i + j) & 1 ? (k ? p.l : p.s) : k ? p.b : p.d); if (i % 4 === 1 && j % 4 === 1) t.px(x + i, y + j, p.h); } },
+    jacquard: (t, x, y, w, h, p) => { for (let j = 1, f = 0; j < h - 1; j += 3, f++) for (let i = (f & 1) * 2 + 1; i < w - 1; i += 4) { t.px(x + i, y + j, p.l); t.px(x + i + 1, y + j + 1, p.s); t.px(x + i - 1, y + j + 1, p.s); } },
+    cocodrilo: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (j % 3 === 0 ? i & 1 : (i + ((j / 3) | 0) * 2) % 4 === 0) t.px(x + i, y + j, p.s); },
+    borrega: (t, x, y, w, h, p) => TEJIDOS.borrega(t, p, {}, { y0: y, y1: y + h }),
+    burbuja: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) if (j % 3 === 2) t.hl(x, x + w, y + j, p.s); else if (j % 3 === 0) for (let i = 1; i < w; i += 2) t.px(x + i, y + j, p.l); },
+    monograma: (t, x, y, w, h, p) => { for (let j = 1, f = 0; j < h - 1; j += 3, f++) for (let i = (f & 1) * 2 + 1; i < w - 1; i += 4) { t.px(x + i, y + j, ORO); t.px(x + i + 1, y + j, p.d); } },
+    flores: (t, x, y, w, h, p) => { const c = col('#f58fb0'); for (let j = 3, f = 0; j < h - 1; j += 4, f++) for (let i = (f & 1) * 3 + 2; i < w - 1; i += 6) { t.px(x + i, y + j, ORO); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) t.px(x + i + a, y + j + b, c); t.px(x + i + 2, y + j + 1, '#8fb894'); } },
+    lona: (t, x, y, w, h, p) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if ((i + j * 2) % 5 === 0) t.px(x + i, y + j, p.s); },
+  };
+  // un hilo de puntos de a hasta b (la correa, la cadena o el collar de perlas del asa)
+  function hilo(K, a, b, tipo, p, grueso) {
+    const n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) || 1, os = mix(ORO, '#7a5a2a', .45), ps = mix(PERLA, '#bfae9c', .5);
+    for (let i = 0; i <= n; i++) {
+      const x = r(a[0] + (b[0] - a[0]) * i / n), y = r(a[1] + (b[1] - a[1]) * i / n);
+      if (tipo === 'cadena') K.px(x, y, i & 1 ? ORO : os);
+      else if (tipo === 'perlas') { K.px(x, y, i & 1 ? ps : PERLA); if (grueso) K.px(x + 1, y, i & 1 ? PERLA : ps); }
+      else { K.px(x, y, p.d); if (grueso) K.px(x + 1, y, p.s); }
+    }
+  }
+  function mochila(G, p, q) {
+    const A = capa(), K = capa(), { cc, hx, yHom, yBusto, yCint } = G, x0 = r(cc - hx + 1), x1 = r(cc + hx - 1), y0 = r(yHom - 4), y1 = r(yCint + 7);
+    A.rect(x0 + 2, y0, x1 - x0 - 3, y1 - y0, p.b); A.rect(x0, y0 + 2, x1 - x0 + 1, y1 - y0 - 3, p.b); A.rect(x0 + 1, y0 + 1, x1 - x0 - 1, y1 - y0 - 1, p.b);
+    A.sombrear(1, 0, 2, p.b, p.s); A.sombrear(0, 1, 1, p.b, p.s);
+    A.encima(t => { t.hl(x0 + 2, x1 - 2, y0 + 1, p.l); t.rect(x0 + 3, y1 - 8, x1 - x0 - 5, 6, p.l); t.hl(x0 + 3, x1 - 3, y1 - 8, ORO); t.hl(x0 + 2, x1 - 2, y0 + 4, p.d); });
+    A.contorno(p.o); A.hl(cc - 2, cc + 2, y0 - 3, p.o); A.px(cc - 3, y0 - 2, p.o); A.px(cc + 3, y0 - 2, p.o); A.px(cc - 3, y0 - 1, p.o); A.px(cc + 3, y0 - 1, p.o);
+    for (const s of [-1, 1]) {
+      const xa = r(cc + s * (hx / 2 + 2)) - (s > 0 ? 1 : 0), yb = r(yBusto + 6);
+      for (let y = r(yHom - 1); y <= yb; y++) { const x = y < yb - 3 ? xa : r(xa + s * (y - yb + 4) / 2); K.px(x, y, p.d); K.px(x + 1, y, p.s); }
+      K.px(xa, r(yBusto) - 1, '#dfe3ea'); K.px(xa + 1, r(yBusto) - 1, '#dfe3ea'); K.px(xa, r(yBusto), '#9da2b3');
+    }
+    return { atras: A, cuerpo: null, correa: K };
+  }
+  function bolso(G, c, q, o) {
+    const p = rampa(c);
+    if (q.lleva === 'espalda') return mochila(G, p, q);
+    const L = capa(), K = capa(), F = FORMA_B[q.forma || 'solapa'], w = q.w || F[0], h = q.h || F[1], lleva = q.lleva || 'mano', asa = q.asa || 'tira', ad = q.adorno || [];
+    const [mx, my] = G.bD[2], jD = G.bD[0], hom = [r(G.cc + G.hx - 3), r(G.yHom)], homI = [r(G.cc - G.hx + 3), r(G.yHom)];
+    const rigida = asa === 'corta' || asa === 'nudo';
+    let x, y, A = null;
+    if (lleva === 'mano') { x = r(mx - w / 2 + .5); y = r(my + (rigida ? 8 : 9)); A = [r(mx), r(my + 3)]; }
+    else if (lleva === 'puno') { x = r(mx - w / 2 + .5); y = r(my + 4); }
+    else if (lleva === 'hombro') { x = r(jD[0] + 2.5 - w / 2); y = r(q.corta ? G.yBusto + 5 : G.yCint + 3); A = hom; }
+    else { x = r(mx - 3 - w / 2); y = r(G.yCint + 5); A = homI; }
+    const cx = x + (w >> 1);
+    F[2](L, x, y, w, h, p.b);
+    L.sombrear(1, 0, 2, p.b, p.s); L.sombrear(0, 1, 1, p.b, p.s); L.sombrear(-1, 0, 1, p.b, p.l);
+    L.encima(t => {
+      if (q.tela && TELA_B[q.tela]) TELA_B[q.tela](t, x, y, w, h, p);
+      if (q.solapa) { const s = q.solapa === true ? 3 : q.solapa; t.rect(x, y, w, s, p.l); for (let i = 0; i < w; i++) { const d = Math.max(0, 2 - Math.abs(i - (w - 1) / 2) / 2); if (d >= 1) t.px(x + i, y + s, p.l); t.px(x + i, y + s + (d >= 1 ? 1 : 0), p.s); } t.hl(x + 1, x + 3, y + 1, p.h); }
+      else t.hl(x + 1, x + w - 2, y, p.l);
+    });
+    // peluda: mechones sueltos en la orilla
+    if (q.tela === 'peludo') { const M = L.copia(); M.contorno(p.l); M.quitar(L); M.cada((i, j) => ((i * 7 + j * 3) % 3 === 0 ? p.l : null)); L.sobre(M); }
+    L.contorno(p.o);
+    // el asa
+    if (lleva === 'mano' && rigida) {
+      const a = cx - 3, b = cx + 3;
+      if (asa === 'nudo') { const N = capa(); N.tubo([[a, y + 1, 2.6], [a, y - 3, 2.6], [cx, y - 5, 3], [b, y - 3, 2.6], [b, y + 1, 2.6]], p.b); N.sombrear(1, 0, 1, p.b, p.s); N.elipse(cx + .5, y - 4.5, 2.2, 2, p.l); N.px(cx, y - 5, p.h); N.contorno(p.o); L.sobre(N); }
+      else { L.vl(a, y - 3, y - 1, p.o); L.vl(b, y - 3, y - 1, p.o); L.hl(a + 1, b - 1, y - 4, p.o); L.vl(a + 1, y - 3, y - 1, q.tela === 'crochet' ? p.l : p.d); L.vl(b - 1, y - 3, y - 1, p.d); }
+    } else if (A) {
+      const T = lleva === 'mano' ? L : K, a = [x + 2, y - 1], b = [x + w - 3, y - 1];
+      if (lleva === 'cruzada') { hilo(K, [x + w - 2, y - 1], A, asa, p, true); hilo(K, [x + 1, y - 1], [x - 1, y - 3], asa, p, true); }
+      else { hilo(T, a, A, asa, p, asa === 'tira' && w > 13); hilo(T, b, A, asa, p, asa === 'tira' && w > 13); if (asa === 'perlas') { hilo(T, [a[0] + 1, a[1]], [A[0] + 1, A[1]], 'cadena', p); } }
+    }
+    // los detalles
+    const D = capa();
+    for (const k of ad) {
+      if (k === 'hebilla') { D.rect(cx - 1, y + 3, 3, 3, ORO); D.px(cx, y + 4, p.d); D.vl(cx, y, y + 2, p.d); }
+      else if (k === 'broche') { D.rect(cx - 1, y + 3, 2, 2, ORO); D.px(cx - 1, y + 3, PERLA); }
+      else if (k === 'candado') { D.rect(cx - 1, y + 4, 3, 2, ORO); D.px(cx, y + 5, mix(ORO, '#6a4a2a', .5)); D.px(cx - 1, y + 3, ORO); D.px(cx + 1, y + 3, ORO); D.px(cx, y + 2, ORO); }
+      else if (k === 'cierre') { for (let i = x + 1; i < x + w - 1; i++) D.px(i, y + 1, i & 1 ? ORO : mix(ORO, '#7a5a2a', .45)); D.vl(x + w - 3, y + 2, y + 3, ORO); }
+      else if (k === 'cordon') { for (let i = x + 1; i < x + w - 1; i += 2) D.px(i, y + 1, p.d); D.hl(x, x + w - 1, y + 2, p.s); D.linea(cx - 1, y + 2, cx - 2, y + 6, p.o); D.linea(cx + 1, y + 2, cx + 2, y + 6, p.o); D.px(cx - 2, y + 7, ORO); D.px(cx + 2, y + 7, ORO); }
+      else if (k === 'flores') { const fc = mix(c, '#ffffff', .45); for (const [i, j] of [[3, 3], [w - 4, 2], [w >> 1, h - 3], [2, h - 2]]) { for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) D.px(x + i + a, y + j + b, fc); D.px(x + i, y + j, p.d); } }
+      else if (k === 'mono') { const m = mono(G, cx, y + 1, q.cMono || c); D.sobre(m); }
+      else if (k === 'charms') { const xr = x + w - 1; D.vl(xr, y + 1, y + 3, ORO); D.px(xr - 1, y + 5, '#d2485a'); D.px(xr + 1, y + 6, '#d2485a'); D.px(xr - 1, y + 4, '#6f9c63'); D.px(xr, y + 4, '#6f9c63'); D.px(xr + 1, y + 5, '#6f9c63'); D.dibujo(xr + 1, y + 1, ['h.h', 'hhh', '.h.'], { h: '#f58fb0' }); D.px(xr - 2, y + 4, PERLA); D.px(xr - 2, y + 5, mix(PERLA, '#bfae9c', .5)); D.contorno(p.o); }
+      else if (k === 'panuelo') { const s = rampa(q.c2 || '#d2485a'), a = cx - 3; D.rect(a - 1, y - 3, 3, 2, s.b); D.px(a, y - 3, s.l); D.linea(a - 1, y - 1, a - 3, y + 4, s.b); D.linea(a, y - 1, a - 2, y + 4, s.s); D.linea(a + 1, y - 1, a + 1, y + 3, s.b); D.px(a - 2, y + 1, PERLA); D.px(a + 1, y + 1, PERLA); D.contorno(s.o); }
+      else if (k === 'encaje') { for (let i = 0; i < w; i++) { D.px(x + i, y + h, i % 3 === 1 ? PERLA : mix(PERLA, '#d8ccc0', .4)); if (i % 3 === 1) D.px(x + i, y + h + 1, PERLA); } }
+    }
+    L.sobre(D);
+    return { cuerpo: L, correa: K };
+  }
+
   const conCubre = (fn, cubre) => (G, c, q, o) => { const v = fn(G, c, o); v.cubre = cubre(G); v.yCuello = G.yHom + 2; return v; };
   BB.VESTIR = {
-    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, ...ACC,
+    arriba, pantalon, corto, falda, vestido, conjunto, calceta, medias, calentador, zapato, sandalia, bolso, ...ACC,
     // los dibujos aprobados en la prueba de arte, tal cual
     hoodie: conCubre(PRENDAS.hoodie, G => ({ torso: [G.yHom + 9, G.yEntre - 1], piernas: [G.yEntre, G.yEntre + 3], brazos: 1 })),
     sueterHombro: conCubre(PRENDAS.sueter, G => ({ torso: [G.yHom + 12, G.yCint], brazos: 0 })),

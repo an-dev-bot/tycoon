@@ -243,11 +243,41 @@
     anillos: P('manos', 'accesorio', 'Anillos finos', 'Stacking rings', [DORADO, PLATA, '#e8b4a6'], 'anillos', {}, { icono: ['....hh....', '....hh....', '..bbbbbb..', '.b......b.', '.b......b.', '.s......s.', '..ssssss..'] }),
     tobillera: P('tobillos', 'accesorio', 'Tobillera', 'Anklet', [DORADO, PLATA, ROSAF], 'tobillera', {}, { icono: ['b..........b', 'b..........b', '.b........b.', '..bbb..bbb..', '.....bb.....', '....h..h....', '....hhhh....', '.....hh.....'] }),
     anilloPie: P('piesAcc', 'accesorio', 'Anillo de pie', 'Toe ring', [PLATA, DORADO, '#e8b4a6'], 'anilloPie', {}, { icono: ['..bbbbb..', '.b.....b.', '.b.....b.', '.s.....s.', '..sshss..'] }),
-    bolsa: P('bolsa', 'accesorio', 'Bolsa acolchada con cadena', 'Quilted chain bag', [ROSA, NEGRO, CREMA, VINO], 'bolsa', { acolchada: 1 }),
+    bolsa: P('bolsa', 'bolsa', 'Bolsa acolchada con cadena', 'Quilted chain bag', [ROSA, NEGRO, CREMA, VINO, BEIGE, DORADO], 'bolsa', { acolchada: 1 }),
+    /* tanda 7: bolsas (29) */
+    bolsaHombro: P('bolsa', 'bolsa', 'Bolsa de hombro lisa', 'Plain shoulder bag', [NEGRO, CREMA, BLANCO, BEIGE, CAFE, GRIS], 'bolso', { forma: 'lisa', lleva: 'hombro', adorno: ['hebilla'] }),
+    toteGrande: P('bolsa', 'bolsa', 'Tote grande de lona', 'Large canvas tote', [CREMA, CAFE, TAUPE, NEGRO, CAMEL, GRIS], 'bolso', { forma: 'tote', lleva: 'hombro', tela: 'lona' }),
+    bolsaAsaCorta: P('bolsa', 'bolsa', 'Bolsa estructurada de asa corta', 'Structured top-handle bag', [CREMA, BLANCO, NEGRO, ROSA, VINO, CAMEL], 'bolso', { forma: 'trapecio', asa: 'corta', tela: 'cocodrilo', adorno: ['broche'] }),
+    bolsaGamuza: P('bolsa', 'bolsa', 'Bolsa de hombro de gamuza', 'Suede shoulder bag', [CAFE, CAMEL, CHOCO, TAUPE], 'bolso', { forma: 'hobo', lleva: 'hombro', tela: 'gamuza', adorno: ['hebilla'] }),
+    bolsaCharms: P('bolsa', 'bolsa', 'Bolsita con charms', 'Bag with charms', [ROSA, ROJO, BLANCO, CREMA], 'bolso', { forma: 'solapa', w: 11, h: 8, asa: 'cadena', solapa: 3, adorno: ['charms'] }),
+    clutch: P('bolsa', 'bolsa', 'Clutch de sobre', 'Envelope clutch', [CREMA, BLANCO, VINO], 'bolso', { forma: 'sobre', lleva: 'puno', solapa: 3, adorno: ['broche'] }),
+    baguette: P('bolsa', 'bolsa', 'Bolsa baguette', 'Baguette bag', [ROSA, BLANCO, DORADO], 'bolso', { forma: 'baguette', lleva: 'hombro', corta: 1, asa: 'cadena', tela: 'monograma', adorno: ['encaje'] }),
+    bolsaLuna: P('bolsa', 'bolsa', 'Bolsa de hombro media luna', 'Crescent shoulder bag', [NEGRO, CREMA, BLANCO, CAFE], 'bolso', { forma: 'luna', lleva: 'hombro', corta: 1 }),
+    toteFlores: P('bolsa', 'bolsa', 'Tote con flores y moño', 'Floral bow tote', [CREMA, ROSA, GRIS], 'bolso', { forma: 'tote', w: 14, h: 12, tela: 'flores', adorno: ['mono'], cMono: '#fbe3ec' }),
+    bolsaCubeta: P('bolsa', 'bolsa', 'Bolsa cubeta', 'Bucket bag', [CREMA, ROSA, PLATA], 'bolso', { forma: 'cubeta', lleva: 'hombro', adorno: ['cordon'] }),
+    bolsaAsaPerlas: P('bolsa', 'bolsa', 'Bolsa con asa de perlas y cadena', 'Pearl-handle bag', [CREMA, DORADO, PLATA], 'bolso', { forma: 'lisa', h: 8, asa: 'perlas', solapa: 2 }),
+    bolsaCrochet: P('bolsa', 'bolsa', 'Bolsa de crochet o paja', 'Crochet or straw bag', [CREMA, SALVIA, '#d9a948', '#e3c88f'], 'bolso', { forma: 'tote', w: 14, h: 11, asa: 'corta', tela: 'crochet' }),
+    bolsaBandolera: P('bolsa', 'bolsa', 'Bolsa bandolera', 'Crossbody bag', [NEGRO, MARINO, CREMA, VINO], 'bolso', { forma: 'cuadrada', lleva: 'cruzada', solapa: 3, adorno: ['broche'] }),
+    bolsaJacquard: P('bolsa', 'bolsa', 'Bolsa de hombro jacquard con moño', 'Jacquard bow shoulder bag', [ROSA, CREMA, DORADO], 'bolso', { forma: 'lisa', w: 13, h: 8, lleva: 'hombro', corta: 1, tela: 'jacquard', adorno: ['mono'] }),
+    cosmetiquera: P('bolsa', 'bolsa', 'Cosmetiquera de borrega con moño', 'Sherpa bow pouch', [CREMA, ROSA, BLANCO], 'bolso', { forma: 'pouch', lleva: 'puno', tela: 'borrega', adorno: ['cierre', 'mono'] }),
+    bolsaPerlas: P('bolsa', 'bolsa', 'Bolsa de perlas', 'Pearl-bead bag', [BLANCO, PLATA, CREMA], 'bolso', { forma: 'lisa', w: 11, h: 8, asa: 'corta', tela: 'perlas' }),
+    bolsaBurbuja: P('bolsa', 'bolsa', 'Bolsa de burbuja con moño', 'Puffy bubble bow bag', [BLANCO, NEGRO, ROSA], 'bolso', { forma: 'burbuja', asa: 'corta', tela: 'burbuja', adorno: ['mono'] }),
+    totePeludo: P('bolsa', 'bolsa', 'Tote peludo con moño', 'Fluffy bow tote', [CREMA, BLANCO, ROSA], 'bolso', { forma: 'tote', w: 14, h: 11, asa: 'corta', tela: 'peludo', adorno: ['mono'] }),
+    toteAcolchada: P('bolsa', 'bolsa', 'Tote acolchada', 'Quilted puffer tote', [CREMA, NEGRO, GRIS], 'bolso', { forma: 'tote', lleva: 'hombro', tela: 'acolchada' }),
+    bolsaPanuelo: P('bolsa', 'bolsa', 'Bolsa con pañuelo en el asa', 'Bag with handle scarf', [CREMA, BLANCO, NEGRO, CAMEL], 'bolso', { forma: 'trapecio', asa: 'corta', adorno: ['panuelo'] }),
+    bolsaMetal: P('bolsa', 'bolsa', 'Bolsa tejida metálica', 'Woven metallic bag', [DORADO, PLATA, '#e8b4a6'], 'bolso', { forma: 'lisa', asa: 'corta', tela: 'metal' }),
+    bolsaRedonda: P('bolsa', 'bolsa', 'Bolsita peluda redonda', 'Fluffy round bag', [CREMA, BLANCO, ROSA], 'bolso', { forma: 'redonda', lleva: 'hombro', corta: 1, asa: 'cadena', tela: 'peludo' }),
+    bolsaFlores: P('bolsa', 'bolsa', 'Bolsa con flores aplicadas', 'Floral appliqué bag', [VINO, ROSA, CREMA], 'bolso', { forma: 'lisa', asa: 'corta', adorno: ['flores'] }),
+    bolsaAlas: P('bolsa', 'bolsa', 'Bolsa trapecio con alas', 'Winged trapeze bag', [TAUPE, BEIGE, NEGRO], 'bolso', { forma: 'alas', asa: 'corta' }),
+    bolsaSilla: P('bolsa', 'bolsa', 'Bolsa tipo silla con cadena', 'Saddle chain bag', [CREMA, DORADO, CAFE], 'bolso', { forma: 'silla', lleva: 'hombro', corta: 1, asa: 'cadena', solapa: 4 }),
+    cartera: P('bolsa', 'bolsa', 'Cartera con cierre', 'Zip card case', [CAFE, NEGRO, ROSA], 'bolso', { forma: 'cartera', lleva: 'puno', adorno: ['cierre'] }),
+    bolsaNudo: P('bolsa', 'bolsa', 'Bolsa acolchada con asa de nudo', 'Puffy knot-handle bag', [BLANCO, CREMA, NEGRO], 'bolso', { forma: 'burbuja', w: 13, asa: 'nudo', tela: 'burbuja' }),
+    bolsaCierre: P('bolsa', 'bolsa', 'Bolsa con cierre dorado', 'Gold-zip bag', [CREMA, DORADO, NEGRO], 'bolso', { forma: 'lisa', w: 13, h: 8, lleva: 'hombro', adorno: ['cierre'] }),
+    mochila: P('bolsa', 'bolsa', 'Mochila', 'Backpack', [NEGRO, ROSA, CREMA], 'bolso', { lleva: 'espalda' }),
     lentes: P('lentes', 'accesorio', 'Lentes redondos', 'Round glasses', ['#8f5f48', NEGRO, DORADO], 'lentes', {}),
     boina: P('gorro', 'accesorio', 'Boina peluda', 'Fuzzy beret', [BLANCO, GRIS, ROSA, VINO], 'boina', {}),
   };
-  BB.CATEGORIAS = { base: ['Bases', 'Basics'], encima: ['Encima', 'Layers'], abajo: ['Abajo', 'Bottoms'], vestido: ['Vestidos', 'Dresses'], pijama: ['Pijamas', 'Pajamas'], piernas: ['Piernas', 'Legwear'], calzado: ['Calzado', 'Shoes'], accesorio: ['Accesorios', 'Accessories'] };
+  BB.CATEGORIAS = { base: ['Bases', 'Basics'], encima: ['Encima', 'Layers'], abajo: ['Abajo', 'Bottoms'], vestido: ['Vestidos', 'Dresses'], pijama: ['Pijamas', 'Pajamas'], piernas: ['Piernas', 'Legwear'], calzado: ['Calzado', 'Shoes'], bolsa: ['Bolsas', 'Bags'], accesorio: ['Accesorios', 'Accessories'] };
   for (const k in BB.CATEGORIAS) BB.CATEGORIAS[k] = { nombre: BB.CATEGORIAS[k][0], en: BB.CATEGORIAS[k][1] };
   // familias de color para filtrar la lista: cada color del catálogo cae en una
   BB.FAMILIAS = {

@@ -8,8 +8,8 @@ export default async function () {
   for (const id in C) { const d = C[id]; cats[d.cat] = (cats[d.cat] || 0) + 1; if (!d.nombre || !d.en) mal.push(id + ' nombre'); if ('precio' in d || 'tiendas' in d) mal.push(id + ' tiene precio o tienda'); if (!d.capa) mal.push(id + ' capa'); if (!BB.VESTIR[d.dibujo]) mal.push(id + ' dibujo'); if (d.colores.length < 3 || d.colores.length > 6 || new Set(d.colores).size !== d.colores.length) mal.push(id + ' colores ' + d.colores.length); if (!BB.CATEGORIAS[d.cat]) mal.push(id + ' cat'); }
   revisa(!mal.length, 'cada pieza tiene nombre (es/en), capa, dibujo y 3 a 6 colores, y ningún precio', mal);
   // el catálogo crece por tandas (t1c): aquí basta con que no se haya perdido ninguna categoría de las de antes
-  const antes = { base: 8, encima: 12, abajo: 10, vestido: 4, pijama: 4, piernas: 8, calzado: 12, accesorio: 12 };
-  revisa(Object.keys(C).length >= 70 && Object.keys(antes).every(k => cats[k] >= antes[k]), 'al menos las 70 piezas de antes: 8, 12, 10, 4, 4, 8, 12 y 12', cats);
+  const antes = { base: 8, encima: 12, abajo: 10, vestido: 4, pijama: 4, piernas: 8, calzado: 12, bolsa: 1, accesorio: 11 };
+  revisa(Object.keys(C).length >= 70 && Object.keys(antes).every(k => cats[k] >= antes[k]), 'al menos las 70 piezas de antes: 8, 12, 10, 4, 4, 8, 12, 1 bolsa y 11 accesorios', cats);
   const base = { ...BB.APARIENCIA, pelo: 'chongo', ropa: {} }, ref = BB.ELLA.figura(base), refC = BB.CERCA.cara(base), refM = BB.CERCA.manos(base), refP = BB.CERCA.pies(base), no = [], col = [];
   for (const id in C) { const con = c => ({ ...base, ropa: { [C[id].capa]: { id, color: c } } }), dib = o => [BB.ELLA.figura(o), BB.CERCA.cara(o), BB.CERCA.manos(o), BB.CERCA.pies(o)], a = dib(con(C[id].colores[0])); if ([ref, refC, refM, refP].every((r, i) => iguales(r, a[i]))) no.push(id); const b = dib(con(C[id].colores[1])); if (a.every((r, i) => iguales(r, b[i]))) col.push(id); const m = BB.miniatura(id, C[id].colores[0]); if (!(m.w > 3 && m.h > 2)) no.push(id + ' miniatura'); }
   revisa(!no.length, 'cada pieza se ve puesta y tiene miniatura', no); revisa(!col.length, 'cada color cambia el dibujo', col);

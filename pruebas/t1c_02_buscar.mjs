@@ -25,10 +25,10 @@ export default async function () {
     const casos = [['crochet', busca('crochet')], ['Algodon', busca('algodon')], ['blouse', busca('blouse')], ['short holan', busca('short holan')]], mb = [];
     for (const [t, esp] of casos) { await N.js(escribe(t)); const r = await N.js(VE); if (r.ids.sort().join() !== esp.join() || !esp.length) mb.push(t + ': ' + r.ids.join() + ' ≠ ' + esp.join()); }
     revisa(!mb.length, 'buscar encuentra por palabras, sin importar acentos ni mayúsculas, en español y en inglés', mb);
-    await N.js(escribe('crochet')); revisa((await N.js(VE)).cuenta.startsWith('3'), 'la cuenta cambia con la búsqueda', (await N.js(VE)).cuenta);
+    await N.js(escribe('crochet')); revisa((await N.js(VE)).cuenta.startsWith(String(busca('crochet').length)), 'la cuenta cambia con la búsqueda', (await N.js(VE)).cuenta);
     const foco = await N.js("(()=>{const i=document.querySelector('[data-k=buscar]');i.focus();i.value='blusa';i.dispatchEvent(new Event('input',{bubbles:true}));return document.activeElement===i&&document.querySelector('[data-k=buscar]')===i})()"); revisa(foco, 'al escribir no se redibuja la pantalla (no se cierra el teclado)');
     await N.js(escribe('zzqx')); v = await N.js(VE); revisa(!v.ids.length && v.vacio && /nada|nothing/i.test(v.textoVacio), 'si no hay nada, lo dice y sugiere otra palabra', v);
-    await N.js(escribe('crochet')); await N.js('(BB.app.dibuja(),1)'); v = await N.js(VE); revisa(v.ids.length === 3 && await N.js("document.querySelector('[data-k=buscar]').value==='crochet'"), 'la búsqueda se queda al cambiar algo de la pantalla', v.ids);
+    await N.js(escribe('crochet')); await N.js('(BB.app.dibuja(),1)'); v = await N.js(VE); revisa(v.ids.length === busca('crochet').length && await N.js("document.querySelector('[data-k=buscar]').value==='crochet'"), 'la búsqueda se queda al cambiar algo de la pantalla', v.ids);
     await N.js(escribe(''));
 
     /* categorías y colores */
