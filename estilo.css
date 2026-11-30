@@ -105,6 +105,9 @@ textarea.texto{resize:none;display:block}
 .linea .fecha{width:44px;flex:none}.linea .fecha small{display:block}
 .globo{background:var(--blanco);border:2px solid var(--linea);border-radius:4px 14px 14px 14px;padding:7px 11px;max-width:92%}
 .globo p{margin:2px 0 0}
+.platica{display:flex;flex-direction:column;gap:8px}.platica .globo{margin:0}.platica .globo small{display:block;font-weight:800;color:var(--suave)}
+.globo.de-ella{align-self:flex-end;background:var(--rosa2);border-color:var(--rosa);border-radius:14px 4px 14px 14px}
+.respuestas{display:flex;flex-direction:column;gap:8px;margin-top:4px}.bt.respuesta{min-height:44px;text-align:left;white-space:normal}
 .de-mentora{background:var(--lila);border-color:var(--lilal)}.de-sistema{background:var(--miel);border-color:var(--miell)}
 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-items:center}
 .polaroid{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center}

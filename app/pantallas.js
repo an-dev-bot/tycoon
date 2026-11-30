@@ -98,28 +98,32 @@
   const mosRopa = new WeakMap();
   function mosaicoRopa(s, id, color, p, fav, o) {
     let M = mosRopa.get(s); if (!M || M.idioma !== BB.I.cual()) { M = new Map(); M.idioma = BB.I.cual(); mosRopa.set(s, M); }
-    const firma = color + (p ? '|1' : '|0') + (fav ? '|1' : '|0'), v = M.get(id), vu = U.vuelta;
+    const firma = color + (p ? '|1' : '|0') + (fav ? '|1' : '|0') + '|' + (o.para || ''), v = M.get(id), vu = U.vuelta;
     const cv = v && v.mini.firstElementChild;   // (si otra pantalla se llevó su dibujo, se rehace)
     if (v && v.firma === firma && v.vu !== vu && cv) { v.vu = cv._v = vu; return v.b; }
     const b = mosaico('ropa', id, color, o), mini = b.querySelector('.mini'); if (v && v.b.isConnected) { const h = v.b.offsetHeight; if (h) b.style.containIntrinsicSize = 'auto ' + h + 'px'; } M.set(id, { firma, b, vu, mini }); return b;
   }
-  function ropa() {
-    const s = A.s, C = BB.CATALOGO, cat = ui.cat, cats = [['todo', T('ropa_todo')], ['favs', T('ropa_favs')], ...Object.keys(BB.CATEGORIAS).map(c => [c, N(BB.CATEGORIAS[c])])];
+  function ropa(para) {
+    const s = A.s, C = BB.CATALOGO, G = BB.GENTE, am = typeof para === 'string' && G && s.lugar === 'probador' && s.conQuien === para ? para : null;
+    // vistiendo a una amiga: lo que toca se lo pone a ella (y se le queda unos días)
+    const puesta = am ? id => { const r = G.vista(s, am).ropa[C[id].capa]; return r && r.id === id ? r : null; } : id => L.puesta(s, id);
+    const poner = am ? (id, c) => G.vestir(s, am, C[id].capa, { id, color: c }) : (id, c) => L.poner(s, id, c), quitar = am ? capa => G.vestir(s, am, capa, null) : capa => L.quitarse(s, capa);
+    const cat = ui.cat, cats = [['todo', T('ropa_todo')], ['favs', T('ropa_favs')], ...Object.keys(BB.CATEGORIAS).map(c => [c, N(BB.CATEGORIAS[c])])];
     const enCat = id => cat === 'todo' || (cat === 'favs' ? s.favoritos.includes(id) : C[id].cat === cat), deFam = (id, f) => C[id].colores.some(c => BB.familia(c) === f);
     const enCategoria = Object.keys(C).filter(enCat), familias = Object.keys(BB.FAMILIAS).filter(f => enCategoria.some(id => deFam(id, f)));
     if (ui.famRopa && !familias.includes(ui.famRopa)) ui.famRopa = null;
     const fam = ui.famRopa, ids = enCategoria.filter(id => !fam || deFam(id, fam)), estrena = r => { if (r.estreno) U.aviso(T('bo_estreno')); };
     // con un color elegido, cada prenda se enseña (y se pone) en un tono de esa familia
-    const colorDe = id => { const p = L.puesta(s, id); if (p) return p.color; const u = ultimoColor(s, id); return !fam || BB.familia(u) === fam ? u : C[id].colores.find(c => BB.familia(c) === fam) || u; };
-    const sel = C[ui.selRopa] ? ui.selRopa : null, d = sel && C[sel], ps = sel && L.puesta(s, sel), esFav = sel && s.favoritos.includes(sel);
+    const colorDe = id => { const p = puesta(id); if (p) return p.color; const u = ultimoColor(s, id); return !fam || BB.familia(u) === fam ? u : C[id].colores.find(c => BB.familia(c) === fam) || u; };
+    const sel = C[ui.selRopa] ? ui.selRopa : null, d = sel && C[sel], ps = sel && puesta(sel), esFav = sel && s.favoritos.includes(sel);
     const colores = sel ? el('div', 'panel colores', fila(el('b', 'crece', N(d)), boton(U.icono(esFav ? 'favorito' : 'noFavorito', 3), () => hace(L.favorito(s, sel)), 'bt chico icono', { on: esFav, nombre: T(esFav ? 'ropa_fav_quitar' : 'ropa_fav_poner'), k: 'fav' })),
-      chips(d.colores.map((c, i) => colorChip(c, N(d) + ' · ' + T('g_color') + ' ' + (i + 1), !!ps && ps.color === c, () => hace(L.poner(s, sel, c), estrena), 'rc' + i)))) : null;
+      chips(d.colores.map((c, i) => colorChip(c, N(d) + ' · ' + T('g_color') + ' ' + (i + 1), !!ps && ps.color === c, () => hace(poner(sel, c), estrena), 'rc' + i)))) : null;
     const tira = el('div', 'chips', cats.map(([id, n]) => chip(n, cat === id, () => { ui.cat = id; A.dibuja(); }, 'cat' + id)));
     const tonos = el('div', 'chips tonos', familias.map(f => colorChip(BB.FAMILIAS[f].muestra, N(BB.FAMILIAS[f]), fam === f, () => { ui.famRopa = fam === f ? null : f; A.dibuja(); }, 'fam' + f)));
     tonos.setAttribute('aria-label', T('ropa_colores'));
     const rej = el('div', 'rejilla', ids.map(id => {
-      const p = L.puesta(s, id), color = colorDe(id);
-      return mosaicoRopa(s, id, color, p, s.favoritos.includes(id), { on: !!p, k: 'r' + id, sub: p ? T('puesto') : null, fav: s.favoritos.includes(id), t: sinAcento(C[id].nombre + ' ' + C[id].en), fn: () => { ui.selRopa = id; hace(p ? L.quitarse(s, C[id].capa) : L.poner(s, id, color), estrena); } });
+      const p = puesta(id), color = colorDe(id);
+      return mosaicoRopa(s, id, color, p, s.favoritos.includes(id), { on: !!p, k: 'r' + id, para: am, sub: p ? T('puesto') : null, fav: s.favoritos.includes(id), t: sinAcento(C[id].nombre + ' ' + C[id].en), fn: () => { ui.selRopa = id; hace(p ? quitar(C[id].capa) : poner(id, color), estrena); } });
     }));
     const cuenta = el('p', 'nota cuenta'), vacio = nota(cat === 'favs' && !s.favoritos.length ? T('ropa_sin_favs') : T('ropa_nada'));
     cuenta.setAttribute('aria-live', 'polite'); vacio.dataset.k = 'ropaVacia';
@@ -128,7 +132,7 @@
     const filtra = () => { ui.buscaRopa = busca.value; const q = sinAcento(busca.value.trim()); let n = 0; for (const m of rej.children) { const ok = !q || q.split(/\s+/).every(w => m.dataset.t.includes(w)); m.hidden = !ok; if (ok) n++; } cuenta.textContent = n === 1 ? T('ropa_una') : T('ropa_cuantas', { n }); vacio.hidden = n > 0; };
     busca.addEventListener('input', filtra); filtra();
     const alAzar = botonI('azar', T('ropa_azar'), () => hace(L.atuendoAzar(s)), 'bt fuerte ancho', { k: 'azar' });
-    return conFig(L.vista(s), alAzar, el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
+    return conFig(am ? G.vista(s, am) : L.vista(s), am ? null : alAzar, el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
   }
   P.ropa = ropa;
   function looks() {

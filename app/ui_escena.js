@@ -59,7 +59,7 @@
     const pinta = () => { const y = cuerpo.scrollTop, act = cuerpo.contains(doc.activeElement) ? doc.activeElement.dataset.k : null, lados = {}; cuerpo.querySelectorAll('[data-sx]').forEach(e => { lados[e.dataset.sx] = e.scrollLeft; }); cuerpo.replaceChildren(...[contenido()].flat(Infinity).filter(x => x !== null && x !== undefined && x !== false && x !== '')); cuerpo.scrollTop = y; cuerpo.querySelectorAll('[data-sx]').forEach(e => { if (lados[e.dataset.sx]) e.scrollLeft = lados[e.dataset.sx]; }); if (act) { const b = cuerpo.querySelector('[data-k="' + CSS.escape(act) + '"]'); if (b) b.focus({ preventScroll: true }); } };
     const tecla = e => { if (e.key === 'Escape' && !doc.querySelector('.velo:not(.bajo)')) cierraHoja(); };
     doc.addEventListener('keydown', tecla); velo.addEventListener('click', e => { if (e.target === velo) cierraHoja(); });
-    abierta = { velo, pinta, cierra() { velo.remove(); doc.removeEventListener('keydown', tecla); if (antes && antes.isConnected) antes.focus({ preventScroll: true }); } };
+    abierta = { velo, pinta, cierra() { velo.remove(); if (o && o.alCerrar) o.alCerrar(); doc.removeEventListener('keydown', tecla); if (antes && antes.isConnected) antes.focus({ preventScroll: true }); } };
     pinta(); doc.body.append(velo); const b = cuerpo.querySelector('button') || caja.querySelector('button'); if (b) b.focus({ preventScroll: true });
     return abierta;
   }

@@ -17,12 +17,13 @@
       unas: { manos: null, pies: null }, mkLook: {}, skincare: { racha: 0, sin: 0, hoy: [] },
       casa: { tipo: 'estudio', pared: 'gris', piso: 'gastado', paredes: ['gris'], pisos: ['gastado'], muebles: {}, pos: {}, tengo: [], suciedad: 10 },
       mensajes: [], fotos: [], notas: [], album: [], momentos: 0, misiones: { dia: 0, lista: [], nuevas: [] }, usosHoy: {}, hizoHoy: false,
-      tutorial: 2, ayudaVista: {},
+      tutorial: 2, ayudaVista: {}, gente: {}, conQuien: null, platica: null,
       ajustes: { idioma: null, tema: 'auto', letra: 1, ausente: 'auto', animacion: true, reducir: null }, ultimaVez: Date.now(),
     };
     s.ap.mk = {}; s.ap.manos = s.ap.pies = null;
     // empieza con su outfit de casa puesto; todo lo demás del catálogo está a un toque
     for (const [id, color] of BB.INICIO_ROPA) { const p = pieza(s, id, color); p.estrenada = true; s.ropa[BB.CATALOGO[id].capa] = p.uid; }
+    s.gente = BB.GENTE.base(s);
     mensaje(s, 'mentora', 'm_bienvenida'); misiones(s);
     return s;
   }
@@ -83,8 +84,8 @@
     if (lugar !== 'casa' && s.hora >= E.viaje.cierra) return no('e_cerrado');
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
-    reloj(s, h); s.lugar = lugar;
-    if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
+    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.platica = null;
+    if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); BB.GENTE.aparece(s, lugar); }
     return { ok: true, horas: h, nueva };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día
@@ -106,6 +107,7 @@
     // un día sin hacer nada la baja poquito (nunca del piso); un día con algo y una casa bonita la sube un poquito
     if (!auto) animo(s, s.hizoHoy ? Math.min(3, bonito(s) / 12) : E.animo.diaSinNada);
     s.dia++; s.usosHoy = {}; s.hizoHoy = false; misiones(s);
+    BB.GENTE.dia(s);
   }
 
   /* ---------- ropa ---------- */
@@ -228,5 +230,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, recuerda, semana, esNoche, usos, cabe };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

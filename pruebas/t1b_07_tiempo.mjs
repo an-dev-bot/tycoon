@@ -23,7 +23,8 @@ export default async function () {
     if (dias) {
       revisa(q.animo >= 31 && q.closet.length === cl && JSON.stringify(q.unas) === un && q.casa.suciedad === su && q.lugar === 'casa' && q.hora === E.dormir.despierta, '   no se pierde nada: ni ánimo, ni ropa, ni uñas, ni se ensucia', [q.animo, q.casa.suciedad]);
       const es = BB.TEXTOS.es, en = BB.TEXTOS.en, txt = ['au_titulo', dias === 1 ? 'au_dia1' : 'au_dias', 'au_bien', 'au_mensaje', 'au_misiones', r.frase].map(k => (es[k] || '?') + ' ' + (en[k] || '?')).join(' ');
-      revisa(q.mensajes.length === n + 1 && q.mensajes[0].de === 'mentora' && /^m_extrana_\d$/.test(r.frase) && r.misiones === 3 && !NEG.test(txt) && !txt.includes('?'), '   el resumen y el mensaje de la mentora son puro cariño', txt);
+      const nuevos = q.mensajes.slice(0, q.mensajes.length - n);
+      revisa(nuevos.filter(m => m.de === 'mentora').length === 1 && nuevos.every(m => m.de === 'mentora' || /^g_extrano_/.test(m.llave)) && q.mensajes[0].de === 'mentora' && /^m_extrana_\d$/.test(r.frase) && r.misiones === 3 && !NEG.test(txt) && !txt.includes('?'), '   el resumen y el mensaje de la mentora son puro cariño', txt);
     }
   }
   { const q = nueva(); q.ajustes.ausente = 'pausa'; revisa(L.ausente(q, 50 * H).dias === 0 && q.dia === 1, '«Pausar al cerrar»: no pasa nada'); }

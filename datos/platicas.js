@@ -1,0 +1,288 @@
+/* Lo que platican. Las importantes (conocerse y subir de nivel) están escritas completas, con la voz de cada una.
+   Las de todos los días se arman con piezas: un saludo según su forma de ser, temas del lugar y su reacción.
+   Cada respuesta tiene un tono (dulce, chistosa, tranquila); ninguna está mal: la del tono que le gusta sube un
+   poquito más y algunas dejan una broma interna que luego sale en otras pláticas. */
+(function (root) {
+  'use strict';
+  const BB = root.BB;
+  const t = (es, en) => ({ es, en });
+  const o = (tono, es, en, res, ren, broma) => ({ tono, es, en, responde: t(res, ren), ...(broma ? { broma } : {}) });
+  const paso = (es, en, ...opciones) => ({ dice: t(es, en), opciones });
+
+  BB.PLATICAS = {
+    bromas: {
+      pastel: t('el pastel de fresas que se nos cayó en la banqueta', 'the strawberry cake we dropped on the sidewalk'),
+      ramo: t('el ramo que atrapaste sin querer', 'the bouquet you caught by accident'),
+      karaoke: t('la noche del karaoke desafinado', 'the night of the off-key karaoke'),
+      telenovela: t('nuestra telenovela imaginaria', 'our imaginary soap opera'),
+      pato: t('el pato que se robó tu pan', 'the duck that stole your bread'),
+      acuarela: t('la acuarela que pintamos con café', 'the watercolor we painted with coffee'),
+      calcetines: t('los calcetines con sandalias', 'the socks with sandals'),
+      pasarela: t('nuestra pasarela en el probador', 'our runway show in the fitting room'),
+    },
+
+    escritas: {
+      /* ---------- Amélie, la dulce ---------- */
+      'amelie.nivel2': { pasos: [
+        paso('¿Sabes qué pensé hoy? Que eres de mis personas favoritas. 💗', 'You know what I thought today? You\'re one of my favorite people. 💗',
+          o('dulce', '¡Y tú de las mías! Me haces los días más bonitos.', 'And you\'re one of mine! You make my days prettier.', '¡Ay, me vas a hacer llorar en pleno café! 🥹', 'Aww, you\'ll make me cry in the middle of the café! 🥹'),
+          o('chistosa', '¿Solo «de»? Quiero el primer lugar. 😤', 'Only "one of"? I want first place. 😤', '¡Jaja, está bien, primer lugar oficial! 🏆', 'Haha, fine, official first place! 🏆'),
+          o('tranquila', 'Qué bonito que me lo digas.', 'That\'s so lovely of you to say.', 'Es que es verdad, y hay que decir las cosas bonitas.', 'Because it\'s true, and nice things should be said.')),
+        paso('¿Te acuerdas del día que se nos cayó el pastel de fresas? Me sigo riendo.', 'Remember the day we dropped the strawberry cake? I still laugh about it.',
+          o('chistosa', '¡Todavía le debo una disculpa a esa banqueta!', 'I still owe that sidewalk an apology!', '¡Jajaja! Pobre banqueta, quedó toda rosa. 🍓', 'Hahaha! Poor sidewalk, it ended up all pink. 🍓', 'pastel'),
+          o('dulce', 'Fue el mejor desastre del mundo.', 'It was the best disaster ever.', 'El mejor. Contigo hasta los desastres salen bonitos.', 'The best. With you even disasters turn out cute.', 'pastel'),
+          o('tranquila', 'Sí, y luego nos comimos otro en la casa.', 'Yes, and then we had another one at home.', 'Ese sí llegó entero. Qué buena tarde.', 'That one made it in one piece. What a nice afternoon.')),
+        paso('Prométeme que vamos a seguir haciendo planes bonitos, ¿sí?', 'Promise me we\'ll keep making pretty plans, okay?',
+          o('dulce', 'Te lo prometo, con meñique y todo. 🤙', 'I promise, pinky swear and all. 🤙', '¡Promesa de meñique! 💗', 'Pinky promise made! 💗'),
+          o('chistosa', 'Solo si hay pastel de por medio.', 'Only if there\'s cake involved.', 'Siempre habrá pastel. Bien agarrado esta vez.', 'There will always be cake. Held tightly this time.'),
+          o('tranquila', 'Claro que sí, Amélie.', 'Of course, Amélie.', 'Ay, qué bonita. Ya somos buenas amigas de verdad.', 'Aww, you\'re lovely. We\'re real good friends now.')),
+      ] },
+      'amelie.nivel3': { pasos: [
+        paso('Tengo algo para ti. 🎀 Es una pulserita igual a la mía.', 'I have something for you. 🎀 It\'s a little bracelet just like mine.',
+          o('dulce', '¡Me encanta! No me la voy a quitar nunca.', 'I love it! I\'m never taking it off.', '¡Así ya estamos conectadas para siempre! 💗', 'Now we\'re connected forever! 💗'),
+          o('chistosa', '¿Esto significa que ya somos hermanas?', 'Does this mean we\'re sisters now?', '¡Hermanas de pulsera! Es oficial. 😆', 'Bracelet sisters! It\'s official. 😆'),
+          o('tranquila', 'Qué detalle tan bonito. Gracias.', 'What a sweet gesture. Thank you.', 'Tú te mereces todos los detalles.', 'You deserve all the sweet gestures.')),
+        paso('¿Te acuerdas de la boda de mi prima, cuando atrapaste el ramo sin querer? 💐', 'Remember my cousin\'s wedding, when you caught the bouquet by accident? 💐',
+          o('chistosa', '¡Solo levanté la mano para saludar!', 'I only raised my hand to wave!', '¡Y te cayó directito! Jajaja, el destino. 💐', 'And it landed right on you! Hahaha, destiny. 💐', 'ramo'),
+          o('dulce', 'Todavía lo tengo secando en mi casa.', 'I still have it drying at home.', '¡Ay, qué tierna! Guárdalo siempre.', 'Aww, so cute! Keep it forever.', 'ramo'),
+          o('tranquila', 'Fue una boda hermosa.', 'It was a beautiful wedding.', 'Sí, y tú eras la más feliz bailando.', 'Yes, and you were the happiest one dancing.')),
+        paso('Eres mi mejor amiga. Ya lo dije. 🥹', 'You\'re my best friend. There, I said it. 🥹',
+          o('dulce', 'Y tú la mía. Para siempre.', 'And you\'re mine. Forever.', '¡Para siempre siempre! 💗💗', 'Forever and ever! 💗💗'),
+          o('chistosa', 'Tardaste mucho en notarlo. 😌', 'Took you long enough to notice. 😌', '¡Jaja, perdón! Ya lo sé desde hace rato.', 'Haha, sorry! I\'ve known for a while.'),
+          o('tranquila', 'Lo sé. Yo también lo siento así.', 'I know. I feel the same way.', 'Qué suerte tenemos de tenernos.', 'How lucky we are to have each other.')),
+      ] },
+
+      /* ---------- Giulia, la divertida ---------- */
+      'giulia.nivel2': { pasos: [
+        paso('Tengo una noticia ENORME. 😱 …Hoy me salió perfecto el delineado.', 'I have HUGE news. 😱 …My eyeliner came out perfect today.',
+          o('chistosa', '¡Llamen a la prensa! 📰', 'Call the press! 📰', '¡Exacto! Mañana salgo en todas las revistas. 💅', 'Exactly! Tomorrow I\'m in every magazine. 💅'),
+          o('dulce', '¡Se te ve hermoso!', 'It looks beautiful on you!', '¿Verdad? Ay, tú siempre me subes el ánimo.', 'Right? You always lift my mood.'),
+          o('tranquila', 'Felicidades, se nota la práctica.', 'Congrats, all that practice shows.', 'Gracias. Fueron años de ojos de panda. 🐼', 'Thanks. Years of panda eyes. 🐼')),
+        paso('Oye, ¿te acuerdas del karaoke? Yo sigo sin superar esa nota alta.', 'Hey, remember karaoke night? I\'m still not over that high note.',
+          o('chistosa', 'Los vecinos tampoco la han superado.', 'The neighbors aren\'t over it either.', '¡JAJAJA! Fue arte, nadie lo entendió. 🎤', 'HAHAHA! It was art, nobody got it. 🎤', 'karaoke'),
+          o('dulce', 'Desafinaste con mucho corazón.', 'You sang off-key with so much heart.', '¡Eso es lo que importa! 🥲', 'That\'s what matters! 🥲', 'karaoke'),
+          o('tranquila', 'Fue una noche muy divertida.', 'It was such a fun night.', 'La mejor. Hay que repetirla pronto.', 'The best. We have to do it again soon.')),
+        paso('Siento que ya eres de mi gente, ¿sabes? De la de verdad.', 'I feel like you\'re one of my people, you know? The real ones.',
+          o('dulce', 'Tú también eres de la mía.', 'You\'re one of mine too.', '¡Ay, ya! Que se me corre el delineado perfecto. 😭', 'Stop it! My perfect eyeliner will run. 😭'),
+          o('chistosa', '¿Hay credencial? Quiero credencial.', 'Is there an ID card? I want an ID card.', 'Te la hago con brillitos y foto de pasaporte. ✨', 'I\'ll make you one with glitter and a passport photo. ✨'),
+          o('tranquila', 'Me alegra mucho.', 'That makes me really happy.', 'A mí más. Ya somos buenas amigas, oficial.', 'Me more. We\'re good friends, officially.')),
+      ] },
+      'giulia.nivel3': { pasos: [
+        paso('Te tengo que contar algo y es secreto de mejores amigas. 🤫', 'I have to tell you something and it\'s a best-friend secret. 🤫',
+          o('chistosa', 'Soy una tumba. 🔒', 'I\'m a vault. 🔒', 'Perfecto. …Le puse nombre a mi planta. Se llama Doña Rosa.', 'Perfect. …I named my plant. She\'s called Lady Rose.'),
+          o('dulce', 'Lo que sea, aquí estoy para ti.', 'Whatever it is, I\'m here for you.', 'Ay, por eso te quiero. …Es que le puse nombre a mi planta. 🌱', 'Aww, that\'s why I love you. …I named my plant. 🌱'),
+          o('tranquila', 'Cuéntame con calma.', 'Tell me, take your time.', '…Le puse nombre a mi planta. Ya, lo dije. 🌱', '…I named my plant. There, I said it. 🌱')),
+        paso('Nuestra vida es una telenovela, te lo juro. Capítulo de hoy: «La planta».', 'Our life is a soap opera, I swear. Today\'s episode: "The Plant".',
+          o('chistosa', 'Y en el próximo capítulo: «La planta se cambia de maceta».', 'And next episode: "The Plant Gets a New Pot".', '¡No puede ser, qué giro! 📺😂', 'No way, what a twist! 📺😂', 'telenovela'),
+          o('dulce', 'Yo la veo todos los días.', 'I\'d watch it every day.', 'Eres mi fan número uno. 🥹', 'You\'re my number one fan. 🥹', 'telenovela'),
+          o('tranquila', 'Yo quiero el papel de la amiga sabia.', 'I want the role of the wise friend.', 'Hecho. Tú das los consejos y yo hago el drama.', 'Done. You give the advice and I bring the drama.')),
+        paso('Eres mi mejor amiga, que lo sepa el mundo. 🌍', 'You\'re my best friend, let the world know. 🌍',
+          o('dulce', 'Y tú la mía, Giulia.', 'And you\'re mine, Giulia.', '¡Ay! Ahora sí lloro. 😭💕', 'Oh! Now I\'m crying for real. 😭💕'),
+          o('chistosa', '¿Lo anunciamos con altavoz?', 'Should we announce it with a megaphone?', '¡Ya lo estoy buscando! 📣', 'I\'m already looking for one! 📣'),
+          o('tranquila', 'Lo sé. Gracias por estar.', 'I know. Thanks for being here.', 'Siempre. Para eso estamos.', 'Always. That\'s what we\'re here for.')),
+      ] },
+
+      /* ---------- Freja, la tranquila ---------- */
+      'freja.conocer': { pasos: [
+        paso('Hola. Perdón, ¿te molesta si me siento aquí? Me gusta dibujar los árboles desde esta banca.', 'Hi. Sorry, do you mind if I sit here? I like drawing the trees from this bench.',
+          o('dulce', '¡Claro que no! Siéntate, qué bonito dibujas.', 'Not at all! Sit down, you draw so beautifully.', 'Gracias… eres muy amable. Me llamo Freja.', 'Thank you… you\'re very kind. I\'m Freja.'),
+          o('chistosa', 'Solo si me dibujas a mí también. 😄', 'Only if you draw me too. 😄', 'Jaja, trato hecho. Me llamo Freja.', 'Haha, deal. I\'m Freja.'),
+          o('tranquila', 'Adelante, hay lugar para las dos.', 'Go ahead, there\'s room for both of us.', 'Gracias. Me llamo Freja.', 'Thank you. I\'m Freja.')),
+        paso('Vengo casi todas las mañanas. Hago yoga y luego dibujo. ¿Tú vienes seguido?', 'I come almost every morning. I do yoga and then draw. Do you come often?',
+          o('tranquila', 'A veces, me gusta caminar por aquí.', 'Sometimes, I like walking around here.', 'Es un buen lugar para pensar.', 'It\'s a good place to think.'),
+          o('dulce', 'Ahora voy a venir más, para verte.', 'I\'ll come more now, to see you.', 'Eso me haría muy feliz.', 'That would make me very happy.'),
+          o('chistosa', 'Vengo por los patos, son mis fans.', 'I come for the ducks, they\'re my fans.', 'Cuidado, uno de ellos se roba el pan. Lo digo por experiencia. 🦆', 'Careful, one of them steals bread. Speaking from experience. 🦆', 'pato')),
+        paso('Me dio gusto conocerte. ¿Te veo otro día por aquí?', 'It was nice meeting you. See you around here another day?',
+          o('dulce', '¡Sí! Me encantaría.', 'Yes! I\'d love that.', 'Entonces aquí te espero. 🌿', 'Then I\'ll wait for you here. 🌿'),
+          o('chistosa', 'Solo si traes el dibujo terminado.', 'Only if you bring the finished drawing.', 'Trato. Te lo enseño primero a ti.', 'Deal. You\'ll be the first to see it.'),
+          o('tranquila', 'Claro. Cuídate, Freja.', 'Of course. Take care, Freja.', 'Tú también. 🌿', 'You too. 🌿')),
+      ] },
+      'freja.nivel1': { pasos: [
+        paso('Terminé el dibujo de los árboles. Quería que lo vieras primero.', 'I finished the drawing of the trees. I wanted you to see it first.',
+          o('dulce', 'Está hermoso, Freja.', 'It\'s gorgeous, Freja.', 'Gracias. Me pone contenta que te guste.', 'Thank you. I\'m happy you like it.'),
+          o('chistosa', '¿Y el pato ladrón dónde salió?', 'And where\'s the thief duck?', 'Está escondido detrás del árbol. Búscalo. 🦆', 'He\'s hiding behind the tree. Find him. 🦆', 'pato'),
+          o('tranquila', 'Se siente mucha paz al verlo.', 'It feels so peaceful to look at.', 'Eso es justo lo que quería que se sintiera.', 'That\'s exactly what I wanted it to feel like.')),
+        paso('A veces se me hace difícil hablar con gente nueva. Contigo no.', 'Sometimes talking to new people is hard for me. Not with you.',
+          o('tranquila', 'Me alegra que te sientas a gusto.', 'I\'m glad you feel comfortable.', 'Mucho. Eres fácil de querer.', 'Very. You\'re easy to love.'),
+          o('dulce', 'Conmigo puedes ser tú, siempre.', 'With me you can always be yourself.', 'Gracias. Eso vale mucho para mí.', 'Thank you. That means a lot to me.'),
+          o('chistosa', 'Es que soy irresistible. 😌', 'It\'s because I\'m irresistible. 😌', 'Jaja, un poquito sí. 🙂', 'Haha, a little bit, yes. 🙂')),
+        paso('Creo que ya somos amigas, ¿no?', 'I think we\'re friends now, right?',
+          o('dulce', '¡Claro que sí!', 'Of course we are!', 'Qué bonito. 🌿', 'How lovely. 🌿'),
+          o('chistosa', 'Amigas con dibujos incluidos.', 'Friends, drawings included.', 'Te haré un retrato algún día.', 'I\'ll draw your portrait someday.'),
+          o('tranquila', 'Sí. Me gusta mucho.', 'Yes. I really like that.', 'A mí también.', 'Me too.')),
+      ] },
+      'freja.nivel2': { pasos: [
+        paso('¿Pintamos algo juntas? Traje acuarelas… y se me olvidó el agua.', 'Want to paint something together? I brought watercolors… and forgot the water.',
+          o('chistosa', 'Tenemos café. El arte se adapta.', 'We have coffee. Art adapts.', 'Acuarela de café… me encanta la idea. ☕🎨', 'Coffee watercolor… I love the idea. ☕🎨', 'acuarela'),
+          o('dulce', 'Contigo pinto lo que sea.', 'With you I\'d paint anything.', 'Entonces pintemos con café. 🎨', 'Then let\'s paint with coffee. 🎨', 'acuarela'),
+          o('tranquila', 'Podemos pedir un vaso de agua.', 'We can ask for a glass of water.', 'Sí… aunque con café se ve más bonito, ¿no?', 'Yes… though it looks prettier with coffee, doesn\'t it?')),
+        paso('Me gusta que contigo no hace falta llenar los silencios.', 'I like that with you there\'s no need to fill the silences.',
+          o('tranquila', 'A mí también. Se siente en paz.', 'Me too. It feels peaceful.', 'Exacto. 🌿', 'Exactly. 🌿'),
+          o('dulce', 'Contigo hasta el silencio es bonito.', 'With you even silence is lovely.', 'Ay… gracias.', 'Aww… thank you.'),
+          o('chistosa', '…🙂', '…🙂', 'Jaja, perfecto ejemplo. 😄', 'Haha, perfect example. 😄')),
+        paso('Eres de las personas que más quiero aquí.', 'You\'re one of the people I love most here.',
+          o('dulce', 'Y tú de las mías, Freja.', 'And you\'re one of mine, Freja.', 'Qué suerte haberte conocido en esa banca.', 'How lucky I met you on that bench.'),
+          o('chistosa', 'Gracias al pato que nos presentó.', 'Thanks to the duck who introduced us.', '¡Le debemos todo a ese pato! 🦆', 'We owe everything to that duck! 🦆'),
+          o('tranquila', 'Lo siento igual.', 'I feel the same.', 'Ya somos buenas amigas. 🌿', 'We\'re good friends now. 🌿')),
+      ] },
+      'freja.nivel3': { pasos: [
+        paso('Te hice algo. Es un retrato tuyo, como te prometí.', 'I made you something. It\'s your portrait, like I promised.',
+          o('dulce', 'Es lo más bonito que me han regalado.', 'It\'s the most beautiful gift I\'ve ever had.', 'Lo hice pensando en lo bonita que eres por dentro también.', 'I made it thinking of how lovely you are inside too.'),
+          o('chistosa', '¡Salí guapísima! Eres una genia.', 'I look gorgeous! You\'re a genius.', 'Solo dibujé lo que vi. 😊', 'I only drew what I saw. 😊'),
+          o('tranquila', 'Gracias, de verdad. Lo voy a colgar en mi cuarto.', 'Thank you, really. I\'m hanging it in my room.', 'Me hace muy feliz saberlo.', 'That makes me so happy.')),
+        paso('Antes de conocerte me sentía un poquito sola aquí.', 'Before I met you I felt a little lonely here.',
+          o('dulce', 'Ya nunca vas a estar sola.', 'You\'ll never be alone again.', 'Lo sé. Gracias por eso.', 'I know. Thank you for that.'),
+          o('tranquila', 'Me alegra haber llegado.', 'I\'m glad I came along.', 'Llegaste justo a tiempo.', 'You came just in time.'),
+          o('chistosa', 'Bueno, tenías al pato…', 'Well, you had the duck…', 'Jaja, el pato no era mi amigo, solo quería mi pan. 🦆', 'Haha, the duck wasn\'t my friend, he just wanted my bread. 🦆')),
+        paso('Eres mi mejor amiga. 🌿', 'You\'re my best friend. 🌿',
+          o('dulce', 'Y tú la mía, para siempre.', 'And you\'re mine, forever.', '🌿💛', '🌿💛'),
+          o('chistosa', '¿Lo pintamos en un mural?', 'Should we paint it on a mural?', 'Con café, como debe ser. ☕', 'With coffee, as it should be. ☕'),
+          o('tranquila', 'Lo sé. Qué bonito es.', 'I know. It\'s so beautiful.', 'Lo es.', 'It is.')),
+      ] },
+
+      /* ---------- Kasia, la fashionista ---------- */
+      'kasia.conocer': { pasos: [
+        paso('Perdón que me meta, pero ese look te queda increíble. ¿Te lo armaste tú?', 'Sorry to butt in, but that outfit looks amazing on you. Did you style it yourself?',
+          o('chistosa', 'Sí, después de probarme medio probador. 😅', 'Yes, after trying on half the fitting room. 😅', 'Jaja, así se hace. Soy Kasia, por cierto.', 'Haha, that\'s how it\'s done. I\'m Kasia, by the way.'),
+          o('dulce', '¡Gracias! Qué linda por decírmelo.', 'Thank you! So sweet of you to say.', 'Lo digo en serio. Soy Kasia.', 'I mean it. I\'m Kasia.'),
+          o('tranquila', 'Sí, me gusta combinar cosas.', 'Yes, I like mixing things up.', 'Se nota. Soy Kasia.', 'It shows. I\'m Kasia.')),
+        paso('Te voy a ser sincera: esos zapatos con esa falda… perfecto. Pero yo le pondría otra bolsa.', 'I\'ll be honest: those shoes with that skirt… perfect. But I\'d swap the bag.',
+          o('tranquila', '¿Cuál le pondrías tú?', 'Which one would you pick?', 'Una chiquita de hombro. Confía en mí.', 'A small shoulder bag. Trust me.'),
+          o('chistosa', '¡Auch! Pero tienes razón. 😂', 'Ouch! But you\'re right. 😂', 'Siempre la tengo, es mi maldición. 😌', 'I always am, it\'s my curse. 😌'),
+          o('dulce', 'Me encanta que seas tan directa.', 'I love that you\'re so direct.', 'Mucha gente se ofende. Tú no. Me caes bien.', 'Lots of people get offended. Not you. I like you.')),
+        paso('Oye, ¿te late venir otro día y nos probamos cosas juntas?', 'Hey, want to come another day and try things on together?',
+          o('chistosa', 'Solo si me prohíbes los calcetines con sandalias.', 'Only if you ban socks with sandals.', '¡Prohibidísimos! Ya somos un equipo. 🧦🚫', 'Totally banned! We\'re a team now. 🧦🚫', 'calcetines'),
+          o('dulce', '¡Me encantaría!', 'I\'d love to!', 'Perfecto. Esto va a ser divertido.', 'Perfect. This is going to be fun.'),
+          o('tranquila', 'Sí, cuando quieras.', 'Sure, whenever you like.', 'Hecho. Aquí nos vemos.', 'Done. See you here.')),
+      ] },
+      'kasia.nivel1': { pasos: [
+        paso('Te vi pasar ayer y pensé: «esa es mi amiga la que se viste bonito».', 'I saw you walk by yesterday and thought: "that\'s my friend who dresses so well".',
+          o('dulce', '¡Ay, me alegraste el día!', 'Aww, you made my day!', 'Para eso estoy.', 'That\'s what I\'m here for.'),
+          o('chistosa', 'Ese look lo aprobó la experta.', 'That outfit was approved by the expert.', 'Obvio. Tengo buen ojo. 😌', 'Obviously. I have a good eye. 😌'),
+          o('tranquila', 'Gracias, Kasia.', 'Thanks, Kasia.', 'De nada. Lo digo en serio.', 'You\'re welcome. I mean it.')),
+        paso('¿Sabes qué? Soy muy directa, pero contigo me siento cómoda siendo yo.', 'You know what? I\'m very direct, but with you I feel comfortable being me.',
+          o('tranquila', 'Así me gustas, sincera.', 'I like you just like that, honest.', 'Gracias. No a todos les gusta.', 'Thank you. Not everyone does.'),
+          o('dulce', 'Nunca cambies.', 'Never change.', 'No pensaba. 😄', 'Wasn\'t planning to. 😄'),
+          o('chistosa', 'Mientras no critiques mis pijamas…', 'As long as you don\'t judge my pajamas…', 'No prometo nada. 😏', 'No promises. 😏')),
+        paso('Ya te considero mi amiga, que conste.', 'I consider you my friend now, just so you know.',
+          o('dulce', '¡Y yo a ti!', 'Me too!', 'Bien. Eso estaba decidido. 💅', 'Good. That was settled. 💅'),
+          o('chistosa', '¿Viene con asesoría de moda incluida?', 'Does it come with fashion advice included?', 'De por vida, y sin que la pidas. 😂', 'For life, and without you asking. 😂'),
+          o('tranquila', 'Me da mucho gusto.', 'I\'m really glad.', 'A mí también.', 'Me too.')),
+      ] },
+      'kasia.nivel2': { pasos: [
+        paso('Hagamos una pasarela aquí mismo. Tú primero. 📸', 'Let\'s do a runway show right here. You first. 📸',
+          o('chistosa', '¡Con vuelta y pose final!', 'With a twirl and a final pose!', '¡ESO! El público enloquece. 👏', 'YES! The crowd goes wild. 👏', 'pasarela'),
+          o('dulce', 'Solo si tú también desfilas.', 'Only if you walk too.', 'Obvio. Juntas, como modelos. ✨', 'Obviously. Together, like models. ✨', 'pasarela'),
+          o('tranquila', 'Está bien, pero despacito.', 'Okay, but slowly.', 'Con elegancia. Así me gusta.', 'With elegance. That\'s how I like it.')),
+        paso('Te confieso algo: a veces me da miedo que la gente piense que soy pesada.', 'Confession: sometimes I\'m scared people think I\'m too much.',
+          o('dulce', 'Para mí eres perfecta así.', 'To me you\'re perfect as you are.', '…Gracias. Necesitaba oírlo.', '…Thank you. I needed to hear that.'),
+          o('tranquila', 'Eres sincera, y eso es un regalo.', 'You\'re honest, and that\'s a gift.', 'Nunca lo había visto así.', 'I\'d never seen it that way.'),
+          o('chistosa', 'Un poquito, pero la mejor pesada.', 'A little, but the best kind of too much.', 'Jaja, lo acepto con orgullo. 😂', 'Haha, I accept it proudly. 😂')),
+        paso('Ya eres de mis personas favoritas. Pocas tienen ese título.', 'You\'re one of my favorite people now. Few get that title.',
+          o('chistosa', 'Lo pondré en mi currículum.', 'I\'ll put it on my résumé.', '¡Debes! Es muy prestigioso. 😌', 'You should! It\'s very prestigious. 😌'),
+          o('dulce', 'Qué honor, Kasia.', 'What an honor, Kasia.', 'Te lo ganaste.', 'You earned it.'),
+          o('tranquila', 'Tú también eres de las mías.', 'You\'re one of mine too.', 'Ya somos buenas amigas.', 'We\'re good friends now.')),
+      ] },
+      'kasia.nivel3': { pasos: [
+        paso('Te armé un look completo con cosas mías. Pruébatelo. Sin discutir.', 'I put together a full outfit from my stuff for you. Try it on. No arguing.',
+          o('chistosa', '¿Sin calcetines con sandalias?', 'No socks with sandals?', '¡Jamás en mi presencia! 🧦🚫', 'Never in my presence! 🧦🚫', 'calcetines'),
+          o('dulce', 'Si lo elegiste tú, me va a encantar.', 'If you picked it, I\'ll love it.', 'Y te va a quedar perfecto, ya verás.', 'And it\'ll fit you perfectly, you\'ll see.'),
+          o('tranquila', 'Está bien, confío en ti.', 'Okay, I trust you.', 'Haces bien. 😌', 'You should. 😌')),
+        paso('¿Sabes? Contigo puedo ser la Kasia sincera y la Kasia que llora con películas.', 'You know? With you I can be honest Kasia and the Kasia who cries at movies.',
+          o('dulce', 'Las dos me encantan.', 'I love them both.', 'Por eso eres tú. 🥹', 'That\'s why it\'s you. 🥹'),
+          o('chistosa', 'La segunda me cae mejor. 😜', 'I like the second one better. 😜', '¡Oye! …Bueno, sí, es más tierna.', 'Hey! …Okay, yes, she\'s sweeter.'),
+          o('tranquila', 'Puedes ser todas conmigo.', 'You can be all of them with me.', 'Lo sé. Gracias.', 'I know. Thank you.')),
+        paso('Eres mi mejor amiga. Y no lo digo por decir.', 'You\'re my best friend. And I don\'t say that lightly.',
+          o('dulce', 'Tú la mía, Kasia.', 'You\'re mine, Kasia.', '💅💗', '💅💗'),
+          o('chistosa', 'Lo sé, tengo un estilo impecable.', 'I know, I have impeccable style.', 'Lo aprendiste de la mejor. 😌', 'You learned from the best. 😌'),
+          o('tranquila', 'Gracias por elegirme.', 'Thanks for choosing me.', 'No había otra opción.', 'There was no other choice.')),
+      ] },
+    },
+
+    piezas: {
+      // cómo saluda cada forma de ser
+      saludo: {
+        dulce: [t('¡Holi! 💗 Qué gusto verte.', 'Hiii! 💗 So happy to see you.'), t('¡Ay, viniste! Te extrañaba.', 'Oh, you came! I missed you.'), t('¡Mi persona favorita! 🌸', 'My favorite person! 🌸'), t('Qué bonita te ves hoy.', 'You look so pretty today.'), t('¡Abrazo! 🤗', 'Hug! 🤗'), t('Ya me hacía falta verte.', 'I really needed to see you.')],
+        chistosa: [t('¡Llegó la estrella! 🌟', 'The star has arrived! 🌟'), t('Por fin, ya tenía mucho chisme guardado.', 'Finally, I\'ve been saving up so much gossip.'), t('¿Quién es esta celebridad? 😎', 'Who is this celebrity? 😎'), t('Llegaste justo a tiempo para mi drama del día.', 'You\'re just in time for my drama of the day.'), t('¡Ey! Te tengo noticias importantísimas.', 'Hey! I have super important news.'), t('Mi día acaba de mejorar un 300 %.', 'My day just got 300% better.')],
+        tranquila: [t('Hola. Qué bueno que viniste.', 'Hi. I\'m glad you came.'), t('Hola, ¿cómo amaneciste?', 'Hi, how did you wake up today?'), t('Qué rico día para estar aquí.', 'What a nice day to be here.'), t('Hola. Te guardé lugar.', 'Hi. I saved you a seat.'), t('Hola. Respira, ya estás aquí. 🌿', 'Hi. Breathe, you\'re here now. 🌿'), t('Hola. Te ves tranquila hoy.', 'Hi. You look calm today.')],
+      },
+      // cuando ya tienen una broma interna, a veces la saludan con ella
+      recuerdo: {
+        dulce: [t('¿Te acuerdas de {broma}? 🥹', 'Remember {broma}? 🥹'), t('Hoy me acordé de {broma} y sonreí.', 'Today I remembered {broma} and smiled.'), t('Nunca voy a olvidar {broma}. 💗', 'I\'ll never forget {broma}. 💗')],
+        chistosa: [t('¿Te acuerdas de {broma}? JAJAJA', 'Remember {broma}? HAHAHA'), t('Sigo sin superar {broma}. 😂', 'I\'m still not over {broma}. 😂'), t('Alguien me recordó {broma} y casi me ahogo de risa.', 'Someone reminded me of {broma} and I almost choked laughing.')],
+        tranquila: [t('Pensé en {broma}. Qué bonito recuerdo.', 'I thought about {broma}. Such a lovely memory.'), t('¿Te acuerdas de {broma}?', 'Remember {broma}?'), t('A veces me acuerdo de {broma} y me río sola.', 'Sometimes I remember {broma} and laugh to myself.')],
+      },
+      // temas de cada lugar: lo que dice ella y una respuesta de cada tono
+      tema: {
+        cafe: [
+          { dice: t('¿Qué vas a pedir? Yo quiero algo con canela.', 'What are you getting? I want something with cinnamon.'), op: { dulce: t('Lo mismo que tú, para estar iguales.', 'Same as you, so we match.'), chistosa: t('Un café del tamaño de una cubeta.', 'A coffee the size of a bucket.'), tranquila: t('Un té de manzanilla, hoy me late.', 'A chamomile tea, I feel like it today.') } },
+          { dice: t('Este lugar huele a pan recién hecho. 🥐', 'This place smells like fresh bread. 🥐'), op: { dulce: t('Es mi olor favorito del mundo.', 'It\'s my favorite smell in the world.'), chistosa: t('Me voy a mudar aquí.', 'I\'m moving in here.'), tranquila: t('Da ganas de quedarse toda la tarde.', 'Makes you want to stay all afternoon.') } },
+          { dice: t('¿Viste mi café? La leche quedó en forma de corazón. ☕', 'Did you see my coffee? The milk made a heart. ☕'), op: { dulce: t('Es una señal, hoy va a ser un buen día.', 'It\'s a sign, today will be a good day.'), chistosa: t('El mío parece un pato.', 'Mine looks like a duck.'), tranquila: t('Qué bonito detalle.', 'What a lovely detail.') } },
+          { dice: t('¿Qué tal tu semana?', 'How was your week?'), op: { dulce: t('Mejor ahora que te veo.', 'Better now that I see you.'), chistosa: t('Intensa, como telenovela.', 'Intense, like a soap opera.'), tranquila: t('Tranquila, la verdad. Bonita.', 'Calm, honestly. Nice.') } },
+          { dice: t('Ese pastel de la vitrina me está mirando.', 'That cake in the display case is staring at me.'), op: { dulce: t('Lo compartimos, mitad y mitad.', 'Let\'s share it, half and half.'), chistosa: t('Se nota que te quiere.', 'It clearly loves you.'), tranquila: t('Pues no lo hagamos esperar.', 'Then let\'s not keep it waiting.') } },
+          { dice: t('Me encanta esta canción que pusieron.', 'I love this song that\'s playing.'), op: { dulce: t('Ahora va a ser nuestra canción.', 'Now it\'s going to be our song.'), chistosa: t('¿Cantamos? Todo el café merece un show.', 'Should we sing? The whole café deserves a show.'), tranquila: t('Sí, es muy relajante.', 'Yes, it\'s so relaxing.') } },
+          { dice: t('Hoy ando con mucho sueño. 😴', 'I\'m so sleepy today. 😴'), op: { dulce: t('Te presto mi hombro para una siesta.', 'You can borrow my shoulder for a nap.'), chistosa: t('Nada que un tercer café no arregle.', 'Nothing a third coffee can\'t fix.'), tranquila: t('Hoy toca ir despacito.', 'Today calls for taking it slow.') } },
+          { dice: t('¿Te imaginas abrir un café así algún día?', 'Can you imagine opening a café like this someday?'), op: { dulce: t('¡Contigo, sería el más bonito!', 'With you, it\'d be the prettiest one!'), chistosa: t('Yo sería la que se come los postres.', 'I\'d be the one eating the desserts.'), tranquila: t('Sería un sueño bonito.', 'It\'d be a lovely dream.') } },
+        ],
+        parque: [
+          { dice: t('Mira esas flores, ¡ya salieron! 🌷', 'Look at those flowers, they\'re out! 🌷'), op: { dulce: t('Son tan bonitas como tú.', 'They\'re as pretty as you.'), chistosa: t('Posan mejor que yo en las fotos.', 'They pose better than me in photos.'), tranquila: t('Me encanta esta temporada.', 'I love this season.') } },
+          { dice: t('¿Damos otra vuelta al lago?', 'Want to walk around the lake again?'), op: { dulce: t('Las que quieras, contigo no me canso.', 'As many as you want, I never get tired with you.'), chistosa: t('Solo si los patos no nos persiguen.', 'Only if the ducks don\'t chase us.'), tranquila: t('Sí, a paso lento.', 'Yes, at a slow pace.') } },
+          { dice: t('Hace un aire bien rico hoy.', 'The breeze is so nice today.'), op: { dulce: t('Perfecto para un día juntas.', 'Perfect for a day together.'), chistosa: t('Mi peinado no opina lo mismo.', 'My hair disagrees.'), tranquila: t('Sí, se respira paz.', 'Yes, it feels peaceful.') } },
+          { dice: t('Ese perrito nos está saludando. 🐶', 'That puppy is waving at us. 🐶'), op: { dulce: t('¡Ay, quiero abrazarlo!', 'Aww, I want to hug him!'), chistosa: t('Es mi fan, ya lo sabía.', 'He\'s my fan, I knew it.'), tranquila: t('Qué feliz se ve.', 'He looks so happy.') } },
+          { dice: t('¿Nos sentamos un rato en el pasto?', 'Should we sit on the grass for a bit?'), op: { dulce: t('Sí, y vemos las nubes juntas.', 'Yes, and watch the clouds together.'), chistosa: t('Si me levanto con pasto en el pelo, es tu culpa.', 'If I get up with grass in my hair, it\'s your fault.'), tranquila: t('Me encantaría.', 'I\'d love that.') } },
+          { dice: t('Esa nube parece un conejo. ☁️', 'That cloud looks like a bunny. ☁️'), op: { dulce: t('¡Es un conejito con moño!', 'It\'s a little bunny with a bow!'), chistosa: t('Para mí es una papa.', 'To me it\'s a potato.'), tranquila: t('Sí… y ahora se está deshaciendo.', 'Yes… and now it\'s fading away.') } },
+          { dice: t('Me gusta venir aquí a pensar.', 'I like coming here to think.'), op: { dulce: t('Y ahora también a platicar conmigo.', 'And now to chat with me too.'), chistosa: t('Yo vengo a no pensar en nada.', 'I come here to think about nothing.'), tranquila: t('Es un buen lugar para eso.', 'It\'s a good place for that.') } },
+          { dice: t('¿Hacemos un picnic un día de estos?', 'Should we have a picnic one of these days?'), op: { dulce: t('¡Sí! Yo llevo galletas con corazones.', 'Yes! I\'ll bring heart cookies.'), chistosa: t('Yo llevo la manta y el chisme.', 'I\'ll bring the blanket and the gossip.'), tranquila: t('Con fruta y limonada, perfecto.', 'With fruit and lemonade, perfect.') } },
+        ],
+        probador: [
+          { dice: t('Pruébate este, te va a quedar divino.', 'Try this one, it\'ll look gorgeous on you.'), op: { dulce: t('Si tú lo eliges, me lo pruebo.', 'If you picked it, I\'ll try it.'), chistosa: t('¿Y si salgo como un pastelito?', 'What if I come out looking like a cupcake?'), tranquila: t('Va, a ver qué tal.', 'Okay, let\'s see.') } },
+          { dice: t('¿Rosa o lila? No me decido.', 'Pink or lilac? I can\'t decide.'), op: { dulce: t('Rosa, te ilumina la cara.', 'Pink, it lights up your face.'), chistosa: t('Los dos, al mismo tiempo.', 'Both, at the same time.'), tranquila: t('Lila, se ve más suave.', 'Lilac, it looks softer.') } },
+          { dice: t('Este espejo me hace ver altísima.', 'This mirror makes me look super tall.'), op: { dulce: t('¡Te ves hermosa!', 'You look beautiful!'), chistosa: t('Me lo llevo a mi casa.', 'I\'m taking it home.'), tranquila: t('Es la luz, está muy bonita.', 'It\'s the lighting, it\'s really nice.') } },
+          { dice: t('¿Este suéter con esta falda? Sé sincera.', 'This sweater with this skirt? Be honest.'), op: { dulce: t('Te queda divino.', 'It looks divine on you.'), chistosa: t('Sincera: el suéter sí, la falda que se vaya.', 'Honestly: the sweater yes, the skirt can go.'), tranquila: t('Probemos con otra falda, a ver.', 'Let\'s try another skirt and see.') } },
+          { dice: t('Me encanta probarme cosas sin prisa.', 'I love trying things on with no rush.'), op: { dulce: t('Y más si es juntas.', 'Even more if we\'re together.'), chistosa: t('Prisa nunca, outfits muchos.', 'Never rushed, lots of outfits.'), tranquila: t('Es como un ratito de calma.', 'It\'s like a little moment of calm.') } },
+          { dice: t('Hagamos un look de invierno con todo y bufanda.', 'Let\'s make a winter look with a scarf and everything.'), op: { dulce: t('¡Con gorrito de pompón!', 'With a pompom beanie!'), chistosa: t('Aunque haga calor afuera.', 'Even though it\'s hot outside.'), tranquila: t('Tonos crema, para que se vea suave.', 'Cream tones, so it looks soft.') } },
+          { dice: t('Este vestido es de película. 🎬', 'This dress is straight out of a movie. 🎬'), op: { dulce: t('Y tú eres la protagonista.', 'And you\'re the leading lady.'), chistosa: t('¿De terror o de romance?', 'Horror or romance?'), tranquila: t('Es muy elegante.', 'It\'s very elegant.') } },
+          { dice: t('Tómame una foto con este look. 📸', 'Take a picture of me in this look. 📸'), op: { dulce: t('¡Saliste hermosa!', 'You came out gorgeous!'), chistosa: t('Pose de revista, ¡ya!', 'Magazine pose, now!'), tranquila: t('Listo, con buena luz.', 'Done, with good lighting.') } },
+        ],
+        salon: [
+          { dice: t('¿De qué color te vas a pintar las uñas?', 'What color are you doing your nails?'), op: { dulce: t('Rosita, como siempre. 💅', 'Pink, as always. 💅'), chistosa: t('De todos, una de cada color.', 'All of them, one of each color.'), tranquila: t('Algo natural, nude.', 'Something natural, nude.') } },
+          { dice: t('Aquí siempre huele a vainilla.', 'It always smells like vanilla in here.'), op: { dulce: t('Por eso me gusta tanto venir contigo.', 'That\'s why I love coming here with you.'), chistosa: t('Me dan ganas de comerme el esmalte.', 'It makes me want to eat the polish.'), tranquila: t('Es muy relajante.', 'It\'s very relaxing.') } },
+          { dice: t('¿Nos hacemos un peinado igual?', 'Should we get matching hairstyles?'), op: { dulce: t('¡Sí! Como gemelas.', 'Yes! Like twins.'), chistosa: t('Que nadie nos distinga.', 'So no one can tell us apart.'), tranquila: t('Algo sencillo, me gusta.', 'Something simple, I like it.') } },
+          { dice: t('Necesitaba este ratito de consentirme.', 'I needed this little moment of pampering.'), op: { dulce: t('Te lo mereces, de verdad.', 'You really deserve it.'), chistosa: t('Yo me consiento todos los días, por si acaso.', 'I pamper myself every day, just in case.'), tranquila: t('A veces hay que parar.', 'Sometimes you have to stop.') } },
+          { dice: t('¿Cómo ves estas uñas largas con brillitos?', 'What do you think of these long glittery nails?'), op: { dulce: t('¡Te quedan hermosas!', 'They look gorgeous on you!'), chistosa: t('Ya no vas a poder abrir nada.', 'You won\'t be able to open anything.'), tranquila: t('Brillan bonito con la luz.', 'They sparkle nicely in the light.') } },
+          { dice: t('Me relaja mucho venir aquí contigo.', 'Coming here with you really relaxes me.'), op: { dulce: t('A mí también, es nuestro lugar.', 'Me too, it\'s our place.'), chistosa: t('Hasta que me toca la cera. 😬', 'Until it\'s wax time. 😬'), tranquila: t('Se siente bien, ¿verdad?', 'It feels good, doesn\'t it?') } },
+          { dice: t('¿Te imaginas uñas con florecitas pintadas?', 'Can you imagine nails with little painted flowers?'), op: { dulce: t('¡Me encantaría!', 'I\'d love that!'), chistosa: t('Y una abejita en el meñique.', 'And a little bee on the pinky.'), tranquila: t('Muy delicadas, sí.', 'Very delicate, yes.') } },
+          { dice: t('Me quedé dormida en la mascarilla. 😅', 'I fell asleep during the face mask. 😅'), op: { dulce: t('Te veías tan tierna.', 'You looked so sweet.'), chistosa: t('Roncaste un poquito.', 'You snored a little.'), tranquila: t('Señal de que lo necesitabas.', 'A sign you needed it.') } },
+        ],
+      },
+      // cómo reacciona según la respuesta: si es de su tono favorito, «gusta»; si no, «otra» (siempre amable)
+      // cuando se cambió algo ella sola: «¿viste?» y las tres formas de opinar
+      nuevo: {
+        pelo: [t('¿Viste? ¡Me cambié el peinado! ¿Qué tal?', 'Did you notice? I changed my hairstyle! What do you think?'), t('Hoy me animé con un peinado nuevo. 💇‍♀️', 'I tried a new hairstyle today. 💇‍♀️')],
+        colorPelo: [t('¡Me pinté el pelo! ¿Te gusta el color?', 'I dyed my hair! Do you like the color?'), t('Nuevo color de pelo… todavía no me acostumbro. 😅', 'New hair color… I’m still getting used to it. 😅')],
+        luces: [t('Me hice luces, ¿se notan?', 'I got highlights, can you tell?'), t('Mira mis luces nuevas, brillan con el sol. ☀️', 'Look at my new highlights, they shine in the sun. ☀️')],
+        unas: [t('¡Mira mis uñas nuevas! 💅', 'Look at my new nails! 💅'), t('Me hice las uñas, no puedo dejar de verlas.', 'I got my nails done, I can’t stop looking at them.')],
+        mk: [t('Hoy probé otro maquillaje, ¿cómo me veo?', 'I tried different makeup today, how do I look?'), t('¿Notas algo distinto? Nuevo labial. 💄', 'Notice anything different? New lipstick. 💄')],
+      },
+      nuevoOp: {
+        dulce: t('¡Te ves hermosa! Te queda perfecto. 💗', 'You look beautiful! It suits you perfectly. 💗'),
+        chistosa: t('¡Casi no te reconozco! Ahora sí eres una celebridad. 😎', 'I barely recognized you! Now you’re a celebrity. 😎'),
+        tranquila: t('Te ves muy bien, en serio. Te sienta.', 'You look really good, honestly. It suits you.'),
+      },
+      reaccion: {
+        dulce: {
+          gusta: [t('¡Ay, te adoro! 💗', 'Aww, I adore you! 💗'), t('Eres un amor.', 'You\'re a sweetheart.'), t('¡Me derrito! 🥹', 'I\'m melting! 🥹'), t('Por eso eres mi persona favorita.', 'That\'s why you\'re my favorite person.'), t('Qué bonito lo dices.', 'You say it so sweetly.'), t('💗💗💗', '💗💗💗')],
+          otra: [t('¡Jaja, me encanta!', 'Haha, I love it!'), t('Tienes razón. 🌸', 'You\'re right. 🌸'), t('Me haces reír siempre.', 'You always make me laugh.'), t('Contigo todo es bonito.', 'Everything is nice with you.'), t('¡Sí, sí!', 'Yes, yes!'), t('Ay, qué linda.', 'Aww, so lovely.')],
+        },
+        chistosa: {
+          gusta: [t('¡JAJAJA! Te amo.', 'HAHAHA! I love you.'), t('Me matas de risa. 😂', 'You\'re killing me. 😂'), t('Ok, eso estuvo buenísimo.', 'Okay, that was hilarious.'), t('¡Por eso somos amigas!', 'That\'s why we\'re friends!'), t('Necesito que me lo repitas para grabarlo.', 'I need you to repeat that so I can record it.'), t('¡Lloro! 😂😂', 'I\'m crying! 😂😂')],
+          otra: [t('Aww, qué tierna.', 'Aww, how sweet.'), t('Bueno, bueno, me convenciste.', 'Okay, okay, you convinced me.'), t('Tú siempre tan linda.', 'You\'re always so lovely.'), t('Tienes razón, como siempre.', 'You\'re right, as always.'), t('Me gusta cómo lo ves.', 'I like how you see it.'), t('¡Ok, va!', 'Okay, let\'s go!')],
+        },
+        tranquila: {
+          gusta: [t('Me gusta cómo piensas.', 'I like the way you think.'), t('Sí… exacto. 🌿', 'Yes… exactly. 🌿'), t('Qué bonito.', 'How lovely.'), t('Contigo todo se siente en calma.', 'Everything feels calm with you.'), t('Lo mismo pensaba yo.', 'I was thinking the same.'), t('Gracias por eso.', 'Thank you for that.')],
+          otra: [t('Jaja, me haces reír.', 'Haha, you make me laugh.'), t('Eres muy linda.', 'You\'re very sweet.'), t('Me alegras el día.', 'You brighten my day.'), t('Ay, tú. 😊', 'Oh, you. 😊'), t('Me encanta tu vibra.', 'I love your vibe.'), t('Qué bueno que viniste.', 'I\'m glad you came.')],
+        },
+      },
+    },
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);

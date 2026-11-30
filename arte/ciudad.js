@@ -320,7 +320,9 @@
     else { T.rect(0, 0, IW, alto, mix(q.color, '#ffffff', .45)); for (let x = 6; x < IW; x += 14) T.vl(x, 0, alto, mix(q.color, '#ffffff', .25)); T.rect(0, 0, IW, 4, '#fffaf3'); T.hl(0, IW, 4, p.s); for (let x = 2; x < IW; x += 12) { T.px(x, 5, p.s); T.px(x + 6, 6, p.l); } }
     if (id === 'cafe') for (const x of [40, 80, 120]) T.vl(x, 5, alto, '#5a3b2f');
     T.sobre(L, 0, alto);
-    if (o.ella) { T.elipse(82, 180, 17, 2.2, mix(q.abierto ? '#b9dcb0' : '#e6cdb4', '#8a6a9a', .3)); T.sobre(BB.ELLA.figura({ ...o.ella, sinSombra: true }), 40, 179 - BB.ELLA.SUELO); }
+    // ella (y si salió con una amiga, las dos: ella a la izquierda)
+    const sombra = mix(q.abierto ? '#b9dcb0' : '#e6cdb4', '#8a6a9a', .3), ponla = (v, x) => { T.elipse(x + 42, 180, 17, 2.2, sombra); T.sobre(BB.ELLA.figura({ ...v, sinSombra: true }), x, 179 - BB.ELLA.SUELO); };
+    if (o.ella) ponla(o.ella, o.amiga ? 18 : 40); if (o.amiga) ponla(o.amiga, 62);
     return T;
   }
   // una fachada sola (para su miniatura en la entrada)

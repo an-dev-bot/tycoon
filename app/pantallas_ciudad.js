@@ -58,14 +58,21 @@
   function barra(s, id) {
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
     const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
-    return U.barraAcc((QUE[id] || []).map(ac), extra);
+    // con una amiga: lo que pueden hacer juntas aquí; sin nadie: invitar a alguien
+    const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos' }, am = s.conQuien;
+    const juntas = am ? (E.gente.actividades[id] || []).map(k => U.accion(ICO[k], T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => { if (k === 'vestir') P.vestirla(am); else P.platica(); }), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
+      .concat(id === 'probador' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.PERSONAS[am].nombre }), '', () => P.vestirla(am), { k: 'vestirla' })] : [])
+      : [U.accion('invitar', T('g_invitar'), '', P.invitar, { k: 'invitar' })];
+    return U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra));
   }
   function lugar(s, noche) {
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
-      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = (40 + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-      for (const z of BB.CIUDAD.toca(id)) r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
+      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = (62 + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
+      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - 22 } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
       return r;
     }) : cargando(320, 368);
+    P.abrePlatica();
     return el('div', 'hoja cuadro', barra(s, id), esc, el('div', 'fila nav', el('b', 'crece', T('l_' + id)), botonI('mapa', T('ver_mapa_c'), () => { ui.mapa = true; A.dibuja(true); }, 'bt', { nombre: T('ver_mapa'), k: 'vermapa' }), botonI('casa', T('ir_casa_c'), () => P.viaja('casa'), 'bt', { nombre: T('ir_casa'), k: 'ircasa' })));
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -42,7 +42,7 @@
     const W = 108, H = 132, cv = document.createElement('canvas'); cv.width = 128; cv.height = 170; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fffaf5'; x.fillRect(0, 0, 128, 170);
     let esc, ox = 26, oy = 50;
     if (f.lugar === 'casa' || !BB.CIUDAD) { esc = U.aLienzo(BB.DEPA.casa({ ...(f.casa || { pared: 'gris', piso: 'gastado', muebles: {} }), noche: f.noche, ella: f.vista })); oy = 48; }
-    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista })); oy = 8; ox = 26; }
+    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con })); oy = 8; ox = 26; }
     if (f.lugar === 'casa') oy = 20; x.drawImage(esc, ox, oy, W, H, 10, 10, W, H); x.strokeStyle = '#e6d6ea'; x.strokeRect(.5, .5, 127, 169); x.fillStyle = '#86698c'; x.font = '10px system-ui'; x.textAlign = 'center'; x.fillText(A.s.nombre + ' · ' + T('dia', { n: f.dia }), 64, 160);
     return cv;
   }

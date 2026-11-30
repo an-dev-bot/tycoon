@@ -20,6 +20,9 @@
     visitas: { cafe: { horas: 1, animo: 4 }, parque: { horas: 1, animo: 5 }, probador: { horas: 1, animo: 4 }, salon: { horas: 1, animo: 4 } },
     suciedadDia: 9, unasDias: 21, skincareGlow: 3, skincareGranitos: 4,
     ausente: { horasPorDia: 3, maxDias: 3, frases: 4 },
+    // la amistad (0–100): niveles conocidas, amigas, buenas amigas, mejores amigas; se enfría sin contacto
+    gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5, lookDias: 3, cambio: { cada: [4, 8] },
+      actividades: { cafe: ['tomar'], probador: ['vestir'], salon: ['unasJuntas'], parque: ['pasearJuntas', 'fotoJuntas'] } },
     misionesDia: 3, looksMax: 12, fotosMax: 80, albumMax: 200, mensajesMax: 120,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

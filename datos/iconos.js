@@ -65,10 +65,13 @@
     exportar: ['....g....', '...ggg...', '..ggggg..', '....g....', '....g....', 'k.......k', 'kkkkkkkkk'],
     importar: ['....c....', '....c....', '..ccccc..', '...ccc...', '....c....', 'k.......k', 'kkkkkkkkk'],
     look: ['.oo.oo.', 'ooooooo', 'ooooooo', '.ooooo.', '..ooo..', '...o...'],
+    invitar: ['.oo...oo.', 'oooo.oooo', 'oooo.oooo', '.oo...oo.', '.........', 'ooooooooo', 'ooooooooo', 'ooooooooo'],
     favorito: ['....y....', '...yyy...', '...yyy...', 'yyyyayyyy', '.yyyyyyy.', '..yyyyy..', '..yy.yy..', '.yy...yy.'],
     noFavorito: ['....k....', '...k.k...', '...k.k...', 'kkkk...kk', '.k.....k.', '..k...k..', '..k.k.k..', '.kk...kk.'],
     buscar: ['..kkk....', '.k...k...', 'k..a..k..', 'k.....k..', 'k.....k..', '.k...k...', '..kkkkk..', '......kk.', '.......kk'],
     azar: ['ooooooo', 'oaoooao', 'ooooooo', 'oooaooo', 'ooooooo', 'oaoooao', 'ooooooo'],
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],
   };
+  // las salidas con una amiga, en Momentos
+  const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
