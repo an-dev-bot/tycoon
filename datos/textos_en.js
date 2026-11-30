@@ -113,6 +113,7 @@
     deco_titulo: "Decorate",
     deco_pared: "Walls",
     deco_piso: "Floor",
+    deco_ventana: "Window",
     deco_muebles: "Furniture",
     l_casa: "Home",
     l_salon: "Beauty salon",

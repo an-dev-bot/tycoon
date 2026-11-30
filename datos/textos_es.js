@@ -113,6 +113,7 @@
     deco_titulo: "Decorar",
     deco_pared: "Paredes",
     deco_piso: "Piso",
+    deco_ventana: "Ventana",
     deco_muebles: "Muebles",
     l_casa: "Su casa",
     l_salon: "Salón de belleza",

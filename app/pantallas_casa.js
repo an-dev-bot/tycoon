@@ -6,7 +6,7 @@
   // en pantallas altas el cuarto crece: las filas de más se reparten entre pared (arriba) y piso (abajo)
   const reparte = hh => { const x = Math.max(0, hh - H), ar = Math.round(x * .5); return { arriba: ar, abajo: x - ar }; };
   const sucio = s => { const v = s.casa.suciedad; return v > 70 ? 3 : v > 45 ? 2 : v > 20 ? 1 : 0; };
-  const datos = s => ({ vista: ui.vista, tipo: 'estudio', pared: s.casa.pared, piso: s.casa.piso, muebles: s.casa.muebles, pos: s.casa.pos, suciedad: Math.floor(s.casa.suciedad / 5) * 5 });
+  const datos = s => ({ vista: ui.vista, tipo: 'estudio', pared: s.casa.pared, piso: s.casa.piso, ventana: s.casa.ventana, muebles: s.casa.muebles, pos: s.casa.pos, suciedad: Math.floor(s.casa.suciedad / 5) * 5 });
 
   /* ---------- lo que hace en casa ---------- */
   function haz(k) {
@@ -63,7 +63,7 @@
   /* ---------- decorar: todos los muebles, todas las paredes y todos los pisos ---------- */
   function decorar(s) {
     const o = { ...datos(s), suciedad: 0, noche: false }, tab = ui.decoTab, acc = (k, t) => U.accion(k, T(t), '', () => { ui.decoTab = k; A.dibuja(); }, { on: tab === k, k: 'd' + k });
-    const cab = U.barraAcc(acc('muebles', 'deco_muebles'), acc('pared', 'deco_pared'), acc('piso', 'deco_piso'), U.accion('listo', T('ok'), '', () => { ui.decorar = false; ui.decoSel = null; A.dibuja(true); }, { k: 'dlisto', cls: 'fuerte' }));
+    const cab = U.barraAcc(acc('muebles', 'deco_muebles'), acc('pared', 'deco_pared'), acc('piso', 'deco_piso'), acc('ventana', 'deco_ventana'), U.accion('listo', T('ok'), '', () => { ui.decorar = false; ui.decoSel = null; A.dibuja(true); }, { k: 'dlisto', cls: 'fuerte' }));
     const ent = ui.desliza; ui.desliza = 0;
     const cuadro = BB.DEPA ? U.escena2(W, H, (e, hh) => { const c = { ...o, ...reparte(hh) }; return [U.escena('casa' + JSON.stringify(c), () => BB.DEPA.casa(c), e), ...(tab === 'muebles' ? BB.DEPA.movibles(c).map(k => agarra(k, c, e, s, hh)) : [])]; }, { entra: ent, crece: CRECE }) : P.con('depa', 320, 384, () => { setTimeout(() => A.dibuja()); return el('div', 'hueco'); });
     return el('div', 'hoja cuadro decorando', cab, cuadro, ...(tab === 'muebles' ? charola(s, o) : pinturas(s, tab)));
@@ -97,10 +97,10 @@
     return [nav, tira];
   }
   function pinturas(s, que) {
-    const c = s.casa, D = que === 'pared' ? BB.PAREDES : BB.PISOS;
-    const dib = id => P.con('depa', 60, 48, () => U.miniatura(que + id, 30, 24, 2, () => BB.DEPA.casa({ tipo: 'estudio', vista: 'cocina', pared: que === 'pared' ? id : 'gris', piso: que === 'piso' ? id : 'claro', muebles: {} }).recorte(62, que === 'pared' ? 84 : 142, 30, 24)));
-    const t = el('div', 'charola', Object.keys(D).map(id => P.opcion(N(D[id]), dib(id), c[que] === id, () => P.hace(L.pintar(s, que, id)), que + id))); t.dataset.sx = 'pint' + que;
-    return [cuartos(null, N(D[c[que]])), t];
+    const c = s.casa, D = { pared: BB.PAREDES, piso: BB.PISOS, ventana: BB.VENTANAS }[que], ahora = c[que] || 'ciudad';
+    const dib = id => P.con('depa', 60, 48, () => U.miniatura(que + id, 30, 24, 2, () => que === 'ventana' ? BB.DEPA.casa({ tipo: 'estudio', vista: 'cuarto', pared: 'gris', piso: 'claro', ventana: id, muebles: {} }).recorte(39, 36, 30, 24) : BB.DEPA.casa({ tipo: 'estudio', vista: 'cocina', pared: que === 'pared' ? id : 'gris', piso: que === 'piso' ? id : 'claro', muebles: {} }).recorte(62, que === 'pared' ? 84 : 142, 30, 24)));
+    const t = el('div', 'charola', Object.keys(D).map(id => P.opcion(N(D[id]), dib(id), ahora === id, () => P.hace(L.pintar(s, que, id)), que + id))); t.dataset.sx = 'pint' + que;
+    return [cuartos(null, N(D[ahora])), t];
   }
 
   /* ---------- dormir ---------- */

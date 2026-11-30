@@ -30,6 +30,7 @@
     decorar: ['ooooooo..', 'ooooooooo', 'ooooooo.o', '........o', '....ooooo', '....o....', '....m....', '....m....'],
     muebles: ['..ooooo..', '..obbbo..', '..obbbo..', '..ooooo..', '..rrrrr..', '..m...m..', '..m...m..'],
     pared: ['ooooooooo', 'obobobobo', 'ooooooooo', 'bobobobob', 'ooooooooo', 'obobobobo', 'ooooooooo'],
+    ventana: ['kkkkkkkkk', 'kccckcyck', 'kccckccck', 'kkkkkkkkk', 'kgcckccgk', 'kgggkgggk', 'kkkkkkkkk'],
     piso: ['mmmmmmmmm', 'myyyymyyy', 'mmmmmmmmm', 'yymyyyymy', 'mmmmmmmmm', 'myyyymyyy', 'mmmmmmmmm'],
     regresar: ['..o......', '.oo......', 'ooooooo..', '.oo....o.', '..o....o.', '.......o.', '...oooo..'],
     quitar: ['oo...oo', 'ooo.ooo', '.ooooo.', '..ooo..', '.ooooo.', 'ooo.ooo', 'oo...oo'],

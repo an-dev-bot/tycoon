@@ -7,16 +7,141 @@
   const pone = (L, fn, o) => { const t = new Capa(DW, DH); fn(t); if (o) t.contorno(o); L.sobre(t); return t; };
   const oro = rampa('#e6c27a'), CREMA = '#fffaf3';
 
+  // paredes y pisos con dibujo propio; lo demás usa las rayitas y las duelas de siempre
+  const hs = (a, b) => (Math.imul(a + 977, 2654435761) ^ Math.imul(b + 131, 40503)) >>> 0;
+  const caja = (L, x, y, w, h, t, l) => { L.hl(x, x + w, y, t); L.hl(x, x + w, y + h, t); L.vl(x, y, y + h, t); L.vl(x + w, y, y + h, t); L.hl(x + 1, x + w - 1, y + 1, l); L.vl(x + 1, y + 1, y + h - 1, l); };
+  function marcos(L, t, l, ar, ys) {
+    L.hl(0, DW, ar + 1, t); L.hl(0, DW, ar + 2, l); L.hl(0, DW, ar + 4, t);
+    const riel = ys - 40; L.hl(0, DW, riel, t); L.hl(0, DW, riel + 1, l);
+    for (let x = 3; x < DW; x += 40) { caja(L, x, ar + 14, 34, riel - ar - 22, t, l); caja(L, x, riel + 7, 34, ys - riel - 16, t, l); }
+  }
+  // vetas: líneas que bajan torcidas
+  function vetas(L0, x0, y0, x1, y1, a, b, paso) {
+    const L = new Capa(DW, L0.h);
+    for (let i = 0, y = y0 - 30; y < y1; i++, y += paso) {
+      let x = x0 + (hs(i, 3) % 150) - 30, yy = y;
+      for (let k = 0; k < 7; k++) { const nx = x + 7 + hs(i, k) % 9, ny = yy + 2 + hs(k, i) % 7; L.linea(x, yy, nx, ny, k % 3 ? a : b); x = nx; yy = ny; }
+    }
+    L.cada((x, y) => (y < y0 || y >= y1 || x < x0 || x >= x1) ? null : undefined); L0.sobre(L);
+  }
+  const PARED = {
+    molduras(L, w, ar, ys) { marcos(L, w.t, '#ffffff', ar, ys); },
+    negra(L, w, ar, ys) { marcos(L, w.t, '#e8c983', ar, ys); },
+    tapizFlores(L, w, ar, ys) {
+      const hoja = '#a6c896', centro = '#f6d27e', base = ar + 9;
+      for (let y = base - 14 * Math.ceil(base / 14); y < ys - 8; y += 14) {
+        const k = Math.round((y - base) / 14);
+        for (let x = 6 + (k & 1) * 10; x < DW + 3; x += 20) { L.px(x - 1, y, w.t); L.px(x + 1, y, w.t); L.px(x, y - 1, w.t); L.px(x, y + 1, w.t); L.px(x, y, centro); L.px(x + 2, y + 2, hoja); L.px(x + 3, y + 1, hoja); L.px(x - 2, y + 2, hoja); }
+      }
+    },
+    tapizRayas(L, w, ar, ys) { const f = mix(w.t, w.c, .5); for (let x = 0; x < DW; x += 10) { L.rect(x, 0, 4, ys, w.t); L.vl(x + 6, 0, ys, f); } },
+    listones(L, w, ar, ys) { const m = rampa(w.c); for (let x = 0; x < DW; x += 5) { L.vl(x, 0, ys, m.l); L.vl(x + 4, 0, ys, m.d); } L.hl(0, DW, ar + 2, m.d); },
+    panelOscuro(L, w, ar, ys) {
+      const d = '#3b2820', l = '#6f4f41', riel = ys - 44;
+      for (let x = 0; x < DW; x += 16) { L.vl(x, 0, riel - 1, d); L.vl(x + 1, 0, riel - 1, l); caja(L, x + 3, riel + 7, 10, 28, d, l); }
+      L.rect(0, riel, DW, 3, l); L.hl(0, DW, riel + 3, d); L.hl(0, DW, ar + 3, l); L.hl(0, DW, ar + 4, d);
+    },
+    lambrin(L, w, ar, ys) {
+      const m = rampa('#b88a5e'), top = ys - 46;
+      L.rect(0, top, DW, ys - top, m.b); for (let x = 3; x < DW; x += 6) L.vl(x, top + 3, ys, m.s);
+      L.rect(0, top - 1, DW, 3, m.s); L.hl(0, DW, top - 1, m.l); L.hl(0, DW, top + 2, m.d);
+    },
+    piedra(L, w, ar, ys) {
+      const tonos = [w.c, mix(w.c, w.t, .35), mix(w.c, '#ffffff', .25), mix(w.c, '#c9b49a', .3)];
+      for (let y = ys - 6, k = 0; y > -10; y -= 9, k++) {
+        L.hl(0, DW, y, w.t);
+        for (let x = -(hs(k, 1) % 17); x < DW;) { const a = 13 + hs(x + 40, k) % 10; L.rect(Math.max(0, x + 1), y - 8, a - 1 + Math.min(0, x + 1), 8, tonos[hs(k, x + 40) % 4]); L.hl(x + 2, x + a - 2, y - 8, mix(w.c, '#ffffff', .5)); L.vl(x, y - 8, y - 1, w.t); x += a; }
+      }
+    },
+    estuco(L, w, ar, ys) {
+      for (let i = 0; i < 14; i++) L.elipse(hs(i, 2) % DW, ar + (hs(2, i) % (YS - 10)), 9 + hs(i, 5) % 9, 4 + hs(i, 6) % 4, mix(w.c, w.t, .45));
+      for (let y = 0; y < ys - 6; y++) for (let x = 0; x < DW; x++) { const q = hs(x, y) % 23; if (q === 0) L.px(x, y, w.t); else if (q === 1) L.px(x, y, mix(w.c, '#ffffff', .4)); }
+    },
+    concreto(L, w, ar, ys) {
+      for (let y = 0; y < ys - 6; y++) for (let x = 0; x < DW; x++) { const q = hs(x, y) % 17; if (q === 0) L.px(x, y, w.t); else if (q === 1) L.px(x, y, mix(w.c, '#ffffff', .3)); }
+      for (let y = ar + 44; y < ys - 10; y += 44) L.hl(0, DW, y, w.t);
+      for (let y = ar + 22; y < ys - 10; y += 44) for (let x = 20; x < DW; x += 40) { L.rect(x, y, 2, 2, mix(w.t, '#55524f', .4)); L.px(x, y, mix(w.t, '#55524f', .7)); }
+      for (let x = 0; x < DW; x += 80) L.vl(x, 0, ys, w.t);
+    },
+    marmol(L, w, ar, ys) { vetas(L, 0, 0, DW, ys - 6, w.t, mix(w.c, w.t, .5), 26); },
+    troncos(L, w, ar, ys) {
+      const d = mix(w.t, '#5a3a2a', .35), l = mix(w.c, '#ffffff', .22);
+      for (let y = ys - 6, k = 0; y > -8; y -= 8, k++) {
+        L.hl(0, DW, y, d); L.hl(0, DW, y - 7, l);
+        for (let x = (k * 29) % 50; x < DW; x += 50) L.vl(x, y - 7, y - 1, d);
+        const kx = (k * 41 + 17) % 150; L.rect(kx, y - 4, 2, 1, w.t); L.px(kx + 1, y - 4, d);
+      }
+    },
+    rosaNube(L, w, ar, ys) {
+      const s = mix(w.c, w.t, .45);
+      for (let y0 = ar + 8 - 50 * Math.ceil((ar + 8) / 50); y0 < ys - 16; y0 += 50) for (const [dx, dy] of [[12, 6], [64, 30], [108, 8], [146, 34]]) {
+        const x = dx, y = y0 + dy; if (y > ys - 16) continue;
+        L.elipse(x, y + 2, 9, 3, s); L.elipse(x - 4, y, 5, 4, w.t); L.elipse(x + 3, y - 1, 6, 5, w.t); L.elipse(x + 8, y + 1, 4, 3, w.t); L.hl(x - 8, x + 11, y + 4, w.t);
+      }
+    },
+  };
+  const ZOCALO = { panelOscuro: ['#47302a', '#3b2820'], negra: ['#2c2729', '#b8904a'], troncos: ['#a3734d', '#8a5f3f'], lambrin: ['#9a6e48', '#7f5a3a'], listones: ['#a77f58', '#8a6646'] };
+  const PISO = {
+    espiga(L, f, ys, H) {
+      const m = mix(f.c, f.t, .35), l = mix(f.c, '#ffffff', .2);
+      for (let y = ys; y < H; y++) for (let x = 0; x < DW; x++) {
+        const col = Math.floor(x / 6), xi = x % 6, d = (col & 1) ? (y - ys - xi + 64) : (y - ys + xi), k = Math.floor(d / 6);
+        if (d % 6 === 0) L.px(x, y, f.t); else if ((k + col) % 3 === 0) L.px(x, y, m); else if ((k + col) % 5 === 1) L.px(x, y, l);
+      }
+    },
+    parquet(L, f, ys, H) {
+      const m = mix(f.c, f.t, .3);
+      for (let y = ys; y < H; y++) for (let x = 0; x < DW; x++) {
+        const i = Math.floor(x / 12), j = Math.floor((y - ys) / 9), xi = x % 12, yi = (y - ys) % 9, h = (i + j) & 1;
+        if (xi === 0 || yi === 0) L.px(x, y, f.t); else if (h ? yi % 3 === 0 : xi % 4 === 0) L.px(x, y, m);
+      }
+    },
+    marmolBlanco(L, f, ys, H) { vetas(L, 0, ys, DW, H, mix(f.c, f.t, .6), f.t, 18); losas(L, f.t, ys, H, 20, 10); },
+    marmolNegro(L, f, ys, H) { vetas(L, 0, ys, DW, H, '#8d878a', '#6c666a', 16); losas(L, '#2a2729', ys, H, 20, 10); },
+    octagonal(L, f, ys, H) {
+      const g = '#d6d2cd';
+      for (let y = ys; y < H; y++) for (let x = 0; x < DW; x++) { const xi = x % 12, yi = (y - ys) % 12; if (xi === 0 || yi === 0) L.px(x, y, g); }
+      for (let y = ys; y < H + 12; y += 12) for (let x = 0; x < DW + 12; x += 12) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (Math.abs(a) + Math.abs(b) <= 2) L.px(x + a, y + b, f.t);
+    },
+    barro(L, f, ys, H) {
+      const tonos = [f.c, mix(f.c, '#a65f3d', .3), mix(f.c, '#e9a57c', .35)];
+      for (let j = 0, y = ys; y < H; j++, y += 9) for (let i = 0, x = (j & 1) * 7 - 7; x < DW; i++, x += 14) {
+        L.rect(Math.max(0, x), y, 14 + Math.min(0, x), 9, tonos[hs(i, j) % 3]); L.hl(x, x + 13, y, f.t); L.vl(x, y, y + 8, f.t); L.px(x + 2, y + 2, mix(f.c, '#ffffff', .3));
+      }
+    },
+    concretoPiso(L, f, ys, H) {
+      for (let y = ys; y < H; y++) for (let x = 0; x < DW; x++) { const q = hs(x, y) % 15; if (q === 0) L.px(x, y, f.t); else if (q === 1) L.px(x, y, mix(f.c, '#ffffff', .3)); }
+      for (let y = ys + 20; y < H; y += 26) L.hl(0, DW, y, f.t); for (let x = 54; x < DW; x += 54) L.vl(x, ys, H, f.t);
+      L.hl(20, 70, ys + 6, mix(f.c, '#ffffff', .35)); L.hl(30, 60, ys + 8, mix(f.c, '#ffffff', .25));
+    },
+    alfombra(L, f, ys, H) {
+      const l = '#ffffff';
+      for (let y = ys; y < H; y++) for (let x = 0; x < DW; x++) { const q = hs(x, y) % 7; if (q === 0) L.px(x, y, f.t); else if (q === 1 || q === 2) L.px(x, y, l); }
+      for (let y = ys + 2; y < H; y += 4) for (let x = (y * 3) % 5; x < DW; x += 5) { L.px(x, y, f.t); L.px(x + 1, y - 1, l); }
+    },
+    piedraPiso(L, f, ys, H) {
+      const tonos = [f.c, mix(f.c, f.t, .35), mix(f.c, '#ffffff', .2)];
+      for (let y = ys, k = 0; y < H; y += 10, k++) {
+        L.hl(0, DW, y, f.t);
+        for (let x = -(hs(k, 4) % 19); x < DW;) { const a = 16 + hs(x + 40, k + 9) % 12; L.rect(Math.max(0, x + 1), y + 1, a - 1 + Math.min(0, x + 1), 9, tonos[hs(k + 9, x + 40) % 3]); L.vl(x, y, y + 9, f.t); x += a; }
+      }
+    },
+  };
+  function losas(L, c, ys, H, w, h) { for (let y = ys; y < H; y += h) L.hl(0, DW, y, c); for (let j = 0, y = ys; y < H; y += h, j++) for (let x = (j & 1) * (w / 2); x < DW; x += w) L.vl(x, y, y + h - 1, c); }
+  const BANO_PISO = ['marmolBlanco', 'marmolNegro', 'octagonal', 'barro', 'concretoPiso', 'piedraPiso'];
+
   // ar y ab: filas de más (pared arriba, piso abajo) para llenar pantallas altas; lo de en medio no cambia
   function paredPiso(o, ar = 0, ab = 0) {
     const H = DH + ar + ab, ys = YS + ar, L = new Capa(DW, H), w = BB.PAREDES[o.pared] || BB.PAREDES.gris, f = BB.PISOS[o.piso] || BB.PISOS.gastado;
     L.rect(0, 0, DW, ys, w.c);
-    if (o.pared === 'rosa') { for (let n = -Math.floor((ar + 6) / 8), y = ar + 6 + n * 8; y < ys - 6; y += 8, n++) for (let x = 4 + (n & 1) * 4; x < DW; x += 8) L.px(x, y, w.t); }
+    if (PARED[o.pared]) PARED[o.pared](L, w, ar, ys);
+    else if (o.pared === 'rosa') { for (let n = -Math.floor((ar + 6) / 8), y = ar + 6 + n * 8; y < ys - 6; y += 8, n++) for (let x = 4 + (n & 1) * 4; x < DW; x += 8) L.px(x, y, w.t); }
     else if (o.pared === 'gris') { for (const [x, y, l] of [[92, 20, 9], [98, 24, 5], [14, 48, 7], [140, 110, 8], [120, 60, 4]]) L.hl(x, x + l, ar + y, w.t); L.linea(96, ar + 60, 99, ar + 70, w.t); L.linea(99, ar + 70, 97, ar + 78, w.t); }
     else for (let x = 8; x < DW; x += 12) L.vl(x, 0, ys - 6, w.t);
-    L.rect(0, ys - 5, DW, 5, CREMA); L.hl(0, DW, ys - 6, MALVA); L.hl(0, DW, ys - 1, '#ead9cf');
+    const z = ZOCALO[o.pared]; L.rect(0, ys - 5, DW, 5, z ? z[0] : CREMA); L.hl(0, DW, ys - 6, MALVA); L.hl(0, DW, ys - 1, z ? z[1] : '#ead9cf');
     L.rect(0, ys, DW, H - ys, f.c);
-    for (let y = ys, k = 0; y < H; y += 7 + k, k++) { L.hl(0, DW, y, f.t); for (let x = (k * 37) % 46 - 10; x < DW; x += 46) L.vl(x, y, y + 6 + k, f.t); }
+    if (PISO[o.piso]) PISO[o.piso](L, f, ys, H);
+    else for (let y = ys, k = 0; y < H; y += 7 + k, k++) { L.hl(0, DW, y, f.t); for (let x = (k * 37) % 46 - 10; x < DW; x += 46) L.vl(x, y, y + 6 + k, f.t); }
     L.hl(0, DW, ys, mix(f.t, '#6a4a5a', .2));
     if (o.piso === 'gastado') for (const [x, y] of [[20, 150], [66, 160], [120, 148], [140, 176], [40, 182]]) { L.hl(x, x + 5, ar + y, f.t); L.px(x + 2, ar + y + 1, f.t); }
     return L;
@@ -617,11 +742,11 @@
   // filas; lo que cuelga del techo (las lucecitas y el foco) sigue colgando del techo de verdad.
   function casa(o) {
     const noche = !!o.noche, m = o.muebles || {}, vista = o.vista || 'cuarto', P = { noche }, ar = Math.max(0, o.arriba | 0), ab = Math.max(0, o.abajo | 0);
-    const fondo = vista === 'bano' ? { ...o, piso: 'blanco' } : o, luces = [];
+    const fondo = vista === 'bano' && !BANO_PISO.includes(o.piso) ? { ...o, piso: 'blanco' } : o, luces = [];
     let T = paredPiso(fondo);
     let V = null; const M = new Capa(DW, DH), va = k => { if (k !== o.sin) corrido(M, mueveDe(o, k), t => dibujaGrupo(t, k, o, P)); }, luz = (k, x, y, f) => { const p = lugarDe(o, k); luces.push([x + p[0], y + p[1], f]); };
     if (vista === 'cuarto') {
-      const w = U.ventana(noche); V = w.V; T.sobre(w.F); if (!noche) sol(T);
+      const w = U.ventana(noche, o.ventana); V = w.V; T.sobre(w.F); if (!noche) sol(T);
       if (m.cortinas) { const C = U.cortinas(CORT[m.cortinas] || {}); T.sobre(C); V.quitar(C); }
       G.cuarto.pared.forEach(va); ordenPiso('cuarto', o).forEach(va);
       if (m.lampara) luz('lampara', 56.5, 99); else luces.push([80, 6, .85]);
@@ -632,11 +757,11 @@
       D.cocineta(M, P); G.cocina.pared.forEach(va); ordenPiso('cocina', o).forEach(va); G.cocina.fin.forEach(va);
       luces.push([118, 90, 1.1]); luz('escritorio', 29, 102, 1.5); if (m.tocador) luz('tocador', 76, 92, 1.4); if (m.frase === 'letreroNeon') luz('frase', 24, 68, 1.6);
     } else if (vista === 'sala') {
-      const w = U.ventana(noche), dx = 72; V = new Capa(DW, DH); V.sobre(w.V, dx, 0); T.sobre(w.F, dx, 0);
+      const w = U.ventana(noche, o.ventana), dx = 72; V = new Capa(DW, DH); V.sobre(w.V, dx, 0); T.sobre(w.F, dx, 0);
       G.sala.pared.forEach(va); ordenPiso('sala', o).forEach(va);
       luces.push([80, 6, .85]); for (const k of ['chimenea', 'rincon', 'pisoSala', 'paredSala']) { const lz = m[k] && BB.MUEBLES[m[k]] && BB.MUEBLES[m[k]].luz; if (lz) luz(k, lz[0], lz[1], 1.4); }
     } else if (vista === 'vestidor' || vista === 'comedor') {
-      if (vista === 'comedor') { const w = U.ventana(noche); V = new Capa(DW, DH); V.sobre(w.V, 40, 0); T.sobre(w.F, 40, 0); }
+      if (vista === 'comedor') { const w = U.ventana(noche, o.ventana); V = new Capa(DW, DH); V.sobre(w.V, 40, 0); T.sobre(w.F, 40, 0); }
       G[vista].pared.forEach(va); ordenPiso(vista, o).forEach(va); luces.push([80, 6, .9]); { const lz = m.mesaCom && BB.MUEBLES[m.mesaCom] && BB.MUEBLES[m.mesaCom].luz; if (lz) luz('mesaCom', lz[0], lz[1], 1.3); }
     } else if (vista === 'entrada') { entrada(M, P); luces.push([38, 62, .75]); luces.push([80, 6, 1.1]); }
     else { bano(M, P); G.bano.pared.forEach(va); ordenPiso('bano', o).forEach(va); banoFondo(M); luces.push([100, 56, .8]); if (m.espejoBano === 'espejoLedBano') luz('espejoBano', 100, 76, 1.3); }

@@ -159,8 +159,10 @@
     const p = [clamp(Math.round(x), a.x[0], a.x[1]), clamp(Math.round(y), a.y[0], a.y[1])], pos = { ...s.casa.pos }; if (p[0] || p[1]) pos[k] = p; else delete pos[k];
     s.casa.pos = pos; s.pasoDeco = true; marca(s, 'rincon'); return { ok: true, pos: p };
   }
+  const PINTA = { pared: ['PAREDES', 'paredes'], piso: ['PISOS', 'pisos'], ventana: ['VENTANAS', 'ventanas'] };
   function pintar(s, que, id) {
-    const d = (que === 'pared' ? BB.PAREDES : BB.PISOS)[id], lista = que === 'pared' ? s.casa.paredes : s.casa.pisos; if (!d) return no('e_nada');
+    const q = PINTA[que], d = q && BB[q[0]] && BB[q[0]][id]; if (!d) return no('e_nada');
+    const lista = s.casa[q[1]] || (s.casa[q[1]] = []);
     if (!lista.includes(id)) { lista.push(id); animo(s, E.animo.pintar); }
     s.casa[que] = id; s.pasoDeco = true; marca(s, 'rincon'); return { ok: true };
   }
@@ -187,7 +189,7 @@
 
   /* ---------- fotos y notas ---------- */
   function foto(s) {
-    const f = { n: s.uid++, dia: s.dia, hora: s.hora, lugar: s.lugar, noche: esNoche(s), vista: vista(s), casa: { tipo: s.casa.tipo, pared: s.casa.pared, piso: s.casa.piso, muebles: { ...s.casa.muebles }, pos: copia(s.casa.pos || {}) } };
+    const f = { n: s.uid++, dia: s.dia, hora: s.hora, lugar: s.lugar, noche: esNoche(s), vista: vista(s), casa: { tipo: s.casa.tipo, pared: s.casa.pared, piso: s.casa.piso, ventana: s.casa.ventana, muebles: { ...s.casa.muebles }, pos: copia(s.casa.pos || {}) } };
     s.fotos.unshift(f); if (s.fotos.length > E.fotosMax) s.fotos.length = E.fotosMax; if (!usos(s, 'foto')) { usa(s, 'foto'); animo(s, E.animo.foto); } marca(s, 'foto'); return { ok: true, foto: f };
   }
   function borraFoto(s, n) { s.fotos = s.fotos.filter(f => f.n !== n); return { ok: true }; }

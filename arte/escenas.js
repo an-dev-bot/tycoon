@@ -28,8 +28,71 @@
   const DW = 160, DH = 192, YS = 136, LAMP = [56.5, 99];
   const MALVA = '#b79bb0';
 
-  function ventana(noche) {
+  // paisajes de la ventana (sin tipo o 'ciudad': la ciudad de siempre)
+  const pino = (V, x, yb, alto, c, nv) => { for (let j = 0; j < alto; j++) { const hw = Math.floor((j % 5) * .6 + j * .2), y = yb - alto + j; V.hl(x - hw, x + hw, y, c); if (nv && j % 5 === 0 && j) V.hl(x - hw, x + hw, y, nv); } V.vl(x, yb, yb + 1, '#6a4a3a'); };
+  const copos = (V, x0, y0, w, h, c, n) => { for (let i = 0; i < n; i++) V.px(x0 + (i * 17 + 5) % w, y0 + (i * 29 + 3) % h, c); };
+  const PAISAJE = {
+    rascacielos(V, n, x0, y0, w, h, base) {
+      bandas(V, x0, y0, w, h, n ? ['#1d1b47', '#2a2760', '#3d3677', '#5a4a8a'] : ['#a9c6ef', '#c6d6f4', '#e2def3', '#f6e2e6']);
+      if (n) copos(V, x0, y0, w, 14, '#ffffff', 7);
+      const lejos = n ? '#3f3a75' : '#aeb5d8', cerca = n ? '#29255a' : '#8a8cbf', luz = n ? '#ffd877' : '#f2eedb';
+      edificios(V, [[x0 - 1, 6, y0 + 16], [x0 + 6, 5, y0 + 7], [x0 + 12, 7, y0 + 19], [x0 + 20, 5, y0 + 3], [x0 + 26, 8, y0 + 13], [x0 + 35, 5, y0 + 9], [x0 + 41, 6, y0 + 21]], lejos, { base, ventanas: n ? luz : 0, densidad: 2 });
+      V.vl(x0 + 22, y0 - 2, y0 + 3, lejos); if (n) V.px(x0 + 22, y0 - 1, '#ff8a8a');
+      edificios(V, [[x0 + 1, 9, base - 26], [x0 + 12, 7, base - 35], [x0 + 21, 9, base - 22], [x0 + 32, 8, base - 31], [x0 + 41, 7, base - 18]], cerca, { base, ventanas: luz, densidad: n ? 3 : 1 });
+    },
+    nieve(V, n, x0, y0, w, h, base) {
+      bandas(V, x0, y0, w, h, n ? ['#1f2650', '#2b3364', '#3c4477', '#56598a'] : ['#c9d8ec', '#d9e2f0', '#e8edf5', '#f5f4f7']);
+      if (n) { V.elipse(x0 + 36, y0 + 10, 3.2, 3.2, '#fff4cf'); }
+      const lejos = n ? '#3a4874' : '#9fb3c9', cerca = n ? '#24365a' : '#5f8a7c', nv = n ? '#c9cdea' : '#ffffff';
+      for (let x = x0 + 2; x < x0 + w; x += 5) pino(V, x, base - 15, 9 + (x * 7) % 5, lejos, nv);
+      V.rect(x0, base - 14, w, 14, nv); V.hl(x0, x0 + w, base - 14, n ? '#aab0dc' : '#e3ebf5');
+      for (const [x, a] of [[x0 + 4, 20], [x0 + 15, 26], [x0 + 28, 22], [x0 + 40, 28]]) pino(V, x, base - 6, a, cerca, nv);
+      copos(V, x0, y0, w, h - 8, '#ffffff', 26);
+    },
+    montana(V, n, x0, y0, w, h, base) {
+      bandas(V, x0, y0, w, h, n ? ['#1d2352', '#2a3165', '#3e4479', '#5c5b8d'] : ['#b9d0f0', '#d0ddf3', '#e6e9f4', '#f7eef0']);
+      if (n) copos(V, x0, y0, w, 18, '#ffffff', 8); else V.elipse(x0 + 10, y0 + 9, 6, 1.8, '#ffffff');
+      const atras = n ? '#454d82' : '#a9b3d6', frente = n ? '#333a6c' : '#8590bf', nv = n ? '#c9cdea' : '#ffffff';
+      V.poli([[x0 - 2, base - 14], [x0 + 12, y0 + 16], [x0 + 26, base - 14]], atras); V.poli([[x0 + 18, base - 14], [x0 + 34, y0 + 10], [x0 + 50, base - 14]], atras);
+      V.poli([[x0 + 9, y0 + 20], [x0 + 12, y0 + 16], [x0 + 15, y0 + 20], [x0 + 12, y0 + 22]], nv); V.poli([[x0 + 30, y0 + 15], [x0 + 34, y0 + 10], [x0 + 38, y0 + 15], [x0 + 34, y0 + 17]], nv);
+      V.poli([[x0 - 4, base - 6], [x0 + 20, y0 + 30], [x0 + 42, base - 6]], frente); V.poli([[x0 + 17, y0 + 33], [x0 + 20, y0 + 30], [x0 + 23, y0 + 33], [x0 + 20, y0 + 35]], nv);
+      V.rect(x0, base - 9, w, 9, nv);
+      for (const x of [x0 + 3, x0 + 9, x0 + 36, x0 + 43]) pino(V, x, base - 4, 12, n ? '#24365a' : '#5f8a7c', nv);
+    },
+    lluvia(V, n, x0, y0, w, h, base) {
+      bandas(V, x0, y0, w, h, n ? ['#20253e', '#2a304c', '#363c5a', '#454965'] : ['#97a3b6', '#a8b2c2', '#b9c1ce', '#c9ced8']);
+      const lejos = n ? '#373d5c' : '#8a93a7', cerca = n ? '#2a2f4a' : '#767f95', luz = n ? '#e9c97a' : '#d7dbe3';
+      edificios(V, [[x0, 6, base - 20], [x0 + 7, 5, base - 27], [x0 + 14, 8, base - 17], [x0 + 24, 6, base - 30], [x0 + 32, 7, base - 21], [x0 + 40, 6, base - 25]], lejos, { base, ventanas: n ? luz : 0, densidad: 1 });
+      edificios(V, [[x0 + 2, 9, base - 10], [x0 + 14, 7, base - 13], [x0 + 24, 9, base - 8], [x0 + 36, 8, base - 12]], cerca, { base, ventanas: luz, densidad: n ? 2 : 1 });
+      const gota = n ? '#8a92b8' : '#e8edf4';
+      for (let i = 0; i < 34; i++) { const x = x0 + (i * 13 + 3) % w, y = y0 + (i * 23 + 7) % (h - 4); V.px(x, y, gota); V.px(x - 1, y + 1, gota); V.px(x - 2, y + 2, gota); }
+      for (let i = 0; i < 7; i++) { const x = x0 + 3 + (i * 19) % (w - 4), y = y0 + 6 + (i * 31) % (h - 12); V.vl(x, y, y + 1, '#ffffff'); V.px(x, y + 2, n ? '#9ea6c8' : '#c5ccd8'); }
+    },
+    mar(V, n, x0, y0, w, h, base) {
+      const hz = y0 + 38, sx = x0 + 11, mx = x0 + 35;
+      bandas(V, x0, y0, w, hz - y0, n ? ['#1c2152', '#283068', '#3a3f7e', '#4c4f8c'] : ['#c49acb', '#eca7a6', '#f6bf8f', '#fbd99f']);
+      if (n) { copos(V, x0, y0, w, 18, '#ffffff', 8); V.elipse(mx, y0 + 12, 3.2, 3.2, '#fff4cf'); }
+      else { V.elipse(sx, hz, 7, 7, '#fff0c2'); V.elipse(sx, hz, 5, 5, '#fffbe6'); V.elipse(x0 + 34, y0 + 12, 7, 1.6, '#f9d5c6'); V.elipse(x0 + 36, y0 + 20, 6, 1.5, '#fbe0c3'); }
+      bandas(V, x0, hz, w, base - hz, n ? ['#2a326a', '#232a5c', '#1d2350'] : ['#93a9d8', '#7a92c9', '#6279b6']);
+      const brillo = n ? '#d8d6f4' : '#ffd9a0', cx = n ? mx : sx;
+      for (let y = hz + 2, i = 0; y < base; y += 3, i++) { const a = 2 + (i % 3) + (i >> 1); V.hl(cx - a, cx + a - 2 + (i & 1), y, brillo); }
+      for (let i = 0; i < 10; i++) { const x = x0 + (i * 17 + 4) % w, y = hz + 4 + (i * 11) % (base - hz - 6); V.hl(x, x + 2, y, n ? '#3b4380' : '#a3a5d2'); }
+    },
+    jardin(V, n, x0, y0, w, h, base) {
+      bandas(V, x0, y0, w, h, n ? ['#1f2a52', '#283565', '#33416f', '#3e4c78'] : ['#b6d3f2', '#cbe0f4', '#e0ecf3', '#eef4ee']);
+      if (n) { copos(V, x0, y0, w, 16, '#ffffff', 7); V.elipse(x0 + 36, y0 + 10, 3.2, 3.2, '#fff4cf'); } else V.elipse(x0 + 12, y0 + 10, 7, 2, '#ffffff');
+      const a = n ? '#2c4a4a' : '#7fb98f', b = n ? '#355a54' : '#9bcf9f', c = n ? '#1f3a3c' : '#5f9b74';
+      for (const [x, y, r] of [[x0 + 6, base - 30, 9], [x0 + 22, base - 36, 11], [x0 + 40, base - 28, 9]]) { V.vl(x, y, base - 10, n ? '#3a3036' : '#8a6a52'); V.vl(x + 1, y, base - 10, n ? '#3a3036' : '#8a6a52'); V.elipse(x, y, r, r * .8, c); V.elipse(x - 1, y - 2, r - 2, r * .6, a); V.elipse(x - 3, y - 4, r * .4, r * .3, b); }
+      V.rect(x0, base - 12, w, 12, c); for (let x = x0; x < x0 + w; x += 4) V.elipse(x + 2, base - 12, 3, 2.4, a);
+      const fl = n ? ['#f3e59a', '#f3e59a'] : ['#f7a6c0', '#fbe08e'];
+      for (let i = 0; i < 12; i++) V.px(x0 + (i * 7 + 2) % w, base - 9 + (i * 5) % 7, fl[i & 1]);
+      if (n) for (let i = 0; i < 6; i++) V.px(x0 + (i * 13 + 5) % w, base - 24 + (i * 7) % 12, '#fff3a6');
+    },
+  };
+  function ventana(noche, tipo) {
     const V = new Capa(DW, DH), F = new Capa(DW, DH), x0 = 31, y0 = 22, w = 46, h = 56, base = y0 + h;
+    if (PAISAJE[tipo]) PAISAJE[tipo](V, !!noche, x0, y0, w, h, base);
+    else {
     bandas(V, x0, y0, w, h, noche ? ['#25245a', '#322e6c', '#47407f', '#655592'] : ['#bcd0f4', '#d6d9f3', '#ecdcf0', '#fbe3e8']);
     if (noche) {
       for (const [x, y] of [[3, 4], [9, 11], [15, 3], [21, 15], [27, 7], [33, 20], [41, 5], [44, 16], [6, 22], [18, 26], [38, 27]]) V.px(x0 + x, y0 + y, (x + y) % 3 ? '#ffffff' : '#c9c8f4');
@@ -41,6 +104,7 @@
     V.vl(x0 + 29, base - 36, base - 28, lejos); V.hl(x0 + 27, x0 + 31, base - 31, lejos); V.hl(x0 + 28, x0 + 30, base - 32, lejos);
     edificios(V, [[x0, 5, base - 16], [x0 + 5, 6, base - 22], [x0 + 12, 4, base - 13], [x0 + 17, 7, base - 19], [x0 + 26, 6, base - 27], [x0 + 33, 5, base - 15], [x0 + 39, 7, base - 21]], lejos, { base, nieve, ventanas: noche ? luz : 0, densidad: 1 });
     edificios(V, [[x0 + 1, 8, base - 9], [x0 + 10, 6, base - 12], [x0 + 18, 8, base - 7], [x0 + 28, 6, base - 11], [x0 + 36, 9, base - 8]], cerca, { base, nieve, ventanas: luz, densidad: noche ? 3 : 2 });
+    }
     if (!noche) { V.linea(x0 + 4, y0 + 12, x0 + 10, y0 + 4, '#ffffff'); V.linea(x0 + 27, y0 + 44, x0 + 35, y0 + 33, '#ffffff'); }
     V.cada((x, y) => (x < x0 || x >= x0 + w || y < y0 || y >= base) ? null : undefined);
     // marco blanco con cruz y repisa

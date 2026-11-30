@@ -291,10 +291,31 @@
   BB.PAREDES = {
     gris: { nombre: 'Gris suave', en: 'Soft gray', c: '#e4e0e4', t: '#d8d2d9' }, rosa: { nombre: 'Rosa con puntitos', en: 'Dotted pink', c: '#f7e1e9', t: '#f0d0dd' },
     crema: { nombre: 'Crema', en: 'Cream', c: '#f8eedd', t: '#efe0c8' }, lila: { nombre: 'Lila', en: 'Lilac', c: '#e6dff5', t: '#d8cdee' }, salvia: { nombre: 'Salvia', en: 'Sage', c: '#dde8d8', t: '#cddcc7' }, azul: { nombre: 'Azul bebé', en: 'Baby blue', c: '#dfe9f6', t: '#cfdcee' },
+    // tanda 16a
+    molduras: { nombre: 'Crema con molduras', en: 'Cream with moldings', c: '#f6eee0', t: '#dcccb4' }, tapizFlores: { nombre: 'Papel tapiz de flores', en: 'Floral wallpaper', c: '#f9eaec', t: '#eba3b6' },
+    tapizRayas: { nombre: 'Papel tapiz a rayas', en: 'Striped wallpaper', c: '#fbf2ea', t: '#f2d2d9' }, listones: { nombre: 'Listones de madera', en: 'Wood slat wall', c: '#c9a27a', t: '#a77f58' },
+    panelOscuro: { nombre: 'Panel de madera oscura', en: 'Dark wood paneling', c: '#5a3e33', t: '#47302a' }, lambrin: { nombre: 'Verde con lambrín de madera', en: 'Green with wood wainscot', c: '#cfe0c8', t: '#b88a5e' },
+    piedra: { nombre: 'Piedra', en: 'Stone', c: '#ddd2c3', t: '#bfae99' }, estuco: { nombre: 'Estuco cálido', en: 'Warm plaster', c: '#ecdcc6', t: '#dcc5a8' },
+    concreto: { nombre: 'Concreto', en: 'Concrete', c: '#bcb9b7', t: '#a4a19f' }, marmol: { nombre: 'Mármol blanco', en: 'White marble', c: '#f5f2ef', t: '#d6d0cd' },
+    troncos: { nombre: 'Tablones de cabaña', en: 'Cabin planks', c: '#cc9c70', t: '#a97852' }, negra: { nombre: 'Negra con molduras doradas', en: 'Black with gold trim', c: '#3a3537', t: '#b8904a' },
+    vino: { nombre: 'Vino', en: 'Wine red', c: '#9c4a58', t: '#8b4250' }, azulMarino: { nombre: 'Azul marino', en: 'Navy blue', c: '#3f5075', t: '#364566' },
+    verdeMenta: { nombre: 'Verde menta', en: 'Mint green', c: '#d3eee1', t: '#c1e0d1' }, rosaNube: { nombre: 'Rosa con nubes', en: 'Pink with clouds', c: '#f6d8e3', t: '#ffffff' },
   };
   BB.PISOS = {
     gastado: { nombre: 'Duela gastada', en: 'Worn boards', c: '#cdb9a6', t: '#b8a28d' }, claro: { nombre: 'Duela clara', en: 'Light wood', c: '#e6c5a6', t: '#d3ad8a' },
     miel: { nombre: 'Duela miel', en: 'Honey wood', c: '#d9a878', t: '#c08d5f' }, blanco: { nombre: 'Duela blanca', en: 'White wood', c: '#f1e9e4', t: '#ddd0ca' },
+    // tanda 16a
+    espiga: { nombre: 'Duela en espiga', en: 'Herringbone wood', c: '#d8ae82', t: '#b48760' }, parquet: { nombre: 'Parquet', en: 'Parquet', c: '#c99c6e', t: '#a67b52' },
+    oscura: { nombre: 'Duela oscura', en: 'Dark wood', c: '#7d5844', t: '#644535' }, marmolBlanco: { nombre: 'Mármol blanco', en: 'White marble', c: '#f3efec', t: '#dcd5d1' },
+    marmolNegro: { nombre: 'Mármol negro', en: 'Black marble', c: '#3d393b', t: '#59535a' }, octagonal: { nombre: 'Mosaico octagonal', en: 'Octagon tile', c: '#f5f3f0', t: '#2f2e33' },
+    barro: { nombre: 'Barro', en: 'Terracotta tile', c: '#cf8b63', t: '#e9cdb4' }, concretoPiso: { nombre: 'Concreto pulido', en: 'Polished concrete', c: '#b7b4b2', t: '#9f9c9a' },
+    alfombra: { nombre: 'Alfombra peludita', en: 'Fluffy carpet', c: '#f6f1ec', t: '#e4dad1' }, piedraPiso: { nombre: 'Piedra', en: 'Stone floor', c: '#cdc1b0', t: '#ab9c88' },
+  };
+  // lo que se ve por la ventana
+  BB.VENTANAS = {
+    ciudad: { nombre: 'Ciudad', en: 'City' }, rascacielos: { nombre: 'Rascacielos', en: 'Skyscrapers' }, nieve: { nombre: 'Bosque nevado', en: 'Snowy forest' },
+    montana: { nombre: 'Montañas nevadas', en: 'Snowy mountains' }, lluvia: { nombre: 'Lluvia', en: 'Rain' }, mar: { nombre: 'Mar al atardecer', en: 'Sea at sunset' },
+    jardin: { nombre: 'Jardín', en: 'Garden' },
   };
   /* Acomodar: cuántos pixeles se puede mover cada mueble de su lugar ([menos, más] a lo ancho y a lo alto).
      Lo que va encima de otro (lámpara, cojines, peluche) se mueve con él y también un poquito por su cuenta. */
