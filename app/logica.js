@@ -167,6 +167,17 @@
     s.casa[que] = id; s.pasoDeco = true; marca(s, 'rincon'); return { ok: true };
   }
 
+  // estilo de cuarto: quita lo que había en ese cuarto y en el techo (se queda guardado), pone lo del estilo en su lugar de siempre y pinta
+  function estilo(s, id) {
+    const e = BB.ESTILOS && BB.ESTILOS[id]; if (!e) return no('e_nada');
+    const M = BB.MUEBLES, c = s.casa, lug = new Set(Object.keys(M).filter(k => [e.vista, 'todas'].includes(M[k].vista)).map(k => M[k].lugar)); let nuevo = false;
+    for (const l of lug) if (!e.muebles[l]) c.muebles[l] = null;
+    const pos = { ...c.pos };
+    for (const l in e.muebles) { const m = e.muebles[l]; if (!M[m]) continue; c.muebles[l] = m; delete pos[l]; if (!c.tengo.some(t => t.id === m)) { c.tengo.push({ uid: s.uid++, id: m }); nuevo = true; } }
+    c.pos = pos; for (const q of ['pared', 'piso', 'ventana']) if (e[q]) pintar(s, q, e[q]);
+    if (nuevo) animo(s, E.animo.mueble); s.pasoDeco = true; marca(s, 'rincon'); return { ok: true, vista: e.vista };
+  }
+
   /* ---------- belleza: todo gratis, al instante y cuantas veces quiera ---------- */
   function cara(s, k, v) { if (['pelo', 'colorPelo', 'luces', 'mk', 'manos', 'pies'].includes(k)) return no('e_nada'); if (k === 'prop') s.ap.prop = { ...s.ap.prop, ...v }; else s.ap[k] = v; return { ok: true }; }
   const datosPelo = k => ({ pelo: BB.PEINADOS, colorPelo: BB.PELOS_COLOR, luces: BB.LUCES })[k];
@@ -209,5 +220,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
