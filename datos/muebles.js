@@ -2,7 +2,7 @@
    lugar: dónde va (uno por lugar) · vista: cuarto o cocina · bonito: cuánto sube el ánimo tenerlo puesto */
 (function (root) {
   'use strict';
-  const BB = root.BB, M = (lugar, vista, nombre, en, bonito) => ({ lugar, vista, nombre, en, bonito });
+  const BB = root.BB, M = (lugar, vista, nombre, en, bonito, x) => ({ lugar, vista, nombre, en, bonito, ...x });
   BB.MUEBLES = {
     camaCapitonada: M('cama', 'cuarto', 'Cama capitonada rosa', 'Pink tufted bed', 5),
     camaMadera: M('cama', 'cuarto', 'Cama de madera clara', 'Light wood bed', 3),
@@ -34,6 +34,27 @@
     cortinas: M('cortinas', 'cuarto', 'Cortinas rosas', 'Pink curtains', 2),
     perfumes: M('perfumes', 'cocina', 'Charola de perfumes', 'Perfume tray', 2),
     peluche: M('peluche', 'cuarto', 'Conejito de peluche', 'Bunny plush', 2),
+    // tanda 14a (CATALOGO_FOTOS.md, «Mueble»): camas y burós. dy = cuánto más abajo queda el colchón (ahí van cobija, cojines y peluche)
+    camaCapitonadaCrema: M('cama', 'cuarto', 'Cama capitonada crema', 'Cream tufted bed', 5),
+    camaCapitonadaGris: M('cama', 'cuarto', 'Cama capitonada gris', 'Gray tufted bed', 5),
+    camaPlataforma: M('cama', 'cuarto', 'Cama baja de plataforma', 'Low platform bed', 3, { dy: 4 }),
+    camaDosel: M('cama', 'cuarto', 'Cama con dosel de tul', 'Tulle canopy bed', 5),
+    camaCanales: M('cama', 'cuarto', 'Cama de canales con luz abajo', 'Channel-tufted glow bed', 5, { luz: [127, 141] }),
+    camaNube: M('cama', 'cuarto', 'Cama de nube', 'Cloud cushion bed', 5),
+    camaPeluda: M('cama', 'cuarto', 'Colchón peludito de piso', 'Faux-fur floor bed', 4, { dy: 8 }),
+    camaTerciopelo: M('cama', 'cuarto', 'Cama baja de terciopelo negro', 'Low black velvet bed', 4, { dy: 4 }),
+    camaFrancesa: M('cama', 'cuarto', 'Cama francesa tallada', 'French carved bed', 5),
+    camaArco: M('cama', 'cuarto', 'Cama de cabecera en arco', 'Arched headboard bed', 4),
+    camaCajones: M('cama', 'cuarto', 'Cama con cajones', 'Storage bed with drawers', 3),
+    camaRedonda: M('cama', 'cuarto', 'Cama redonda acolchada', 'Round padded daybed', 5, { dy: 2 }),
+    camaLed: M('cama', 'cuarto', 'Cama con luz ondulada', 'Wavy glow headboard bed', 4, { luz: [154, 112] }),
+    buroFlores: M('buro', 'cuarto', 'Buró pintado con flores', 'Flower-painted nightstand', 3),
+    buroMadera: M('buro', 'cuarto', 'Buró de madera', 'Wood nightstand', 2),
+    comoda: M('buro', 'cuarto', 'Cómoda con perillas de cristal', 'Chest with glass knobs', 3),
+    mesitaTronco: M('buro', 'cuarto', 'Mesita de tronco', 'Wood stump table', 2),
+    mesitaRedonda: M('buro', 'cuarto', 'Mesita redonda blanca', 'Round white side table', 2),
+    mesaMarmol: M('buro', 'cuarto', 'Mesita de mármol y dorado', 'Marble and gold side table', 3),
+    mesaEspejo: M('buro', 'cuarto', 'Mesita de espejo', 'Mirrored side table', 3),
   };
   BB.LUGARES_MUEBLE = { cama: ['Cama', 'Bed'], cobija: ['Cobija', 'Blanket'], cojines: ['Cojines', 'Pillows'], buro: ['Buró', 'Nightstand'], lampara: ['Lámpara', 'Lamp'], luces: ['Lucecitas', 'String lights'], espejo: ['Espejo', 'Mirror'], tapete: ['Tapete', 'Rug'], planta: ['Planta', 'Plant'], colgante: ['Planta colgante', 'Hanging plant'], cuadro: ['Cuadro', 'Print'], frase: ['Frase', 'Quote'], fotos: ['Fotos', 'Photos'], repisa: ['Repisa', 'Shelf'], velas: ['Velas', 'Candles'], puff: ['Puff', 'Pouf'], escritorio: ['Escritorio', 'Desk'], silla: ['Silla', 'Chair'], tocador: ['Tocador', 'Vanity'], cortinas: ['Cortinas', 'Curtains'], perfumes: ['Perfumes', 'Perfumes'], peluche: ['Peluche', 'Plush'] };
   for (const k in BB.LUGARES_MUEBLE) BB.LUGARES_MUEBLE[k] = { nombre: BB.LUGARES_MUEBLE[k][0], en: BB.LUGARES_MUEBLE[k][1] };
