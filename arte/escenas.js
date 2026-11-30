@@ -52,14 +52,16 @@
     V.quitar(F);
     return { V, F };
   }
-  function cortinas() {
-    const C = new Capa(DW, DH), c = rampa('#fbc9d8'), oro = rampa('#e6c27a');
+  // o.c: color; o.largo: hasta el piso; o.tul: transparentes (se ve la ventana entre los hilos)
+  function cortinas(o = {}) {
+    const C = new Capa(DW, DH), c = rampa(o.c || '#fbc9d8'), oro = rampa('#e6c27a'), yb = o.largo ? 134 : 104;
     for (const s of [-1, 1]) {
       const P = new Capa(DW, DH), xa = s < 0 ? 21 : 75, xb = xa + 12;
-      P.perfil(16, 104, y => xa + (s < 0 ? 0 : Math.max(0, 2 - Math.abs(y - 66) / 6)), y => xb - (s < 0 ? Math.max(0, 2 - Math.abs(y - 66) / 6) : 0), c.b);
-      P.cada((x, y) => (y > 100 && ((x + (y > 102 ? 1 : 0)) % 4 === 0)) ? null : undefined);
-      P.encima(t => { for (let x = xa + 2; x < xb; x += 3) t.vl(x, 17, 104, c.s); for (let x = xa + 1; x < xb; x += 6) t.vl(x, 17, 104, c.l); t.hl(xa, xb, 66, c.d); t.hl(xa, xb, 67, c.s); });
-      P.contorno(c.o); C.sobre(P);
+      P.perfil(16, yb, y => xa + (s < 0 ? 0 : Math.max(0, 2 - Math.abs(y - 66) / 6)), y => xb - (s < 0 ? Math.max(0, 2 - Math.abs(y - 66) / 6) : 0), c.b);
+      P.cada((x, y) => (y > yb - 4 && ((x + (y > yb - 2 ? 1 : 0)) % 4 === 0)) ? null : undefined);
+      P.encima(t => { for (let x = xa + 2; x < xb; x += 3) t.vl(x, 17, yb, c.s); for (let x = xa + 1; x < xb; x += 6) t.vl(x, 17, yb, c.l); if (!o.tul) { t.hl(xa, xb, 66, c.d); t.hl(xa, xb, 67, c.s); } });
+      if (o.tul) P.cada((x, y) => (x + y) % 2 && (x - xa) % 3 !== 2 ? null : undefined);
+      P.contorno(o.tul ? mix(c.o, '#ffffff', .5) : c.o); C.sobre(P);
     }
     C.rect(18, 13, 73, 2, oro.b); C.hl(18, 90, 15, oro.o); C.rect(16, 12, 3, 4, oro.b); C.rect(90, 12, 3, 4, oro.b); C.px(16, 12, oro.l); C.px(90, 12, oro.l);
     return C;
