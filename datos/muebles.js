@@ -55,8 +55,38 @@
     mesitaRedonda: M('buro', 'cuarto', 'Mesita redonda blanca', 'Round white side table', 2),
     mesaMarmol: M('buro', 'cuarto', 'Mesita de mármol y dorado', 'Marble and gold side table', 3),
     mesaEspejo: M('buro', 'cuarto', 'Mesita de espejo', 'Mirrored side table', 3),
+    // tanda 14b: la sala (sofá, mesa de centro, sillón, chimenea y librero o rincón)
+    sofaModular: M('sofa', 'sala', 'Sofá modular grande', 'Large modular sofa', 5),
+    sofaTela: M('sofa', 'sala', 'Sofá de lino', 'Linen sofa', 3),
+    sofaCurvo: M('sofa', 'sala', 'Sofá curvo de borrega', 'Curved boucle sofa', 5),
+    sofaTerciopelo: M('sofa', 'sala', 'Sofá de terciopelo rosa', 'Pink velvet sofa', 5),
+    sofaCanales: M('sofa', 'sala', 'Sofá de canales', 'Channel-tufted sofa', 4),
+    sofaCama: M('sofa', 'sala', 'Sofá cama capitonado', 'Tufted daybed', 4),
+    mesaCentroMarmol: M('mesaCentro', 'sala', 'Mesa de centro de mármol', 'Marble coffee table', 4),
+    mesaCentroMadera: M('mesaCentro', 'sala', 'Mesa de centro de madera', 'Wood coffee table', 3),
+    mesaCentroVidrio: M('mesaCentro', 'sala', 'Mesa de centro de vidrio', 'Glass coffee table', 3),
+    otomana: M('mesaCentro', 'sala', 'Otomana con charola', 'Tufted ottoman table', 3),
+    mesaRedondaBaja: M('mesaCentro', 'sala', 'Mesa redonda baja', 'Low round table', 3),
+    sillonAcolchado: M('sillon', 'sala', 'Sillón acolchado rosa', 'Cushy pink armchair', 4),
+    sillonBoucle: M('sillon', 'sala', 'Sillón redondo de borrega', 'Round boucle armchair', 4),
+    sillonNido: M('sillon', 'sala', 'Sillón nido', 'Nest lounge chair', 4),
+    sillonCanales: M('sillon', 'sala', 'Sillón de canales', 'Channel-tufted armchair', 4),
+    sillaDorada: M('sillon', 'sala', 'Silla clásica dorada', 'Gilded antique chair', 4),
+    sillaColgante: M('sillon', 'sala', 'Silla colgante de macramé', 'Macramé hanging chair', 4),
+    chimeneaMarmol: M('chimenea', 'sala', 'Chimenea de mármol', 'Marble fireplace', 5, { luz: [25, 122] }),
+    chimeneaElectrica: M('chimenea', 'sala', 'Chimenea empotrada moderna', 'Built-in modern fireplace', 4, { luz: [25, 112] }),
+    chimeneaColgante: M('chimenea', 'sala', 'Chimenea colgante', 'Hanging fireplace', 4, { luz: [25, 110] }),
+    libreroAbierto: M('rincon', 'sala', 'Librero abierto', 'Open bookshelf', 3),
+    aparadorTV: M('rincon', 'sala', 'Mueble bajo con tele', 'Media console with TV', 3),
+    vitrinaLuz: M('rincon', 'sala', 'Vitrina con luz', 'Lit display shelves', 4, { luz: [66, 96] }),
+    piano: M('rincon', 'sala', 'Piano de cola', 'Grand piano', 5),
+    vitrinaVidrio: M('rincon', 'sala', 'Vitrina con puertas de vidrio', 'Glass-door cabinet', 3),
+    libreroCubos: M('rincon', 'sala', 'Librero de cubos', 'Cube shelf', 2),
+    repisaEscalera: M('rincon', 'sala', 'Repisa escalera', 'Ladder shelf', 2),
+    consolaMarmol: M('rincon', 'sala', 'Consola de mármol oscuro', 'Dark marble console', 3),
   };
-  BB.LUGARES_MUEBLE = { cama: ['Cama', 'Bed'], cobija: ['Cobija', 'Blanket'], cojines: ['Cojines', 'Pillows'], buro: ['Buró', 'Nightstand'], lampara: ['Lámpara', 'Lamp'], luces: ['Lucecitas', 'String lights'], espejo: ['Espejo', 'Mirror'], tapete: ['Tapete', 'Rug'], planta: ['Planta', 'Plant'], colgante: ['Planta colgante', 'Hanging plant'], cuadro: ['Cuadro', 'Print'], frase: ['Frase', 'Quote'], fotos: ['Fotos', 'Photos'], repisa: ['Repisa', 'Shelf'], velas: ['Velas', 'Candles'], puff: ['Puff', 'Pouf'], escritorio: ['Escritorio', 'Desk'], silla: ['Silla', 'Chair'], tocador: ['Tocador', 'Vanity'], cortinas: ['Cortinas', 'Curtains'], perfumes: ['Perfumes', 'Perfumes'], peluche: ['Peluche', 'Plush'] };
+  BB.LUGARES_MUEBLE = { cama: ['Cama', 'Bed'], cobija: ['Cobija', 'Blanket'], cojines: ['Cojines', 'Pillows'], buro: ['Buró', 'Nightstand'], lampara: ['Lámpara', 'Lamp'], luces: ['Lucecitas', 'String lights'], espejo: ['Espejo', 'Mirror'], tapete: ['Tapete', 'Rug'], planta: ['Planta', 'Plant'], colgante: ['Planta colgante', 'Hanging plant'], cuadro: ['Cuadro', 'Print'], frase: ['Frase', 'Quote'], fotos: ['Fotos', 'Photos'], repisa: ['Repisa', 'Shelf'], velas: ['Velas', 'Candles'], puff: ['Puff', 'Pouf'], escritorio: ['Escritorio', 'Desk'], silla: ['Silla', 'Chair'], tocador: ['Tocador', 'Vanity'], cortinas: ['Cortinas', 'Curtains'], perfumes: ['Perfumes', 'Perfumes'], peluche: ['Peluche', 'Plush'],
+    sofa: ['Sofá', 'Sofa'], mesaCentro: ['Mesa de centro', 'Coffee table'], sillon: ['Sillón', 'Armchair'], chimenea: ['Chimenea', 'Fireplace'], rincon: ['Librero o rincón', 'Shelf corner'] };
   for (const k in BB.LUGARES_MUEBLE) BB.LUGARES_MUEBLE[k] = { nombre: BB.LUGARES_MUEBLE[k][0], en: BB.LUGARES_MUEBLE[k][1] };
   BB.PAREDES = {
     gris: { nombre: 'Gris suave', en: 'Soft gray', c: '#e4e0e4', t: '#d8d2d9' }, rosa: { nombre: 'Rosa con puntitos', en: 'Dotted pink', c: '#f7e1e9', t: '#f0d0dd' },
@@ -72,7 +102,8 @@
     cama: { x: [-102, 0], y: [0, 24] }, buro: { x: [-42, 89], y: [0, 20] }, espejo: { x: [-3, 134], y: [0, 16] }, planta: { x: [-22, 112], y: [0, 40] }, puff: { x: [-1, 120], y: [-34, 12] }, tapete: { x: [-24, 8], y: [-22, 1] },
     cuadro: { x: [-124, 12], y: [-6, 56] }, fotos: { x: [-94, 39], y: [-8, 36] }, repisa: { x: [-116, 1], y: [-30, 44] }, lampara: { x: [-5, 4], y: [0, 0] }, cojines: { x: [-18, 4], y: [0, 0] }, peluche: { x: [-4, 24], y: [0, 0] },
     escritorio: { x: [-2, 40], y: [0, 16] }, silla: { x: [-14, 116], y: [-4, 34] }, tocador: { x: [-57, 4], y: [0, 16] }, frase: { x: [-12, 50], y: [-44, 26] }, colgante: { x: [-38, 96], y: [-14, 10] }, perfumes: { x: [-8, 10], y: [0, 0] },
+    sofa: { x: [-82, 0], y: [0, 22] }, mesaCentro: { x: [-52, 42], y: [-8, 14] }, sillon: { x: [-4, 116], y: [-12, 20] }, chimenea: { x: [0, 112], y: [0, 0] }, rincon: { x: [-46, 72], y: [0, 8] },
   };
   // los cuartos, en el orden en que se deslizan
-  BB.VISTAS = { cuarto: { nombre: 'Recámara', en: 'Bedroom' }, cocina: { nombre: 'Cocina y escritorio', en: 'Kitchen & desk' }, entrada: { nombre: 'Entrada', en: 'Entryway' }, bano: { nombre: 'Baño', en: 'Bathroom' } };
+  BB.VISTAS = { cuarto: { nombre: 'Recámara', en: 'Bedroom' }, sala: { nombre: 'Sala', en: 'Living room' }, cocina: { nombre: 'Cocina y escritorio', en: 'Kitchen & desk' }, entrada: { nombre: 'Entrada', en: 'Entryway' }, bano: { nombre: 'Baño', en: 'Bathroom' } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

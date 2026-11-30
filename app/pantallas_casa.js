@@ -20,10 +20,10 @@
   const puede = (k, s) => s.lugar === 'casa' && (['dormir', 'salir', 'mas'].includes(k) || P.puedeHacer(q => L.actividad(q, k)));
   // botones grandes con iconito, para las hojas
   const opcionesDe = l => el('div', 'acciones', l.map(k => { const s = A.s, b = boton('', () => { U.cierraHoja(); haz(k); }, 'bt grandota', { k: 'a' + k, no: !puede(k, s) }); b.append(U.icono(k === 'mas' ? 'mas' : k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', sub(k, s)))); return b; }));
-  const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
+  const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
   function barra(s) {
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
-    return U.barraAcc(BARRA[ui.vista].map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' })));
+    return U.barraAcc((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' })));
   }
 
   /* ---------- la escena ---------- */
