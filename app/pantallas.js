@@ -143,14 +143,15 @@
     return conFig(L.vista(s), nota(T('pelo_como')), ctlPelo(L.vista(s), ['pelo', 'colorPelo', 'luces'], k => s.ap[k], (k, id) => () => hace(L.pelo(s, k, id))));
   }
   function mk() {
-    const s = A.s, m = s.ap.mk, D = { delineado: BB.DELINEADOS, pestanas: BB.PESTANAS_MK, rubor: BB.RUBORES, labios: BB.LABIALES };
-    const limpia = { ...sinRopa(s.ap), mk: {} }, con1 = (k, v) => ({ ...limpia, mk: k === 'brillo' || k === 'glow' ? { [k]: true } : k === 'acabado' ? { labios: m.labios || 'rosado', acabado: v } : k === 'labios' ? { labios: v, acabado: m.acabado || 'gloss' } : { [k]: v } });
+    const s = A.s, m = s.ap.mk, D = { delineado: BB.DELINEADOS, sombra: BB.SOMBRAS, pestanas: BB.PESTANAS_MK, rubor: BB.RUBORES, labios: BB.LABIALES };
+    const limpia = { ...sinRopa(s.ap), mk: {} }, con1 = (k, v) => ({ ...limpia, mk: k === 'brillo' || k === 'glow' || BB.MK_EXTRAS[k] ? { [k]: true } : k === 'acabado' ? { labios: m.labios || 'rosado', acabado: v } : k === 'labios' ? { labios: v, acabado: m.acabado || 'gloss' } : { [k]: v } });
     const uno = (k, v, nombre) => opcion(nombre, deCerca('cara', 'mk' + k, con1(k, v)), D[k] ? m[k] === v : !!m[k], () => hace(L.ponerMk(s, k, v)), 'mk' + k + v);
     const g = (k, t) => [k, T(t), () => opciones(T(t), m[k] ? N(D[k][m[k]]) : null, Object.keys(D[k]).map(v => uno(k, v, N(D[k][v]))))];
     const sk = s.skincare;
     return [tarima('cara', L.vista(s)), fila(botonI('guardar', T('mk_guardar_c'), () => hace(L.guardaMk(s), () => U.aviso(T('ok'))), 'bt crece', { nombre: T('mk_guardar') }), botonI('mk', T('mk_poner_c'), () => hace(L.poneMkLook(s)), 'bt crece', { k: 'mkp', nombre: T('mk_poner') }), botonI('skincare', T('mk_quitar_c'), () => { s.ap.mk = {}; A.cambio(); }, 'bt crece', { k: 'mkq', nombre: T('mk_quitar') })),
-      grupos('mk', [g('delineado', 'g_delineado'), g('pestanas', 'g_pestanas'), g('rubor', 'g_rubor'), g('labios', 'g_labial'), ['acabado', T('g_acabado'), () => opciones(T('g_acabado'), N(BB.ACABADOS_LABIO[m.acabado || 'gloss']), Object.keys(BB.ACABADOS_LABIO).map(a => opcion(N(BB.ACABADOS_LABIO[a]), deCerca('cara', 'mkacabado', con1('acabado', a)), (m.acabado || 'gloss') === a, () => hace(L.ponerMk(s, 'acabado', a)), 'ac' + a)))],
+      grupos('mk', [['looksMk', T('g_looks_mk'), () => opciones(T('g_looks_mk'), null, ...Object.keys(BB.MK_LOOKS).map(id => opcion(N(BB.MK_LOOKS[id]), deCerca('cara', 'mklook' + id, { ...limpia, mk: { ...BB.MK_LOOKS[id].mk } }), false, () => hace(L.lookMk(s, id)), 'mklook' + id)))], g('delineado', 'g_delineado'), g('sombra', 'g_sombra'), g('pestanas', 'g_pestanas'), g('rubor', 'g_rubor'), g('labios', 'g_labial'), ['acabado', T('g_acabado'), () => opciones(T('g_acabado'), N(BB.ACABADOS_LABIO[m.acabado || 'gloss']), Object.keys(BB.ACABADOS_LABIO).map(a => opcion(N(BB.ACABADOS_LABIO[a]), deCerca('cara', 'mkacabado', con1('acabado', a)), (m.acabado || 'gloss') === a, () => hace(L.ponerMk(s, 'acabado', a)), 'ac' + a)))],
         ['brillos', T('g_brillos'), () => opciones(T('g_brillos'), null, uno('brillo', true, T('g_brillo')), uno('glow', true, T('g_glow')))],
+        ['detalles', T('g_detalles_mk'), () => opciones(T('g_detalles_mk'), null, ...Object.keys(BB.MK_EXTRAS).map(k => uno(k, true, N(BB.MK_EXTRAS[k]))))],
         ['sk', T('sk_titulo'), () => el('div', 'panel', nota(T('sk_como')), nota(sk.racha >= E.skincareGlow ? T('sk_glow') : T('sk_racha', { n: sk.racha })))]]), nota(T('mk_como'))];
   }
   function unas() {

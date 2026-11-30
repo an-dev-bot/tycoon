@@ -43,7 +43,7 @@
     const top = x => Math.ceil(yT(lim(x)) - .5), bot = x => Math.max(top(x), Math.min(fondoOjo, Math.ceil(yB(lim(x)) - .5) - 1));
     const glam = !!mk.delin, M = new Capa(L.w, L.h), blanco = col('#fffaf7');
     // sombra de ojos suave (solo glam): dos filas y una tercera en trama
-    if (mk.sombra) { const sc = mix(p.b, mk.sombra, .55), sc2 = mix(p.b, mk.sombra, .32); for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x); L.px(x, a - 2, sc); L.px(x, a - 3, sc); if (fuera(x) > -.4 && trama(x, a - 4) > .45) L.px(x, a - 4, sc2); } }
+    if (mk.sombra) { const sc = mix(p.b, mk.sombra, .55), sc2 = mix(p.b, mk.sombra, .32); for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x); L.px(x, a - 2, sc); L.px(x, a - 3, sc); if (fuera(x) > -.4 && trama(x, a - 4) > .45) L.px(x, a - 4, sc2); if (mk.sombraBrilla && trama(x, a) > .72) L.px(x, a - 3, '#fff3e6'); } }
     for (let x = x0; x <= x1; x++) for (let y = top(x); y <= bot(x); y++) M.px(x, y, blanco);
     M.sombrear(0, -1, 1, blanco, mix('#ffffff', p.s, .45));                              // sombra del párpado
     // iris: oscuro arriba, color en medio, claro abajo; pupila y un brillo arriba a la izquierda
@@ -65,16 +65,22 @@
     if (mk.delin === 'fino') { L.px(xe + s, ye - 1, lash); L.px(xe + s * 2, ye - 2, lash); }
     if (mk.delin === 'alado') { for (let x = x0; x <= x1; x++) if (fuera(x) > -.3) L.px(x, top(x) - 2, lash); L.px(xe, ye - 1, lash); for (let j = 1; j <= 4; j++) L.px(xe + s * j, ye - j, lash); L.px(xe + s, ye - 2, lash); L.px(xe + s, ye, lash); }
     if (mk.delin === 'suave') { for (let x = x0; x <= x1; x++) if (fuera(x) > 0) L.px(x, top(x) - 2, mix(p.b, lash, .55)); L.px(xe + s, ye, mix(p.b, lash, .6)); }
+    const xin = s < 0 ? x1 + 1 : x0 - 1;                                                // lagrimal: el lado de la nariz
+    if (mk.delinAbajo) for (let x = x0; x <= x1; x++) if (fuera(x) > -.35) { L.px(x, bot(x) + 1, mix(p.b, '#5e3d33', .55)); if (trama(x, bot(x) + 2) > .45) L.px(x, bot(x) + 2, mix(p.b, '#5e3d33', .3)); }
+    if (mk.pestAbajo) for (const f of [-.45, -.05, .35, .7, .95]) { const x = r(ex + s * f * w2 - .5), y = bot(lim(x)) + 1; L.px(x, y + 1, mix(p.b, lash, .7)); if (f > .3) L.px(x + (f > .6 ? s : 0), y + 2, mix(p.b, lash, .4)); }
+    if (mk.lagrimal) { L.rect(Math.min(xin, xin - s), r(ey), 2, 2, '#ffffff'); L.px(xin - s, r(ey) - 1, '#fff4ea'); L.px(xin, r(ey) + 2, '#ffe6ee'); L.px(xin - s * 2, r(ey) + 1, mix(p.b, '#ffffff', .6)); }
     if (mk.brillo) { for (const [f, j] of [[-.8, 2], [-.4, 3], [0, 3], [.4, 3], [-.6, 4], [.2, 4]]) { const x = r(ex + s * f * w2 - .5); L.px(x, bot(lim(x)) + j, j & 1 ? '#ffffff' : '#ffd9ee'); } L.px(r(ex - s * (w2 + 1)), r(ey + 1), '#ffffff'); }
     // picos: en natural apenas dos puntitos; en glam tres pestañas de 2 pixeles
     const suave = mix(p.b, lash, .7);
     for (const f of pest.f) { const x = r(ex + s * f * w2 - .5), a = top(x) - 1, c = pest.suave ? suave : lash, d = f > .3 ? s : 0; for (let j = 0; j < pest.alto; j++) L.px(x + d * (j + (f > .8 && pest.alto === 1 ? 1 : 0)), a - 1 - j, j === pest.alto - 1 && pest.alto > 1 ? suave : c); }
     for (const f of pest.abajo) { const x = r(ex + s * f * w2 - .5), c = mix(p.b, lash, pest.alto > 2 ? .7 : .45); L.px(x, bot(x) + 2, c); if (pest.alto > 2) L.px(x + (f > .5 ? s : 0), bot(x) + 3, c); }
   }
-  function ceja(L, ex, ey, s, C, c) {
+  function ceja(L, ex, ey, s, C, c, arriba) {
     const P = t => [ex - s * 5 + s * C.largo * t, ey + C.y - C.arco * Math.sin(Math.PI * Math.pow(t, .8)) + C.inclin * t];
     const a = P(0), b = P(.55), d = P(1);
     L.tubo([[a[0], a[1], C.grosor], [b[0], b[1], C.grosor], [d[0], d[1] + .4, 1]], c);
+    // peinadas hacia arriba: pelitos que suben desde el inicio de la ceja
+    if (arriba) for (const [t, h] of [[0, 3], [.1, 3], [.2, 2], [.32, 2], [.45, 1]]) { const [x, y] = P(t), yt = Math.round(y - C.grosor / 2); for (let j = 0; j < h; j++) L.px(Math.round(x - .5 + s * j * .4), yt - j, j ? mix(c, '#ffffff', .12 * j) : c); }
   }
   function labios(L, cx, cy, B, lab, mk, p) {
     const w2 = B.w / 2, u = x => (x + .5 - cx) / w2, x0 = Math.ceil(cx - w2 - .5), x1 = Math.ceil(cx + w2 - .5) - 1;
@@ -97,6 +103,7 @@
       if (glam) { t.hl(xg, xg + 2, yg, acl(lab, .55)); t.px(xg + 1, yg, '#ffffff'); t.px(r(cx + B.w * .14), yg + 1, acl(lab, .4)); t.px(r(cx - 1), r(cy - B.hU * .5), acl(lab, .35)); }
       else if (!mk.mate) { t.hl(xg, xg + 1, yg, acl(lab, .38)); }
     });
+    if (mk.perfilado) { const pl = mix(lab, '#5a2a45', .38); for (let x = x0; x <= x1; x++) { M.px(x, Math.ceil(yT(x) - .5), pl); M.px(x, Math.ceil(yB(x) - .5) - 1, pl); } }
     L.sobre(M);
     for (let x = r(cx - B.w * .2); x <= r(cx + B.w * .2); x++) L.px(x, Math.ceil(yB(x) - .5) + 1, mix(p.b, p.s, .8));      // sombrita bajo el labio
   }
@@ -165,9 +172,11 @@
     if (N.sube) { L.hl(cx - 2, cx + 1, nz + 1, sn); }
     L.vl(cx - 1, nz - 4 - N.largo, nz - 6, mix(p.b, p.l, .6));
     L.rect(cx - 1, nz - 4, Math.min(2, N.punta + 1), Math.min(2, N.punta), p.l); if (N.punta > 2) L.px(cx, nz - 5, p.l); if (glam || mk.glowFuerte) L.px(cx - 1, nz - 4, mix(p.l, '#ffffff', .6));
+    if (mk.narizBrillo) { L.px(cx - 1, nz - 4, '#ffffff'); L.px(cx, nz - 4, mix(p.l, '#ffffff', .7)); L.px(cx - 1, nz - 5, mix(p.l, '#ffffff', .7)); }
     // ojos, cejas y labios
     const ir = BB.IRIS[o.iris || F.iris], lash = mix(hc.o, '#2b1d26', glam ? (mk.delin === 'suave' ? .6 : .75) : .45);
-    for (const s of [-1, 1]) { ojo(L, cx + s * dx, ey, s, Z.ojo, ir, p, mk, lash, mk.pest || F.pest); ceja(L, cx + s * dx, ey, s, Z.ceja, mix(hc.m, p.b, .18)); }
+    for (const s of [-1, 1]) { ojo(L, cx + s * dx, ey, s, Z.ojo, ir, p, mk, lash, mk.pest || F.pest); ceja(L, cx + s * dx, ey, s, Z.ceja, mix(hc.m, p.b, .18), mk.cejasArriba); }
+    if (mk.gemas) for (const s of [-1, 1]) { const gx = r(cx + s * (dx + 8)), gy = ey + 6; L.px(gx, gy, '#ffffff'); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) L.px(gx + a, gy + b, '#d9e4f7'); L.px(r(cx + s * (dx + 5)), ey + 10, '#f2f6ff'); L.px(r(cx + s * (dx + 10)), ey + 10, '#e6edf9'); }
     labios(L, cx, by, Z.labio, mk.labio ? (o.forma ? mix(p.b, mk.labio, .9) : col(mk.labio)) : mix(p.b, sk.labio, .82), mk, p);
     if (F.lunar && F.lunar.cerca) { const q = mix(p.o, '#3d2a45', .4); L.px(cx + F.lunar.cerca[0], nb + F.lunar.cerca[1], q); L.px(cx + F.lunar.cerca[0] + 1, nb + F.lunar.cerca[1], mix(p.b, q, .5)); }
     if (o.piercing) { L.px(cx + 5, ny - 2, PLATA); L.px(cx + 5, ny - 1, PLATA_O); }

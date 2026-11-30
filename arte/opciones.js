@@ -180,11 +180,22 @@
     coral: { nombre: 'Coral', en: 'Coral', c: '#ff8a6e', f: .65 },
     malva: { nombre: 'Malva', en: 'Mauve', c: '#c97a9e', f: .7 },
     frio: { nombre: 'Carita fría', en: 'Cold girl', c: '#ff6f8f', f: .85, nariz: true },
+    durazno: { nombre: 'Durazno', en: 'Peach', c: '#ffa184', f: .6 },
   };
   BB.LABIALES = {
     rosado: { nombre: 'Rosado', en: 'Rosy', c: '#e8788f' }, nude: { nombre: 'Nude', en: 'Nude', c: '#cf8d7f' }, cereza: { nombre: 'Cereza', en: 'Cherry', c: '#bb3148' },
     coral: { nombre: 'Coral', en: 'Coral', c: '#f07a66' }, vino: { nombre: 'Vino', en: 'Wine', c: '#8a2b45' }, malva: { nombre: 'Malva', en: 'Mauve', c: '#b86a8c' },
+    durazno: { nombre: 'Durazno', en: 'Peach', c: '#f29b7e' }, rojo: { nombre: 'Rojo clásico', en: 'Classic red', c: '#cf2a3c' },
   };
+  // tanda 12 (CATALOGO_FOTOS.md, «Maquillaje»): sombra de ojos suave, detalles que se ponen con un toque y un look listo
+  BB.SOMBRAS = { rosa: { nombre: 'Rosa', en: 'Pink', c: '#f09ab4' }, cafe: { nombre: 'Café', en: 'Brown', c: '#9a6a55' }, durazno: { nombre: 'Durazno brillante', en: 'Shimmery peach', c: '#f6ad86', brilla: true } };
+  BB.MK_EXTRAS = {
+    nariz: { nombre: 'Rubor en la nariz', en: 'Blushed nose' }, narizBrillo: { nombre: 'Brillo en la nariz', en: 'Nose highlight' },
+    lagrimal: { nombre: 'Brillo en el lagrimal', en: 'Inner-corner highlight' }, gemas: { nombre: 'Gemitas en la cara', en: 'Face gems' },
+    pestAbajo: { nombre: 'Pestañas de abajo', en: 'Defined lower lashes' }, delinAbajo: { nombre: 'Delineado abajo difuminado', en: 'Smudged lower liner' },
+    cejasArriba: { nombre: 'Cejas peinadas hacia arriba', en: 'Brushed-up brows' }, perfilado: { nombre: 'Delineador de labios', en: 'Lip liner' },
+  };
+  BB.MK_LOOKS = { sonrojado: { nombre: 'Natural sonrojado', en: 'Natural flushed', mk: { rubor: 'durazno', pestanas: 'natural', labios: 'nude', acabado: 'gloss', nariz: true } } };
   BB.ACABADOS_LABIO = { gloss: { nombre: 'Gloss', en: 'Gloss' }, mate: { nombre: 'Mate', en: 'Matte' } };
 
   /* ---------- uñas ---------- */
@@ -232,7 +243,8 @@
   BB.maq = o => {
     if (!o.mk) { const m = BB.MAQUILLAJE[o.maquillaje || 'natural'], g = m.delineado > 0; return { ...m, delin: g ? 'fino' : null, pest: g ? BB.PESTANAS_MK.natural : null, glow: true }; }
     const m = o.mk, rb = BB.RUBORES[m.rubor], lb = m.labios && BB.LABIALES[m.labios];
-    return { rubor: rb ? rb.f : .18, ruborC: rb && rb.c, ruborNariz: !!(rb && rb.nariz), delin: m.delineado || null, pest: BB.PESTANAS_MK[m.pestanas] || null, sombra: null, labio: lb ? lb.c : null, mate: m.acabado === 'mate', gloss: lb ? (m.acabado === 'mate' ? 0 : .7) : .2, brillo: !!m.brillo, glow: !!(m.glow || o.glowPiel), glowFuerte: !!m.glow };
+    return { rubor: rb ? rb.f : .18, ruborC: rb && rb.c, ruborNariz: !!((rb && rb.nariz) || m.nariz), delin: m.delineado || null, pest: BB.PESTANAS_MK[m.pestanas] || null, sombra: BB.SOMBRAS[m.sombra] ? BB.SOMBRAS[m.sombra].c : null, sombraBrilla: !!(BB.SOMBRAS[m.sombra] && BB.SOMBRAS[m.sombra].brilla),
+      narizBrillo: !!m.narizBrillo, lagrimal: !!m.lagrimal, gemas: !!m.gemas, pestAbajo: !!m.pestAbajo, delinAbajo: !!m.delinAbajo, cejasArriba: !!m.cejasArriba, perfilado: !!m.perfilado, labio: lb ? lb.c : null, mate: m.acabado === 'mate', gloss: lb ? (m.acabado === 'mate' ? 0 : .7) : .2, brillo: !!m.brillo, glow: !!(m.glow || o.glowPiel), glowFuerte: !!m.glow };
   };
   // uñas puestas -> color y detalle para el cuerpo completo
   BB.unasLejos = u => {

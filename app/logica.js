@@ -164,10 +164,11 @@
   // maquillaje: se pone y se quita con un toque; en la noche se lo quita sola
   function ponerMk(s, k, v) {
     if (k === 'acabado') { s.ap.mk = { ...s.ap.mk, acabado: v }; return { ok: true }; }
-    const m = { ...s.ap.mk }, val = k === 'brillo' || k === 'glow' ? true : v;
+    const m = { ...s.ap.mk }, val = k === 'brillo' || k === 'glow' || BB.MK_EXTRAS[k] ? true : v;
     if (m[k] === val) delete m[k]; else { m[k] = val; marca(s, 'mk'); } if (k === 'labios' && m.labios && !m.acabado) m.acabado = 'gloss';
     s.ap.mk = m; return { ok: true };
   }
+  function lookMk(s, id) { const lk = BB.MK_LOOKS[id]; if (!lk) return no('e_nada'); s.ap.mk = { ...lk.mk }; marca(s, 'mk'); return { ok: true }; }
   function guardaMk(s) { s.mkLook = { ...s.ap.mk }; return { ok: true }; }
   function poneMkLook(s) { s.ap.mk = { ...s.mkLook }; if (Object.keys(s.mkLook).length) marca(s, 'mk'); return { ok: true }; }
 
@@ -193,5 +194,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, bonito, cara, pelo, unas, quitarUnas, ponerMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

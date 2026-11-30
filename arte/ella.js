@@ -174,18 +174,24 @@
       if (mk.delin === 'alado') { L.px(xi - 1, fila - 1, lash); L.px(xd + 1, fila - 1, lash); }
       if (mk.delin === 'fino' && o.forma) { L.px(xi + 1, fila + 1, lash); L.px(xd - 1, fila + 1, lash); }
       if (mk.brillo) { L.px(fx - 5, yO + ojoF.length, '#fff6ff'); L.px(fx + 4, yO + ojoF.length, '#fff6ff'); L.px(fx - 3, yO + ojoF.length - 1, '#ffe9f4'); }
+      const yA = yO + ojoF.length;
+      if (mk.delinAbajo) { L.hl(xi + 1, fx - 4, yA, mix(p.b, '#5e3d33', .45)); L.hl(fx + 3, xd - 1, yA, mix(p.b, '#5e3d33', .45)); }
+      if (mk.pestAbajo) for (const x of [xi + 1, xi + 3, xd - 1, xd - 3]) L.px(x, yA, mix(p.b, lash, .8));
+      if (mk.lagrimal) { L.px(fx - 2, yA - 1, '#fff8f2'); L.px(fx + 1, yA - 1, '#fff8f2'); }
+      if (mk.gemas) for (const [x, y] of [[xi - 1, yA + 1], [xd + 1, yA + 1], [xd, yA + 3]]) L.px(x, y, '#eef4ff');
     }
     const cj = mix(hc.m, p.b, .28), wC = F.ceja[0].length, yC = y0 + F.cejaY + (an === 'contenta' ? 0 : 0), tri = an === 'triste';                  // cejas finas y claras
     L.dibujo(fx - 3 - wC, yC, F.ceja, { B: cj }, tri);
     L.dibujo(fx + 3, yC, F.ceja, { B: cj }, !tri);
+    if (mk.cejasArriba) { L.px(fx - 4, yC - 1, cj); L.px(fx - 6, yC - 1, mix(p.b, cj, .6)); L.px(fx + 3, yC - 1, cj); L.px(fx + 5, yC - 1, mix(p.b, cj, .6)); }
     if (mk.ruborNariz) { L.px(fx, y0 + 17, mix(p.b, rub, .8)); L.px(fx - 1, y0 + 18, mix(p.b, rub, .8)); }
     F.nariz.forEach(([x, y], i) => L.px(fx + x, y0 + y, i === F.nariz.length - 1 ? p.d : p.s));
-    L.px(fx - 1, y0 + F.nariz[F.nariz.length - 1][1] - 1, p.l);                                   // brillo en la punta de la nariz
+    L.px(fx - 1, y0 + F.nariz[F.nariz.length - 1][1] - 1, mk.narizBrillo ? '#fffaf6' : p.l);                                   // brillo en la punta de la nariz
     if (F.lunar && F.lunar.lejos) L.px(fx + F.lunar.lejos[0], y0 + F.lunar.lejos[1], mix(p.o, '#3d2a45', .4));
     if (o.piercing) L.px(fx + 1, y0 + 18, '#eef1f7');
     const lab = mk.labio ? (o.forma ? mix(p.b, mk.labio, .9) : col(mk.labio)) : mix(p.b, sk.labio, .85);
     const boca = an === 'contenta' ? ['u....u', '.uwwu.', '..oo..'] : tri ? ['.uu.', 'u..u'] : an === 'cansada' ? ['....', 'uoou'] : F.boca, wB = boca[0].length;
-    L.dibujo(fx - Math.floor(wB / 2), y0 + F.bocaY, boca, { u: mix(lab, '#5a2a45', .12), o: lab, g: mk.mate ? lab : acl(lab, glam || mk.gloss > .5 ? .5 : .3), w: '#fffaf7' });
+    L.dibujo(fx - Math.floor(wB / 2), y0 + F.bocaY, boca, { u: mix(lab, '#5a2a45', mk.perfilado ? .42 : .12), o: mk.perfilado ? mix(lab, '#5a2a45', .1) : lab, g: mk.mate ? lab : acl(lab, glam || mk.gloss > .5 ? .5 : .3), w: '#fffaf7' });
     // aretes: perlita colgando (en el juego son un accesorio aparte)
     if (o.aretes !== false && !o.ropa) { L.px(cx - 13, y0 + 18, '#e9bd62'); L.px(cx - 13, y0 + 19, '#fffaf2'); L.px(cx + 11, y0 + 18, '#e9bd62'); L.px(cx + 11, y0 + 19, '#fffaf2'); }
     return L;
