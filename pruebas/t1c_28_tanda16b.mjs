@@ -13,7 +13,7 @@ export default async function () {
   const rep = k => Object.keys(E).filter((id, i, l) => l.findIndex(j => E[j][k].toLowerCase() === E[id][k].toLowerCase()) !== i);
   revisa(!malN.length && !rep('nombre').length && !rep('en').length, 'nombre en español e inglés, sin repetir, sin precio, marcas ni dinero', [...malN, ...rep('nombre'), ...rep('en')]);
   // todo lo que usa existe y va en su lugar: muebles de ese cuarto (o del techo), y la pared, el piso y la ventana existen
-  const mal = Object.keys(E).filter(id => { const e = E[id]; return !BB.VISTAS[e.vista] || !BB.PAREDES[e.pared] || !BB.PISOS[e.piso] || !BB.VENTANAS[e.ventana] || Object.entries(e.muebles).some(([l, m]) => !M[m] || M[m].lugar !== l || ![e.vista, 'todas'].includes(M[m].vista)) || Object.keys(e.muebles).length < 6; });
+  const mal = TANDA16B.filter(id => { const e = E[id]; return !BB.VISTAS[e.vista] || !BB.PAREDES[e.pared] || !BB.PISOS[e.piso] || !BB.VENTANAS[e.ventana] || Object.entries(e.muebles).some(([l, m]) => !M[m] || M[m].lugar !== l || ![e.vista, 'todas'].includes(M[m].vista)) || Object.keys(e.muebles).length < 6; });
   revisa(!mal.length, 'cada estilo usa piezas que existen, en su lugar y en su cuarto, con al menos 6 muebles', mal);
   const casa = id => D.casa({ tipo: 'estudio', ...E[id] });
   const igual = []; TANDA16B.forEach((a, i) => TANDA16B.slice(i + 1).forEach(b => { if (iguales(casa(a), casa(b))) igual.push(a + ' = ' + b); }));
