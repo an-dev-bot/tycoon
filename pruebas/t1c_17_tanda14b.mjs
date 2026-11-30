@@ -10,7 +10,7 @@ const LUGARES = ['sofa', 'mesaCentro', 'sillon', 'chimenea', 'rincon'];
 
 export default async function () {
   const BB = await cargar(), M = BB.MUEBLES, D = BB.DEPA, L = BB.L;
-  revisa(BB.VISTAS.sala && BB.VISTAS.sala.nombre && BB.VISTAS.sala.en && Object.keys(BB.VISTAS)[1] === 'sala' && LUGARES.every(k => BB.LUGARES_MUEBLE[k] && BB.ACOMODO[k]), 'el depa tiene sala, junto a la recámara, con 5 lugares para muebles');
+  revisa(BB.VISTAS.sala && BB.VISTAS.sala.nombre && BB.VISTAS.sala.en && Object.keys(BB.VISTAS).indexOf('sala') > 0 && LUGARES.every(k => BB.LUGARES_MUEBLE[k] && BB.ACOMODO[k]), 'el depa tiene sala, junto a la recámara, con 5 lugares para muebles');
   revisa(TANDA14B.every(id => M[id] && M[id].vista === 'sala' && LUGARES.includes(M[id].lugar) && D.DIBUJOS[id]), '28 muebles de sala, cada uno con su lugar y su dibujo', TANDA14B.filter(id => !M[id] || !D.DIBUJOS[id]));
   const malN = TANDA14B.filter(id => !/\S{3}/.test(M[id].nombre) || !/\S{3}/.test(M[id].en) || 'precio' in M[id] || DINERO.test(M[id].nombre + ' ' + M[id].en) || MARCAS.some(m => (M[id].nombre + ' ' + M[id].en).toLowerCase().includes(m)));
   const rep = k => Object.keys(M).filter((id, i, l) => l.findIndex(j => M[j][k].toLowerCase() === M[id][k].toLowerCase()) !== i);

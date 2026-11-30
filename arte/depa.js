@@ -58,6 +58,10 @@
     t.hl(r(x - w), r(x + w), y, '#8a5a40');
   }
   const libros = (t, x, y, w, k) => { const cs = ['#cbb7ee', '#f58fb0', '#a8dcc0', '#fbe3a6', '#bdd5ee', '#f6c3d2', '#e6cfa6']; for (let i = 0, xx = x; xx < x + w - 2; i++) { const h = 8 + ((i + k) % 3), a = 2 + ((i + k) % 2); t.rect(xx, y - h, a, h, cs[(i + k * 2) % cs.length]); t.px(xx, y - h + 2, '#ffffff'); xx += a + 1; } };
+  // silla de comedor de lado: el respaldo del lado de afuera (s = 1 mira a la derecha)
+  const sillaCom = (L, x, s, col, pata) => pone(L, t => { const c = rampa(col), xb = s > 0 ? x : x + 9; t.rect(xb, 102, 2, 38, c.b); t.rect(x, 122, 11, 3, c.b); const p = pata || c.s; t.rect(x + (s > 0 ? 9 : 0), 125, 2, 15, p); t.rect(xb, 125, 2, 15, p); t.encima(q => { q.hl(Math.min(xb, x), Math.max(xb + 1, x + 10), 122, c.l); q.vl(xb, 104, 120, c.l); }); }, rampa(col).o);
+  // ropa colgada en el clóset sencillo
+  const ropaColgada = L => { const cs = ['#f6c3d2', '#fffaf3', '#cbb7ee', '#bdd5ee', '#f58fb0', '#e6cfa6', '#a8dcc0']; for (let i = 0; i < 9; i++) { const x = 9 + i * 6.5, h = 22 + (i * 7) % 18, c = rampa(cs[i % cs.length]); pone(L, t => { t.px(r(x) + 2, 65, '#c9b39a'); t.rect(r(x), 67, 5, h, c.b); t.sombrear(1, 0, 1, c.b, c.s); }, c.o); } };
   const cojin = (t, x, y, c) => { const p = rampa(c), m = new Capa(DW, DH); m.dibujo(x, y, ['.bbb..bbb.', 'bblbbbbbbb', 'blbbbbbbbs', 'bbbbbbbbbs', '.bbbbbbbs.', '..bbbbbs..', '...bbbs...', '....bs....'], { b: p.b, l: p.l, s: p.s }); m.contorno(p.o); t.sobre(m); };
   const D = {
     camaBasica(L) {
@@ -225,6 +229,27 @@
     espejoRedondo(L) { pone(L, t => { const w = rampa('#b98a62'); t.elipse(100, 76, 15, 15, w.b); t.elipse(100, 76, 12, 12, '#dce9f6'); t.encima(q => { q.linea(93, 80, 101, 66, '#f6fbff'); q.linea(96, 83, 104, 69, '#f6fbff'); }); }, '#7e6450'); },
     espejoBarroco(L) { pone(L, t => { t.elipse(100, 76, 15, 18, oro.b); for (let a = 0; a < 360; a += 30) t.elipse(100 + Math.cos(a * Math.PI / 180) * 15, 76 + Math.sin(a * Math.PI / 180) * 18, 2.4, 2.4, oro.b); t.elipse(100, 55, 5, 3, oro.b); t.elipse(100, 76, 11, 14, '#dce9f6'); t.encima(q => { q.linea(94, 82, 102, 66, '#f6fbff'); q.linea(97, 85, 105, 69, '#f6fbff'); q.px(100, 54, oro.l); }); t.sombrear(1, 1, 1, oro.b, oro.s); }, '#a98552'); },
     espejoLedBano(L, o) { const g = o && o.noche ? '#fff3c4' : '#fbf1dc'; for (let y = 56; y < 98; y++) for (let x = 84; x < 117; x++) if (x < 86 || x > 114 || y < 58 || y > 95) L.px(x, y, g); pone(L, t => { t.rect(86, 58, 29, 38, '#ffffff'); t.rect(87, 59, 27, 36, '#dce9f6'); t.encima(q => { q.linea(90, 90, 104, 62, '#f6fbff'); q.linea(94, 92, 108, 64, '#f6fbff'); }); }, '#b7c4d3'); },
+    /* ---------- vestidor (tanda 14d) ---------- */
+    closetBasico(L) { pone(L, t => { const c = rampa('#fffaf5'); t.rect(4, 50, 66, 6, c.b); t.rect(4, 56, 2, 82, c.b); t.rect(68, 56, 2, 82, c.b); t.hl(6, 67, 66, '#c9b39a'); for (const [x, y] of [[8, 44], [20, 46], [36, 45], [50, 44]]) t.rect(x, y, 10, 6, ['#f6c3d2', '#cbb7ee', '#e6cfa6', '#bdd5ee'][(x / 8) & 3]); }, MALVA); ropaColgada(L); },
+    closetEspejo(L) { pone(L, t => { const c = rampa('#dfe5ec'); t.rect(4, 50, 66, 88, c.b); for (const x of [6, 28, 50]) t.rect(x, 54, 19, 80, '#dce9f6'); t.encima(q => { for (const x of [6, 28, 50]) { q.linea(x + 3, 120, x + 14, 64, '#f6fbff'); q.linea(x + 6, 124, x + 17, 68, '#f6fbff'); } q.hl(4, 69, 52, '#ffffff'); q.vl(26, 54, 134, c.s); q.vl(48, 54, 134, c.s); }); }, '#8d98a8'); },
+    zapatera(L) { pone(L, t => { const n = '#2e2a33'; t.rect(76, 96, 2, 42, n); t.rect(102, 96, 2, 42, n); for (const y of [104, 116, 128, 137]) t.rect(76, y, 28, 2, n); const zs = ['#f58fb0', '#fffaf3', '#c9a27a', '#2e2a33', '#cbb7ee', '#e9bd62']; [[80, 104], [91, 104], [80, 116], [91, 116], [80, 128], [91, 128], [80, 137], [91, 137]].forEach(([x, y], i) => { const k = zs[i % zs.length]; t.rect(x, y - 3, 4, 3, k); t.rect(x + 5, y - 3, 4, 3, k); t.px(x, y - 4, k); t.px(x + 5, y - 4, k); }); }, '#100c12'); },
+    bancaDe(L, col, o = {}) { pone(L, t => { const c = rampa(col); t.rect(80, 128, 56, 12, c.b); t.elipse(108, 128, 28, 3, c.l); t.sombrear(0, 1, 1, c.b, c.s); t.encima(q => { if (o.capiton) for (let x = 86; x < 132; x += 7) { q.px(x, 132, c.d); q.px(x + 3, 136, c.d); } if (o.canales) for (let x = 84; x < 134; x += 4) q.vl(x, 129, 138, c.s); if (o.vetas) { q.hl(82, 100, 132, c.s); q.hl(108, 132, 135, c.s); } }); const p = o.patas || '#b8946e'; t.rect(82, 140, 3, 8, p); t.rect(131, 140, 3, 8, p); }, rampa(col).o); },
+    bancaCapitonada(L) { D.bancaDe(L, '#efe4d4', { capiton: true, patas: oro.b }); },
+    bancaCanales(L) { D.bancaDe(L, '#fbf7f2', { canales: true, patas: '#c9c3c8' }); },
+    bancaMadera(L) { D.bancaDe(L, '#b88a62', { vetas: true, patas: '#8a6a52' }); },
+    espejoCuerpo(L) { pone(L, t => { t.rect(134, 56, 22, 82, '#2e2a33'); t.rect(136, 58, 18, 78, '#dce9f6'); t.encima(q => { q.linea(138, 120, 150, 70, '#f6fbff'); q.linea(141, 124, 153, 74, '#f6fbff'); q.rect(136, 118, 18, 18, '#e9dcee'); }); }, '#100c12'); },
+    espejoCuerpoMadera(L) { pone(L, t => { const w = rampa('#d8b48c'); t.rect(132, 54, 25, 86, w.b); t.rect(135, 57, 19, 80, '#dce9f6'); t.encima(q => { q.linea(137, 120, 150, 68, '#f6fbff'); q.linea(140, 124, 153, 72, '#f6fbff'); q.rect(135, 118, 19, 19, '#e9dcee'); }); t.sombrear(1, 0, 1, w.b, w.s); }, '#9d7a58'); },
+    carritoNiveles(L) { pone(L, t => { const c = rampa('#f3ead9'); t.rect(110, 104, 2, 34, c.s); t.rect(128, 104, 2, 34, c.s); for (const y of [104, 116, 128]) { t.rect(109, y, 22, 4, c.b); t.hl(109, 130, y, c.l); } t.elipse(111, 140, 2, 2, '#8d8090'); t.elipse(129, 140, 2, 2, '#8d8090'); for (const [x, y, k, h] of [[112, 104, '#f7b9cc', 5], [117, 104, '#fffaf3', 7], [123, 104, '#cbb7ee', 4], [112, 116, '#bdd5ee', 6], [120, 116, '#fbe3a6', 4], [113, 128, '#a8dcc0', 5], [121, 128, '#f6c3d2', 6]]) t.rect(x, y - h, 4, h, k); }, '#a89a88'); },
+    /* ---------- comedor (tanda 14d) ---------- */
+    mesaComedorBasica(L) { pone(L, t => { const c = rampa('#fffaf5'); t.rect(54, 118, 52, 4, c.b); t.rect(57, 122, 3, 18, c.s); t.rect(100, 122, 3, 18, c.s); }, MALVA); sillaCom(L, 42, 1, '#e9ddd2'); sillaCom(L, 118, -1, '#e9ddd2'); },
+    comedorMadera(L) { pone(L, t => { const w = rampa('#b98a62'); t.rect(46, 116, 68, 4, w.b); t.hl(46, 113, 116, w.l); t.rect(50, 120, 3, 20, w.s); t.rect(107, 120, 3, 20, w.s); t.elipse(80, 113, 7, 2.6, '#fffaf3'); t.px(77, 110, '#f58fb0'); t.px(80, 109, '#e9bd62'); t.px(83, 110, '#8fc99c'); }, '#7e6450'); sillaCom(L, 34, 1, '#b98a62'); sillaCom(L, 126, -1, '#b98a62'); },
+    mesaRedondaMantel(L) { pone(L, t => { const c = rampa('#fffaf5'); t.elipse(80, 116, 26, 4, c.l); t.perfil(116, 140, y => 54 - (y - 116) * .1, y => 106 + (y - 116) * .1, c.b); t.encima(q => { for (let x = 58; x < 104; x += 6) q.vl(x, 121, 139, c.s); q.hl(52, 108, 139, c.s); }); t.rect(77, 104, 6, 8, '#bdd5ee'); t.elipse(80, 102, 5, 3, '#f7b9cc'); t.px(78, 101, '#f58fb0'); t.px(82, 101, '#fffaf3'); }, MALVA); sillaCom(L, 40, 1, '#f1e6d6', oro.b); sillaCom(L, 120, -1, '#f1e6d6', oro.b); },
+    mesaCafe(L) { pone(L, t => { const g = rampa('#4a4650'); t.elipse(80, 118, 15, 3, g.b); t.rect(79, 120, 3, 18, g.s); t.elipse(80.5, 139, 7, 1.6, g.b); t.rect(74, 111, 5, 6, '#fffaf3'); t.rect(83, 113, 5, 4, '#e9bd62'); }, '#26222a'); sillaCom(L, 58, 1, '#d9b98f'); sillaCom(L, 102, -1, '#d9b98f'); },
+    islaDe(L, cuerpo, tapa, banco) { pone(L, t => { const c = rampa(cuerpo), p = rampa(tapa); t.rect(114, 108, 44, 30, c.b); t.rect(111, 104, 49, 4, p.b); t.hl(111, 159, 104, p.l); t.encima(q => { q.vl(128, 109, 137, c.s); q.vl(143, 109, 137, c.s); q.hl(114, 157, 137, c.s); }); t.rect(126, 98, 8, 6, '#fffaf3'); t.px(128, 96, '#8fc99c'); t.px(131, 95, '#8fc99c'); }, '#5a4a50'); for (const x of [118, 142]) pone(L, t => { const b = rampa(banco); t.elipse(x + 4, 122, 6, 2, b.b); t.rect(x + 3, 124, 2, 18, b.s); t.hl(x, x + 8, 134, b.s); t.rect(x, 124, 1, 18, b.s); t.rect(x + 8, 124, 1, 18, b.s); }, '#5a4a50'); },
+    islaBancos(L) { D.islaDe(L, '#fbf7f2', '#c9a27a', '#b98a62'); },
+    islaPiedra(L) { D.islaDe(L, '#4a4248', '#d9d1c5', '#2e2a33'); },
+    estufaHorno(L, o) { pone(L, t => { const n = rampa('#2e2a33'); t.rect(6, 104, 30, 34, n.b); t.rect(4, 100, 34, 4, '#c9cfd8'); t.rect(10, 114, 22, 12, o && o.noche ? '#7a4a3a' : '#151118'); t.hl(10, 31, 111, '#c9cfd8'); for (const x of [10, 16, 22, 28]) t.px(x, 107, '#c9cfd8'); t.encima(q => { q.linea(12, 124, 18, 116, '#3e3844'); }); t.poli([[10, 60], [32, 60], [36, 74], [6, 74]], '#c9cfd8'); t.rect(18, 40, 6, 20, '#c9cfd8'); }, '#16121a'); },
+    hornoDoble(L) { pone(L, t => { const c = rampa('#fbf7f2'); t.rect(4, 56, 32, 82, c.b); for (const y of [64, 90]) { t.rect(8, y, 24, 20, '#c9cfd8'); t.rect(10, y + 4, 20, 12, '#1e1a22'); t.hl(10, 29, y + 2, '#8d98a8'); } t.encima(q => { q.hl(4, 35, 114, c.s); q.vl(20, 116, 137, c.s); q.rect(16, 124, 2, 4, '#8d98a8'); q.rect(22, 124, 2, 4, '#8d98a8'); }); }, MALVA); },
     cajaBuro(L) { pone(L, t => { const c = rampa('#c9a67c'); t.rect(45, 117, 22, 20, c.b); t.encima(q => { q.vl(55, 117, 137, c.s); q.vl(57, 117, 137, c.s); q.hl(45, 66, 118, c.l); }); }, rampa('#c9a67c').o); },
     lamparaMesa(L, o) {
       pone(L, t => { const c = o.noche ? { l: col('#ffffff'), b: col('#fff6cf'), s: col('#ffe9a6') } : rampa('#fff1d2'); t.rect(53, 109, 7, 3, oro.b); t.px(53, 109, oro.l); t.rect(56, 103, 1, 6, oro.b); t.perfil(91, 104, [[91, 52.5], [104, 48.5]], [[91, 60.5], [104, 64.5]], c.b); t.encima(q => { q.hl(48, 65, 103, c.s); q.vl(52, 92, 102, c.l); q.vl(53, 91, 102, c.l); if (o.noche) q.rect(54, 95, 5, 6, c.l); }); }, '#c9a66a');
@@ -333,6 +358,8 @@
     cuarto: { pared: ['cuadro', 'fotos', 'repisa'], piso: [['tapete', 0], ['espejo', 139], ['planta', 139], ['buro', 141], ['cama', 141], ['puff', 177]], hijos: { buro: ['lampara', 'velas'], cama: ['cojines', 'cobija', 'peluche'] }, fin: [] },
     cocina: { pared: ['frase', 'colgante'], piso: [['tocador', 138], ['escritorio', 139], ['silla', 150]], hijos: {}, fin: ['perfumes'] },
     bano: { pared: ['espejoBano'], piso: [['tina', 140], ['lavabo', 141]], hijos: {}, fin: [] },
+    vestidor: { pared: ['closet'], piso: [['zapatera', 138], ['carrito', 141], ['espejoCuerpo', 140], ['banca', 148]], hijos: {}, fin: [] },
+    comedor: { pared: [], piso: [['estufa', 138], ['isla', 142], ['mesaComedor', 141]], hijos: {}, fin: [] },
     sala: { pared: [], piso: [['chimenea', 138], ['rincon', 139], ['sofa', 146], ['sillon', 166], ['mesaCentro', 174]], hijos: {}, fin: [] },
   };
   const padreDe = k => Object.keys(G.cuarto.hijos).find(p => G.cuarto.hijos[p].includes(k)) || null;
@@ -350,6 +377,8 @@
     else if (k === 'silla') { if (m.silla) D.silla(L); else D.banquito(L); }
     else if (k === 'sofa') (D[m.sofa] || D.sofaBasico)(L, P);
     else if (k === 'tina') (D[m.tina] || BANO.tinaBasica)(L, P);
+    else if (k === 'closet') (D[m.closet] || D.closetBasico)(L, P);
+    else if (k === 'mesaComedor') (D[m.mesaComedor] || D.mesaComedorBasica)(L, P);
     else if (k === 'lavabo') (D[m.lavabo] || BANO.lavaboBasico)(L, P);
     else if (k === 'espejoBano') (D[m.espejoBano] || BANO.espejoBasico)(L, P);
     else if (m[k] && D[m[k]]) D[m[k]](L, P);
@@ -359,7 +388,7 @@
   // qué se puede mover en una vista, con lo que ella tiene puesto (de atrás hacia adelante)
   function movibles(o) {
     const g = G[o.vista], m = o.muebles || {}; if (!g) return [];
-    const l = [...g.pared, ...ordenPiso(o.vista, o), ...g.fin].filter(k => m[k] || ['cama', 'escritorio', 'silla', 'sofa', 'lavabo', 'espejoBano'].includes(k) || (k === 'buro' && (m.lampara || m.velas)));
+    const l = [...g.pared, ...ordenPiso(o.vista, o), ...g.fin].filter(k => m[k] || ['cama', 'escritorio', 'silla', 'sofa', 'lavabo', 'espejoBano', 'mesaComedor'].includes(k) || (k === 'buro' && (m.lampara || m.velas)));
     for (const p in g.hijos) for (const k of g.hijos[p]) if (m[k]) l.push(k);
     return l.filter(k => BB.ACOMODO[k]);
   }
@@ -403,6 +432,9 @@
       const w = U.ventana(noche), dx = 72; V = new Capa(DW, DH); V.sobre(w.V, dx, 0); T.sobre(w.F, dx, 0);
       G.sala.pared.forEach(va); ordenPiso('sala', o).forEach(va);
       luces.push([80, 6, .85]); for (const k of ['chimenea', 'rincon']) { const lz = m[k] && BB.MUEBLES[m[k]] && BB.MUEBLES[m[k]].luz; if (lz) luz(k, lz[0], lz[1], 1.4); }
+    } else if (vista === 'vestidor' || vista === 'comedor') {
+      if (vista === 'comedor') { const w = U.ventana(noche); V = new Capa(DW, DH); V.sobre(w.V, 40, 0); T.sobre(w.F, 40, 0); }
+      G[vista].pared.forEach(va); ordenPiso(vista, o).forEach(va); luces.push([80, 6, .9]);
     } else if (vista === 'entrada') { entrada(M, P); luces.push([38, 62, .75]); luces.push([80, 6, 1.1]); }
     else { bano(M, P); G.bano.pared.forEach(va); ordenPiso('bano', o).forEach(va); banoFondo(M); luces.push([100, 56, .8]); if (m.espejoBano === 'espejoLedBano') luz('espejoBano', 100, 76, 1.3); }
     T.sobre(M);
@@ -411,7 +443,7 @@
     if (noche) penumbra(T, luces);
     if (V) { V.quitar(M); T.sobre(V, 0, ar); }
     if (m.luces) U.luces(T, noche, m.luces === 'lucesCalidas');
-    if (vista === 'entrada' || vista === 'sala' || (!m.lampara && vista === 'cuarto')) { T.vl(80, 0, ar + 5, '#6c6878'); T.elipse(80.5, ar + 8, 2.6, 3, noche ? '#fff3b0' : '#f3ead0'); }
+    if (vista === 'entrada' || vista === 'sala' || vista === 'vestidor' || vista === 'comedor' || (!m.lampara && vista === 'cuarto')) { T.vl(80, 0, ar + 5, '#6c6878'); T.elipse(80.5, ar + 8, 2.6, 3, noche ? '#fff3b0' : '#f3ead0'); }
     if (o.ella) {
       const dx = DX[vista] || 0, oy = ar + 183 - BB.ELLA.SUELO, sx = (noche ? 100 : 92) + dx, sy = ar + 184.5, rx = noche ? 22 : 16, ry = noche ? 2.6 : 2;
       for (let y = Math.floor(sy - ry); y <= sy + ry; y++) for (let x = Math.floor(sx - rx); x <= sx + rx; x++) if (Math.pow((x + .5 - sx) / rx, 2) + Math.pow((y + .5 - sy) / ry, 2) < 1) T.px(x, y, mix(T.get(x, y), noche ? '#241e4a' : '#8a6a9a', noche ? .45 : .22));
