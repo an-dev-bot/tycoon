@@ -159,7 +159,7 @@
     const p = [clamp(Math.round(x), a.x[0], a.x[1]), clamp(Math.round(y), a.y[0], a.y[1])], pos = { ...s.casa.pos }; if (p[0] || p[1]) pos[k] = p; else delete pos[k];
     s.casa.pos = pos; s.pasoDeco = true; marca(s, 'rincon'); return { ok: true, pos: p };
   }
-  const PINTA = { pared: ['PAREDES', 'paredes'], piso: ['PISOS', 'pisos'], ventana: ['VENTANAS', 'ventanas'], fachada: ['FACHADAS', 'fachadas'] };
+  const PINTA = { pared: ['PAREDES', 'paredes'], piso: ['PISOS', 'pisos'], ventana: ['VENTANAS', 'ventanas'], fachada: ['FACHADAS', 'fachadas'], ambiente: ['AMBIENTES', 'ambientes'] };
   function pintar(s, que, id) {
     const q = PINTA[que], d = q && BB[q[0]] && BB[q[0]][id]; if (!d) return no('e_nada');
     const lista = s.casa[q[1]] || (s.casa[q[1]] = []);

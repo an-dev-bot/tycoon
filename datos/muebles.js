@@ -401,6 +401,11 @@
     chaletEsqui: { nombre: 'Cabaña de esquí', en: 'Ski lodge' },
     casaPlaya: { nombre: 'Casa de playa', en: 'Beach house' },
   };
+  // cómo se ve la ciudad (se elige abajo del mapa)
+  BB.AMBIENTES = {
+    normal: { nombre: 'Ciudad de siempre', en: 'Usual city' }, nevada: { nombre: 'Ciudad nevada con luces', en: 'Snowy city with lights' },
+    farolas: { nombre: 'Paseo con farolas y terraza', en: 'Lantern walk with terrace' }, lluvia: { nombre: 'Tarde de lluvia', en: 'Rainy afternoon' },
+  };
   // los cuartos, en el orden en que se deslizan
   BB.VISTAS = { cuarto: { nombre: 'Recámara', en: 'Bedroom' }, vestidor: { nombre: 'Vestidor', en: 'Walk-in closet' }, sala: { nombre: 'Sala', en: 'Living room' }, comedor: { nombre: 'Comedor', en: 'Dining room' }, cocina: { nombre: 'Cocina y escritorio', en: 'Kitchen & desk' }, entrada: { nombre: 'Entrada', en: 'Entryway' }, bano: { nombre: 'Baño', en: 'Bathroom' } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

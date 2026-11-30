@@ -196,12 +196,47 @@
     for (const [x, y, c] of [[114, 124, '#f6c3d2'], [118, 122, '#fbe3a6'], [146, 124, '#cbb7ee'], [150, 128, '#f6c3d2'], [116, 154, '#fbe3a6'], [148, 154, '#f6c3d2']]) { L.px(x, y, c); L.px(x + 1, y + 1, '#7cbf95'); }
   }
   const arbol = (L, x, y, noche) => { const v = rampa('#9ccfa0'); L.rect(x - 1, y - 6, 3, 8, '#9a6a4e'); const t = new Capa(W, H); t.elipse(x, y - 11, 7, 7, v.b); t.elipse(x + 3, y - 14, 5, 5, v.b); t.sombrear(1, 0, 2, v.b, v.s); t.sombrear(-1, 0, 1, v.b, v.l); t.contorno(v.o); L.sobre(t); if (noche) for (const [a, b] of [[-3, -10], [2, -13], [4, -8], [0, -16]]) L.px(x + a, y + b, '#fff3b0'); };
+  /* ---------- ambientes del mapa: antes (se oscurece de noche junto con todo) y después (brilla) ---------- */
+  const ARBOLES = [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [16, 130], [42, 128], [32, 122]];
+  const FOCOS = ['#ff8a8a', '#ffe08a', '#8affc1', '#8ac8ff', '#ffb3e6'];
+  function ambienteAntes(L, amb) {
+    if (amb === 'nevada') {
+      const cambia = new Map([['#cfe0c6', '#f2f4fa'], ['#b7cfae', '#dde3f0'], ['#b9dcb0', '#eef1f8'], ['#a3cd99', '#d9e0ee']].map(([a, b]) => [col(a), col(b)]));
+      L.cada((x, y, c) => y >= 60 && cambia.has(c) ? cambia.get(c) : undefined);
+      for (const id of ['salon', 'cafe', 'probador']) { const q = LUGARES[id]; L.hl(q.x - 1, q.x + q.w, q.y + 4, '#ffffff'); L.hl(q.x - 1, q.x + q.w, q.y + 5, '#eef1f8'); }
+      for (const [x, y] of ARBOLES) { L.elipse(x + 1, y - 17, 4.5, 1.6, '#ffffff'); L.elipse(x + 4, y - 19, 2.5, 1, '#ffffff'); }
+      L.elipse(132, 139, 12, 5.5, '#e8f2fb'); for (const x of [126, 131, 137]) L.px(x, 138, '#ffffff');
+      // puesto navideño junto a la fuente
+      const t = new Capa(W, H); t.rect(146, 150, 12, 8, '#c9a27a'); for (let x = 145; x < 159; x += 2) { t.vl(x, 145, 149, '#e05a6a'); t.vl(x + 1, 145, 149, '#fffaf3'); } t.hl(145, 158, 144, '#ffffff'); t.rect(148, 152, 8, 2, '#f3e3cf'); t.contorno('#8d6a5a'); L.sobre(t);
+    }
+    if (amb === 'lluvia') { L.cada((x, y, c) => y >= 60 ? mult(c, [.9, .92, .98]) : undefined); for (const [x, y, a] of [[40, 93, 9], [126, 97, 7], [92, 180, 10], [24, 184, 6]]) { L.elipse(x, y, a, 1.6, '#c3c9d8'); L.hl(x - a + 3, x - 1, y - 1, '#dfe4ee'); } }
+  }
+  function ambienteDespues(L, amb, noche) {
+    if (amb === 'nevada') {
+      for (const id of ['salon', 'cafe', 'probador']) { const q = LUGARES[id]; for (let x = q.x, i = 0; x < q.x + q.w; x += 3, i++) L.px(x, q.y + 10 + (i & 1), FOCOS[i % FOCOS.length]); }
+      if (noche) for (const [x, y] of ARBOLES) for (let i = 0; i < 6; i++) L.px(x - 5 + i * 2, y - 13 + (i % 3) * 2, FOCOS[i % FOCOS.length]);
+      for (let i = 0; i < 90; i++) L.px((i * 37 + 11) % W, (i * 61 + 5) % H, noche ? '#d8dcf0' : '#ffffff');
+    }
+    if (amb === 'lluvia') for (let i = 0; i < 150; i++) { const x = (i * 37 + 3) % W, y = (i * 53 + 9) % H, c = noche ? '#8f98c0' : '#eef2f8'; L.px(x, y, c); L.px(x - 1, y + 1, c); L.px(x - 2, y + 2, c); }
+    if (amb === 'farolas') {
+      const fierro = '#3d3540', luz = noche ? '#fff3b0' : '#fbe3a6';
+      // terraza del café: mesitas con sombrilla en la banqueta
+      for (const [x, c] of [[115, '#f58fb0'], [128, '#8fbdf0']]) { const t = new Capa(W, H); t.poli([[x - 6, 74], [x, 69], [x + 6, 74]], c); for (let i = x - 5; i <= x + 5; i += 3) t.vl(i, 72, 73, '#fffaf3'); t.vl(x, 75, 81, '#8d8598'); t.hl(x - 3, x + 3, 79, '#fffaf3'); t.px(x - 4, 80, '#9a6a4e'); t.px(x + 4, 80, '#9a6a4e'); t.contorno(fierro); L.sobre(t); }
+      for (const [x, y] of [[40, 80], [94, 80], [16, 166], [146, 166]]) { const t = new Capa(W, H); t.hl(x, x + 7, y - 2, '#b07a50'); t.hl(x, x + 7, y, '#b07a50'); t.px(x, y + 1, fierro); t.px(x + 7, y + 1, fierro); t.contorno(fierro); L.sobre(t); }
+      for (const x of [30, 82, 132]) for (const y of [80, 166]) {
+        L.rect(x, y - 17, 1, 18, fierro); L.rect(x - 1, y - 1, 3, 2, fierro); L.hl(x - 3, x + 3, y - 17, fierro);
+        for (const xx of [x - 3, x + 3]) { L.rect(xx - 1, y - 21, 3, 4, fierro); L.px(xx, y - 20, luz); L.px(xx, y - 19, luz); L.px(xx, y - 22, fierro); if (noche) U.halo(L, xx, y - 20, '#fff3b0', .35); }
+      }
+    }
+  }
   function mapa(o = {}) {
     const L = new Capa(W, H), noche = !!o.noche;
-    U.bandas(L, 0, 0, W, 60, noche ? ['#25245a', '#3a356f', '#57508c'] : ['#c6d9f4', '#e0e2f5', '#fbe6ec']);
+    const amb = o.ambiente, gris = amb === 'lluvia';
+    U.bandas(L, 0, 0, W, 60, noche ? (gris ? ['#20253e', '#2e3452', '#434866'] : ['#25245a', '#3a356f', '#57508c']) : gris ? ['#a3adbf', '#b8bfcc', '#cdd1da'] : amb === 'nevada' ? ['#c9d5ea', '#dfe4f1', '#eef0f6'] : ['#c6d9f4', '#e0e2f5', '#fbe6ec']);
     L.rect(0, 60, W, H - 60, '#cfe0c6');
     for (let y = 62; y < H; y += 6) for (let x = (y % 12) * 2; x < W; x += 17) { L.px(x, y, '#b7cfae'); L.px(x + 1, y - 1, '#b7cfae'); }
     if (noche) for (const [x, y] of [[4, 6], [34, 4], [56, 12], [80, 5], [106, 10], [130, 4], [152, 14]]) L.px(x, y, '#ffffff');
+    else if (gris) for (const [x, y, a] of [[30, 12, 16], [92, 8, 20], [140, 16, 14]]) { L.elipse(x, y, a, 4, '#959fb3'); L.elipse(x + 4, y - 2, a * .6, 3, '#a9b2c4'); }
     else { L.elipse(70, 10, 10, 2.6, '#ffffff'); L.elipse(128, 7, 8, 2, '#ffffff'); }
     // calles y banquetas
     for (const [y, h] of [[84, 18], [170, 20]]) { L.rect(0, y - 5, W, 5, '#e6dde2'); L.hl(0, W, y - 1, '#c3b5c0'); L.rect(0, y, W, h, '#a9a0b3'); L.rect(0, y + h, W, 4, '#e6dde2'); for (let x = 4; x < W; x += 14) L.rect(x, y + h / 2 - 1, 7, 1, '#fff6df'); }
@@ -211,6 +246,7 @@
     for (const [x, y] of [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168]]) arbol(L, x, y, noche);
     // carrito y farol
     const t = new Capa(W, H); t.rect(118, 92, 22, 6, '#f58fb0'); t.rect(122, 87, 13, 6, '#f9b9cb'); t.rect(124, 88, 4, 4, '#dff0fb'); t.rect(130, 88, 4, 4, '#dff0fb'); t.contorno('#a85b78'); t.elipse(123, 98.5, 2.4, 2.4, '#4a4257'); t.elipse(135, 98.5, 2.4, 2.4, '#4a4257'); L.sobre(t);
+    ambienteAntes(L, amb);
     if (noche) {
       L.cada((x, y, c) => y < 60 && false ? undefined : mult(c, [.5, .46, .66]));
       const G = new Capa(W, H); for (const id in LUGARES) edificio(G, id, LUGARES[id], true, o);
@@ -218,6 +254,7 @@
       for (const [x, y] of [[4, 6], [34, 4], [56, 12], [80, 5], [106, 10], [130, 4], [152, 14]]) L.px(x, y, '#ffffff');
       for (const x of [30, 82, 132]) for (const y of [80, 166]) { L.vl(x, y - 16, y, '#4a4257'); U.halo(L, x, y - 18, '#fff3b0', .5); }
     } else for (const x of [30, 82, 132]) for (const y of [80, 166]) { L.vl(x, y - 16, y, '#8d8598'); L.rect(x - 1, y - 18, 3, 3, '#fff3d6'); }
+    ambienteDespues(L, amb, noche);
     return L;
   }
   /* ---------- ella caminando (13×32): chiquita, de cuerpo entero, con su pelo, su piel y los colores de su ropa ---------- */

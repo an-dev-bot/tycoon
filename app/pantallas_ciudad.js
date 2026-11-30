@@ -2,7 +2,7 @@
    Ir a un lugar mueve el reloj, le sube el ánimo y deja un momento en su álbum. */
 (function (root) {
   'use strict';
-  const BB = root.BB, { T } = BB.I, U = BB.UI, { el, boton, botonI } = U, E = BB.ECO, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, doc = root.document;
+  const BB = root.BB, { T, N } = BB.I, U = BB.UI, { el, boton, botonI } = U, E = BB.ECO, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, doc = root.document;
   const MW = 160, MH = 200, LW = 160, LH = 184;
   const cargando = (w, h) => P.con('ciudad', w, h, () => { setTimeout(() => A.dibuja()); return el('div', 'hueco'); });
   const sitio = (p, c, e) => { c.style.left = Math.round(p[0] - 7.5) * e + 'px'; c.style.top = Math.round(p[1] - 32) * e + 'px'; };
@@ -37,13 +37,14 @@
     if (s.lugar !== 'casa' && !ui.mapa) return lugar(s, noche);
     const entra = id => { if (s.lugar !== id) return P.viaja(id); if (id === 'casa') A.tab('casa'); else { ui.mapa = false; A.dibuja(true); } };
     const mapa = BB.CIUDAD ? U.escena2(MW, MH, e => {
-      const r = [U.escena('mapa' + noche + (s.casa.fachada || ''), () => BB.CIUDAD.mapa({ noche, fachada: s.casa.fachada }), e)];
+      const r = [U.escena('mapa' + noche + (s.casa.fachada || '') + (s.casa.ambiente || ''), () => BB.CIUDAD.mapa({ noche, fachada: s.casa.fachada, ambiente: s.casa.ambiente }), e)];
       for (const id in BB.CIUDAD.LUGARES) { const q = BB.CIUDAD.LUGARES[id], b = U.toca({ k: id, x: q.x - 2, y: q.y - 4, w: q.w + 4, h: q.h + 10 }, e, MW, MH, { nombre: T('l_' + id), fn: () => entra(id), cls: 'lugar' + (s.lugar === id ? ' on' : '') }); b.dataset.k = 'l' + id; b.append(el('span', '', T('l_' + id))); r.push(b); }
       const c = doc.createElement('canvas'); c.width = 15; c.height = 34; c.className = 'px cosa camina'; c.style.width = 15 * e + 'px'; c.style.height = 34 * e + 'px'; c.setAttribute('aria-hidden', 'true'); c.getContext('2d').drawImage(pasos(L.vista(s))[0], 0, 0); const p = BB.CIUDAD.camino(s.lugar, s.lugar)[0]; sitio(p, c, e); r.push(c);
       return r;
     }) : cargando(320, 400);
     if (BB.CIUDAD) { mapa.classList.add('mapa'); const m = mapa._mide; mapa._mide = () => { m(); const c = mapa.firstElementChild; if (c) c._e = parseFloat(c.style.width) / MW; }; }
-    return el('div', 'hoja cuadro', el('div', 'fila nav', el('b', 'crece', T('aqui') + ': ' + T('l_' + s.lugar)), s.lugar !== 'casa' ? botonI('regresar', T('ver_lugar'), () => { ui.mapa = false; A.dibuja(true); }, 'bt', { k: 'verlugar' }) : el('small', '', T('viaje_h'))), mapa);
+    return el('div', 'hoja cuadro', el('div', 'fila nav', el('b', 'crece', T('aqui') + ': ' + T('l_' + s.lugar)), s.lugar !== 'casa' ? botonI('regresar', T('ver_lugar'), () => { ui.mapa = false; A.dibuja(true); }, 'bt', { k: 'verlugar' }) : el('small', '', T('viaje_h'))), mapa,
+      BB.AMBIENTES ? el('div', 'chips ambientes', Object.keys(BB.AMBIENTES).map(id => boton(N(BB.AMBIENTES[id]), () => P.hace(L.pintar(s, 'ambiente', id)), 'chip', { on: (s.casa.ambiente || 'normal') === id, k: 'amb' + id }))) : null);
   };
 
   /* ---------- adentro de cada lugar: cada uno tiene sus actividades ---------- */
