@@ -6,8 +6,8 @@
   P.telefono = () => {
     const s = A.s;
     if (ui.appTel) return el('div', 'hoja', fila(botonI('regresar', T('tab_telefono'), () => { ui.appTel = null; A.dibuja(true); }, 'bt', { k: 'volver' }), el('h1', 'crece', T('app_' + ui.appTel))), X[ui.appTel](s));
-    const n = { mensajes: s.mensajes.filter(m => !m.leido).length };
-    return el('div', 'hoja', el('div', 'telefono', APPS.map(k => { const b = boton('', () => { ui.appTel = k; A.dibuja(true); if (k === 'mensajes') { for (const m of s.mensajes) m.leido = true; A.guarda(); } }, 'app', { k: 'app' + k }); b.append(el('span', 'ico', U.icono(k, 4)), el('span', '', T('app_' + k))); if (n[k]) b.append(el('em', '', String(n[k]))); return b; })));
+    const n = { mensajes: BB.TEL.sinLeer(s) };
+    return el('div', 'hoja', el('div', 'telefono', APPS.map(k => { const b = boton('', () => { ui.appTel = k; if (k === 'mensajes') ui.hilo = null; A.dibuja(true); }, 'app', { k: 'app' + k }); b.append(el('span', 'ico', U.icono(k, 4)), el('span', '', T('app_' + k))); if (n[k]) b.append(el('em', '', String(n[k]))); return b; })));
   };
   const linea = (izq, der, cls) => el('div', 'linea ' + (cls || ''), el('span', 'crece', izq), der);
   // las fechas especiales que vienen (con el calendario de verdad)
@@ -17,7 +17,7 @@
   }
   P.proximas = proximas;
   const X = {
-    mensajes(s) { return s.mensajes.length ? s.mensajes.map(m => el('div', 'globo de-' + m.de, el('small', '', T('de_' + m.de) + ' · ' + T('dia', { n: m.dia })), el('p', '', T(m.llave, m.datos)))) : nota(T('msj_vacio')); },
+    mensajes(s) { return P.mensajes(s); },
     calendario() {
       const hoy = new Date(), fecha = d => d.toLocaleDateString(BB.I.cual(), { day: 'numeric', month: 'short' });
       return [nota(T('cal_como')), proximas(hoy, 8).map(({ d, f, i }) => el('div', 'linea' + (i === 0 ? ' hoy' : ''), el('b', 'fecha', fecha(d)), el('span', 'crece', el('div', '', N(f)), el('small', '', i === 0 ? T('cal_hoy') : i === 1 ? T('cal_manana') : T('cal_faltan', { n: i })))))];
@@ -42,7 +42,7 @@
     const W = 108, H = 132, cv = document.createElement('canvas'); cv.width = 128; cv.height = 170; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fffaf5'; x.fillRect(0, 0, 128, 170);
     let esc, ox = 26, oy = 50;
     if (f.lugar === 'casa' || !BB.CIUDAD) { esc = U.aLienzo(BB.DEPA.casa({ ...(f.casa || { pared: 'gris', piso: 'gastado', muebles: {} }), noche: f.noche, ella: f.vista })); oy = 48; }
-    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con })); oy = 8; ox = 26; }
+    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con, amiga2: f.con2 })); oy = 8; ox = f.con2 ? 36 : 26; }
     if (f.lugar === 'casa') oy = 20; x.drawImage(esc, ox, oy, W, H, 10, 10, W, H); x.strokeStyle = '#e6d6ea'; x.strokeRect(.5, .5, 127, 169); x.fillStyle = '#86698c'; x.font = '10px system-ui'; x.textAlign = 'center'; x.fillText(A.s.nombre + ' · ' + T('dia', { n: f.dia }), 64, 160);
     return cv;
   }

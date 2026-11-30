@@ -244,6 +244,17 @@
           { dice: t('Este vestido es de película. 🎬', 'This dress is straight out of a movie. 🎬'), op: { dulce: t('Y tú eres la protagonista.', 'And you\'re the leading lady.'), chistosa: t('¿De terror o de romance?', 'Horror or romance?'), tranquila: t('Es muy elegante.', 'It\'s very elegant.') } },
           { dice: t('Tómame una foto con este look. 📸', 'Take a picture of me in this look. 📸'), op: { dulce: t('¡Saliste hermosa!', 'You came out gorgeous!'), chistosa: t('Pose de revista, ¡ya!', 'Magazine pose, now!'), tranquila: t('Listo, con buena luz.', 'Done, with good lighting.') } },
         ],
+        // por teléfono (se escriben, no se ven)
+        telefono: [
+          { dice: t('¿Qué haces? Yo aquí acostada viendo el techo. 🙃', 'What are you up to? I’m lying here staring at the ceiling. 🙃'), op: { dulce: t('Pensando en ti, de hecho. 💗', 'Thinking about you, actually. 💗'), chistosa: t('Lo mismo, pero con estilo.', 'Same, but with style.'), tranquila: t('Descansando un ratito.', 'Resting for a bit.') } },
+          { dice: t('Te tengo que contar algo: hoy vi un perrito con suéter. 🐶', 'I have to tell you: I saw a puppy in a sweater today. 🐶'), op: { dulce: t('¡Quiero verlo! Qué ternura.', 'I want to see him! So cute.'), chistosa: t('Seguro iba mejor vestido que yo.', 'He was probably better dressed than me.'), tranquila: t('Eso alegra cualquier día.', 'That brightens any day.') } },
+          { dice: t('¿Ya comiste? No se te olvide, eh.', 'Did you eat yet? Don’t forget, okay?'), op: { dulce: t('Sí, gracias por cuidarme. 💕', 'Yes, thanks for looking out for me. 💕'), chistosa: t('Galletas también es comida, ¿verdad?', 'Cookies are food too, right?'), tranquila: t('Ahorita como algo rico.', 'I’ll have something nice in a bit.') } },
+          { dice: t('Estoy viendo fotos viejas y salimos muy chistosas.', 'I’m looking at old photos and we look so funny.'), op: { dulce: t('¡Mándamelas! Me encantan.', 'Send them! I love them.'), chistosa: t('Borra la mía con el ojo cerrado. 😂', 'Delete the one where my eyes are closed. 😂'), tranquila: t('Qué bonito recordar.', 'It’s nice to remember.') } },
+          { dice: t('Hoy fue un día largo… ¿el tuyo?', 'Today was a long day… how was yours?'), op: { dulce: t('Mejor ahora que me escribes.', 'Better now that you’re texting me.'), chistosa: t('Largo, pero con mucho estilo.', 'Long, but very stylish.'), tranquila: t('Tranquilo. Ya casi a descansar.', 'Calm. Almost time to rest.') } },
+          { dice: t('¿Qué te pones mañana? Necesito ideas.', 'What are you wearing tomorrow? I need ideas.'), op: { dulce: t('Algo rosita, siempre funciona.', 'Something pink, it always works.'), chistosa: t('Pijama, pero elegante.', 'Pajamas, but fancy.'), tranquila: t('Algo cómodo y bonito.', 'Something comfy and cute.') } },
+          { dice: t('Encontré una canción que te va a gustar. 🎶', 'I found a song you’re going to love. 🎶'), op: { dulce: t('¡Pásamela! La pongo ya.', 'Send it! I’ll play it now.'), chistosa: t('Si es para bailar, ya estoy lista.', 'If it’s for dancing, I’m ready.'), tranquila: t('Me encanta descubrir música.', 'I love finding new music.') } },
+          { dice: t('Está lloviendo y me dieron ganas de chocolate caliente. ☔', 'It’s raining and now I want hot chocolate. ☔'), op: { dulce: t('Ojalá estuvieras aquí para tomar uno.', 'I wish you were here to have one.'), chistosa: t('Con malvaviscos o no es chocolate.', 'With marshmallows or it’s not real cocoa.'), tranquila: t('La lluvia es perfecta para eso.', 'Rain is perfect for that.') } },
+        ],
         salon: [
           { dice: t('¿De qué color te vas a pintar las uñas?', 'What color are you doing your nails?'), op: { dulce: t('Rosita, como siempre. 💅', 'Pink, as always. 💅'), chistosa: t('De todos, una de cada color.', 'All of them, one of each color.'), tranquila: t('Algo natural, nude.', 'Something natural, nude.') } },
           { dice: t('Aquí siempre huele a vainilla.', 'It always smells like vanilla in here.'), op: { dulce: t('Por eso me gusta tanto venir contigo.', 'That\'s why I love coming here with you.'), chistosa: t('Me dan ganas de comerme el esmalte.', 'It makes me want to eat the polish.'), tranquila: t('Es muy relajante.', 'It\'s very relaxing.') } },
@@ -256,6 +267,53 @@
         ],
       },
       // cómo reacciona según la respuesta: si es de su tono favorito, «gusta»; si no, «otra» (siempre amable)
+      // chat de grupo: temas que llegan solos y las tres formas de contestar
+      grupo: {
+        chisme: [
+          t('La señora de la panadería ya se sabe mi pedido de memoria. 🥐', 'The bakery lady already knows my order by heart. 🥐'),
+          t('Dicen que en el parque nacieron patitos nuevos. 🦆', 'Word is there are new ducklings at the park. 🦆'),
+          t('Mi vecina adoptó tres gatitos y les puso nombres de postres. 🐱', 'My neighbor adopted three kittens and named them after desserts. 🐱'),
+          t('El café cambió las tazas: ahora tienen corazoncitos. ☕', 'The café changed its mugs: now they have little hearts. ☕'),
+          t('Vi a alguien paseando a un conejo con correa. 🐰', 'I saw someone walking a bunny on a leash. 🐰'),
+          t('En el salón ya hay esmalte con brillitos de estrellas. ✨', 'The salon has star-glitter polish now. ✨'),
+          t('Mi planta por fin sacó una flor. ¡Estoy orgullosa! 🌱', 'My plant finally bloomed. I’m so proud! 🌱'),
+          t('Hoy una niña en el autobús me dijo que le gustaba mi peinado. 💗', 'A little girl on the bus said she liked my hair today. 💗'),
+          t('El florista de la esquina puso girasoles en la puerta. 🌻', 'The corner florist put sunflowers by the door. 🌻'),
+          t('Ya empezaron a poner lucecitas en la calle principal. 🌟', 'They started putting little lights on the main street. 🌟'),
+        ],
+        foto: [
+          t('¡Miren mi outfit de hoy! 📸', 'Look at my outfit today! 📸'),
+          t('Foto del día: yo, feliz y con sueño. 📸', 'Photo of the day: me, happy and sleepy. 📸'),
+          t('Me tomé una foto bonita y la tenía que presumir. 😌', 'I took a cute photo and had to show it off. 😌'),
+          t('Así me veo hoy, ¿qué tal? 📸', 'This is me today, what do you think? 📸'),
+          t('La luz estaba perfecta, no me pude resistir. ☀️', 'The light was perfect, I couldn’t resist. ☀️'),
+          t('Selfie de buenos días. 🌸', 'Good morning selfie. 🌸'),
+        ],
+        broma: [
+          t('Me acordé otra vez: {broma}. 😂', 'I remembered it again: {broma}. 😂'),
+          t('Recuerdo del día: {broma}. Todavía me da risa.', 'Memory of the day: {broma}. Still makes me laugh.'),
+          t('Nunca voy a olvidar esto: {broma}. 💗', 'I’ll never forget this: {broma}. 💗'),
+        ],
+        plan: {
+          cafe: [t('¿Vamos hoy al café? Tengo antojo de algo dulce. ☕', 'Café today? I’m craving something sweet. ☕'), t('¡Plan! Hoy café y chisme, ¿quién viene?', 'Plan! Café and catching up today, who’s in?')],
+          parque: [t('¿Paseo por el parque hoy? Está bonito el día. 🌳', 'Park walk today? It’s a lovely day. 🌳'), t('Hoy picnic en el parque, ¿se apuntan? 🧺', 'Picnic at the park today, are you in? 🧺')],
+          probador: [t('¿Vamos al probador hoy? Quiero ideas de looks. 👗', 'Fitting room today? I need outfit ideas. 👗'), t('Hoy toca probarnos de todo, ¿vienen? 💃', 'Today we try on everything, coming? 💃')],
+          salon: [t('¿Uñas hoy en el salón? Yo pongo la plática. 💅', 'Nails at the salon today? I’ll bring the chatter. 💅'), t('Necesito consentirme: ¿salón hoy? ✨', 'I need some pampering: salon today? ✨')],
+        },
+        eco: [t('¡Jajaja!', 'Hahaha!'), t('Me encanta. 💗', 'Love it. 💗'), t('¡Qué lindo!', 'So cute!'), t('Nooo, ¿en serio?', 'Nooo, really?'), t('¡Sí, sí, sí!', 'Yes, yes, yes!'), t('Ay, quiero ver. 👀', 'Ooh, I want to see. 👀')],
+        op: {
+          chisme: { dulce: t('Ay, qué bonito. 💗', 'Aww, that’s so sweet. 💗'), chistosa: t('¡Necesito más detalles, ya! 😂', 'I need more details, now! 😂'), tranquila: t('Qué lindo saberlo.', 'Nice to know.') },
+          foto: { dulce: t('¡Te ves hermosa! 😍', 'You look gorgeous! 😍'), chistosa: t('Modelo internacional, sin duda. 😎', 'International model, no doubt. 😎'), tranquila: t('Bonita foto, te ves muy bien.', 'Nice photo, you look great.') },
+          broma: { dulce: t('Jajaja, ese día fue el mejor. 💗', 'Hahaha, that day was the best. 💗'), chistosa: t('¡No me hagan reír que estoy en público! 😂', 'Don’t make me laugh, I’m in public! 😂'), tranquila: t('Qué recuerdo tan bonito.', 'What a lovely memory.') },
+          plan: { dulce: t('¡Sí! Ahí las veo. 💗', 'Yes! See you there. 💗'), chistosa: t('Llego tarde, pero llego. 😂', 'I’ll be late, but I’ll be there. 😂'), tranquila: t('Me apunto, qué buen plan.', 'Count me in, good plan.') },
+        },
+      },
+      // la invitó por teléfono: «voy para allá» (con el lugar)
+      voy: {
+        dulce: [t('¡Sí! Voy para allá. 💗 📍 {lugar}', 'Yes! On my way. 💗 📍 {lugar}'), t('¡Qué lindo plan! Ya salgo. 📍 {lugar}', 'What a sweet plan! Heading out now. 📍 {lugar}'), t('Me encanta, voy volando. 🌸 📍 {lugar}', 'I love it, flying over. 🌸 📍 {lugar}')],
+        chistosa: [t('¡Ya estoy en camino! Bueno, casi. 😂 📍 {lugar}', 'Already on my way! Well, almost. 😂 📍 {lugar}'), t('Dame cinco minutos y una buena entrada. 😎 📍 {lugar}', 'Give me five minutes and a grand entrance. 😎 📍 {lugar}'), t('¡Voy! Guárdame el mejor lugar. 📍 {lugar}', 'Coming! Save me the best spot. 📍 {lugar}')],
+        tranquila: [t('Va, nos vemos ahí. 🌿 📍 {lugar}', 'Okay, see you there. 🌿 📍 {lugar}'), t('Qué buena idea. Voy con calma. 📍 {lugar}', 'Good idea. Taking it easy, on my way. 📍 {lugar}'), t('Perfecto, llego en un ratito. 📍 {lugar}', 'Perfect, I’ll be there in a bit. 📍 {lugar}')],
+      },
       // cuando se cambió algo ella sola: «¿viste?» y las tres formas de opinar
       nuevo: {
         pelo: [t('¿Viste? ¡Me cambié el peinado! ¿Qué tal?', 'Did you notice? I changed my hairstyle! What do you think?'), t('Hoy me animé con un peinado nuevo. 💇‍♀️', 'I tried a new hairstyle today. 💇‍♀️')],

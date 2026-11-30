@@ -25,10 +25,11 @@
     requestAnimationFrame(cuadro);
   }
   // ir a un lugar: se revisa que se pueda, se ve el mapa, camina y entra
-  P.viaja = lugar => {
-    const s = A.s, de = s.lugar; if (U.ocupada) return; const r = L.ir(L.copia(s), lugar); if (!r.ok) { U.aviso(T(r.error)); return; }
-    const llega = () => P.hace(L.ir(A.s, lugar), q => { ui.mapa = false; if (lugar === 'casa') { ui.tab = 'casa'; ui.decorar = false; } else { ui.tab = 'ciudad'; if (q.nueva) U.aviso(T('al_visita_' + lugar)); } });
-    if (!BB.CIUDAD) { P.actua(T('act_viaje'), 'ciudad', q => L.ir(q, lugar), () => { ui.mapa = false; ui.tab = lugar === 'casa' ? 'casa' : 'ciudad'; }); return; }
+  P.viaja = (lugar, fn) => {
+    const s = A.s, de = s.lugar, hazlo = fn || (q => L.ir(q, lugar)); if (U.ocupada) return; const r = hazlo(L.copia(s)); if (!r.ok) { U.aviso(T(r.error)); return; }
+    if (fn && s.lugar === lugar) { P.hace(fn(s), () => { ui.mapa = false; ui.tab = 'ciudad'; }); return; }
+    const llega = () => P.hace(hazlo(A.s), q => { ui.mapa = false; if (lugar === 'casa') { ui.tab = 'casa'; ui.decorar = false; } else { ui.tab = 'ciudad'; if (q.nueva) U.aviso(T('al_visita_' + lugar)); } });
+    if (!BB.CIUDAD) { P.actua(T('act_viaje'), 'ciudad', hazlo, () => { ui.mapa = false; ui.tab = lugar === 'casa' ? 'casa' : 'ciudad'; }); return; }
     if (!doc.querySelector('.escena.mapa .encima')) { ui.tab = 'ciudad'; ui.mapa = true; A.dibuja(true); }
     camina(de, lugar, llega);
   };
@@ -67,9 +68,10 @@
   }
   function lugar(s, noche) {
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
-      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = (62 + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
-      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - 22 } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
+      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conTambien ? 12 : s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = ((s.conTambien ? 50 : 62) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
+      if (s.conQuien && s.conTambien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conTambien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = (88 + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga2'; g.setAttribute('aria-label', BB.PERSONAS[s.conTambien].nombre); r.push(g); }
+      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - (s.conTambien ? 28 : 22) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
       return r;
     }) : cargando(320, 368);
     P.abrePlatica();

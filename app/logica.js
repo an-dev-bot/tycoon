@@ -17,7 +17,7 @@
       unas: { manos: null, pies: null }, mkLook: {}, skincare: { racha: 0, sin: 0, hoy: [] },
       casa: { tipo: 'estudio', pared: 'gris', piso: 'gastado', paredes: ['gris'], pisos: ['gastado'], muebles: {}, pos: {}, tengo: [], suciedad: 10 },
       mensajes: [], fotos: [], notas: [], album: [], momentos: 0, misiones: { dia: 0, lista: [], nuevas: [] }, usosHoy: {}, hizoHoy: false,
-      tutorial: 2, ayudaVista: {}, gente: {}, conQuien: null, platica: null,
+      tutorial: 2, ayudaVista: {}, gente: {}, conQuien: null, conTambien: null, platica: null, grupo: { pend: null, plan: null },
       ajustes: { idioma: null, tema: 'auto', letra: 1, ausente: 'auto', animacion: true, reducir: null }, ultimaVez: Date.now(),
     };
     s.ap.mk = {}; s.ap.manos = s.ap.pies = null;
@@ -30,7 +30,11 @@
   // números al azar propios de la partida: la misma partida da lo mismo
   function azar(s) { let t = s.semilla = (s.semilla + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   const entero = (s, a, b) => a + Math.floor(azar(s) * (b - a + 1));
-  function mensaje(s, de, llave, datos) { s.mensajes.unshift({ de, llave, datos: datos || {}, dia: s.dia, leido: false }); if (s.mensajes.length > E.mensajesMax) s.mensajes.length = E.mensajesMax; }
+  function mensaje(s, de, llave, datos, extra) {
+    s.mensajes.unshift({ de, llave, datos: datos || {}, dia: s.dia, leido: false, ...(extra || {}) });
+    let n = 0; for (let i = 0; i < s.mensajes.length; i++) if (s.mensajes[i].de === de && ++n > E.mensajesHilo) s.mensajes.splice(i--, 1);
+    if (s.mensajes.length > E.mensajesMax) s.mensajes.length = E.mensajesMax;
+  }
   // una pieza del clóset: cada prenda en cada color es una pieza (así se sabe qué ya estrenó)
   function pieza(s, id, color) { const p = { uid: s.uid++, id, color: color || BB.CATALOGO[id].colores[0], estrenada: false, dia: s.dia }; s.closet.push(p); return p; }
   const de = (s, uid) => s.closet.find(p => p.uid === uid);
@@ -84,8 +88,9 @@
     if (lugar !== 'casa' && s.hora >= E.viaje.cierra) return no('e_cerrado');
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
-    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.platica = null;
+    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.conTambien = null; s.platica = null;
     if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); BB.GENTE.aparece(s, lugar); }
+    BB.GENTE.llegaPlan(s, lugar);
     return { ok: true, horas: h, nueva };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día
@@ -107,7 +112,7 @@
     // un día sin hacer nada la baja poquito (nunca del piso); un día con algo y una casa bonita la sube un poquito
     if (!auto) animo(s, s.hizoHoy ? Math.min(3, bonito(s) / 12) : E.animo.diaSinNada);
     s.dia++; s.usosHoy = {}; s.hizoHoy = false; misiones(s);
-    BB.GENTE.dia(s);
+    BB.GENTE.dia(s, auto);
   }
 
   /* ---------- ropa ---------- */

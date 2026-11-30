@@ -27,7 +27,7 @@
     }, { alta: true });
   };
   // al dibujar un lugar con una plática pendiente, se abre sola
-  P.abrePlatica = () => { if (A.s.platica && !root.document.querySelector('.velo')) setTimeout(() => { if (A.s.platica && !root.document.querySelector('.velo')) P.platica(); }); };
+  P.abrePlatica = () => { if (A.s.platica && !A.s.platica.tel && !root.document.querySelector('.velo')) setTimeout(() => { if (A.s.platica && !root.document.querySelector('.velo')) P.platica(); }); };
   // vestir a la amiga (en el probador): el mismo clóset, pero lo que toca se lo pone a ella
   P.vestirla = id => U.hoja(T('g_vestirla', { nombre: nombre(id) }), () => P.ropa(id), { alta: true, alCerrar: P.abrePlatica });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
