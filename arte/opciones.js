@@ -236,9 +236,12 @@
   Object.assign(BB.CUERPOS.curvy, { en: 'Curvy', cadera: 13.1, muslo: 12.9 });
 
   // Una apariencia completa, la que usa el juego.
+  // cara y cuerpo de todas las chicas del juego (decisión de la dueña): ella empieza así y las demás son así;
+  // todo lo demás (ojos, pestañas, pecas, pelo, ropa, maquillaje, uñas) puede variar
+  BB.CARA_BASE = { piel: 'porcelana', forma: 'corazon', ojos_: 'redondos', cejas: 'tupidas', nariz: 'fina', labios: 'corazon', cuerpo: 'delgada', estatura: 0, prop: { hombros: -1, cintura: 1, cadera: 1, piernas: 1 } };
   BB.APARIENCIA = {
-    piel: 'clara', cuerpo: 'promedio', estatura: 0, prop: { hombros: 0, cintura: 0, cadera: 0, piernas: 0 },
-    forma: 'ovalada', ojos_: 'redondos', iris: 'cafe', cejas: 'suaves', pestanas: 'medianas', nariz: 'boton', labios: 'suaves', pecas: 'ninguna', lunar: 'ninguno', piercing: false,
+    iris: 'cafe', pestanas: 'medianas',
+    ...BB.CARA_BASE, prop: { ...BB.CARA_BASE.prop }, pecas: 'ninguna', lunar: 'ninguno', piercing: false,
     pelo: 'lacio', colorPelo: 'miel', luces: 'ninguna', mk: {}, manos: null, pies: null,
   };
   // rasgos: junta las piezas de la cara (o usa una cara completa de la prueba de arte)

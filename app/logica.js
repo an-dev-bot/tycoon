@@ -144,8 +144,12 @@
   function favorito(s, id) { if (!BB.CATALOGO[id]) return no('e_nada'); const i = s.favoritos.indexOf(id); if (i < 0) s.favoritos.push(id); else s.favoritos.splice(i, 1); return { ok: true, fav: i < 0 }; }
   const puesta = (s, id) => { const c = BB.CATALOGO[id] && BB.CATALOGO[id].capa, p = c && de(s, s.ropa[c]); return p && p.id === id ? p : null; };
   // el look guarda la ropa y el peinado
-  function guardaLook(s, nombre, i) { const look = { nombre, ropa: { ...s.ropa }, pelo: s.ap.pelo }; if (i !== undefined && s.looks[i]) s.looks[i] = look; else { if (s.looks.length >= E.looksMax) return no('e_looks'); s.looks.push(look); } marca(s, 'look'); return { ok: true }; }
-  function poneLook(s, i) { const l = s.looks[i]; if (!l) return no('e_nada'); const r = {}; for (const c in l.ropa) if (de(s, l.ropa[c])) r[c] = l.ropa[c]; s.ropa = r; for (const c in r) de(s, r[c]).estrenada = true; s.pasoRopa = true; if (l.pelo && BB.PEINADOS[l.pelo] && s.ap.pelo !== l.pelo) { s.ap.pelo = l.pelo; marca(s, 'pelo'); } return { ok: true }; }
+  function guardaLook(s, nombre, i) { const disU = u => u ? { color: u.color, forma: u.forma, largo: u.largo, acabado: u.acabado, diseno: u.diseno } : null, look = { nombre, ropa: { ...s.ropa }, pelo: s.ap.pelo, colorPelo: s.ap.colorPelo, luces: s.ap.luces, unas: { manos: disU(s.unas.manos), pies: disU(s.unas.pies) } }; if (i !== undefined && s.looks[i]) s.looks[i] = look; else { if (s.looks.length >= E.looksMax) return no('e_looks'); s.looks.push(look); } marca(s, 'look'); return { ok: true }; }
+  function poneLook(s, i) { const l = s.looks[i]; if (!l) return no('e_nada'); const r = {}; for (const c in l.ropa) if (de(s, l.ropa[c])) r[c] = l.ropa[c]; s.ropa = r; for (const c in r) de(s, r[c]).estrenada = true; s.pasoRopa = true; if (l.pelo && BB.PEINADOS[l.pelo] && s.ap.pelo !== l.pelo) { s.ap.pelo = l.pelo; marca(s, 'pelo'); }
+    // también el color de pelo, las luces y las uñas (los looks viejos no las traen y no las cambian)
+    for (const k of ['colorPelo', 'luces']) if (l[k] && datosPelo(k)[l[k]] && s.ap[k] !== l[k]) { s.ap[k] = l[k]; marca(s, 'pelo'); }
+    if (l.unas) for (const z of ['manos', 'pies']) { const u = l.unas[z]; if (u === null) { s.unas[z] = null; s.ap[z] = null; } else if (u && BB.UNAS_COLOR[u.color]) { const v = s.unas[z], igual = v && ['color', 'forma', 'largo', 'acabado', 'diseno'].every(k => v[k] === u[k]); if (!igual) unas(s, [z], u); } }
+    return { ok: true }; }
   // lo que entienden los dibujos
   function vista(s) { const ropa = {}; for (const c in s.ropa) { const p = de(s, s.ropa[c]); if (p) ropa[c] = { id: p.id, color: p.color }; } return { ...s.ap, ropa, animo: humor(s) }; }
 
