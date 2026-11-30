@@ -133,15 +133,19 @@
     if (capas.includes('calcetas') && capas.includes('medias')) capas.splice(capas.indexOf('medias'), 1);
     s.ropa = {};
     for (const c of capas) { const l = de(c); if (!l.length) continue; const id = uno(l), color = uno(C[id].colores); const p = s.closet.find(x => x.id === id && x.color === color) || pieza(s, id, color); p.estrenada = true; s.ropa[c] = p.uid; }
-    s.ap.pelo = uno(Object.keys(BB.PEINADOS)); s.pasoRopa = true; marca(s, 'pelo');
+    s.ap.pelo = uno(Object.keys(BB.PEINADOS)); s.ap.colorPelo = uno(Object.keys(BB.PELOS_COLOR)); s.ap.luces = azar(s) < .4 ? 'ninguna' : uno(Object.keys(BB.LUCES).filter(k => k !== 'ninguna')); s.pasoRopa = true; marca(s, 'pelo');
+    // uñas al azar: color, forma, largo, acabado y diseño (manos y pies iguales)
+    const op = D => Object.keys(D || {}), cu = op(BB.UNAS_COLOR).filter(c => c !== 'natural');
+    if (cu.length) { const u = { color: uno(cu), forma: uno(op(BB.UNAS_FORMA)), largo: uno(op(BB.UNAS_LARGO)), acabado: uno(op(BB.UNAS_ACABADO)), diseno: uno(op(BB.UNAS_DISENO)) }; for (const z of ['manos', 'pies']) { s.unas[z] = { ...u, dias: 0, rota: false }; s.ap[z] = s.unas[z]; } marca(s, 'unas'); }
     return { ok: true };
   }
   function quitarse(s, capa) { if (!s.ropa[capa]) return no('e_nada'); delete s.ropa[capa]; s.pasoRopa = true; return { ok: true }; }
   // favoritos: marcar o desmarcar una prenda para encontrarla rápido en la lista
   function favorito(s, id) { if (!BB.CATALOGO[id]) return no('e_nada'); const i = s.favoritos.indexOf(id); if (i < 0) s.favoritos.push(id); else s.favoritos.splice(i, 1); return { ok: true, fav: i < 0 }; }
   const puesta = (s, id) => { const c = BB.CATALOGO[id] && BB.CATALOGO[id].capa, p = c && de(s, s.ropa[c]); return p && p.id === id ? p : null; };
-  function guardaLook(s, nombre, i) { const look = { nombre, ropa: { ...s.ropa } }; if (i !== undefined && s.looks[i]) s.looks[i] = look; else { if (s.looks.length >= E.looksMax) return no('e_looks'); s.looks.push(look); } marca(s, 'look'); return { ok: true }; }
-  function poneLook(s, i) { const l = s.looks[i]; if (!l) return no('e_nada'); const r = {}; for (const c in l.ropa) if (de(s, l.ropa[c])) r[c] = l.ropa[c]; s.ropa = r; for (const c in r) de(s, r[c]).estrenada = true; s.pasoRopa = true; return { ok: true }; }
+  // el look guarda la ropa y el peinado
+  function guardaLook(s, nombre, i) { const look = { nombre, ropa: { ...s.ropa }, pelo: s.ap.pelo }; if (i !== undefined && s.looks[i]) s.looks[i] = look; else { if (s.looks.length >= E.looksMax) return no('e_looks'); s.looks.push(look); } marca(s, 'look'); return { ok: true }; }
+  function poneLook(s, i) { const l = s.looks[i]; if (!l) return no('e_nada'); const r = {}; for (const c in l.ropa) if (de(s, l.ropa[c])) r[c] = l.ropa[c]; s.ropa = r; for (const c in r) de(s, r[c]).estrenada = true; s.pasoRopa = true; if (l.pelo && BB.PEINADOS[l.pelo] && s.ap.pelo !== l.pelo) { s.ap.pelo = l.pelo; marca(s, 'pelo'); } return { ok: true }; }
   // lo que entienden los dibujos
   function vista(s) { const ropa = {}; for (const c in s.ropa) { const p = de(s, s.ropa[c]); if (p) ropa[c] = { id: p.id, color: p.color }; } return { ...s.ap, ropa, animo: humor(s) }; }
 

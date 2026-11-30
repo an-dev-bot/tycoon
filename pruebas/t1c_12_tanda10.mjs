@@ -38,7 +38,7 @@ export default async function () {
   const ids = Object.keys(D), lejos = ids.map(id => E.figura({ ...o, pelo: id })), cerca = ids.map(id => BB.CERCA.cara({ ...o, pelo: id })), igual = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { if (iguales(lejos[i], lejos[j])) igual.push(ids[i] + ' = ' + ids[j] + ' (lejos)'); if (iguales(cerca[i], cerca[j])) igual.push(ids[i] + ' = ' + ids[j] + ' (cerca)'); }
   revisa(!igual.length, 'los 48 peinados se ven distintos de lejos y de cerca', igual);
-  const sinLuces = TANDA10.filter(id => iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, luces: 'miel' })) || iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, colorPelo: 'negro' })));
+  const sinLuces = TANDA10.filter(id => iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, luces: 'rubias' })) || iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, colorPelo: 'negro' })));
   revisa(!sinLuces.length, 'cada uno toma el color del pelo y sus luces', sinLuces);
 
   // el pelo se mece en la escena, y en la ciudad el monito lleva su peinado

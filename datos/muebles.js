@@ -282,6 +282,12 @@
     figurasHalloween: M('pisoSala', 'sala', 'Gato y fantasma de Halloween', 'Halloween cat and ghost', 2),
     globoPlumas: M('pisoSala', 'sala', 'Globo transparente con plumas', 'Feather balloon', 3),
     gloss: M('bancaAdorno', 'vestidor', 'Brillo de labios', 'Lip gloss', 1),
+    // tanda 18: piezas sueltas
+    computadora: M('escritorioAdorno', 'cocina', 'Computadora de escritorio', 'Desktop computer', 2),
+    tecladoMouse: M('escritorioAdorno', 'cocina', 'Teclado y mouse rosas', 'Pink keyboard and mouse', 1),
+    posavasos: M('mesaSala', 'sala', 'Posavasos con taza', 'Coasters with a mug', 1),
+    bandejaDesayuno: M('mesaCom', 'comedor', 'Bandeja de desayuno', 'Breakfast tray', 2),
+    charolaBano: M('lavaboAdorno', 'bano', 'Charola de baño con vela', 'Bath tray with candle', 2),
     consolaMarmol: M('rincon', 'sala', 'Consola de mármol oscuro', 'Dark marble console', 3),
   };
   BB.LUGARES_MUEBLE = { cama: ['Cama', 'Bed'], cobija: ['Cobija', 'Blanket'], cojines: ['Cojines', 'Pillows'], buro: ['Buró', 'Nightstand'], lampara: ['Lámpara', 'Lamp'], luces: ['Lucecitas', 'String lights'], espejo: ['Espejo', 'Mirror'], tapete: ['Tapete', 'Rug'], planta: ['Planta', 'Plant'], colgante: ['Planta colgante', 'Hanging plant'], cuadro: ['Cuadro', 'Print'], frase: ['Frase', 'Quote'], fotos: ['Fotos', 'Photos'], repisa: ['Repisa', 'Shelf'], velas: ['Velas', 'Candles'], puff: ['Puff', 'Pouf'], escritorio: ['Escritorio', 'Desk'], silla: ['Silla', 'Chair'], tocador: ['Tocador', 'Vanity'], cortinas: ['Cortinas', 'Curtains'], perfumes: ['Perfumes', 'Perfumes'], peluche: ['Peluche', 'Plush'],

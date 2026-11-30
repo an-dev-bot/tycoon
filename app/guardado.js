@@ -45,6 +45,7 @@
     const base = BB.L.nueva({}, s.nombre, s.semilla, s.uid);
     const llena = (d, b) => { for (const k in b) if (d[k] === undefined) d[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && d[k] && typeof d[k] === 'object' && !['ropa', 'mk', 'mkLook', 'muebles', 'pos', 'usosHoy', 'unas'].includes(k)) llena(d[k], b[k]); return d; };
     llena(s, base); s.ap.manos = s.unas.manos; s.ap.pies = s.unas.pies;
+    if (BB.LUCES && !BB.LUCES[s.ap.luces]) s.ap.luces = 'ninguna';   // las luces de fantasía que se quitaron
     s.favoritos = [...new Set((Array.isArray(s.favoritos) ? s.favoritos : []).filter(id => BB.CATALOGO[id]))];
     s.animo = Math.max(BB.ECO.animo.piso, s.animo);
     s.uid = Math.max(s.uid, 1 + Math.max(0, ...[s.closet, s.fotos, s.notas, s.album, s.casa.tengo].flatMap(l => l.map(x => Math.max(x.uid || 0, x.n || 0)))));

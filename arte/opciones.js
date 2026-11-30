@@ -167,10 +167,14 @@
   BB.LUCES = {
     ninguna: { nombre: 'Sin luces', en: 'None' },
     rubias: { nombre: 'Rubias', en: 'Blonde', c: '#f0d9a2' },
-    miel: { nombre: 'Miel', en: 'Honey', c: '#d9a468' },
-    rosas: { nombre: 'Rosadas', en: 'Rosy', c: '#e9a9b4' },
     puntas: { nombre: 'Puntas claras', en: 'Light ends', c: '#eed6a6', ombre: true },
-    rojas: { nombre: 'Mechas rojas', en: 'Red streaks', c: '#c8324c', ancho: 2.4, cada: 8, fuerza: .9 },   // mechas gruesas, se ven sobre pelo oscuro
+    // luces naturales (sin colores de fantasía)
+    babylights: { nombre: 'Babylights finitas', en: 'Fine babylights', c: '#ead6ae', ancho: .6, cada: 3, fuerza: .6 },
+    doradas: { nombre: 'Doradas suaves', en: 'Soft golden', c: '#e3c48c', fuerza: .6 },
+    beige: { nombre: 'Beige', en: 'Beige', c: '#e2d2b8' },
+    cenizas: { nombre: 'Cenizas', en: 'Ash', c: '#cfc6b8' },
+    chocolate: { nombre: 'Chocolate (más oscuras)', en: 'Chocolate lowlights', c: '#6e4a38', fuerza: .7 },
+    balayage: { nombre: 'Balayage castaño claro', en: 'Light brown balayage', c: '#c49a70', ombre: true },
   };
 
   /* ---------- maquillaje ---------- */
