@@ -199,7 +199,7 @@
   BB.ACABADOS_LABIO = { gloss: { nombre: 'Gloss', en: 'Gloss' }, mate: { nombre: 'Mate', en: 'Matte' } };
 
   /* ---------- uñas ---------- */
-  BB.UNAS_FORMA = { cuadrada: { nombre: 'Cuadrada', en: 'Square', casa: true }, squoval: { nombre: 'Squoval', en: 'Squoval', casa: true }, almendra: { nombre: 'Almendra', en: 'Almond' }, coffin: { nombre: 'Coffin', en: 'Coffin' } };
+  BB.UNAS_FORMA = { cuadrada: { nombre: 'Cuadrada', en: 'Square', casa: true }, squoval: { nombre: 'Squoval', en: 'Squoval', casa: true }, almendra: { nombre: 'Almendra', en: 'Almond' }, coffin: { nombre: 'Coffin', en: 'Coffin' }, ovalada: { nombre: 'Ovalada', en: 'Oval' }, stiletto: { nombre: 'Stiletto', en: 'Stiletto' } };
   BB.UNAS_LARGO = { corta: { nombre: 'Cortas', en: 'Short', casa: true }, media: { nombre: 'Medianas', en: 'Medium' }, larga: { nombre: 'Largas', en: 'Long' } };
   const uc = (nombre, en, c, casa) => ({ nombre, en, c, casa: !!casa });
   BB.UNAS_COLOR = {
@@ -207,12 +207,16 @@
     malva: uc('Malva rosado', 'Rosy mauve', '#c48a9c', 1), vino: uc('Vino', 'Wine', '#8c2740', 1), rojo: uc('Rojo', 'Red', '#d23a4e', 1), negro: uc('Negro suave', 'Soft black', '#3a2f3f', 1),
     cereza: uc('Cereza', 'Cherry', '#a8283f'), lila: uc('Lila', 'Lilac', '#b9a3ea'), lilaGris: uc('Lila grisáceo', 'Gray lilac', '#a9a0bd'), azulBebe: uc('Azul bebé', 'Baby blue', '#a9cdf0'),
     chocolate: uc('Chocolate', 'Chocolate', '#6b4136'), salvia: uc('Verde salvia', 'Sage', '#a9c5a4'), coral: uc('Coral', 'Coral', '#f58a74'), champana: uc('Champaña', 'Champagne', '#e6cfa0'),
+    // tanda 13 (CATALOGO_FOTOS.md, «Uñas»)
+    grisAzulado: uc('Gris azulado', 'Blue gray', '#7f93b0'), gris: uc('Gris', 'Gray', '#9b9b9e'), dorado: { ...uc('Dorado', 'Gold', '#d6ab4f'), metal: true }, plateado: { ...uc('Plateado', 'Silver', '#c4cad6'), metal: true },
+    frambuesa: uc('Frambuesa', 'Raspberry', '#c42d62'), terracota: uc('Terracota', 'Terracotta', '#c2643f'),
   };
-  BB.UNAS_ACABADO = { brillante: { nombre: 'Brillante', en: 'Glossy', casa: true }, jelly: { nombre: 'Jelly', en: 'Jelly' }, mate: { nombre: 'Mate', en: 'Matte' }, glitter: { nombre: 'Glitter', en: 'Glitter' } };
+  BB.UNAS_ACABADO = { brillante: { nombre: 'Brillante', en: 'Glossy', casa: true }, jelly: { nombre: 'Jelly', en: 'Jelly' }, mate: { nombre: 'Mate', en: 'Matte' }, glitter: { nombre: 'Glitter', en: 'Glitter' }, perlado: { nombre: 'Perlado', en: 'Pearl shimmer' } };
   BB.UNAS_DISENO = {
     ninguno: { nombre: 'Liso', en: 'Plain', casa: true }, frenchBlanco: { nombre: 'French blanco', en: 'White French', french: '#ffffff' }, frenchNegro: { nombre: 'French negro', en: 'Black French', french: '#3a2f3f' },
     frenchColor: { nombre: 'French de color', en: 'Color French', french: 'color' }, corazones: { nombre: 'Corazones', en: 'Hearts', dib: ['h.h', 'hhh', '.h.'] }, mariposas: { nombre: 'Mariposas', en: 'Butterflies', dib: ['h.h', '.h.', 'h.h'] },
     monito: { nombre: 'Moñito', en: 'Bow', dib: ['h.h', 'hhh', 'h.h'] }, puntitos: { nombre: 'Puntitos', en: 'Dots', puntos: true }, glaseado: { nombre: 'Glaseado', en: 'Glazed', glaseado: true },
+    pedreria: { nombre: 'Pedrería', en: 'Gems', pedreria: true }, lineas: { nombre: 'Líneas', en: 'Line art', lineas: true },
   };
 
   /* ---------- cuerpo ---------- */
@@ -250,7 +254,7 @@
   BB.unasLejos = u => {
     if (!u) return { color: null, toque: null };
     const c = BB.UNAS_COLOR[u.color].c, d = BB.UNAS_DISENO[u.diseno] || {};
-    return { color: c, rota: u.rota, toque: d.french ? (d.french === 'color' ? c : d.french) : d.dib || d.puntos ? '#ffffff' : u.acabado === 'glitter' ? '#fff4c8' : null };
+    return { color: c, rota: u.rota, toque: d.french ? (d.french === 'color' ? c : d.french) : d.dib || d.puntos || d.lineas ? '#ffffff' : d.pedreria ? '#eef4ff' : u.acabado === 'glitter' ? '#fff4c8' : u.acabado === 'perlado' ? BB.mix(c, '#f8f0ff', .6) : null };
   };
   // uñas puestas -> datos para la vista de cerca
   BB.unasCerca = u => {
@@ -260,6 +264,9 @@
     if (d.dib) n.dib = { filas: d.dib, c: BB.lum(c) > 200 ? '#f58fb0' : '#ffffff' };
     if (d.puntos) n.puntos = BB.lum(c) > 200 ? '#f58fb0' : '#ffffff';
     if (d.glaseado) n.glaseado = true;
+    if (d.pedreria) n.pedreria = BB.UNAS_COLOR[u.color].metal || BB.lum(c) > 200 ? '#ffffff' : '#e9c46a';
+    if (d.lineas) n.lineas = BB.lum(c) > 200 ? '#8a6a9a' : '#ffffff';
+    if (BB.UNAS_COLOR[u.color].metal) n.metal = true;
     return n;
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

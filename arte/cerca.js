@@ -235,6 +235,8 @@
     const ext = N.ext !== undefined ? N.ext : { corta: .6, media: 3, larga: 7 }[N.largo], a = -cama;
     if (N.forma === 'almendra') return { ext, pts: [[-h * .75, a], [h * .75, a], [h, a + 1.4], [h, a + (cama + ext) * .5], [h * .6, ext - 2], [h * .22, ext], [-h * .22, ext], [-h * .6, ext - 2], [-h, a + (cama + ext) * .5], [-h, a + 1.4]] };
     if (N.forma === 'coffin') return { ext, pts: [[-h * .75, a], [h * .75, a], [h, a + 1.4], [h, a + (cama + ext) * .45], [h * .55, ext], [-h * .55, ext], [-h, a + (cama + ext) * .45], [-h, a + 1.4]] };
+    if (N.forma === 'ovalada') return { ext, pts: [[-h * .75, a], [h * .75, a], [h, a + 1.4], [h, ext - h * .9], [h * .8, ext - h * .35], [h * .4, ext], [-h * .4, ext], [-h * .8, ext - h * .35], [-h, ext - h * .9], [-h, a + 1.4]] };
+    if (N.forma === 'stiletto') { const pt = ext + 1.5; return { ext: pt, pts: [[-h * .75, a], [h * .75, a], [h, a + 1.4], [h, a + (cama + pt) * .3], [h * .5, pt - 3], [h * .12, pt], [-h * .12, pt], [-h * .5, pt - 3], [-h, a + (cama + pt) * .3], [-h, a + 1.4]] }; }
     const q = N.forma === 'squoval' ? 1.2 : .3;
     return { ext, pts: [[-h * .75, a], [h * .75, a], [h, a + 1.4], [h, ext - q], [h - q, ext], [-h + q, ext], [-h, ext - q], [-h, a + 1.4]] };
   }
@@ -250,10 +252,15 @@
     if (N.french) M.cada((x, y) => { const [a, t] = loc(x, y); return t > ext - N.frenchLargo + 1.1 * Math.pow(Math.abs(a) / h, 2) ? col(N.french) : undefined; });
     if (N.acabado === 'glitter') M.cada((x, y) => ((x * 7 + y * 13) % 11 === 0) ? '#ffffff' : undefined);
     if (N.glaseado) M.cada((x, y) => { const [a, t] = loc(x, y); return Math.abs(a) < h * .5 && ((x + y) & 1) ? mix(cuerpo, '#ffffff', .75) : Math.abs(a) < h * .8 ? mix(cuerpo, '#f3e6ff', .45) : undefined; });
+    // perlado: tornasol que va de rosita a lila; metálico: banda de luz y orilla oscura
+    if (N.acabado === 'perlado') M.cada((x, y, c) => { if (c === borde) return; const [a] = loc(x, y), f = (a / h + 1) / 2; return mix(cuerpo, f < .5 ? '#fff1f6' : '#efe6ff', .35 + .25 * Math.abs(f - .5) * 2); });
+    if (N.metal) M.cada((x, y, c) => { if (c === borde) return; const [a] = loc(x, y); return Math.abs(a + h * .2) < h * .28 ? mix(cuerpo, '#ffffff', .55) : a > h * .45 ? mix(cuerpo, '#3a2f3f', .25) : undefined; });
+    if (N.lineas) M.cada((x, y) => { const [a, t] = loc(x, y); return t < ext - 1 && t > -cama + 1.5 && Math.abs(a - Math.sin((t + cama) * .9) * h * .45) < .5 ? col(N.lineas) : undefined; });
     if (N.puntos) M.cada((x, y) => { const [a, t] = loc(x, y); return (Math.abs(a) < .6 && Math.abs(((t + cama) % 3) - 1.5) < .6 && t < ext - 2) ? col(N.puntos) : undefined; });
     // brillo: raya de luz a lo largo y un puntito
     if (N.acabado !== 'mate') { const br = N.french ? acl(cuerpo, .55) : '#ffffff'; M.encima(t2 => { const [x0, y0] = W2(-h * .42, -cama + 1.6), [x1, y1] = W2(-h * .42, -cama + 1.6 + Math.min(5, (cama + ext) * .42)); t2.linea(Math.floor(x0), Math.floor(y0), Math.floor(x1), Math.floor(y1), br); const [x2, y2] = W2(-h * .3, Math.min(ext - 2.2, -cama + 8.6)); if (ext > 2) t2.px(Math.floor(x2), Math.floor(y2), br); }); }
     if (N.dib) { const [hx, hy] = W2(0, -cama + (cama + ext) * .5); M.encima(t2 => t2.dibujo(Math.floor(hx) - 1, Math.floor(hy) - 1, N.dib.filas, { h: col(N.dib.c) })); }
+    if (N.pedreria) { const [gx, gy] = W2(0, -cama + 2.2); M.encima(t2 => { const x = Math.floor(gx), y = Math.floor(gy); t2.px(x, y, col(N.pedreria)); t2.px(x - 1, y, '#d9e4f7'); t2.px(x + 1, y, '#d9e4f7'); t2.px(x, y - 1, '#ffffff'); t2.px(x, y + 1, '#b9c6dc'); }); }
     if (N.rota) M.cada((x, y) => { const [a, t] = loc(x, y); return t > ext - 2.4 && ((x * 5 + y * 3) % 4 < 2) || (t < -cama + 2 && a > 0) ? mix(p.b, '#ffd9dd', .6) : undefined; });
     if (N.corazon) { const [hx, hy] = W2(h * .1, -cama + (cama + ext) * .5); M.encima(t2 => t2.dibujo(Math.floor(hx) - 1, Math.floor(hy) - 1, ['h.h', 'hhh', '.h.'], { h: col(N.corazon) })); }
     L.sobre(M);
