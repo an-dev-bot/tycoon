@@ -41,7 +41,7 @@ export default async function () {
   const toque = async sel => { const [x, y] = await centro(sel); await N.cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await N.cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(160); };
   const pon = (extra = '') => N.js(`(BB.UI.cierraHoja(),BB.app.s=BB.L.copia(window.P),BB.app.s.casa.suciedad=60,BB.app.ui.decorar=false,BB.app.ui.mapa=false,BB.app.ui.vista='cuarto'${extra ? ',' + extra : ''},BB.app.letra(),BB.app.tab('casa'),1)`);
   try {
-    await N.ir(); await N.js('window.BB_RAPIDO=1'); await N.partes(); await N.js(`(BB.app.idioma('es'),window.P=${PARTIDA},1)`);
+    await N.ir(); await N.js('window.BB_RAPIDO=1'); await N.partes(); await N.js(`(BB.app.idioma('es'),window.P=${PARTIDA},['liesel','saskia','alina'].forEach(k=>window.P.gente[k].conocida=true),1)`);
     // qué se toca, en todos lados y en los dos tamaños
     for (const [w, h] of [[375, 667], [320, 568], [390, 844]]) {
       await N.medida(w, h); await espera(120); const mal = [], ve = [];

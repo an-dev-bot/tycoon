@@ -21,7 +21,11 @@
     suciedadDia: 9, unasDias: 21, skincareGlow: 3, skincareGranitos: 4,
     ausente: { horasPorDia: 3, maxDias: 3, frases: 4 },
     // la amistad (0–100): niveles conocidas, amigas, buenas amigas, mejores amigas; se enfría sin contacto
-    gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5, lookDias: 3, telHasta: 23, grupo: { prob: .6, gana: 1.5 }, cambio: { cada: [4, 8] },
+    gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5,
+      // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
+      pareja: { cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
+        citas: { cafe: ['cena', 'postre', 'flores'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores'], salon: ['spa', 'unasJuntas'], probador: ['aJuego', 'vestir'] } },
+      lookDias: 3, telHasta: 23, grupo: { prob: .6, gana: 1.5 }, cambio: { cada: [4, 8] },
       actividades: { cafe: ['tomar'], probador: ['vestir'], salon: ['unasJuntas'], parque: ['pasearJuntas', 'fotoJuntas'] } },
     misionesDia: 3, looksMax: 12, fotosMax: 80, albumMax: 200, mensajesMax: 400, mensajesHilo: 80,
   };

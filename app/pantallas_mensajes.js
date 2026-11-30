@@ -24,13 +24,20 @@
   }
   // invitar desde el hilo: elige el lugar, camina y la amiga llega
   const invitar = id => U.hoja(T('tel_invitar_t', { nombre: nombre(id) }), () => el('div', 'acciones', LUGARES.map(l => boton(T('l_' + l), () => { U.cierraHoja(); P.viaja(l, q => G.invitarA(q, id, l)); }, 'bt grandota', { k: 'invA' + l }))));
+  // con quien sale o su novia: sus regalitos y terminar (con cariño, quedan como amigas)
+  function pareja(s, de) {
+    const PA = BB.PAREJA, g = s.gente[de]; if (!PA || !PA.es(de) || !g) return null; const l = BB.I.cual(), rg = BB.PLATICAS.piezas.pareja.regalos[de];
+    const regalitos = g.regalos && g.regalos.length ? el('div', 'regalitos', el('b', '', T('p_regalitos')), el('ul', '', g.regalos.map(i => el('li', '', rg[i].nombre[l] || rg[i].nombre.es)))) : null;
+    const termina = PA.enCita(s, de) ? boton(T('p_terminar'), () => U.hoja(T('p_terminar_t', { nombre: nombre(de) }), () => el('div', 'acciones', boton(T('p_terminar_si'), () => { U.cierraHoja(); P.hace(PA.terminar(A.s, de)); }, 'bt grandota', { k: 'pTerminarSi' }), boton(T('p_terminar_no'), () => U.cierraHoja(), 'bt grandota', { k: 'pTerminarNo' }))), 'bt ancho', { k: 'pTerminar' }) : null;
+    return regalitos || termina ? el('div', 'pareja', regalitos, termina) : null;
+  }
   function hilo(s, de) {
     TEL.lee(s, de);
     const p = s.platica, amiga = !!(s.gente && s.gente[de]), conmigo = p && p.tel && p.id === de, pend = de === 'grupo' && s.grupo && s.grupo.pend, ms = TEL.mensajes(s, de);
     let abajo = null;
     if (conmigo) abajo = el('div', 'respuestas', G.texto(s).opciones.map((o, i) => boton(o.texto, () => { G.responde(A.s, i); A.cambio(); }, 'bt respuesta', { k: 'tresp' + i })));
     else if (pend) { const op = BB.PLATICAS.piezas.grupo.op[pend.tipo]; abajo = el('div', 'respuestas', ['dulce', 'chistosa', 'tranquila'].map((t, i) => boton(op[t][BB.I.cual()] || op[t].es, () => P.hace(G.respondeGrupo(A.s, i)), 'bt respuesta', { k: 'gresp' + i }))); }
-    else if (amiga) abajo = el('div', 'fila', boton(T('tel_platicar'), () => P.hace(G.platicaTel(A.s, de)), 'bt fuerte crece', { k: 'telPlaticar', no: s.gente[de].tel === s.dia }), boton(T('tel_invitar'), () => invitar(de), 'bt crece', { k: 'telInvitar', no: s.gente[de].salio === s.dia }));
+    else if (amiga) abajo = el('div', '', el('div', 'fila', boton(T('tel_platicar'), () => P.hace(G.platicaTel(A.s, de)), 'bt fuerte crece', { k: 'telPlaticar', no: s.gente[de].tel === s.dia }), boton(T('tel_invitar'), () => invitar(de), 'bt crece', { k: 'telInvitar', no: s.gente[de].salio === s.dia })), pareja(s, de));
     setTimeout(() => { const c = doc.querySelector('.chat'); if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({ block: 'end' }); });
     return [botonI('regresar', T('tel_hilos'), () => { ui.hilo = null; A.dibuja(true); }, 'bt', { k: 'hilos' }), el('h2', '', nombre(de)),
       el('div', 'chat', ms.length ? ms.map(m => globo(s, de, m)) : nota(T('tel_sin_mensajes')), abajo)];

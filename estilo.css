@@ -108,6 +108,7 @@ textarea.texto{resize:none;display:block}
 .platica{display:flex;flex-direction:column;gap:8px}.platica .globo{margin:0}.platica .globo small{display:block;font-weight:800;color:var(--suave)}
 .globo.de-ella{align-self:flex-end;background:var(--rosa2);border-color:var(--rosa);border-radius:14px 4px 14px 14px}
 .respuestas{display:flex;flex-direction:column;gap:8px;margin-top:4px}.bt.respuesta{min-height:44px;text-align:left;white-space:normal}
+.barra-acc.dos{flex-wrap:wrap}.barra-acc.dos .acc{min-width:calc(25% - 4px)}.escena .corazon{position:absolute;pointer-events:none}.muestra{width:28px;height:28px;border-radius:50%;border:2px solid var(--borde,#e6cdb4);flex:none}.pareja{display:flex;flex-direction:column;gap:8px;margin-top:8px}.regalitos ul{margin:4px 0 0;padding-left:18px}
 .hilos{display:flex;flex-direction:column;gap:8px}.bt.hilo{display:flex;align-items:center;gap:10px;min-height:56px;text-align:left;position:relative}.bt.hilo b,.bt.hilo small{display:block}.bt.hilo small{color:var(--suave);font-weight:400}.bt.hilo em{position:static;flex:none}
 .chat{display:flex;flex-direction:column;gap:8px;margin-top:8px}.chat .globo{margin:0}.chat .globo small{display:block;color:var(--suave)}.globo.de-amiga{background:var(--blanco)}.chat .fig{display:flex;justify-content:center;align-items:flex-end;height:150px;overflow:hidden;margin:4px 0}
 .de-mentora{background:var(--lila);border-color:var(--lilal)}.de-sistema{background:var(--miel);border-color:var(--miell)}

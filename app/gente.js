@@ -19,10 +19,13 @@
   // al empezar: ya conoce a las de 'inicio'; a las demás las conoce saliendo
   function base(s) {
     const g = {};
-    for (const id of amigas()) { const ya = persona(id).conoce === 'inicio', n = ya ? E().inicial : 0; g[id] = { conocida: ya, nivel: n, tope: n, contacto: s.dia, salio: 0, nivelVisto: ya ? rango(n) : 0, bromas: [], look: null, extrano: false, estilo: {}, cambia: 0, nuevo: null }; }
+    for (const id of amigas()) { const ya = persona(id).conoce === 'inicio', n = ya ? E().inicial : 0; g[id] = { conocida: ya, nivel: n, tope: n, contacto: s.dia, salio: 0, nivelVisto: ya ? rango(n) : 0, bromas: [], look: null, extrano: false, estilo: {}, cambia: 0, nuevo: null };
+      if (persona(id).tipo === 'pareja') Object.assign(g[id], { estado: 'amigas', carino: 0, desde: 0, pidio: 0, beso: 0, celos: 0, toca: null, antes: null, regresa: null, citas: 0, lugares: {}, regalos: [] }); }
     return g;
   }
   const conocidas = s => amigas().filter(id => s.gente[id] && s.gente[id].conocida);
+  // el chat de grupo y sus planes son solo de las amigas (no de las que pueden ser su pareja)
+  const grupo = s => conocidas(s).filter(id => persona(id).tipo === 'amiga');
   // 0 conocidas, 1 amigas, 2 buenas amigas, 3 mejores amigas
   const rango = n => E().niveles.filter(x => n >= x).length;
   // sube la amistad: contenta crece más rápido; cerca del tope, más despacio. Cuenta como contacto de hoy
@@ -40,22 +43,25 @@
       const g = s.gente[id];
       if (g.despues) { g.despues = false; BB.L.mensaje(s, id, 'g_despues_' + persona(id).tonos[0]); }
       if (s.dia - g.contacto < f.dias) continue;
-      if (!g.extrano) { g.extrano = true; BB.L.mensaje(s, id, 'g_extrano_' + persona(id).tonos[0]); }
+      if (!g.extrano && !(BB.PAREJA && BB.PAREJA.enCita(s, id))) { g.extrano = true; BB.L.mensaje(s, id, 'g_extrano_' + persona(id).tonos[0]); }
       const piso = (g.tope || g.nivel) >= E().niveles[0] ? f.piso : Math.min(g.nivel, E().conocer.nivel);
       g.nivel = Math.max(piso, g.nivel - f.baja);
     }
     for (const id of conocidas(s)) cambiaSola(s, id);
     if (!auto) grupoDia(s); // mientras no estaba, el grupo no se llena de pláticas viejas
+    if (BB.PAREJA) BB.PAREJA.dia(s, auto);
     s.conQuien = null; s.conTambien = null; s.platica = null;
   }
   // cada tantos días se cambia algo ella sola (y lo platica la próxima vez que se ven)
   const azarDe = (s, o) => { const k = Object.keys(o); return k[uno(s, k.length)]; };
   const otro = (s, o, ya) => { let k = azarDe(s, o); for (let i = 0; i < 6 && k === ya; i++) k = azarDe(s, o); return k; };
-  const ASPECTOS = ['pelo', 'colorPelo', 'luces', 'unas', 'mk'];
+  const ASPECTOS = ['pelo', 'colorPelo', 'luces', 'unas', 'mk'], CAMPOS = { pelo: ['pelo'], colorPelo: ['colorPelo'], luces: ['luces'], unas: ['manos', 'pies'], mk: ['mk'] };
   function cambiaSola(s, id) {
     const g = s.gente[id], c = E().cambio.cada, prox = () => s.dia + c[0] + uno(s, c[1] - c[0] + 1);
     if (!g.cambia) { g.cambia = prox(); return; } if (s.dia < g.cambia) return;
     const v = vista(s, id), asp = ASPECTOS[uno(s, ASPECTOS.length)], e = g.estilo = { ...(g.estilo || {}) };
+    // cómo estaba antes (por si su novia prefiere lo de antes y ella se lo regresa)
+    g.antes = { asp, valor: Object.fromEntries(CAMPOS[asp].map(k => [k, e[k] === undefined ? null : copia(e[k])])) };
     if (asp === 'pelo') e.pelo = otro(s, BB.PEINADOS, v.pelo);
     else if (asp === 'colorPelo') e.colorPelo = otro(s, BB.PELOS_COLOR, v.colorPelo);
     else if (asp === 'luces') e.luces = otro(s, BB.LUCES, v.luces);
@@ -84,6 +90,7 @@
     const g = s.gente[id], r = rango(g.nivel), E2 = PL().escritas;
     let clave = null;
     if (o.conocer && E2[id + '.conocer']) clave = id + '.conocer';
+    else if (g.toca && E2[g.toca]) { clave = g.toca; g.toca = null; } // lo que quedó pendiente (celos, aniversario…)
     else if (r > g.nivelVisto && E2[id + '.nivel' + r]) clave = id + '.nivel' + r;
     s.platica = clave ? { id, clave, paso: 0 } : { id, clave: null, paso: 0, armada: armar(s, id) };
     return s.platica;
@@ -96,7 +103,8 @@
     const a = p.armada, pz = PL().piezas, tono = persona(p.id).tonos[0], ex = a.nuevo ? 1 : 0;
     const hola = () => a.recuerdo ? pz.recuerdo[tono][a.recuerdo[0]][l].replace('{broma}', PL().bromas[a.recuerdo[1]][l]) : pz.saludo[tono][a.saludo][l];
     // si se cambió algo, lo primero es «¿viste?» y ella opina
-    if (ex && p.paso === 0) return { quien: p.id, dice: hola() + ' ' + pz.nuevo[a.nuevo[0]][a.nuevo[1]][l], opciones: TONOS.map(t => ({ tono: t, texto: pz.nuevoOp[t][l] })) };
+    // con su novia, ella opina: me encanta / me gustaba más antes / te ves bien con todo
+    if (ex && p.paso === 0) { const nv = BB.PAREJA && BB.PAREJA.novia(s) === p.id; return { quien: p.id, dice: hola() + ' ' + pz.nuevo[a.nuevo[0]][a.nuevo[1]][l], opciones: TONOS.map((t, i) => ({ tono: t, texto: nv ? BB.PAREJA.OPINA.map(k => pz.pareja.nuevo.op[k][l])[i] : pz.nuevoOp[t][l] })) }; }
     const tema = pz.tema[a.lugar][a.temas[p.paso - ex]];
     let dice = tema.dice[l];
     if (p.paso === 0 && a.lugar !== 'telefono') dice = hola() + ' ' + dice;
@@ -111,15 +119,17 @@
     else { tono = TONOS[i]; if (!tono) return { ok: false, error: 'e_nada' }; }
     const fav = quien.tonos.includes(tono), dijo = p.tel ? ['es', 'en'].map(x => texto(s, x).opciones[i].texto) : null;
     let dos = opcion ? opcion.responde : null;
-    if (!p.clave) { const lista = PL().piezas.reaccion[quien.tonos[0]][fav ? 'gusta' : 'otra']; dos = lista[uno(s, lista.length)]; contesta = dos[l]; }
-    sube(s, id, (E().platica + (fav ? E().tono : 0)) / n);
+    let opina = null;
+    if (!p.clave && p.paso === 0 && p.armada && p.armada.nuevo && BB.PAREJA && BB.PAREJA.novia(s) === id) { const o = BB.PAREJA.opina(s, id, i); dos = o.dice; opina = o.opina; contesta = dos[l]; }
+    else if (!p.clave) { const lista = PL().piezas.reaccion[quien.tonos[0]][fav ? 'gusta' : 'otra']; dos = lista[uno(s, lista.length)]; contesta = dos[l]; }
+    sube(s, id, (E().platica + (fav ? E().tono : 0)) / n); if (BB.PAREJA) BB.PAREJA.platico(s, id, n);
     const g = s.gente[id]; if (broma && !g.bromas.some(b => b.k === broma)) g.bromas.push({ k: broma, dia: s.dia });
     p.paso++;
     const fin = p.paso >= n;
     // por teléfono, todo queda escrito en el hilo de la amiga (en los dos idiomas)
     if (p.tel) { BB.L.mensaje(s, id, null, null, { t: { es: dijo[0], en: dijo[1] }, yo: true, leido: true }); BB.L.mensaje(s, id, null, null, { t: { es: dos.es, en: dos.en }, leido: true }); if (!fin) escribe(s); }
     if (fin) { const m = p.clave && p.clave.match(/\.nivel(\d)$/); if (m) g.nivelVisto = Math.max(g.nivelVisto, +m[1]); s.platica = null; }
-    return { ok: true, responde: contesta, fin, broma };
+    return { ok: true, responde: contesta, fin, broma, ...(opina ? { opina } : {}) };
   }
 
   /* ---------- conocer, invitar y salir ---------- */
@@ -148,12 +158,15 @@
   }
   // hacer algo juntas: mueve el reloj, sube la amistad, queda en el álbum (y la foto en Fotos) y platican
   function salir(s, act) {
-    const id = s.conQuien, g = id && s.gente[id]; if (!g || !(E().actividades[s.lugar] || []).includes(act)) return no('e_nada');
+    // con quien sale o su novia, las salidas son citas (con sus propias actividades)
+    const id = s.conQuien, g = id && s.gente[id], cita = !!(BB.PAREJA && BB.PAREJA.enCita(s, id));
+    if (!g || !((cita ? E().pareja.citas : E().actividades)[s.lugar] || []).includes(act)) return no('e_nada');
     if (g.salio === s.dia) return no('e_ya_salio'); if (s.hora + E().salidaHoras > BB.ECO.viaje.cierra) return no('e_tarde');
-    s.hora = Math.round((s.hora + E().salidaHoras) * 4) / 4; sube(s, id, E().salida); g.salio = s.dia; g.despues = true; s.hizoHoy = true;
+    s.hora = Math.round((s.hora + E().salidaHoras) * 4) / 4; sube(s, id, E().salida); g.salio = s.dia; g.despues = !cita; s.hizoHoy = true;
     const id2 = s.conTambien, g2 = id2 && s.gente[id2]; if (g2) { sube(s, id2, E().salida); g2.salio = s.dia; g2.despues = true; }
     BB.L.recuerda(s, 'sal_' + act); s.album[0].quien = id; if (g2) s.album[0].tambien = id2; BB.L.marca(s, 'salida');
-    if (act === 'fotoJuntas') { const f = BB.L.foto(s); if (f.ok && f.foto) { f.foto.quien = id; f.foto.con = vista(s, id); if (g2) f.foto.con2 = vista(s, id2); } }
+    if (cita) BB.PAREJA.salida(s, id, act); else if (BB.PAREJA) BB.PAREJA.celos(s, id);
+    if (act === 'fotoJuntas' || act === 'fotoCita') { const f = BB.L.foto(s); if (f.ok && f.foto) { f.foto.quien = id; f.foto.con = vista(s, id); if (g2) f.foto.con2 = vista(s, id2); } }
     return { ok: true, platica: platica(s, id) };
   }
   // ella le arma un look (en el probador): se le queda unos días
@@ -179,7 +192,7 @@
   const TIPOS = ['chisme', 'chisme', 'foto', 'plan', 'broma'], dos = x => ({ es: x.es, en: x.en });
   function grupoDia(s) {
     const gr = s.grupo || (s.grupo = { pend: null, plan: null }); if (gr.plan && gr.plan.dia < s.dia) gr.plan = null;
-    const ya = conocidas(s); if (ya.length < 2 || BB.L.azar(s) >= E().grupo.prob) return;
+    const ya = grupo(s); if (ya.length < 2 || BB.L.azar(s) >= E().grupo.prob) return;
     const pz = PL().piezas.grupo, bromas = ya.flatMap(id => s.gente[id].bromas || []), escoge = l => l[uno(s, l.length)];
     let tipo = TIPOS[uno(s, TIPOS.length)]; if (tipo === 'broma' && !bromas.length) tipo = 'chisme';
     const quien = ya[uno(s, ya.length)], pend = { tipo, quien }; let x;
@@ -193,7 +206,7 @@
   // ella contesta en el grupo: su línea y la reacción de otra; sube con todas y cuenta como contacto; un plan queda para hoy
   function respondeGrupo(s, i) {
     const gr = s.grupo, p = gr && gr.pend, tono = TONOS[i]; if (!p || !tono) return no('e_nada');
-    const ya = conocidas(s), otras = ya.filter(k => k !== p.quien), quien = otras.length ? otras[uno(s, otras.length)] : p.quien;
+    const ya = grupo(s), otras = ya.filter(k => k !== p.quien), quien = otras.length ? otras[uno(s, otras.length)] : p.quien;
     const q = persona(quien), lista = PL().piezas.reaccion[q.tonos[0]][q.tonos.includes(tono) ? 'gusta' : 'otra'], r = lista[uno(s, lista.length)];
     BB.L.mensaje(s, 'grupo', null, null, { t: dos(PL().piezas.grupo.op[p.tipo][tono]), yo: true, leido: true });
     BB.L.mensaje(s, 'grupo', null, null, { t: dos(r), quien, leido: true });
@@ -206,8 +219,8 @@
   function llegaPlan(s, lugar) {
     const p = s.grupo && s.grupo.plan; if (!p || p.hecho || p.dia !== s.dia || p.lugar !== lugar) return null;
     const libre = k => s.gente[k] && s.gente[k].conocida && s.gente[k].salio !== s.dia;
-    const van = [p.quien, ...conocidas(s).filter(k => k !== p.quien).sort((a, b) => s.gente[b].nivel - s.gente[a].nivel)].filter(libre);
+    const van = [p.quien, ...grupo(s).filter(k => k !== p.quien).sort((a, b) => s.gente[b].nivel - s.gente[a].nivel)].filter(libre);
     p.hecho = true; if (!van.length) return null; s.conQuien = van[0]; s.conTambien = van[1] || null; return van[0];
   }
-  BB.GENTE = { vista, base, conocidas, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
+  BB.GENTE = { vista, base, conocidas, grupo, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

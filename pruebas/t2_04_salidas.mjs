@@ -8,7 +8,7 @@ export default async function () {
     for (let i = 0; i < 10 && !s.gente[id].conocida; i++) { s.hora = 10; L.ir(s, lugar); if (!s.gente[id].conocida) { L.ir(s, 'casa'); L.dormir(s); } } return { s, d1 }; };
   { const { s, d1 } = conoce('parque', 'freja', 41); revisa(!d1 && s.gente.freja.conocida && s.conQuien === 'freja' && s.platica && s.platica.clave === 'freja.conocer' && s.gente.freja.nivel === E.conocer.nivel && !s.gente.kasia.conocida, 'a Freja la conoce en el parque (no el primer día), con su plática de conocerse'); }
   { const { s } = conoce('probador', 'kasia', 42); revisa(s.gente.kasia.conocida && s.platica.clave === 'kasia.conocer' && !s.gente.freja.conocida, 'a Kasia, en el probador'); }
-  { const s = L.nueva({}, 'Mía', 43); s.dia = 3; L.ir(s, 'cafe'); revisa(!s.conQuien && G.conocidas(s).length === 2, 'en el café no hay nadie nuevo que conocer'); }
+  { const s = L.nueva({}, 'Mía', 43); s.dia = 3; L.ir(s, 'cafe'); revisa((!s.conQuien || s.conQuien === 'liesel') && G.grupo(s).length === 2, 'en el café no hay amigas nuevas que conocer (solo puede aparecer Liesel)'); }
   // invitar
   const enCafe = () => { const s = L.nueva({}, 'Mía', 44); L.ir(s, 'cafe'); return s; };
   { const s = L.nueva({}, 'Mía', 45); revisa(G.invitar(s, 'amelie').error === 'e_en_casa', 'desde su casa no se invita (se invita en un lugar)'); }

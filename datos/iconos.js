@@ -70,8 +70,13 @@
     noFavorito: ['....k....', '...k.k...', '...k.k...', 'kkkk...kk', '.k.....k.', '..k...k..', '..k.k.k..', '.kk...kk.'],
     buscar: ['..kkk....', '.k...k...', 'k..a..k..', 'k.....k..', 'k.....k..', '.k...k...', '..kkkkk..', '......kk.', '.......kk'],
     azar: ['ooooooo', 'oaoooao', 'ooooooo', 'oooaooo', 'ooooooo', 'oaoooao', 'ooooooo'],
+    corazon: ['.oo.oo.', 'oaooooo', 'ooooooo', 'ooooooo', '.ooooo.', '..ooo..', '...o...'],
+    flores: ['.o...p.', 'oyo.pyp', '.o...p.', '.g...g.', '..g.g..', '...g...', '...g...'],
+    regalo: ['..o.o..', '...o...', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy'],
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],
   };
   // las salidas con una amiga, en Momentos
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos });
+  // las citas y los momentos de pareja
+  Object.assign(I, { sal_cena: I.cafe, sal_postre: I.desayunoCafe, sal_flores: I.flores, sal_atardecer: I.pasear, sal_picnicCita: I.picnic, sal_fotoCita: I.fotos, sal_spa: I.consentirse, sal_aJuego: I.ropa, beso: I.corazon, novias: I.corazon, primeraCita: I.corazon, regalo: I.regalo });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

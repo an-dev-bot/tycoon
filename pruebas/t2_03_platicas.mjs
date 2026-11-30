@@ -14,7 +14,7 @@ export default async function () {
   revisa(!faltan.length, `las ${deben.length} pláticas escritas a mano (conocerse y subir de nivel con cada una)`, faltan);
   const ok2 = t => t && /\S{2}/.test(t.es) && /\S{2}/.test(t.en) && !DINERO.test(t.es + ' ' + t.en) && !MARCAS.some(m => (t.es + ' ' + t.en).toLowerCase().includes(m));
   const malE = [];
-  for (const k in PL.escritas) { const p = PL.escritas[k]; if (!(p.pasos.length >= 3 && p.pasos.length <= 4)) malE.push(k + ' pasos'); p.pasos.forEach((x, i) => { if (!ok2(x.dice) || !(x.opciones.length >= 2 && x.opciones.length <= 3)) malE.push(k + ' ' + i); for (const o of x.opciones) if (!TONOS.includes(o.tono) || !ok2(o) || !ok2(o.responde) || (o.broma && !ok2(PL.bromas[o.broma]))) malE.push(k + ' ' + i + ' opción'); }); }
+  for (const k in PL.escritas) { const p = PL.escritas[k]; const corta = /.todavia$|^novia.discute$/.test(k); if (!(p.pasos.length >= (corta ? 2 : 3) && p.pasos.length <= 4)) malE.push(k + ' pasos'); p.pasos.forEach((x, i) => { if (!ok2(x.dice) || !(x.opciones.length >= 2 && x.opciones.length <= 3)) malE.push(k + ' ' + i); for (const o of x.opciones) if (!TONOS.includes(o.tono) || !ok2(o) || !ok2(o.responde) || (o.broma && !ok2(PL.bromas[o.broma]))) malE.push(k + ' ' + i + ' opción'); }); }
   revisa(!malE.length, 'cada escrita: 3 o 4 pasos, 2 o 3 respuestas con su tono, todo en español e inglés, sin dinero ni marcas', malE);
   const pz = PL.piezas, listas = [...TONOS.map(t => ['saludo ' + t, pz.saludo[t]]), ...TONOS.flatMap(t => [['reacción ' + t + ' gusta', pz.reaccion[t].gusta], ['reacción ' + t + ' otra', pz.reaccion[t].otra]]), ...LUG.map(l => ['tema ' + l, pz.tema[l]])];
   const cortas = listas.filter(([, l]) => !l || l.length < 6).map(([n]) => n);
@@ -25,7 +25,7 @@ export default async function () {
   const nueva = () => { const s = L.nueva({}, 'Mía', 31); s.lugar = 'cafe'; for (const id of AM) Object.assign(s.gente[id], { conocida: true }); return s; };
   const baja = [], tonoNo = [];
   for (const k in PL.escritas) {
-    const [id] = k.split('.'), pasos = PL.escritas[k].pasos;
+    const [id0] = k.split('.'), id = P[id0] ? id0 : 'liesel', pasos = PL.escritas[k].pasos; // las compartidas (novia.*) las dice su novia
     for (let i = 0; i < pasos[0].opciones.length; i++) {
       const s = nueva(), antes = s.gente[id].nivel; s.platica = { id, clave: k, paso: 0 };
       for (let p = 0; p < pasos.length; p++) { const r = G.responde(s, Math.min(i, pasos[p].opciones.length - 1)); if (!r.ok) baja.push(k + ' no respondió'); }

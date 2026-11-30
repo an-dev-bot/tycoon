@@ -60,18 +60,29 @@
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
     const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
     // con una amiga: lo que pueden hacer juntas aquí; sin nadie: invitar a alguien
-    const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos' }, am = s.conQuien;
-    const juntas = am ? (E.gente.actividades[id] || []).map(k => U.accion(ICO[k], T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => { if (k === 'vestir') P.vestirla(am); else P.platica(); }), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
-      .concat(id === 'probador' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.PERSONAS[am].nombre }), '', () => P.vestirla(am), { k: 'vestirla' })] : [])
+    const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos', cena: 'cafe', postre: 'desayunoCafe', flores: 'flores', atardecer: 'pasear', picnicCita: 'picnic', fotoCita: 'fotos', spa: 'consentirse', aJuego: 'ropa' }, am = s.conQuien;
+    // con quien sale o su novia: cosas de cita, y los pasos de pareja (invitarla a una cita, pedirle ser novia, el besito)
+    const PA = BB.PAREJA, ga = am && s.gente[am], cita = !!(PA && PA.enCita(s, am)), despues = k => k === 'vestir' ? P.vestirla(am) : k === 'aJuego' ? P.aJuego() : P.platica();
+    const pareja = ga && PA && PA.es(am) ? [
+      ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
+      ga.estado === 'saliendo' ? U.accion('corazon', T('p_pedir'), '', () => P.hace(PA.pedir(A.s, am), () => P.platica()), { k: 'pPedir', no: ga.pidio === s.dia }) : null,
+      ga.estado === 'novias' && ga.salio === s.dia && ga.beso !== s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
+    ].filter(Boolean) : [];
+    const juntas = am ? (((cita ? E.gente.pareja.citas : E.gente.actividades)[id]) || []).map(k => U.accion(ICO[k], T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
+      .concat(id === 'probador' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.PERSONAS[am].nombre }), '', () => P.vestirla(am), { k: 'vestirla' })] : []).concat(pareja)
       : [U.accion('invitar', T('g_invitar'), '', P.invitar, { k: 'invitar' })];
-    return U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra));
+    // con muchas cosas (las de cita), la barra baja a dos renglones para que nada se corte a media palabra
+    const b = U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
   function lugar(s, noche) {
+    // el besito: con su novia, ese día, las dos cerquita y un corazón arriba
+    const bz = !!(s.conQuien && !s.conTambien && BB.PAREJA && BB.PAREJA.novia(s) === s.conQuien && s.gente[s.conQuien].beso === s.dia);
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
-      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conTambien ? 12 : s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = ((s.conTambien ? 50 : 62) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
+      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conTambien ? 12 : bz ? 24 : s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = ((s.conTambien ? 50 : bz ? 50 : 62) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
+      if (bz) { const c = U.icono('corazon', e); c.classList.add('corazon'); c.dataset.k = 'corazon'; c.setAttribute('aria-hidden', 'true'); c.style.left = (38 + U.CORTE[0] + 21) * e + 'px'; c.style.top = 24 * e + 'px'; r.push(c); }
       if (s.conQuien && s.conTambien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conTambien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = (88 + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga2'; g.setAttribute('aria-label', BB.PERSONAS[s.conTambien].nombre); r.push(g); }
-      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - (s.conTambien ? 28 : 22) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
+      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - (s.conTambien ? 28 : bz ? 16 : 22) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
       return r;
     }) : cargando(320, 368);
     P.abrePlatica();

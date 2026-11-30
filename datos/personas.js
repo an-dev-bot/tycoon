@@ -1,4 +1,4 @@
-/* Las amigas (y más adelante mamá, la mentora y la pareja). Todas tienen la cara y el cuerpo base (BB.CARA_BASE);
+/* Las amigas, las que pueden ser su pareja (tipo 'pareja': primero son amigas) y más adelante mamá y la mentora. Todas tienen la cara y el cuerpo base (BB.CARA_BASE);
    aquí solo va lo que las hace distintas: ojos, pestañas, pecas, lunar, pelo, sus looks y su forma de ser.
    looks: { capa: [prenda del catálogo, color] }. conoce: 'inicio' (ya se conocen) o el lugar donde se conocen.
    cumple: el día de su cumpleaños dentro del año del juego (1 a 60). */
@@ -49,6 +49,37 @@
       looks: [
         { base: ['blusaSatin', '#4a4257'], abajo: ['miniEvase', '#d9c0a3'], encima: ['abrigo', '#bba595'], pies: ['botasAltas', '#8f5f48'], bolsa: ['bolsaHombro', '#4a4257'] },
         { vestido: ['vestidoSatin', '#b4cba9'], pies: ['mules', '#fffaf5'], orejas: ['aretesColgantes', '#fffaf5'] },
+      ],
+    },
+    /* ---------- las que pueden ser su pareja: primero son amigas ---------- */
+    liesel: {
+      tipo: 'pareja', nombre: 'Liesel', tonos: ['dulce'], conoce: 'cafe', cumple: 16,
+      es: 'Romántica y tierna: trabaja en la florería junto al café y siempre trae una flor para regalar.',
+      en: 'Romantic and gentle: she works at the flower shop next to the café and always has a flower to give.',
+      ap: { iris: 'miel', pestanas: 'largas', pecas: 'ligeras', pelo: 'trenza', colorPelo: 'miel' },
+      looks: [
+        { vestido: ['vestidoFloralLargo', '#bdd5ee'], pies: ['sandaliasTiras', '#fffaf5'], cuello: ['collarRamitas', '#e9bd62'] },
+        { base: ['blusaFlores', '#fffaf5'], abajo: ['plisadaLarga', '#b4cba9'], encima: ['cardiganCalado', '#f7ecd9'], pies: ['flats', '#f6c3d2'] },
+      ],
+    },
+    saskia: {
+      tipo: 'pareja', nombre: 'Saskia', tonos: ['chistosa'], conoce: 'parque', cumple: 31,
+      es: 'Aventurera: toma fotos de todo, se ríe fácil y siempre quiere ir a otro lado.',
+      en: 'Adventurous: she photographs everything, laughs easily and always wants to go somewhere new.',
+      ap: { iris: 'gris', pestanas: 'medianas', lunar: 'labio', pelo: 'coleta', colorPelo: 'chocolate', luces: 'balayage' },
+      looks: [
+        { base: ['henley', '#f7ecd9'], abajo: ['jeansAnchos', '#8fadd0'], encima: ['chamarra', '#8f5f48'], pies: ['tenisGruesos', '#fffaf5'], bolsa: ['bolsaBandolera', '#4a4257'] },
+        { base: ['playeraRayas', '#fffaf5'], abajo: ['shortMezclilla', '#8fadd0'], pies: ['botines', '#8f5f48'], orejas: ['arracadasChicas', '#e9bd62'] },
+      ],
+    },
+    alina: {
+      tipo: 'pareja', nombre: 'Alina', tonos: ['tranquila'], conoce: 'salon', cumple: 45,
+      es: 'Elegante y tranquila: toca el piano, habla bajito y se fija en cada detalle.',
+      en: 'Elegant and calm: she plays the piano, speaks softly and notices every detail.',
+      ap: { iris: 'azulgris', pestanas: 'largas', lunar: 'ojo', pelo: 'chongoPulido', colorPelo: 'ceniza' },
+      looks: [
+        { vestido: ['vestidoSatinLargo', '#4a4257'], pies: ['tacones', '#4a4257'], cuello: ['perlas', '#fffaf5'], orejas: ['aretesCandelabro', '#dfe3ea'] },
+        { base: ['blusaSatin', '#f7ecd9'], abajo: ['palazzo', '#4a4257'], pies: ['mocasines', '#4a4257'], cuello: ['collarDijePerla', '#e9bd62'] },
       ],
     },
   };

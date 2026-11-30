@@ -8,7 +8,7 @@
     const orden = [], n = {}, conocidas = BB.GENTE ? BB.GENTE.conocidas(s) : [];
     for (const m of s.mensajes) { if (!(m.de in n)) { n[m.de] = 0; orden.push(m.de); } if (!m.leido) n[m.de]++; }
     for (const id of conocidas) if (!(id in n)) { n[id] = 0; orden.push(id); }
-    if (conocidas.length >= 2 && !('grupo' in n)) { n.grupo = 0; orden.push('grupo'); }
+    if (BB.GENTE && BB.GENTE.grupo(s).length >= 2 && !('grupo' in n)) { n.grupo = 0; orden.push('grupo'); }
     return orden.map(de => ({ de, ultimo: s.mensajes.find(m => m.de === de) || null, sinLeer: n[de] }));
   }
   const mensajes = (s, de) => s.mensajes.filter(m => m.de === de).reverse();
