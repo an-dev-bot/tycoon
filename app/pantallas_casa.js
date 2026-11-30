@@ -98,12 +98,20 @@
   }
   // estilos de cuarto: los de este cuarto, cada uno con su miniatura; tocar uno pregunta y lo pone
   function estilos(s) {
+    if (ui.vista === 'entrada') return fachadas(s);
     const E = BB.ESTILOS || {}, ids = Object.keys(E).filter(id => E[id].vista === ui.vista);
     const dib = id => P.con('depa', 80, 64, () => U.miniatura('estilo' + id, 160, 128, .5, () => BB.DEPA.casa({ tipo: 'estudio', ...E[id], noche: false }).recorte(0, 40, 160, 128)));
     const pon = id => U.confirma(T('estilo_seguro', { estilo: N(E[id]) }), T('estilo_poner'), () => P.hace(L.estilo(s, id)));
     const t = ids.length ? el('div', 'charola', ids.map(id => P.opcion(N(E[id]), dib(id), false, () => pon(id), 'est' + id))) : el('p', 'grande', T('estilo_ninguno'));
     if (ids.length) t.dataset.sx = 'estilos' + ui.vista;
     return [cuartos(null, ids.length ? T('estilo_n', { n: ids.length }) : null), t];
+  }
+  // en la entrada, los estilos son de la casa por fuera: cómo se ve en el mapa de la ciudad
+  function fachadas(s) {
+    const F = BB.FACHADAS, ahora = s.casa.fachada || 'depa';
+    const dib = id => P.con('ciudad', 54, 76, () => U.miniatura('fachada' + id, 54, 76, 1, () => BB.CIUDAD.fachada(id)));
+    const t = el('div', 'charola', Object.keys(F).map(id => P.opcion(N(F[id]), dib(id), ahora === id, () => P.hace(L.pintar(s, 'fachada', id)), 'fach' + id))); t.dataset.sx = 'fachadas';
+    return [cuartos(null, T('fachada_n', { casa: N(F[ahora]) })), t];
   }
   function pinturas(s, que) {
     const c = s.casa, D = { pared: BB.PAREDES, piso: BB.PISOS, ventana: BB.VENTANAS }[que], ahora = c[que] || 'ciudad';

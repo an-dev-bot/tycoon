@@ -37,7 +37,7 @@
     if (s.lugar !== 'casa' && !ui.mapa) return lugar(s, noche);
     const entra = id => { if (s.lugar !== id) return P.viaja(id); if (id === 'casa') A.tab('casa'); else { ui.mapa = false; A.dibuja(true); } };
     const mapa = BB.CIUDAD ? U.escena2(MW, MH, e => {
-      const r = [U.escena('mapa' + noche, () => BB.CIUDAD.mapa({ noche }), e)];
+      const r = [U.escena('mapa' + noche + (s.casa.fachada || ''), () => BB.CIUDAD.mapa({ noche, fachada: s.casa.fachada }), e)];
       for (const id in BB.CIUDAD.LUGARES) { const q = BB.CIUDAD.LUGARES[id], b = U.toca({ k: id, x: q.x - 2, y: q.y - 4, w: q.w + 4, h: q.h + 10 }, e, MW, MH, { nombre: T('l_' + id), fn: () => entra(id), cls: 'lugar' + (s.lugar === id ? ' on' : '') }); b.dataset.k = 'l' + id; b.append(el('span', '', T('l_' + id))); r.push(b); }
       const c = doc.createElement('canvas'); c.width = 15; c.height = 34; c.className = 'px cosa camina'; c.style.width = 15 * e + 'px'; c.style.height = 34 * e + 'px'; c.setAttribute('aria-hidden', 'true'); c.getContext('2d').drawImage(pasos(L.vista(s))[0], 0, 0); const p = BB.CIUDAD.camino(s.lugar, s.lugar)[0]; sitio(p, c, e); r.push(c);
       return r;

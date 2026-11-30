@@ -381,6 +381,26 @@
     estudioPilates: { vista: 'vestidor', nombre: 'Estudio de pilates', en: 'Pilates studio', pared: 'crema', piso: 'claro', muebles: { ejercicio: 'reformer', espejoCuerpo: 'espejoCuerpoMadera', banca: 'bancaMadera', pisoVestidor: 'cestoPlegable', techo: 'lamparaDomo' } },
     vestidorBlanco: { vista: 'vestidor', nombre: 'Vestidor blanco y madera', en: 'White and wood walk-in closet', pared: 'gris', piso: 'miel', muebles: { closet: 'closetEspejo', zapatera: 'zapatera', banca: 'bancaCapitonada', bancaAdorno: 'joyeroTerciopelo', espejoCuerpo: 'espejoArcoPlata', carrito: 'carritoNiveles', tablero: 'tableroPerforado', pisoVestidor: 'maletaRigida', techo: 'candilCristal' } },
   };
+  // cómo se ve su casa por fuera, en el mapa de la ciudad (se elige en la entrada)
+  BB.FACHADAS = {
+    depa: { nombre: 'Casita rosa de siempre', en: 'Classic pink house' },
+    parisino: { nombre: 'Edificio parisino', en: 'Parisian building' },
+    torreVidrio: { nombre: 'Torre de vidrio', en: 'Glass tower' },
+    castillo: { nombre: 'Castillo nevado', en: 'Snowy castle' },
+    penthouse: { nombre: 'Edificio con terraza arriba', en: 'Building with rooftop terrace' },
+    piedraFaroles: { nombre: 'Fachada de piedra con faroles', en: 'Stone front with lanterns' },
+    loftVidrio: { nombre: 'Loft de vidrio', en: 'Glass loft' },
+    angostas: { nombre: 'Casitas angostas de colores', en: 'Narrow colorful houses' },
+    modernaJardin: { nombre: 'Casa moderna con jardín', en: 'Modern house with garden' },
+    azulejo: { nombre: 'Edificio de azulejo con setos', en: 'Tiled building with hedges' },
+    puertaDorada: { nombre: 'Casa de puerta negra y dorada', en: 'Black and gold door townhouse' },
+    escalerasLuz: { nombre: 'Casa con escaleras de luz', en: 'House with glowing stairs' },
+    cabanaVidrio: { nombre: 'Cabaña de vidrio en la nieve', en: 'Glass cabin in the snow' },
+    chaletMontana: { nombre: 'Chalet de montaña', en: 'Mountain chalet' },
+    villaLago: { nombre: 'Villa en el lago', en: 'Lake villa' },
+    chaletEsqui: { nombre: 'Cabaña de esquí', en: 'Ski lodge' },
+    casaPlaya: { nombre: 'Casa de playa', en: 'Beach house' },
+  };
   // los cuartos, en el orden en que se deslizan
   BB.VISTAS = { cuarto: { nombre: 'Recámara', en: 'Bedroom' }, vestidor: { nombre: 'Vestidor', en: 'Walk-in closet' }, sala: { nombre: 'Sala', en: 'Living room' }, comedor: { nombre: 'Comedor', en: 'Dining room' }, cocina: { nombre: 'Cocina y escritorio', en: 'Kitchen & desk' }, entrada: { nombre: 'Entrada', en: 'Entryway' }, bano: { nombre: 'Baño', en: 'Bathroom' } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

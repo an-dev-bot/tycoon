@@ -116,6 +116,7 @@
     deco_ventana: "Window",
     deco_estilos: "Styles",
     estilo_n: "{n} styles",
+    fachada_n: "Outside: {casa}",
     estilo_ninguno: "This room has no styles yet.",
     estilo_poner: "Decorate",
     estilo_seguro: "Use the “{estilo}” style? The furniture there now is put away, and the walls and floor change in the whole home.",

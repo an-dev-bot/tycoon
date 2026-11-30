@@ -116,6 +116,7 @@
     deco_ventana: "Ventana",
     deco_estilos: "Estilos",
     estilo_n: "{n} estilos",
+    fachada_n: "Por fuera: {casa}",
     estilo_ninguno: "Este cuarto todavía no tiene estilos.",
     estilo_poner: "Decorar",
     estilo_seguro: "¿Poner el estilo «{estilo}»? Los muebles de ahora se guardan, y la pared y el piso cambian en toda la casa.",
