@@ -87,7 +87,7 @@
     tinaExenta: M('tina', 'bano', 'Tina exenta blanca', 'White freestanding tub', 5),
     tinaRosa: M('tina', 'bano', 'Tina exenta rosa', 'Pink freestanding tub', 5),
     regaderaLluvia: M('tina', 'bano', 'Regadera de lluvia con cancel', 'Rain shower with glass', 4),
-    lavaboPiedra: M('lavabo', 'bano', 'Lavabo de piedra con mueble de madera', 'Stone sink on wood vanity', 4),
+    lavaboPiedra: M('lavabo', 'bano', 'Lavabo de piedra con mueble de madera', 'Stone sink on wood vanity', 4, { dy: 3 }),
     lavaboMarmol: M('lavabo', 'bano', 'Lavabo de mármol', 'Marble sink vanity', 4),
     espejoRedondo: M('espejoBano', 'bano', 'Espejo redondo de madera', 'Round wood mirror', 2),
     espejoBarroco: M('espejoBano', 'bano', 'Espejo barroco dorado', 'Ornate gilded mirror', 4),
@@ -220,11 +220,44 @@
     platoPostre: M('mesaCom', 'comedor', 'Plato de pan dulce', 'Pastry plate', 2),
     tazaTetera: M('mesaCom', 'comedor', 'Taza y tetera', 'Teacup and teapot', 3),
     ramoEnvuelto: M('mesaCom', 'comedor', 'Ramo de flores envuelto', 'Wrapped bouquet', 3),
+    // tanda 15d: escritorio, barra de la cocina, baño y vestidor
+    calendarioEscritorio: M('escritorioAdorno', 'cocina', 'Calendario de escritorio', 'Desk calendar', 1),
+    lamparaEscritorio: M('escritorioAdorno', 'cocina', 'Lámpara de escritorio de latón', 'Brass desk lamp', 3),
+    libretaAgenda: M('escritorioAdorno', 'cocina', 'Libreta o agenda rosa', 'Pink notebook planner', 1),
+    tazaEstampada: M('escritorioAdorno', 'cocina', 'Taza estampada de corazón', 'Heart print mug', 1),
+    termoPopote: M('escritorioAdorno', 'cocina', 'Vaso con asa y popote', 'Straw tumbler', 2),
+    vasoCafe: M('escritorioAdorno', 'cocina', 'Vaso de café para llevar', 'Takeaway coffee cup', 1),
+    tabletSoporte: M('escritorioAdorno', 'cocina', 'Tablet en soporte', 'Tablet on a stand', 2),
+    estucheAudifonos: M('escritorioAdorno', 'cocina', 'Estuche de audífonos', 'Earbuds case', 1),
+    cafeteraItaliana: M('barraCocina', 'cocina', 'Cafetera italiana', 'Stovetop espresso maker', 2),
+    cafeteraCapsulas: M('barraCocina', 'cocina', 'Cafetera de cápsulas con taza', 'Pod coffee maker', 3),
+    hervidor: M('barraCocina', 'cocina', 'Hervidor eléctrico', 'Electric kettle', 2),
+    charolasGalletas: M('barraCocina', 'cocina', 'Charola de galletas', 'Cookie tray', 2),
+    tazaLatte: M('barraCocina', 'cocina', 'Taza con arte latte', 'Latte art cup', 2),
+    vasoVidrio: M('barraCocina', 'cocina', 'Vaso de vidrio con tapa de bambú', 'Glass cup with bamboo lid', 1),
+    skincare: M('lavaboAdorno', 'bano', 'Productos de skincare', 'Skincare products', 3),
+    rodilloGuaSha: M('lavaboAdorno', 'bano', 'Rodillo facial y gua sha', 'Face roller and gua sha', 2),
+    brochasVaso: M('lavaboAdorno', 'bano', 'Brochas y esponjas en vaso', 'Makeup brush cup', 2),
+    cajaPanuelos: M('lavaboAdorno', 'bano', 'Caja de pañuelos de burbujas', 'Bubble tissue box', 1),
+    orquidea: M('lavaboAdorno', 'bano', 'Orquídea en maceta', 'Potted orchid', 3),
+    esponjaBano: M('lavaboAdorno', 'bano', 'Esponja de baño', 'Bath puff', 1),
+    platitoJoyero: M('lavaboAdorno', 'bano', 'Platito joyero de flor', 'Flower trinket dish', 1),
+    bascula: M('pisoBano', 'bano', 'Báscula de baño', 'Bathroom scale', 1),
+    cestoRopa: M('pisoBano', 'bano', 'Cesto de ropa de mimbre', 'Wicker laundry basket', 2),
+    toallasDobladas: M('pisoBano', 'bano', 'Toallas dobladas', 'Folded towels', 2),
+    joyeroTerciopelo: M('bancaAdorno', 'vestidor', 'Joyero redondo de terciopelo', 'Round velvet jewelry box', 2),
+    cepilloPelo: M('bancaAdorno', 'vestidor', 'Cepillo de pelo rosa', 'Pink hairbrush', 1),
+    espejoMano: M('bancaAdorno', 'vestidor', 'Espejito de mano', 'Hand mirror', 2),
+    paletaSombras: M('bancaAdorno', 'vestidor', 'Paleta de sombras', 'Eyeshadow palette', 2),
+    espejoBolsillo: M('bancaAdorno', 'vestidor', 'Espejo de bolsillo', 'Pocket mirror', 1),
+    maletaRigida: M('pisoVestidor', 'vestidor', 'Maleta rígida de ruedas', 'Hard-shell suitcase', 3),
+    patinesHielo: M('pisoVestidor', 'vestidor', 'Patines de hielo', 'Ice skates', 3),
+    cestoPlegable: M('pisoVestidor', 'vestidor', 'Cesto de ropa plegable', 'Foldable laundry hamper', 1),
     consolaMarmol: M('rincon', 'sala', 'Consola de mármol oscuro', 'Dark marble console', 3),
   };
   BB.LUGARES_MUEBLE = { cama: ['Cama', 'Bed'], cobija: ['Cobija', 'Blanket'], cojines: ['Cojines', 'Pillows'], buro: ['Buró', 'Nightstand'], lampara: ['Lámpara', 'Lamp'], luces: ['Lucecitas', 'String lights'], espejo: ['Espejo', 'Mirror'], tapete: ['Tapete', 'Rug'], planta: ['Planta', 'Plant'], colgante: ['Planta colgante', 'Hanging plant'], cuadro: ['Cuadro', 'Print'], frase: ['Frase', 'Quote'], fotos: ['Fotos', 'Photos'], repisa: ['Repisa', 'Shelf'], velas: ['Velas', 'Candles'], puff: ['Puff', 'Pouf'], escritorio: ['Escritorio', 'Desk'], silla: ['Silla', 'Chair'], tocador: ['Tocador', 'Vanity'], cortinas: ['Cortinas', 'Curtains'], perfumes: ['Perfumes', 'Perfumes'], peluche: ['Peluche', 'Plush'],
     sofa: ['Sofá', 'Sofa'], mesaCentro: ['Mesa de centro', 'Coffee table'], sillon: ['Sillón', 'Armchair'], chimenea: ['Chimenea', 'Fireplace'], rincon: ['Librero o rincón', 'Shelf corner'], tina: ['Tina o regadera', 'Tub or shower'], lavabo: ['Lavabo', 'Sink'], espejoBano: ['Espejo del baño', 'Bathroom mirror'],
-    closet: ['Clóset', 'Wardrobe'], zapatera: ['Zapatera', 'Shoe rack'], banca: ['Banca', 'Bench'], espejoCuerpo: ['Espejo de cuerpo', 'Full mirror'], carrito: ['Carrito', 'Cart'], mesaComedor: ['Mesa del comedor', 'Dining table'], isla: ['Isla', 'Island'], estufa: ['Estufa', 'Stove'], ejercicio: ['Ejercicio', 'Workout'], tablero: ['Tablero', 'Pegboard'], techo: ['Lámpara de techo', 'Ceiling light'], pisoSala: ['Rincón de la sala', 'Living room corner'], paredSala: ['Pared de la sala', 'Living room wall'], mesaSala: ['Sobre la mesa de centro', 'On the coffee table'], mesaCom: ['Sobre la mesa del comedor', 'On the dining table'] };
+    closet: ['Clóset', 'Wardrobe'], zapatera: ['Zapatera', 'Shoe rack'], banca: ['Banca', 'Bench'], espejoCuerpo: ['Espejo de cuerpo', 'Full mirror'], carrito: ['Carrito', 'Cart'], mesaComedor: ['Mesa del comedor', 'Dining table'], isla: ['Isla', 'Island'], estufa: ['Estufa', 'Stove'], ejercicio: ['Ejercicio', 'Workout'], tablero: ['Tablero', 'Pegboard'], techo: ['Lámpara de techo', 'Ceiling light'], pisoSala: ['Rincón de la sala', 'Living room corner'], paredSala: ['Pared de la sala', 'Living room wall'], mesaSala: ['Sobre la mesa de centro', 'On the coffee table'], mesaCom: ['Sobre la mesa del comedor', 'On the dining table'], escritorioAdorno: ['Sobre el escritorio', 'On the desk'], barraCocina: ['Barra de la cocina', 'Kitchen counter'], lavaboAdorno: ['Junto al lavabo', 'By the sink'], pisoBano: ['Piso del baño', 'Bathroom floor'], bancaAdorno: ['Sobre la banca', 'On the bench'], pisoVestidor: ['Piso del vestidor', 'Closet floor'] };
   for (const k in BB.LUGARES_MUEBLE) BB.LUGARES_MUEBLE[k] = { nombre: BB.LUGARES_MUEBLE[k][0], en: BB.LUGARES_MUEBLE[k][1] };
   BB.PAREDES = {
     gris: { nombre: 'Gris suave', en: 'Soft gray', c: '#e4e0e4', t: '#d8d2d9' }, rosa: { nombre: 'Rosa con puntitos', en: 'Dotted pink', c: '#f7e1e9', t: '#f0d0dd' },
@@ -242,7 +275,7 @@
     escritorio: { x: [-2, 40], y: [0, 16] }, silla: { x: [-14, 116], y: [-4, 34] }, tocador: { x: [-57, 4], y: [0, 16] }, frase: { x: [-12, 50], y: [-44, 26] }, colgante: { x: [-38, 96], y: [-14, 10] }, perfumes: { x: [-8, 10], y: [0, 0] },
     sofa: { x: [-82, 0], y: [0, 22] }, mesaCentro: { x: [-52, 42], y: [-8, 14] }, sillon: { x: [-4, 116], y: [-12, 20] }, chimenea: { x: [0, 112], y: [0, 0] }, rincon: { x: [-46, 72], y: [0, 8] },
     lavabo: { x: [-70, 20], y: [0, 6] }, espejoBano: { x: [-70, 40], y: [-20, 10] },
-    zapatera: { x: [-70, 50], y: [0, 6] }, banca: { x: [-74, 20], y: [-10, 20] }, espejoCuerpo: { x: [-126, 0], y: [0, 10] }, carrito: { x: [-100, 26], y: [0, 30] }, mesaComedor: { x: [-28, 20], y: [0, 24] }, ejercicio: { x: [-6, 62], y: [-8, 8] }, tablero: { x: [-74, 30], y: [-40, 20] }, pisoSala: { x: [-122, 2], y: [-30, 6] }, paredSala: { x: [-4, 110], y: [-26, 40] }, mesaSala: { x: [-4, 28], y: [0, 0] }, mesaCom: { x: [-6, 30], y: [0, 0] }, isla: { x: [-60, 0], y: [0, 10] },
+    zapatera: { x: [-70, 50], y: [0, 6] }, banca: { x: [-74, 20], y: [-10, 20] }, espejoCuerpo: { x: [-126, 0], y: [0, 10] }, carrito: { x: [-100, 26], y: [0, 30] }, mesaComedor: { x: [-28, 20], y: [0, 24] }, ejercicio: { x: [-6, 62], y: [-8, 8] }, tablero: { x: [-74, 30], y: [-40, 20] }, pisoSala: { x: [-122, 2], y: [-30, 6] }, paredSala: { x: [-4, 110], y: [-26, 40] }, mesaSala: { x: [-4, 28], y: [0, 0] }, mesaCom: { x: [-6, 30], y: [0, 0] }, escritorioAdorno: { x: [-1, 36], y: [0, 0] }, pisoBano: { x: [-126, 4], y: [-10, 4] }, bancaAdorno: { x: [-6, 30], y: [0, 0] }, pisoVestidor: { x: [-108, 2], y: [-8, 4] }, isla: { x: [-60, 0], y: [0, 10] },
   };
   // los cuartos, en el orden en que se deslizan
   BB.VISTAS = { cuarto: { nombre: 'Recámara', en: 'Bedroom' }, vestidor: { nombre: 'Vestidor', en: 'Walk-in closet' }, sala: { nombre: 'Sala', en: 'Living room' }, comedor: { nombre: 'Comedor', en: 'Dining room' }, cocina: { nombre: 'Cocina y escritorio', en: 'Kitchen & desk' }, entrada: { nombre: 'Entrada', en: 'Entryway' }, bano: { nombre: 'Baño', en: 'Bathroom' } };

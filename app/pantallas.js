@@ -127,13 +127,15 @@
     // filtra en su lugar (sin volver a dibujar) para no perder el teclado
     const filtra = () => { ui.buscaRopa = busca.value; const q = sinAcento(busca.value.trim()); let n = 0; for (const m of rej.children) { const ok = !q || q.split(/\s+/).every(w => m.dataset.t.includes(w)); m.hidden = !ok; if (ok) n++; } cuenta.textContent = n === 1 ? T('ropa_una') : T('ropa_cuantas', { n }); vacio.hidden = n > 0; };
     busca.addEventListener('input', filtra); filtra();
-    return conFig(L.vista(s), el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
+    const alAzar = botonI('azar', T('ropa_azar'), () => hace(L.atuendoAzar(s)), 'bt fuerte ancho', { k: 'azar' });
+    return conFig(L.vista(s), alAzar, el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
   }
   P.ropa = ropa;
   function looks() {
     const s = A.s;
     const nuevo = botonI('guardar', T('look_nuevo'), () => { const inp = el('input', 'texto'); inp.maxLength = 20; inp.value = T('look_default', { n: s.looks.length + 1 }); inp.setAttribute('aria-label', T('look_nombre')); const v = U.ventana(T('look_nombre'), inp, boton(T('guardar'), () => { v.cerrar(); hace(L.guardaLook(s, inp.value.trim() || T('look_default', { n: s.looks.length + 1 }))); }, 'bt fuerte ancho'), { opciones: 1 }); }, 'bt fuerte ancho');
-    return conFig(L.vista(s), nuevo, s.looks.length ? s.looks.map((k, i) => fila(botonI('look', k.nombre, () => hace(L.poneLook(s, i)), 'bt crece', { k: 'lk' + i }), boton(U.icono('quitar', 2), () => U.confirma(T('borrar') + ': ' + k.nombre, T('borrar'), () => { s.looks.splice(i, 1); A.cambio(); }), 'bt', { nombre: T('borrar') + ' ' + k.nombre }))) : nota(T('look_vacio')));
+    const alAzar = botonI('azar', T('ropa_azar'), () => hace(L.atuendoAzar(s)), 'bt ancho', { k: 'azar' });
+    return conFig(L.vista(s), alAzar, nuevo, s.looks.length ? s.looks.map((k, i) => fila(botonI('look', k.nombre, () => hace(L.poneLook(s, i)), 'bt crece', { k: 'lk' + i }), boton(U.icono('quitar', 2), () => U.confirma(T('borrar') + ': ' + k.nombre, T('borrar'), () => { s.looks.splice(i, 1); A.cambio(); }), 'bt', { nombre: T('borrar') + ' ' + k.nombre }))) : nota(T('look_vacio')));
   }
   function reveal(titulo, sub, bolsa) { U.momento(titulo, sub, U.figura(L.vista(A.s), 2), bolsa); }
   function revealCerca(tipo) { U.momento(T('bo_hecho'), null, con('cerca', tipo === 'cara' ? 192 : 256, 160, () => U.cerca(tipo, L.vista(A.s), 2))); }

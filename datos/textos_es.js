@@ -89,6 +89,7 @@
     ropa_capa: "Todo el catálogo es suyo. La capa básica siempre se queda.",
     ropa_todo: "Todo",
     ropa_buscar: "Buscar prenda",
+    ropa_azar: "Atuendo al azar",
     ropa_favs: "Favoritos",
     ropa_colores: "Por color",
     ropa_todos_colores: "Todos los colores",

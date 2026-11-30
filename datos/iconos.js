@@ -66,6 +66,7 @@
     favorito: ['....y....', '...yyy...', '...yyy...', 'yyyyayyyy', '.yyyyyyy.', '..yyyyy..', '..yy.yy..', '.yy...yy.'],
     noFavorito: ['....k....', '...k.k...', '...k.k...', 'kkkk...kk', '.k.....k.', '..k...k..', '..k.k.k..', '.kk...kk.'],
     buscar: ['..kkk....', '.k...k...', 'k..a..k..', 'k.....k..', 'k.....k..', '.k...k...', '..kkkkk..', '......kk.', '.......kk'],
+    azar: ['ooooooo', 'oaoooao', 'ooooooo', 'oooaooo', 'ooooooo', 'oaoooao', 'ooooooo'],
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -89,6 +89,7 @@
     ropa_capa: "The whole catalog is hers. The basic layer always stays on.",
     ropa_todo: "All",
     ropa_buscar: "Search clothes",
+    ropa_azar: "Random outfit",
     ropa_favs: "Favorites",
     ropa_colores: "By color",
     ropa_todos_colores: "All colors",

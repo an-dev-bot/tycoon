@@ -123,6 +123,19 @@
     const p = s.closet.find(x => x.id === id && x.color === color) || pieza(s, id, color);
     return ponerse(s, p.uid);
   }
+  // atuendo al azar: vestido o arriba y abajo, zapatos, y a veces encima, piernas, bolsa, joyas, accesorios; y peinado.
+  // Lo que sale cuenta como ya estrenado, pero sin el ánimo de estrenar (si no, picarle mucho daría ánimo gratis).
+  const AZAR_CAPAS = [['encima', .45], ['calcetas', .2], ['medias', .15], ['bolsa', .6], ['orejas', .6], ['cuello', .5], ['munecas', .35], ['manos', .3], ['pelo', .3], ['lentes', .15], ['gorro', .12], ['bufanda', .1], ['cintura', .1]];
+  function atuendoAzar(s) {
+    const C = BB.CATALOGO, uno = l => l[Math.floor(azar(s) * l.length)];
+    const de = capa => Object.keys(C).filter(id => C[id].capa === capa && C[id].cat !== 'pijama');
+    const capas = (azar(s) < .4 ? ['vestido'] : ['base', 'abajo']).concat('pies', AZAR_CAPAS.filter(([c, p]) => azar(s) < p).map(x => x[0]));
+    if (capas.includes('calcetas') && capas.includes('medias')) capas.splice(capas.indexOf('medias'), 1);
+    s.ropa = {};
+    for (const c of capas) { const l = de(c); if (!l.length) continue; const id = uno(l), color = uno(C[id].colores); const p = s.closet.find(x => x.id === id && x.color === color) || pieza(s, id, color); p.estrenada = true; s.ropa[c] = p.uid; }
+    s.ap.pelo = uno(Object.keys(BB.PEINADOS)); s.pasoRopa = true; marca(s, 'pelo');
+    return { ok: true };
+  }
   function quitarse(s, capa) { if (!s.ropa[capa]) return no('e_nada'); delete s.ropa[capa]; s.pasoRopa = true; return { ok: true }; }
   // favoritos: marcar o desmarcar una prenda para encontrarla rápido en la lista
   function favorito(s, id) { if (!BB.CATALOGO[id]) return no('e_nada'); const i = s.favoritos.indexOf(id); if (i < 0) s.favoritos.push(id); else s.favoritos.splice(i, 1); return { ok: true, fav: i < 0 }; }
@@ -194,5 +207,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, semana, esNoche, usos, cabe };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
