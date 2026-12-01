@@ -60,29 +60,38 @@
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
     const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
     // con una amiga: lo que pueden hacer juntas aquí; sin nadie: invitar a alguien
-    const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos', cena: 'cafe', postre: 'desayunoCafe', flores: 'flores', atardecer: 'pasear', picnicCita: 'picnic', fotoCita: 'fotos', spa: 'consentirse', aJuego: 'ropa' }, am = s.conQuien;
+    const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos', cena: 'cafe', postre: 'desayunoCafe', flores: 'flores', atardecer: 'pasear', picnicCita: 'picnic', fotoCita: 'fotos', spa: 'consentirse', aJuego: 'ropa', pastel: 'pastel', fiesta: 'pastel' }, am = s.conQuien;
     // con quien sale o su novia: cosas de cita, y los pasos de pareja (invitarla a una cita, pedirle ser novia, el besito)
-    const PA = BB.PAREJA, ga = am && s.gente[am], cita = !!(PA && PA.enCita(s, am)), despues = k => k === 'vestir' ? P.vestirla(am) : k === 'aJuego' ? P.aJuego() : P.platica();
-    const pareja = ga && PA && PA.es(am) ? [
-      ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
-      ga.estado === 'saliendo' ? U.accion('corazon', T('p_pedir'), '', () => P.hace(PA.pedir(A.s, am), () => P.platica()), { k: 'pPedir', no: ga.pidio === s.dia }) : null,
-      ga.estado === 'novias' && ga.salio === s.dia && ga.beso !== s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
+    const PA = BB.PAREJA, G = BB.GENTE, ga = am && s.gente[am], todas = G.con(s), solas = todas.length === 1, cita = solas && !!(PA && PA.enCita(s, am)), nv = PA && PA.novia(s), gn = nv && s.gente[nv], despues = k => k === 'vestir' ? P.vestirla(am) : k === 'aJuego' ? P.aJuego() : P.platica();
+    const pareja = ga && PA ? [
+      solas && PA.es(am) && ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
+      solas && PA.es(am) && ga.estado === 'saliendo' ? U.accion('corazon', T('p_pedir'), '', () => P.hace(PA.pedir(A.s, am), () => P.platica()), { k: 'pPedir', no: ga.pidio === s.dia }) : null,
+      gn && todas.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
     ].filter(Boolean) : [];
-    const juntas = am ? (((cita ? E.gente.pareja.citas : E.gente.actividades)[id]) || []).map(k => U.accion(ICO[k], T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
-      .concat(id === 'probador' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.PERSONAS[am].nombre }), '', () => P.vestirla(am), { k: 'vestirla' })] : []).concat(pareja)
-      : [U.accion('invitar', T('g_invitar'), '', P.invitar, { k: 'invitar' })];
+    // después del pastel de cumpleaños: regalarle un look armado por ella (una vez al año)
+    const F = BB.FAMILIA, fa = s.familia || {}, regaloDe = F && todas.find(q => fa.pastel && fa.pastel[q] === F.anio(s) && !(fa.regalo && fa.regalo[q] === F.anio(s)));
+    const EV = { salon: 'consentirse', cafe: 'leer', probador: 'probarse', parque: 'pasear' }, nom = k => T(k === 'evento' ? 'act_evento_' + id : 'act_' + k);
+    const juntas = am ? G.lista(s).map(k => U.accion(k === 'evento' ? EV[id] : ICO[k], nom(k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
+      .concat(regaloDe ? [U.accion('ropa', T('g_regalo_look'), '', () => P.hace(F.regalo(A.s, regaloDe), () => P.vestirla(regaloDe)), { k: 'regaloLook' })] : [])
+      .concat(id === 'probador' && am !== 'mentora' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.GENTE.nombre(am) }), '', () => P.vestirla(am), { k: 'vestirla' })] : []).concat(pareja)
+      : [];
+    // invitar a alguien (una por una, hasta 3); con Ilona en su evento, no
+    if (todas.length < E.gente.grupoMax && am !== 'mentora') juntas.push(U.accion('invitar', T('g_invitar'), '', P.invitar, { k: 'invitar' }));
     // con muchas cosas (las de cita), la barra baja a dos renglones para que nada se corte a media palabra
     const b = U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
   function lugar(s, noche) {
     // el besito: con su novia, ese día, las dos cerquita y un corazón arriba
-    const bz = !!(s.conQuien && !s.conTambien && BB.PAREJA && BB.PAREJA.novia(s) === s.conQuien && s.gente[s.conQuien].beso === s.dia);
+    // con quién está (hasta 3) y dónde va cada una; con el besito, ella y su novia juntitas (26 px) y las demás a los lados
+    const con = BB.GENTE.con(s), nv = BB.PAREJA && BB.PAREJA.novia(s), bz = !!(nv && con.includes(nv) && s.gente[nv].beso === s.dia);
+    const orden = bz ? [nv, ...con.filter(k => k !== nv)] : con, n = orden.length;
+    const X = bz ? [[24, 50], [12, 38, 88], [-20, 6, 50, 92]][n - 1] : [[40], [18, 62], [12, 50, 88], [-20, 18, 56, 94]][n];
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
-      const r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); f.style.left = ((s.conTambien ? 12 : bz ? 24 : s.conQuien ? 18 : 40) + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-      if (s.conQuien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conQuien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = ((s.conTambien ? 50 : bz ? 50 : 62) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga'; g.setAttribute('aria-label', BB.PERSONAS[s.conQuien].nombre); r.push(g); }
-      if (bz) { const c = U.icono('corazon', e); c.classList.add('corazon'); c.dataset.k = 'corazon'; c.setAttribute('aria-hidden', 'true'); c.style.left = (38 + U.CORTE[0] + 21) * e + 'px'; c.style.top = 24 * e + 'px'; r.push(c); }
-      if (s.conQuien && s.conTambien) { const g = U.figura({ ...BB.GENTE.vista(s, s.conTambien), colorSombra: id === 'parque' ? '#8fb894' : '#c9a98f' }, e); g.style.left = (88 + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga2'; g.setAttribute('aria-label', BB.PERSONAS[s.conTambien].nombre); r.push(g); }
-      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && s.conQuien ? { ...z0, x: z0.x - (s.conTambien ? 28 : bz ? 16 : 22) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
+      const sombra = id === 'parque' ? '#8fb894' : '#c9a98f', r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: sombra }, e); f.style.left = (X[0] + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+      orden.forEach((k, i) => { const g = U.figura({ ...BB.GENTE.vista(s, k), colorSombra: sombra }, e); g.style.left = (X[i + 1] + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga' + (i ? i + 1 : ''); g.dataset.quien = k; g.setAttribute('aria-label', BB.GENTE.nombre(k)); r.push(g); });
+      if (bz) { const c = U.icono('corazon', e); c.classList.add('corazon'); c.dataset.k = 'corazon'; c.setAttribute('aria-hidden', 'true'); c.style.left = ((X[0] + X[1]) / 2 + 1 + U.CORTE[0] + 21) * e + 'px'; c.style.top = 24 * e + 'px'; r.push(c); }
+      if (BB.FAMILIA && BB.FAMILIA.fiestaAqui(s)) { const c = U.icono('pastel', e * 3), cx = n > 1 ? (X[1] + X[2]) / 2 + 41 : LW / 2; c.classList.add('corazon'); c.dataset.k = 'pastel'; c.setAttribute('aria-hidden', 'true'); c.style.left = (cx - 13.5) * e + 'px'; c.style.top = (LH - 26) * e + 'px'; r.push(c); }
+      for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && n ? { ...z0, x: z0.x - (40 - X[0]) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
       return r;
     }) : cargando(320, 368);
     P.abrePlatica();

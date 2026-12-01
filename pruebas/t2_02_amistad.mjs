@@ -6,7 +6,7 @@ export const titulo = 'Fase 2: la amistad sube, se enfría poquito sin contacto 
 export default async function () {
   const BB = await cargar(), L = BB.L, G = BB.GENTE, E = BB.ECO.gente;
   const s = L.nueva({}, 'Mía', 21);
-  revisa(G.conocidas(s).join() === 'amelie,giulia' && s.gente.amelie.nivel === E.inicial && s.gente.giulia.nivel === E.inicial && !s.gente.freja.conocida && !s.gente.kasia.conocida, 'al empezar ya conoce a Amélie y Giulia; a Freja y Kasia todavía no');
+  revisa(G.conocidas(s).join() === 'amelie,giulia,mama,mentora' && s.gente.amelie.nivel === E.inicial && s.gente.giulia.nivel === E.inicial && !s.gente.freja.conocida && !s.gente.kasia.conocida, 'al empezar ya conoce a Amélie y Giulia (y a mamá e Ilona); a Freja y Kasia todavía no');
   revisa(s.conQuien === null && s.platica === null, 'al empezar no está con nadie ni a media plática');
   revisa([0, 24, 25, 49, 50, 74, 75, 100].map(G.rango).join() === '0,0,1,1,2,2,3,3', 'niveles: conocidas, amigas (25), buenas amigas (50), mejores amigas (75)');
   // subir
@@ -36,6 +36,6 @@ export default async function () {
   // partidas viejas
   const abre = txt => BB.G.abrir(txt), sinGente = L.copia(s); delete sinGente.gente; delete sinGente.conQuien; delete sinGente.platica;
   const viejas = { v1: fs.readFileSync(path.join(RAIZ, 'pruebas/partida_v1.json'), 'utf8'), v2: fs.readFileSync(path.join(RAIZ, 'pruebas/partida_v2.json'), 'utf8'), v3: JSON.stringify(sinGente) };
-  const mal = Object.entries(viejas).filter(([, t]) => { const x = abre(t); return !x || G.conocidas(x).join() !== 'amelie,giulia' || x.gente.freja.conocida || x.conQuien !== null; }).map(([k]) => k);
-  revisa(!mal.length, 'las partidas viejas (v1, v2 y v3 sin amigas) abren con Amélie y Giulia', mal);
+  const mal = Object.entries(viejas).filter(([, t]) => { const x = abre(t); return !x || G.conocidas(x).join() !== 'amelie,giulia,mama,mentora' || x.gente.freja.conocida || x.conQuien !== null; }).map(([k]) => k);
+  revisa(!mal.length, 'las partidas viejas (v1, v2 y v3 sin amigas) abren con Amélie y Giulia (y mamá e Ilona)', mal);
 }

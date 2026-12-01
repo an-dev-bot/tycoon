@@ -34,7 +34,7 @@
       s.fotos = (v.fotos || []).map(f => ({ ...f, lugar: LUGAR[f.lugar] || 'casa', casa: f.casa ? { ...f.casa, tipo: 'estudio' } : f.casa }));
       // solo los mensajes de la mentora y los recordatorios que siguen teniendo sentido
       s.mensajes = (v.mensajes || []).filter(m => ['m_bienvenida', 'm_unas_manos', 'm_unas_pies'].includes(m.llave));
-      s.mensajes.unshift({ de: 'mentora', llave: 'm_novedad', datos: {}, dia: v.dia || 1, leido: false });
+      s.mensajes.unshift({ de: 'sistema', llave: 'm_novedad', datos: {}, dia: v.dia || 1, leido: false });
       // tutorial viejo de 5 pasos → nuevo de 4 (crear, vestirse, decorar, un día)
       s.tutorial = !v.tutorial ? 0 : v.tutorial === 1 ? 2 : v.tutorial >= 5 ? 4 : 3;
       s.version = 3; return s;
@@ -44,7 +44,12 @@
   function completa(s) {
     const base = BB.L.nueva({}, s.nombre, s.semilla, s.uid);
     const llena = (d, b) => { for (const k in b) if (d[k] === undefined) d[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && d[k] && typeof d[k] === 'object' && !['ropa', 'mk', 'mkLook', 'muebles', 'pos', 'usosHoy', 'unas'].includes(k)) llena(d[k], b[k]); return d; };
-    const sinGente = !s.gente; llena(s, base); if (sinGente && BB.GENTE) s.gente = BB.GENTE.base(s); s.ap.manos = s.unas.manos; s.ap.pies = s.unas.pies;
+    const sinGente = !s.gente; llena(s, base); if (sinGente && BB.GENTE) s.gente = BB.GENTE.base(s);
+    // las personas que llegaron después (mamá e Ilona en la parte 4) se agregan como en una partida nueva
+    else if (BB.GENTE) { const b = BB.GENTE.base(s); for (const id in b) if (!s.gente[id]) s.gente[id] = b[id]; }
+    // el grupo de la salida ahora es una lista (antes una sola acompañante)
+    for (const m of s.mensajes || []) if (m.de === 'mentora' && /^m_(extrana_|novedad)/.test(m.llave || '')) m.de = 'sistema'; // los avisos del juego no los firma Ilona
+    if ('conTambien' in s) { s.tambien = s.conTambien ? [s.conTambien] : []; delete s.conTambien; } if (!Array.isArray(s.tambien)) s.tambien = []; s.ap.manos = s.unas.manos; s.ap.pies = s.unas.pies;
     if (BB.LUCES && !BB.LUCES[s.ap.luces]) s.ap.luces = 'ninguna';   // las luces de fantasía que se quitaron
     s.favoritos = [...new Set((Array.isArray(s.favoritos) ? s.favoritos : []).filter(id => BB.CATALOGO[id]))];
     s.animo = Math.max(BB.ECO.animo.piso, s.animo);

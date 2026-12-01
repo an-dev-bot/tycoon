@@ -32,7 +32,7 @@ export default async function () {
     revisa(x.gente.giulia.nuevo && (G.vista(x, 'giulia').ropa.vestido || {}).id === 'vestidoFloral', 'se cambia algo y sigue con el look que ella le armó'); }
   // la próxima plática de diario lo menciona (una vez), con respuestas para opinar
   { const x = L.nueva({}, 'Mía', 73); x.gente.amelie.cambia = x.dia + 1; L.dormir(x); x.hora = 10; const asp = x.gente.amelie.nuevo;
-    L.ir(x, 'cafe'); G.invitar(x, 'amelie'); G.salir(x, 'tomar'); const t = G.texto(x, 'es'), te = G.texto(x, 'en');
+    L.ir(x, 'cafe'); x.conQuien = null; x.platica = null; G.invitar(x, 'amelie'); G.salir(x, 'tomar'); const t = G.texto(x, 'es'), te = G.texto(x, 'en');
     const linea = PZ.nuevo[asp].some(o => t.dice.includes(o.es)) && PZ.nuevo[asp].some(o => te.dice.includes(o.en));
     const ops = t.opciones.every((o, i) => o.texto === PZ.nuevoOp[o.tono].es) && te.opciones.every(o => o.texto === PZ.nuevoOp[o.tono].en);
     let n = 0; while (x.platica && n < 6) { G.responde(x, 0, 'es'); n++; }

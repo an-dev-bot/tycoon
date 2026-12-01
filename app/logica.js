@@ -17,7 +17,7 @@
       unas: { manos: null, pies: null }, mkLook: {}, skincare: { racha: 0, sin: 0, hoy: [] },
       casa: { tipo: 'estudio', pared: 'gris', piso: 'gastado', paredes: ['gris'], pisos: ['gastado'], muebles: {}, pos: {}, tengo: [], suciedad: 10 },
       mensajes: [], fotos: [], notas: [], album: [], momentos: 0, misiones: { dia: 0, lista: [], nuevas: [] }, usosHoy: {}, hizoHoy: false,
-      tutorial: 2, ayudaVista: {}, gente: {}, conQuien: null, conTambien: null, platica: null, grupo: { pend: null, plan: null },
+      tutorial: 2, ayudaVista: {}, gente: {}, conQuien: null, tambien: [], platica: null, familia: { visita: null, evento: null, cumple: {}, fiesta: null }, grupo: { pend: null, plan: null },
       ajustes: { idioma: null, tema: 'auto', letra: 1, ausente: 'auto', animacion: true, reducir: null }, ultimaVez: Date.now(),
     };
     s.ap.mk = {}; s.ap.manos = s.ap.pies = null;
@@ -88,9 +88,10 @@
     if (lugar !== 'casa' && s.hora >= E.viaje.cierra) return no('e_cerrado');
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
-    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.conTambien = null; s.platica = null;
-    if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); BB.GENTE.aparece(s, lugar); }
-    BB.GENTE.llegaPlan(s, lugar);
+    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null;
+    if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
+    // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
+    if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar);
     return { ok: true, horas: h, nueva };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día
@@ -225,9 +226,9 @@
   function ausente(s, ahora) {
     const horas = (ahora - s.ultimaVez) / 3600000, dias = Math.max(0, Math.min(E.ausente.maxDias, Math.floor(horas / E.ausente.horasPorDia)));
     s.ultimaVez = ahora; if (s.ajustes.ausente !== 'auto' || dias < 1) return { dias: 0 };
-    s.lugar = 'casa'; for (let d = 0; d < dias; d++) cierraDia(s, true);
+    s.lugar = 'casa'; for (let d = 0; d < dias; d++) cierraDia(s, d === dias - 1 ? 'llega' : true); // el último es el día al que vuelve
     s.hora = E.dormir.despierta;
-    const frase = 'm_extrana_' + entero(s, 1, E.ausente.frases); mensaje(s, 'mentora', frase);
+    const frase = 'm_extrana_' + entero(s, 1, E.ausente.frases); mensaje(s, 'sistema', frase); // un aviso del juego, no lo firma Ilona
     return { dias, frase, misiones: misiones(s).lista.length };
   }
 

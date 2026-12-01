@@ -23,8 +23,14 @@
     // la amistad (0–100): niveles conocidas, amigas, buenas amigas, mejores amigas; se enfría sin contacto
     gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5,
       // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
-      pareja: { cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
+      pareja: { cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, grupoSube: 4, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
         citas: { cafe: ['cena', 'postre', 'flores'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores'], salon: ['spa', 'unasJuntas'], probador: ['aJuego', 'vestir'] } },
+      // mamá e Ilona: ya la conocen (buenas amigas); mamá escribe seguido
+      familia: { inicial: 60, mamaEscribe: .5, visita: .15, visitaCada: 5, visitaDesde: 3, visitaHoras: [10, 20], casa: ['te', 'cocinarJuntas'],
+        evento: .18, eventoCada: 7, eventoDesde: 4, eventoHasta: 20, eventos: ['salon', 'cafe', 'probador', 'parque'] },
+      grupoMax: 3,
+      // el año del juego: 60 días; ella cumple cada 60 (día 61, 121…) y su fiesta sorpresa es en el café
+      cumple: { anio: 60, fiesta: 'cafe', fiestaAnimo: 12 },
       lookDias: 3, telHasta: 23, grupo: { prob: .6, gana: 1.5 }, cambio: { cada: [4, 8] },
       actividades: { cafe: ['tomar'], probador: ['vestir'], salon: ['unasJuntas'], parque: ['pasearJuntas', 'fotoJuntas'] } },
     misionesDia: 3, looksMax: 12, fotosMax: 80, albumMax: 200, mensajesMax: 400, mensajesHilo: 80,

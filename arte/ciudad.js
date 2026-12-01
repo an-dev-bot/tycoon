@@ -322,9 +322,9 @@
     T.sobre(L, 0, alto);
     // ella (y si salió con una amiga, las dos: ella a la izquierda)
     const sombra = mix(q.abierto ? '#b9dcb0' : '#e6cdb4', '#8a6a9a', .3), ponla = (v, x) => { T.elipse(x + 42, 180, 17, 2.2, sombra); T.sobre(BB.ELLA.figura({ ...v, sinSombra: true }), x, 179 - BB.ELLA.SUELO); };
-    // con dos amigas: las tres, un poco más juntitas
-    const X = o.amiga2 ? [12, 50, 88] : o.amiga ? [18, 62] : [40];
-    if (o.ella) ponla(o.ella, X[0]); if (o.amiga) ponla(o.amiga, X[1]); if (o.amiga2) ponla(o.amiga2, X[2]);
+    // con dos amigas: las tres, un poco más juntitas; con tres, las cuatro hombro con hombro (foto de grupo)
+    const X = o.amiga3 ? [8, 33, 58, 83] : o.amiga2 ? [12, 50, 88] : o.amiga ? [18, 62] : [40];
+    if (o.ella) ponla(o.ella, X[0]); if (o.amiga) ponla(o.amiga, X[1]); if (o.amiga2) ponla(o.amiga2, X[2]); if (o.amiga3) ponla(o.amiga3, X[3]);
     return T;
   }
   // una fachada sola (para su miniatura en la entrada)

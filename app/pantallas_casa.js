@@ -23,7 +23,9 @@
   const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], comedor: ['cocinar', 'limpiar'], vestidor: ['limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
   function barra(s) {
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
-    return U.barraAcc((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' })));
+    // mamá de visita: tomar un té o cocinar juntas (y luego platican)
+    const visita = BB.FAMILIA && BB.FAMILIA.recibe(s) ? E.gente.familia.casa.map(k => U.accion(k === 'te' ? 'cafe' : 'cocinar', T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => P.platica()), { k: 'sal' + k, no: s.gente.mama.salio === s.dia })) : [];
+    return U.barraAcc(visita.concat((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' }))));
   }
 
   /* ---------- la escena ---------- */
@@ -41,6 +43,8 @@
       const c = { ...o, noche, ella: aqui, sinElla: true, ...reparte(hh) }, ar = c.arriba, r = [U.escena('casa' + JSON.stringify(c), () => BB.DEPA.casa(c), e)];
       if (aqui) {
         const f = U.figura({ ...L.vista(s), sinSombra: true }, e, noche); f.style.left = (50 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; f.style.top = (ar + 183 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
+        // mamá de visita, a su lado
+        if (s.conQuien === 'mama') { const m = U.figura({ ...BB.GENTE.vista(s, 'mama'), sinSombra: true }, e, noche); m.style.left = (88 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = 'mama'; m.setAttribute('aria-label', BB.GENTE.nombre('mama')); r.push(m); }
         for (const z of BB.DEPA.toca({ ...o, ella: true }).map(z => ({ ...z, y: z.y + ar }))) r.push(U.toca(z, e, W, hh, { ico: TOCA[z.k][0], nombre: cosa(z.k, s), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
       }
       return r;

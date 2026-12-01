@@ -9,7 +9,7 @@ export default async function () {
   if (!TEL) return;
   // partida nueva: Amélie y Giulia conocidas
   { const s = L.nueva({}, 'Mía', 81), h = TEL.hilos(s).map(x => x.de);
-    revisa(h.length === 4 && ['mentora', 'amelie', 'giulia', 'grupo'].every(d => h.includes(d)) && h[0] === 'mentora' && h[3] === 'grupo', 'una partida nueva tiene los hilos de la mentora, Amélie, Giulia y el grupo (el que tiene mensajes primero)', h);
+    revisa(h.length === 5 && ['mentora', 'amelie', 'giulia', 'mama', 'grupo'].every(d => h.includes(d)) && h[0] === 'mentora' && h[4] === 'grupo', 'una partida nueva tiene los hilos de la mentora, Amélie, Giulia, mamá y el grupo (el que tiene mensajes primero)', h);
     L.mensaje(s, 'giulia', 'g_despues_chistosa'); revisa(TEL.hilos(s)[0].de === 'giulia', 'el hilo con el mensaje más nuevo va arriba'); }
   // líneas con texto en los dos idiomas
   { const s = L.nueva({}, 'Mía', 82); L.mensaje(s, 'amelie', null, null, { t: { es: 'hola', en: 'hi' } }); const m = TEL.mensajes(s, 'amelie').at(-1);

@@ -7,13 +7,13 @@ export default async function () {
   // 1. plan de Giulia al parque + invitar a Amélie al parque: nadie sale dos veces
   { const s = L.nueva({}, 'Mía', 131); s.hora = 10; s.grupo.plan = { lugar: 'parque', dia: s.dia, quien: 'giulia' }; const a = s.gente.amelie.nivel;
     G.invitarA(s, 'amelie', 'parque'); G.salir(s, 'pasearJuntas');
-    revisa(s.conQuien && s.conTambien && s.conQuien !== s.conTambien && [s.conQuien, s.conTambien].sort().join() === 'amelie,giulia' && s.gente.amelie.nivel - a < 2 * E.gente.salida, 'plan e invitación el mismo día: están Giulia y Amélie, una vez cada una', [s.conQuien, s.conTambien]); }
+    revisa(s.conQuien && s.tambien.length === 1 && s.conQuien !== s.tambien[0] && [s.conQuien, ...s.tambien].sort().join() === 'amelie,giulia' && s.gente.amelie.nivel - a < 2 * E.gente.salida, 'plan e invitación el mismo día: están Giulia y Amélie, una vez cada una', [s.conQuien, s.tambien]); }
   // 4a. aceptar un plan estando ya en ese lugar: llegan
   { const s = L.nueva({}, 'Mía', 132); s.hora = 10; L.ir(s, 'parque'); s.conQuien = null; s.platica = null; s.grupo.pend = { tipo: 'plan', quien: 'giulia', lugar: 'parque' }; G.respondeGrupo(s, 0);
-    revisa(s.conQuien === 'giulia' && s.conTambien === 'amelie', 'si acepta un plan donde ya está, las amigas llegan', [s.conQuien, s.conTambien]); }
+    revisa(s.conQuien === 'giulia' && s.tambien.join() === 'amelie', 'si acepta un plan donde ya está, las amigas llegan', [s.conQuien, s.tambien]); }
   // 4b. quien propuso ya salió hoy: llega la que sí puede y nadie se queda atorada
   { const s = L.nueva({}, 'Mía', 133); s.hora = 10; s.gente.giulia.salio = s.dia; s.grupo.plan = { lugar: 'parque', dia: s.dia, quien: 'giulia' }; L.ir(s, 'parque');
-    revisa(s.conQuien === 'amelie' && !s.conTambien && G.salir(s, 'pasearJuntas').ok, 'si Giulia ya salió hoy, llega Amélie sola y pueden hacer algo juntas', [s.conQuien, s.conTambien]); }
+    revisa(s.conQuien === 'amelie' && !s.tambien.length && G.salir(s, 'pasearJuntas').ok, 'si Giulia ya salió hoy, llega Amélie sola y pueden hacer algo juntas', [s.conQuien, s.tambien]); }
   // 5. el tope de mensajes es por hilo: platicar mucho no borra a la mentora
   { const s = L.nueva({}, 'Mía', 134);
     for (let d = 0; d < 40; d++) { s.hora = 10; for (const id of ['amelie', 'giulia']) { if (G.platicaTel(s, id).ok) while (s.platica) G.responde(s, 0); } L.dormir(s); }

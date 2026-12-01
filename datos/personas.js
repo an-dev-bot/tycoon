@@ -82,5 +82,26 @@
         { base: ['blusaSatin', '#f7ecd9'], abajo: ['palazzo', '#4a4257'], pies: ['mocasines', '#4a4257'], cuello: ['collarDijePerla', '#e9bd62'] },
       ],
     },
+    /* ---------- su familia y su guía: ya la conocen desde siempre ---------- */
+    mama: {
+      tipo: 'mama', nombre: 'Mamá', nombreEn: 'Mom', tonos: ['dulce'], conoce: 'inicio', cumple: 5,
+      es: 'Su mamá: cariñosa y un poco preocupona, le escribe seguido y a veces pasa a verla con algo rico.',
+      en: 'Her mom: loving and a little bit of a worrier, she texts often and sometimes drops by with something yummy.',
+      ap: { iris: 'avellana', pestanas: 'medianas', pelo: 'chongoBajo', colorPelo: 'chocolate', luces: 'cenizas' },
+      looks: [
+        { base: ['blusaLino', '#f7ecd9'], abajo: ['midiLisa', '#8f5f48'], encima: ['cardiganLargo', '#f7c4a8'], pies: ['mocasines', '#8f5f48'], cuello: ['perlas', '#fffaf5'] },
+        { vestido: ['vestidoCuelloAlto', '#bba595'], encima: ['chaquetaSuave', '#f7ecd9'], pies: ['flats', '#f7ecd9'], orejas: ['aretes', '#fffaf5'] },
+      ],
+    },
+    mentora: {
+      tipo: 'mentora', nombre: 'Ilona', tonos: ['tranquila'], conoce: 'inicio', cumple: 27,
+      es: 'Su mentora: mayor y elegante, da consejos con calma y a veces la invita a algo especial.',
+      en: 'Her mentor: older and elegant, she gives calm advice and sometimes invites her to something special.',
+      ap: { iris: 'gris', pestanas: 'largas', lunar: 'barbilla', pelo: 'chongoLadoLiso', colorPelo: 'negro', luces: 'cenizas' },
+      looks: [
+        { vestido: ['vestidoTortuga', '#4a4257'], encima: ['blazerTweed', '#f7ecd9'], pies: ['tacones', '#4a4257'], orejas: ['aretesColgantes', '#fffaf5'], bolsa: ['clutch', '#9a3350'] },
+        { base: ['blusaSatin', '#9a3350'], abajo: ['palazzo', '#4a4257'], encima: ['abrigo', '#bba595'], pies: ['mocasines', '#4a4257'], cuello: ['collarLargo', '#e9bd62'] },
+      ],
+    },
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

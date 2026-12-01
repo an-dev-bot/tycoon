@@ -18,9 +18,10 @@
   P.proximas = proximas;
   const X = {
     mensajes(s) { return P.mensajes(s); },
-    calendario() {
+    calendario(s) {
       const hoy = new Date(), fecha = d => d.toLocaleDateString(BB.I.cual(), { day: 'numeric', month: 'short' });
-      return [nota(T('cal_como')), proximas(hoy, 8).map(({ d, f, i }) => el('div', 'linea' + (i === 0 ? ' hoy' : ''), el('b', 'fecha', fecha(d)), el('span', 'crece', el('div', '', N(f)), el('small', '', i === 0 ? T('cal_hoy') : i === 1 ? T('cal_manana') : T('cal_faltan', { n: i })))))];
+      return [nota(T('cal_como')), proximas(hoy, 8).map(({ d, f, i }) => el('div', 'linea' + (i === 0 ? ' hoy' : ''), el('b', 'fecha', fecha(d)), el('span', 'crece', el('div', '', N(f)), el('small', '', i === 0 ? T('cal_hoy') : i === 1 ? T('cal_manana') : T('cal_faltan', { n: i }))))),
+        BB.FAMILIA ? [el('h3', '', T('cal_cumples')), BB.FAMILIA.proximos(s, 5).map(({ id, faltan }) => el('div', 'linea cumple' + (faltan === 0 ? ' hoy' : ''), U.icono('pastel', 2), el('span', 'crece', el('div', '', id === 'ella' ? T('cal_tu_cumple') : BB.GENTE.nombre(id)), el('small', '', faltan === 0 ? T('cal_hoy') : faltan === 1 ? T('cal_manana') : T('cal_faltan', { n: faltan })))))] : []];
     },
     fotos(s) {
       const tabs = chips(['fotos', 'momentos'].map(k => P.chip(T('fo_' + k), ui.fotos === k, () => { ui.fotos = k; A.dibuja(); }, 'fo' + k)));
@@ -42,7 +43,7 @@
     const W = 108, H = 132, cv = document.createElement('canvas'); cv.width = 128; cv.height = 170; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fffaf5'; x.fillRect(0, 0, 128, 170);
     let esc, ox = 26, oy = 50;
     if (f.lugar === 'casa' || !BB.CIUDAD) { esc = U.aLienzo(BB.DEPA.casa({ ...(f.casa || { pared: 'gris', piso: 'gastado', muebles: {} }), noche: f.noche, ella: f.vista })); oy = 48; }
-    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con, amiga2: f.con2 })); oy = 8; ox = f.con2 ? 36 : 26; }
+    else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con, amiga2: f.con2, amiga3: f.con3 })); oy = 8; ox = f.con3 ? 25 : f.con2 ? 36 : 26; }
     if (f.lugar === 'casa') oy = 20; x.drawImage(esc, ox, oy, W, H, 10, 10, W, H); x.strokeStyle = '#e6d6ea'; x.strokeRect(.5, .5, 127, 169); x.fillStyle = '#86698c'; x.font = '10px system-ui'; x.textAlign = 'center'; x.fillText(A.s.nombre + ' · ' + T('dia', { n: f.dia }), 64, 160);
     return cv;
   }

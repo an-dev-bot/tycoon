@@ -19,6 +19,7 @@
     dormir: ['..yyy....', '.yyy...p.', 'yyy......', 'yyy.....p', 'yyy......', 'yyyy...y.', '.yyyyyyy.', '..yyyyy..'],
     siesta: ['ppppp....', '...p.....', '..p......', '.ppppp...', '.....oooo', '.......o.', '......o..', '.....oooo'],
     descansar: ['..ooooo..', '.ooooooo.', 'rrobbborr', 'rrobbborr', 'rrrrrrrrr', 'rrrrrrrrr', '.m.....m.'],
+    pastel: ['....y....', '....r....', '.bbbbbbb.', '.ooooooo.', '.bbbbbbb.', 'ooooooooo', 'ooooooooo', '.aaaaaaa.'],
     cocinar: ['...b..b..', '..b..b...', '....r....', '.ooooooo.', 'rrrrrrrrr', '.ooooooo.', '.ooooooo.', '..ooooo..'],
     banarse: ['...kkk...', '..kkkkk..', '.kkkkkkk.', '.........', '.c..c..c.', '...c..c..', '.c..c..c.', '...c..c..'],
     skincare: ['...yyy...', '...yyy...', '..bbbbb..', '.bboobbb.', '.boooobb.', '.bboobbb.', '.bbbbbbb.', '..bbbbb..'],
@@ -76,7 +77,7 @@
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],
   };
   // las salidas con una amiga, en Momentos
-  const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos });
+  const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
   // las citas y los momentos de pareja
   Object.assign(I, { sal_cena: I.cafe, sal_postre: I.desayunoCafe, sal_flores: I.flores, sal_atardecer: I.pasear, sal_picnicCita: I.picnic, sal_fotoCita: I.fotos, sal_spa: I.consentirse, sal_aJuego: I.ropa, beso: I.corazon, novias: I.corazon, primeraCita: I.corazon, regalo: I.regalo });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

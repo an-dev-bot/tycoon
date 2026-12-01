@@ -8,7 +8,7 @@ export default async function () {
   if (!PA) return;
   const Z = E.pareja, PL = BB.PLATICAS.piezas.pareja;
   const noche = s => { s.lugar = 'casa'; s.conQuien = null; s.platica = null; L.dormir(s); };
-  const llega = (s, lugar, id) => { s.hora = 10; L.ir(s, lugar); s.conQuien = id; s.conTambien = null; s.platica = null; };
+  const llega = (s, lugar, id) => { s.hora = 10; L.ir(s, lugar); s.conQuien = id; s.tambien = []; s.platica = null; };
   const nueva = (sem, cambios) => { const s = L.nueva({}, 'Mía', sem); s.hora = 10; for (const id of PAREJAS) Object.assign(s.gente[id], { conocida: true, nivel: 30 }); Object.assign(s.gente.liesel, cambios || {}); return s; };
   // la primera cita
   { const s = nueva(161, { nivel: 40 }), g = s.gente.liesel; llega(s, 'cafe', 'liesel');

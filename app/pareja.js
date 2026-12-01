@@ -31,9 +31,9 @@
     for (const k of Object.keys(s.gente)) if (k !== id && es(k) && s.gente[k].estado === 'saliendo') aAmigas(s.gente[k]);
     BB.L.recuerda(s, 'novias'); s.album[0].quien = id; escrita(s, id, id + '.si'); return { ok: true, si: true };
   }
-  // el besito: con su novia, después de una cita hoy, uno al día
+  // el besito: con su novia (a solas o en grupo), después de salir hoy, uno al día
   function besito(s) {
-    const id = novia(s), g = id && s.gente[id]; if (!g || s.conQuien !== id || g.salio !== s.dia) return no('e_nada');
+    const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id) || g.salio !== s.dia) return no('e_nada');
     if (g.beso === s.dia) return no('e_ya_beso'); g.beso = s.dia; BB.L.recuerda(s, 'beso'); s.album[0].quien = id; return { ok: true };
   }
   // terminar: con cariño, y quedan como amigas (la amistad no cambia)
@@ -49,6 +49,8 @@
       if (k >= 0) { g.regalos.push(k); BB.L.recuerda(s, 'regalo'); s.album[0].quien = id; escribe(s, id, lista[k].dice, { regalo: k }); }
     }
   }
+  // salir en grupo con su novia: un poquito de cariño (las citas a solas suben más)
+  function grupo(s, id) { mas(s.gente[id], Z().grupoSube); }
   // platicar con ella (en persona o por teléfono) también sube el cariño, poquito por respuesta
   function platico(s, id, pasos) { if (enCita(s, id)) mas(s.gente[id], Z().platica / pasos); }
   // vestirse a juego: su novia (o con quien sale) se pone unos días prendas de ese color
@@ -105,5 +107,5 @@
     g.celos = s.dia; mas(g, -Z().celos); g.toca = nv + '.celos'; escribe(s, nv, pick(s, PZ().celos[tono(nv)]));
   }
 
-  BB.PAREJA = { es, novia, enCita, cita, pedir, besito, terminar, salida, platico, aJuego, dia, celos, opina, OPINA };
+  BB.PAREJA = { es, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
