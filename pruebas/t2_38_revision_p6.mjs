@@ -21,8 +21,9 @@ export default async function () {
     G.salir(s, G.lista(s)[0]); s.platica = null; const r = G.invitar(s, 'giulia');
     revisa(r.ok && G.con(s).includes('giulia') && G.con(s).includes('liesel'), 'invitar a Giulia después de salir: su novia sigue ahí', G.con(s)); }
   // 5. «muy tarde» no cuenta como hecho
-  { const s = vive(3805); s.hora = 23; const r = G.salir(s, 'peli');
-    revisa(!r.ok && r.error === 'e_tarde' && !G.yaHizo(s, 'liesel', 'peli'), 'a las 23 h: «muy tarde», y la peli no queda como hecha', r); }
+  { const s = vive(3805); s.gente.amelie.conocida = true; s.conQuien = 'liesel'; s.tambien = ['amelie']; s.hora = 23; const r = G.salir(s, 'peli');
+    revisa(!r.ok && r.error === 'e_tarde' && !G.yaHizo(s, 'liesel', 'peli'), 'a las 23 h con una amiga en casa: «muy tarde», y la peli no queda como hecha', r);
+    const x = vive(3806); x.conQuien = 'liesel'; x.tambien = []; x.hora = 23; revisa(G.salir(x, 'peli').ok, 'a solas con su novia, a cualquier hora (novia sin límites)'); }
   // 7. a su novia se le puede volver a invitar aunque ya hicieron algo hoy
   { const s = vive(3806); G.salir(s, 'peli'); s.platica = null; s.conQuien = null; s.tambien = []; const r = G.invitar(s, 'liesel');
     revisa(r.ok && G.con(s).includes('liesel') && G.puedeInvitar(s, 'liesel'), 'invitar otra vez a su novia (ya hicieron algo hoy)', r); }

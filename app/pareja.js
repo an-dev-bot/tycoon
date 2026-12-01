@@ -36,7 +36,7 @@
   // el besito: con su novia (a solas o en grupo), después de salir hoy, uno al día
   function besito(s) {
     const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id) || g.salio !== s.dia) return no('e_nada');
-    if (g.beso === s.dia) return no('e_ya_beso'); g.beso = s.dia; BB.L.recuerda(s, 'beso'); s.album[0].quien = id; return { ok: true };
+    if (g.beso !== s.dia) { g.beso = s.dia; BB.L.recuerda(s, 'beso'); s.album[0].quien = id; } return { ok: true }; // (novia sin límites) los besitos que quieran; en el álbum, uno por día
   }
   // tomarse de la mano: con su novia o con quien sale, después de salir hoy; se sueltan al irse del lugar (L.ir)
   function mano(s) {
@@ -60,7 +60,7 @@
   // al llegar a un lugar (o al despertar) su novia va con ella: primera si no hay nadie, o se suma si cabe; al evento de Ilona no
   function llegaConmigo(s) {
     const id = conmigo(s), c = BB.GENTE.con(s); if (!id || c.includes(id) || s.conQuien === 'mentora') return;
-    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), id];
+    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else s.tambien = [...(s.tambien || []), id]; // (novia sin límites) siempre va, no cuenta en el grupo
   }
   // terminar: con cariño, y quedan como amigas (la amistad no cambia)
   function terminar(s, id) {
@@ -153,11 +153,12 @@
   // ese día, al llegar a ese lugar, ella ya está ahí
   function llegaSorpresa(s) {
     const id = novia(s), g = id && s.gente[id], sp = g && g.sorpresa, c = BB.GENTE.con(s); if (!sp || sp.dia !== s.dia || sp.hecho || sp.lugar !== s.lugar || c.includes(id) || s.conQuien === 'mentora') return;
-    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), id];
+    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else s.tambien = [...(s.tambien || []), id];
   }
   // lo especial de hoy con su novia, a solas: la cita de aniversario, la sorpresa, la excursión (en casa, temprano, cada tantos días)
-  function especial(s, l, cita) {
-    const id = s.conQuien, g = id && s.gente[id]; if (!cita || !g || g.estado !== 'novias') return l;
+  // (novia sin límites) también con amigas en el grupo; id = su novia (o con quien sale) si está con ella
+  function especial(s, l, id) {
+    const g = id && s.gente[id]; if (!g || g.estado !== 'novias') return l;
     const sp = g.sorpresa, h = Z().horas.excursion, pre = [];
     if (g.aniv === s.dia && g.anivHecho !== s.dia) pre.push('aniversario');
     if (sp && sp.dia === s.dia && !sp.hecho && sp.lugar === s.lugar) pre.push('sorpresa');
@@ -182,5 +183,7 @@
     if (k === 'notita') { const r = (PZ().notitaResponde || {})[tono(id)] || []; if (r.length) escribe(s, id, pick(s, r)); }
     return { ok: true, id, dice };
   }
-  BB.PAREJA = { llegaSorpresa, especial, especialHecho, MOMENTOS, momento, efecto, es, libre, mano, manos, quiere, vive, conmigo, mudarse, llegaConmigo, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
+  // (novia sin límites) dormir juntas: un poquito de cariño
+  function durmieron(s, id) { const g = s.gente[id]; if (g) mas(g, Z().dormirJuntas || 0); }
+  BB.PAREJA = { durmieron, llegaSorpresa, especial, especialHecho, MOMENTOS, momento, efecto, es, libre, mano, manos, quiere, vive, conmigo, mudarse, llegaConmigo, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

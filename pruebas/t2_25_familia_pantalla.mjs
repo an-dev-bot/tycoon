@@ -21,7 +21,7 @@ export default async function () {
     // 2. besito con su novia en el grupo
     await en('cafe', "Object.assign(BB.app.s.gente.liesel,{conocida:true,nivel:70,tope:70,nivelVisto:3,estado:'novias',carino:70,desde:1}),");
     await N.js("(BB.app.s.conQuien=null,BB.app.s.tambien=[],BB.GENTE.invitar(BB.app.s,'liesel'),BB.GENTE.invitar(BB.app.s,'giulia'),BB.app.s.platica=null,BB.app.dibuja(true),1)"); await espera(250);
-    await clic('saltomar'); await espera(250); await contesta();
+    await clic('juntas'); await espera(250); await clic('saltomar'); await espera(250); await contesta();
     revisa(await hay('[data-k="pBesito"]'), 'con su novia en el grupo, después de salir juntas hay besito');
     await clic('pBesito'); await espera(250);
     const pos = await N.js("(()=>{const r=k=>document.querySelector('[data-k=\"'+k+'\"]').getBoundingClientRect();const a=r('amiga'),c=r('corazon');return {cx:c.left+c.width/2,ax:a.left,quien:document.querySelector('[data-k=\"amiga\"]').dataset.quien};})()");

@@ -6,10 +6,10 @@ export default async function () {
   revisa(LUG.every(l => E.visitas[l] && T['l_' + l] && T['al_visita_' + l] && T['e_en_' + l]), 'cada lugar tiene su visita y sus textos');
   const mal = []; for (const l of LUG) {
     const s = L.nueva({}, '', 61); s.animo = 50; const h = s.hora, a = s.album.length, r = L.ir(s, l), v = E.visitas[l];
-    if (!r.ok || !r.nueva || s.lugar !== l || s.hora !== h + E.viaje.horas + v.horas || s.animo !== 50 + v.animo || s.album.length !== a + 1 || s.album[0].lugar !== l || s.album[0].k !== 'visita' || s.album[0].dia !== s.dia) mal.push(l + ' ' + JSON.stringify([r, s.hora - h, s.animo, s.album[0]]));
+    if (!r.ok || !r.nueva || s.lugar !== l || s.hora !== h + E.viaje.horas + v.horas || Math.abs(s.animo - (50 - E.viaje.horas * E.animo.porHora + Math.max(0, v.animo - v.horas * E.animo.porHora))) > 1e-9 || s.album.length !== a + 1 || s.album[0].lugar !== l || s.album[0].k !== 'visita' || s.album[0].dia !== s.dia) mal.push(l + ' ' + JSON.stringify([r, s.hora - h, s.animo, s.album[0]]));
     // sus actividades: solo ahí, suben el ánimo, mueven el reloj y la primera del día va al álbum
     for (const k in E.actividades) { if (E.actividades[k].lugar !== l) continue; const x = L.copia(s), m = x.animo, hh = x.hora, al = x.album.length, q = L.actividad(x, k); if (!q.ok || x.hora !== hh + E.actividades[k].horas || x.animo <= m || x.album.length !== al + 1 || x.album[0].k !== k) mal.push(l + ' ' + k + ' ' + JSON.stringify(q)); const y = L.copia(s); y.lugar = 'casa'; if (L.actividad(y, k).error !== 'e_en_' + l) mal.push(k + ' se puede fuera de ' + l); }
-    const m = s.animo, al = s.album.length; L.ir(s, 'casa'); const r2 = L.ir(s, l); if (!r2.ok || r2.nueva || s.animo !== m || s.album.length !== al) mal.push(l + ' segunda visita');
+    const m = s.animo, al = s.album.length; L.ir(s, 'casa'); const r2 = L.ir(s, l); if (!r2.ok || r2.nueva || Math.abs(s.animo - (m - 2 * E.viaje.horas * E.animo.porHora)) > 1e-9 || s.album.length !== al) mal.push(l + ' segunda visita');
   }
   revisa(!mal.length, 'la primera visita del día: camino + un rato ahí, sube el ánimo y queda en el álbum; sus actividades solo ahí', mal);
   { const s = L.nueva({}, '', 62); L.ir(s, 'parque'); L.ir(s, 'casa'); L.dormir(s); s.animo = 50; const r = L.ir(s, 'parque'); revisa(r.nueva && s.animo > 50, 'al otro día cuenta como visita nueva'); }

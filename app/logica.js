@@ -42,6 +42,15 @@
   /* ---------- ánimo, reloj y álbum ---------- */
   function animo(s, d) { s.animo = clamp(s.animo + d, E.animo.piso, E.animo.tope); }
   function reloj(s, h) { s.hora = Math.round((s.hora + h) * 4) / 4; }
+  // (ánimo suave) el tiempo la baja poquito; lo que hace la sube, y hacer algo nunca la deja más triste
+  function tiempo(s, h, gana) { const d = (gana || 0) - h * E.animo.porHora; animo(s, gana === undefined ? d : Math.max(0, d)); }
+  // un número del 0 al 1 que no mueve la suerte del resto del juego
+  function mira(s, k) { let t = (s.semilla ^ Math.imul(s.dia, 0x9E3779B1) ^ Math.imul(Math.round(s.hora * 4) + 7 * k + 1, 0x85EBCA6B)) >>> 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+  function suceso(s) {
+    const S = E.animo.suceso; if (s.tutorial || s.dia <= 1 || usos(s, 'suceso') || mira(s, 1) >= S.prob) return null;
+    const l = Object.keys(S.lista).filter(k => S.lista[k] === '*' || S.lista[k].includes(s.lugar)); if (!l.length) return null;
+    const k = l[Math.floor(mira(s, 2) * l.length)]; usa(s, 'suceso'); animo(s, -(S.min + Math.floor(mira(s, 3) * (S.max - S.min + 1)))); return k;
+  }
   const cabe = (s, h) => s.hora + h <= E.dormir.limite;
   const usos = (s, k) => s.usosHoy[k] || 0, usa = (s, k) => { s.usosHoy[k] = usos(s, k) + 1; };
   // su cara: solo depende del ánimo (y de madrugada le gana el sueño)
@@ -77,7 +86,7 @@
     }
     if (k === 'limpiar') { if (s.casa.suciedad < 8) return no('e_ya_limpio'); s.casa.suciedad = 0; }
     if (k === 'cocinar') s.casa.suciedad = clamp(s.casa.suciedad + 1.5);
-    const n = usos(s, k); usa(s, k); reloj(s, a.horas); animo(s, Math.round(a.animo / (1 + n))); s.hizoHoy = true;
+    const n = usos(s, k); usa(s, k); reloj(s, a.horas); tiempo(s, a.horas, Math.round(a.animo / (1 + n))); s.hizoHoy = true;
     if (!n && a.lugar !== 'casa') recuerda(s, k);
     marca(s, k);
     return { ok: true, horas: a.horas };
@@ -89,17 +98,18 @@
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
     reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null; s.mano = null;
-    if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
+    tiempo(s, E.viaje.horas); if (nueva) { usa(s, 'v_' + lugar); tiempo(s, v.horas, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
     // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
     if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); if (BB.PAREJA) BB.PAREJA.llegaSorpresa(s); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar); if (BB.PAREJA) { BB.PAREJA.llegaConmigo(s); BB.PAREJA.llegaSorpresa(s); } // (parte 6) su novia que vive con ella va con ella
-    return { ok: true, horas: h, nueva };
+    const su = suceso(s); return { ok: true, horas: h, nueva, ...(su ? { suceso: su } : {}) };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día
   function dormir(s) {
     if (s.lugar !== 'casa') return no('e_en_casa');
+    const PA = BB.PAREJA, nv = PA && PA.novia(s), juntas = nv && (PA.vive(s) || BB.GENTE.con(s).includes(nv)) ? nv : null; // (novia sin límites) duermen juntas
     const tarde = s.hora > E.dormir.tarde; s.conQuien = null; s.tambien = []; s.acompana = null; s.platica = null; cierraDia(s, false); // sus invitadas se van a sus casas
     s.hora = tarde ? E.dormir.despiertaTarde : E.dormir.despierta; if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); // despiertan juntas
-    return { ok: true };
+    if (juntas && PA.durmieron) PA.durmieron(s, juntas); return { ok: true, ...(juntas ? { juntas } : {}) };
   }
   function desmaquillar(s) { s.ap.mk = {}; }
   const bonito = s => { let t = 0; for (const l in s.casa.muebles) if (s.casa.muebles[l]) t += BB.MUEBLES[s.casa.muebles[l]].bonito; return t + (s.casa.pared !== 'gris' ? 2 : 0) + (s.casa.piso !== 'gastado' ? 3 : 0); };
@@ -236,5 +246,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, recuerda, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, tiempo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, recuerda, semana, esNoche, usos, cabe };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

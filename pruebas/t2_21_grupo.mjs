@@ -12,14 +12,14 @@ export default async function () {
   { const s = nueva(501);
     for (const id of ['amelie', 'mama', 'liesel']) G.invitar(s, id);
     revisa(G.con(s).join() === 'amelie,mama,liesel' && s.conQuien === 'amelie', 'invita a Amélie, a mamá y a su novia, una por una: llegan las tres', G.con(s));
-    const r = G.invitar(s, 'giulia'), r2 = G.invitar(s, 'amelie');
-    revisa(!r.ok && r.error === 'e_grupo_lleno' && BB.TEXTOS.es.e_grupo_lleno && BB.TEXTOS.en.e_grupo_lleno && r2.ok && G.con(s).length === 3, 'con 3 ya no cabe nadie más (aviso amable) y volver a invitar a una que ya está no la repite', r);
+    const r0 = G.invitar(s, 'giulia'), r = G.invitar(s, 'freja'), r2 = G.invitar(s, 'amelie');
+    revisa(r0.ok && !r.ok && r.error === 'e_grupo_lleno' && BB.TEXTOS.es.e_grupo_lleno && BB.TEXTOS.en.e_grupo_lleno && r2.ok && G.con(s).length === 4, 'su novia no cuenta: con 3 más ya no cabe nadie (aviso amable) y volver a invitar a una que ya está no la repite', r);
     // en grupo: cosas de amigas, no de cita
-    revisa(!G.salir(s, 'cena').ok, 'en grupo no hay cosas de cita (la cena es solo para ellas dos)');
+    revisa(G.salir(L.copia(s), 'cena').ok, 'con su novia en el grupo, también sus citas (novia sin límites)');
     const n0 = G.con(s).map(id => s.gente[id].nivel), c0 = s.gente.liesel.carino, r3 = G.salir(s, 'tomar');
     revisa(r3.ok && G.con(s).every((id, i) => s.gente[id].salio === s.dia && s.gente[id].nivel > n0[i]), 'toman algo las cuatro: sube la amistad con todas', n0);
     revisa(s.gente.liesel.carino === c0 + Z.grupoSube && s.gente.liesel.celos !== s.dia && celosos(s) === 0, 'con su novia en el grupo: un poquito de cariño y nada de celos', s.gente.liesel.carino);
-    revisa(s.album[0].quien === 'amelie' && JSON.stringify(s.album[0].con) === '["mama","liesel"]', 'el álbum guarda quiénes fueron', s.album[0]);
+    revisa(s.album[0].quien === 'amelie' && JSON.stringify(s.album[0].con) === '["mama","liesel","giulia"]', 'el álbum guarda quiénes fueron', s.album[0]);
     revisa(PA.besito(s).ok, 'el besito también se puede en grupo');
     L.ir(s, 'parque'); revisa(s.conQuien === null && Array.isArray(s.tambien) && !s.tambien.length, 'al irse a otro lugar, el grupo se despide'); }
   // celos: solo si viene otra con la que ya tuvo citas (parte 5)

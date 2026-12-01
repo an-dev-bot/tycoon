@@ -92,7 +92,7 @@
   function recibe(s) {
     // (parte 6) si ya hay invitadas, mamá se suma (si cabe); al terminar su visita se despide (si la invitó, se queda)
     const c = G().con(s), v = est(s).visita;
-    if (enCasa(s) && !c.includes('mama')) { if (!s.conQuien) { s.conQuien = 'mama'; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), 'mama']; else return false; if (v.con) G().pon(s, v.con, 'mama'); }
+    if (enCasa(s) && !c.includes('mama')) { if (!s.conQuien) { s.conQuien = 'mama'; s.tambien = []; } else if (G().cuenta(s) < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), 'mama']; else return false; if (v.con) G().pon(s, v.con, 'mama'); }
     else if (!enCasa(s) && v && v.dia === s.dia && s.conQuien === 'mama' && !(s.tambien || []).length && s.lugar === 'casa' && !s.platica) s.conQuien = null;
     return G().con(s).includes('mama') && s.lugar === 'casa';
   }

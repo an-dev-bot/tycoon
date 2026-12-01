@@ -35,7 +35,7 @@ export default async function () {
     noche(s); llega(s, 'parque', 'liesel');
     revisa(PA.besito(s).error === 'e_nada', 'sin cita hoy no hay besito');
     G.salir(s, 'atardecer'); s.platica = null; const b = PA.besito(s);
-    revisa(b.ok && g.beso === s.dia && s.album.some(a => a.k === 'beso') && PA.besito(s).error === 'e_ya_beso', 'después del atardecer: un besito (queda en el álbum), uno por día');
+    revisa(b.ok && g.beso === s.dia && s.album.some(a => a.k === 'beso') && PA.besito(s).ok && s.album.filter(a => a.k === 'beso').length === 1, 'después del atardecer: un besito (queda en el álbum); otro besito si quiere (en el álbum, uno por día)');
     // terminar con cariño
     const nv = g.nivel, t = PA.terminar(s, 'liesel'), m = BB.TEL.mensajes(s, 'liesel').slice(-1)[0];
     revisa(t.ok && g.estado === 'amigas' && g.carino === 0 && g.nivel === nv && !PA.novia(s) && m && m.t && m.t.es === PL.termina.liesel.es, 'terminar: vuelven a ser amigas, la amistad sigue igual y ella le escribe algo amable');

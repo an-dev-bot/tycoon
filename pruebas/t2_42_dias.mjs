@@ -21,7 +21,7 @@ export default async function () {
     revisa(G.lista(s).includes('excursion'), 'en casa temprano con su novia: «Excursión de un día»', G.lista(s));
     const r = G.salir(s, 'excursion'), d1 = s.album[0].k;
     revisa(r.ok && s.hora === 16 && /^excursion_(lago|montana|costa)$/.test(d1) && s.platica.clave === 'novia.' + d1.replace('_', '.') && T.es['al_' + d1] && BB.ICONOS[d1], 'una excursión de 8 horas: recuerdo del lugar y su plática', { r, h: s.hora, d1, c: s.platica && s.platica.clave });
-    s.platica = null; s.dia += 1; s.hora = 8; revisa(!G.lista(s).includes('excursion'), 'la siguiente, en unos días');
+    s.platica = null; s.dia += 1; s.hora = 8; revisa(G.lista(s).includes('excursion'), 'la siguiente, cuando quiera (novia sin límites)');
     s.dia += Z.excursion.cada; s.hora = 8; G.salir(s, 'excursion'); revisa(s.album[0].k !== d1, 'la siguiente va a otro lugar', [d1, s.album[0].k]);
     const x = novia(4402); x.hora = 12; G.invitar(x, 'liesel'); revisa(!G.lista(x).includes('excursion'), 'a mediodía ya no da tiempo'); }
   // 3. la cita de aniversario

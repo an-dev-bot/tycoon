@@ -5,7 +5,10 @@
   const BB = root.BB;
   BB.ECO = {
     inicio: { hora: 8, animo: 70 },
-    animo: { piso: 30, tope: 100, diaSinNada: -4, triste: 42, contenta: 75, estreno: 5, mision: 6, mueble: 3, pintar: 4, nota: 3, foto: 2 },
+    animo: { piso: 30, tope: 100, diaSinNada: -4, porHora: 1, salida: 6,
+      // (ánimo suave) a veces, al llegar a un lugar, un detallito: −3 a −5, con un mensaje amable; uno al día como mucho
+      suceso: { prob: .15, min: 3, max: 5, lista: { llovizna: ['cafe', 'parque', 'salon', 'probador'], agujeta: '*', manga: ['cafe'], fila: ['cafe'], viento: ['parque'], paloma: ['parque'], esperar: ['salon'], ocupado: ['probador'], llaves: ['casa'], tostado: ['casa'] } },
+      triste: 42, contenta: 75, estreno: 5, mision: 6, mueble: 3, pintar: 4, nota: 3, foto: 2 },
     dormir: { tarde: 24, limite: 26, despierta: 7.5, despiertaTarde: 9 },
     // lugar: dónde se hace. Repetirla el mismo día sube menos el ánimo (nunca lo baja)
     actividades: {
@@ -29,9 +32,9 @@
       // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
       pareja: { abrazo: 2, piropo: 2,
         // (parte 6) a solas con su novia (o con quien sale) en casa; algunas solo a ciertas horas
-        casa: ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas'], horas: { estrellas: [19, 24], cafeManana: [0, 11], estrellasParque: [19, 24], picnicAtardecer: [17, 20], excursion: [0, 10] },
+        casa: ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas', 'siestaJuntas', 'banoJuntas'], dormirJuntas: 2, soloJuntas: ['siestaJuntas', 'banoJuntas'], horas: { estrellas: [19, 24], cafeManana: [0, 11], estrellasParque: [19, 24], picnicAtardecer: [17, 20], excursion: [0, 10] },
         // (parte 7) momentitos, cita sorpresa, excursión (rota el destino) y cita de aniversario
-        momento: 2, sorpresa: { desde: 5, prob: .2, cada: 6, lugares: ['cafe', 'parque', 'salon', 'probador'], sube: 1.5 }, excursion: { horas: 8, cada: 7, destinos: ['lago', 'montana', 'costa'] }, aniversarioSube: 2,
+        momento: 2, sorpresa: { desde: 5, prob: .2, cada: 6, lugares: ['cafe', 'parque', 'salon', 'probador'], sube: 1.5 }, excursion: { horas: 8, cada: 1, destinos: ['lago', 'montana', 'costa'] }, aniversarioSube: 2,
         // mudarse juntas: novias desde hace 14 días y con cariño
         mudanza: { dias: 14, carino: 70 }, cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, grupoSube: 4, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
         citas: { cafe: ['cena', 'postre', 'flores', 'malteada', 'notitas'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores', 'estrellasParque', 'bici', 'patos', 'picnicAtardecer'], salon: ['spa', 'unasJuntas', 'maquillarnos', 'peinadosIguales'], probador: ['aJuego', 'vestir', 'teVisteElla'] } },

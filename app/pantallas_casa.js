@@ -32,10 +32,10 @@
     const hoja = () => P.hojaJuntas(ico, hazla);
     const nv = PA && PA.novia(s), gn = nv && s.gente[nv];
     const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
-      .concat(gn && c.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
+      .concat(gn && c.includes(nv) && gn.salio === s.dia ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
       .concat(P.extrasCasa ? P.extrasCasa(s) : [])
       .concat(c.length ? [U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })] : [])
-      .concat(s.hora < E.gente.casaHasta && c.length < E.gente.grupoMax && ui.vista !== 'cuarto' ? [U.accion('invitar', T('g_invitar_corto'), '', P.invitar, { k: 'invitar', nombre: T('g_invitar') })] : []);
+      .concat((s.hora < E.gente.casaHasta || (nv && !c.includes(nv))) && G.cuenta(s) < E.gente.grupoMax && ui.vista !== 'cuarto' ? [U.accion('invitar', T('g_invitar_corto'), '', P.invitar, { k: 'invitar', nombre: T('g_invitar') })] : []);
     const b = U.barraAcc(visita.concat((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' }))));
     if (b.children.length > 5) b.classList.add('dos'); return b; // con mamá de visita, dos renglones para que nada se corte
   }
@@ -56,8 +56,8 @@
       if (aqui) {
         const f = U.figura({ ...L.vista(s), sinSombra: true }, e, noche); f.style.left = (50 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; f.style.top = (ar + 183 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
         // (parte 6) sus invitadas (o mamá de visita) a su lado; con 3, más juntitas para que quepan
-        const G = BB.GENTE, ac = G.acompana(s), quienes = G.con(s).concat(ac ? [ac] : []), X = quienes.length >= 3 ? [82, 18, -14] : [88, 12];
-        quienes.slice(0, 3).forEach((id, i) => { const m = U.figura({ ...G.vista(s, id), sinSombra: true }, e, noche); m.style.left = (X[i] + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = id === 'mama' ? 'mama' : id === ac ? 'acompana' : 'invitada' + (i ? i + 1 : ''); m.dataset.quien = id; m.setAttribute('aria-label', G.nombre(id)); r.push(m);
+        const G = BB.GENTE, ac = G.acompana(s), quienes = G.con(s).concat(ac ? [ac] : []), X = quienes.length >= 4 ? [74, 26, 2, 98] : quienes.length >= 3 ? [82, 18, -14] : [88, 12]; // (novia sin límites) con 4, todas juntitas
+        quienes.slice(0, 4).forEach((id, i) => { const m = U.figura({ ...G.vista(s, id), sinSombra: true }, e, noche); m.style.left = (X[i] + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = id === 'mama' ? 'mama' : id === ac ? 'acompana' : 'invitada' + (i ? i + 1 : ''); m.dataset.quien = id; m.setAttribute('aria-label', G.nombre(id)); r.push(m);
           // después de un abrazo, un corazoncito sobre ella (también mamá y Margit)
           const gk = G.estado(s, id); if (gk && gk.abrazo === s.dia) { const c = U.icono('corazon', e * .7); c.classList.add('corazon', 'abrazo'); c.dataset.k = 'abrazado' + id; c.setAttribute('aria-hidden', 'true'); c.style.left = (X[i] + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0] + 23) * e + 'px'; c.style.top = (ar + 18) * e + 'px'; r.push(c); } });
         for (const z of BB.DEPA.toca({ ...o, ella: true }).map(z => ({ ...z, y: z.y + ar }))) r.push(U.toca(z, e, W, hh, { ico: TOCA[z.k][0], nombre: cosa(z.k, s), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
@@ -142,6 +142,6 @@
   /* ---------- dormir ---------- */
   function duerme() {
     const s = A.s; if (s.lugar !== 'casa') { U.aviso(T('e_en_casa')); return; }
-    U.haciendo(T('act_dormir'), null, () => P.hace(L.dormir(s), () => U.aviso(T('du_buenos') + ' · ' + T('du_dia', { n: s.dia }))), 'dormir', 'noche');
+    U.haciendo(T('act_dormir'), null, () => P.hace(L.dormir(s), r => U.aviso(T('du_buenos') + ' · ' + T('du_dia', { n: s.dia }) + (r.juntas ? ' · ' + T('du_juntas', { nombre: BB.GENTE.nombre(r.juntas) }) : ''))), 'dormir', 'noche');
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

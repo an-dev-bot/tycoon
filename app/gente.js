@@ -179,17 +179,26 @@
   const no = error => ({ ok: false, error });
   // con quién está ahora: la primera que llegó y las que invitó después (hasta 3)
   const con = s => [s.conQuien, ...(s.tambien || [])].filter(Boolean);
+  // (novia sin límites) cuántas van en el grupo: su novia no cuenta (siempre va con ella, además de 3 amigas)
+  const esNovia = (s, id) => !!(BB.PAREJA && id && BB.PAREJA.novia(s) === id);
+  const cuenta = s => con(s).filter(k => !esNovia(s, k)).length;
+  // con quién es la cita: su novia o con quien sale, si está en el grupo
+  const deCita = s => BB.PAREJA ? con(s).find(k => BB.PAREJA.enCita(s, k)) || null : null;
+  const suyasDe = s => s.lugar === 'casa' ? E().pareja.casa : (E().pareja.citas[s.lugar] || []);
+  const deAmigas = (s, id, sola) => s.lugar === 'casa' ? (id === 'mama' && sola ? E().familia.casa : E().casa) : (E().actividades[s.lugar] || []);
   // lo que pueden hacer juntas aquí: cosas de amigas; de cita si están solas ella y su novia (o con quien sale);
   // en casa, con mamá de visita; con Ilona, su evento
   function lista(s) {
     const id = s.conQuien; if (!id) return []; const F = BB.FAMILIA;
     if (id === 'mentora') return F && F.eventoAqui(s) ? ['evento'] : [];
-    const cita = !(s.tambien || []).length && !!(BB.PAREJA && BB.PAREJA.enCita(s, id));
+    const sola = !(s.tambien || []).length, pid = deCita(s), cita = sola && pid === id;
     // (parte 6) en casa: con mamá sola lo de su visita; a solas con su novia, cita en casa (algunas a su hora); si no, cosas de amigas
+    // (novia sin límites) con amigas y su novia (o con quien sale): lo de amigas y también sus citas
     const hora = k => { const h = E().pareja.horas[k]; return !h || (s.hora >= h[0] && s.hora < h[1]); };
-    const l = s.lugar === 'casa' ? (id === 'mama' && !(s.tambien || []).length ? E().familia.casa : (cita ? E().pareja.casa : E().casa).filter(hora)) : ((cita ? E().pareja.citas : E().actividades)[s.lugar] || []).filter(hora);
-    // lo especial de hoy: pastel si alguien cumple años; en su fiesta, soplar las velas
-    const l2 = BB.PAREJA && BB.PAREJA.especial ? BB.PAREJA.especial(s, l, cita) : l;
+    const amigas = deAmigas(s, id, sola), suyas = suyasDe(s), mama = s.lugar === 'casa' && id === 'mama' && sola;
+    const l = mama ? amigas : (cita ? suyas : pid ? [...amigas, ...suyas.filter(k => !amigas.includes(k) && !E().pareja.soloJuntas.includes(k))] : amigas).filter(hora); // la siesta y el baño juntas, solo las dos
+    // lo especial de hoy (aniversario, sorpresa, excursión) con su novia; pastel si alguien cumple años; en su fiesta, soplar las velas
+    const l2 = BB.PAREJA && BB.PAREJA.especial ? BB.PAREJA.especial(s, l, pid) : l;
     return F ? F.extra(s, l2) : l2;
   }
   // lo que dice la amiga ahora, escrito en su hilo
@@ -214,12 +223,12 @@
     const g = s.gente[id], EV = BB.ECO;
     if (!g || !g.conocida) return no('e_no_conoce'); if (!invitable(id)) return no('e_no_invita'); 
     // (parte 6) a su casa se invita hasta las 22 h; afuera, mientras los lugares sigan abiertos
-    if (s.lugar === 'casa') { if (s.hora >= E().casaHasta) return no('e_tarde_casa'); }
+    if (s.lugar === 'casa') { if (s.hora >= E().casaHasta && !esNovia(s, id)) return no('e_tarde_casa'); } // (novia sin límites) a su novia, a cualquier hora
     else { if (s.hora >= EV.viaje.cierra) return no('e_cerrado'); if (s.hora + E().salidaHoras > BB.ECO.viaje.cierra) return no('e_tarde'); }
     // invita una por una: la primera es con quien platica; caben hasta 3. Con Ilona en su evento no se invita a nadie
     if (s.conQuien === 'mentora') return no('e_evento'); const ya = con(s); if (ya.includes(id)) return { ok: true };
     // con quien ya salió hoy se despide: la nueva empieza otra salida (sumarla al grupo lo dejaría todo bloqueado)
-    if (!ya.length) { s.conQuien = id; s.tambien = []; if (persona(id).tipo === 'amiga' && g.novia && BB.L.azar(s) < E().noviasDe.invitar) pon(s, g.novia, id); if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); return { ok: true }; } if (ya.length >= E().grupoMax) return no('e_grupo_lleno');
+    if (!ya.length) { s.conQuien = id; s.tambien = []; if (persona(id).tipo === 'amiga' && g.novia && BB.L.azar(s) < E().noviasDe.invitar) pon(s, g.novia, id); if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); return { ok: true }; } if (!esNovia(s, id) && cuenta(s) >= E().grupoMax) return no('e_grupo_lleno');
     s.tambien = [...(s.tambien || []), id]; return { ok: true };
   }
   // hacer algo juntas: mueve el reloj, sube la amistad, queda en el álbum (y la foto en Fotos) y platican
@@ -234,20 +243,24 @@
   function salir(s, act) {
     // con quien sale o su novia, las salidas son citas (con sus propias actividades)
     // en grupo son cosas de amigas; las de cita son para ella y su novia (o con quien sale) solas
-    const id = s.conQuien, g = id && s.gente[id], otras = s.tambien || [], cita = !otras.length && !!(BB.PAREJA && BB.PAREJA.enCita(s, id));
+    const id = s.conQuien, g = id && s.gente[id], otras = s.tambien || [], pid = deCita(s), suyas = suyasDe(s), amigas = deAmigas(s, id, !otras.length);
+    // (novia sin límites) es cita a solas con ella, o una de sus citas (o lo especial) aunque haya amigas
+    const cita = !!pid && ((!otras.length && pid === id) || ['sorpresa', 'aniversario', 'excursion'].includes(act) || (suyas.includes(act) && !amigas.includes(act))), cid = cita ? pid : null;
     if (!g || !lista(s).includes(act)) return no('e_nada');
-    const dura = act === 'excursion' ? E().pareja.excursion.horas : E().salidaHoras; if (s.hora + dura > (s.lugar === 'casa' ? E().casaCierra : BB.ECO.viaje.cierra)) return no('e_tarde');
+    const dura = act === 'excursion' ? E().pareja.excursion.horas : E().salidaHoras, soloElla = con(s).every(k => esNovia(s, k)); // (novia sin límites) en casa con ella, a cualquier hora
+    if (s.hora + dura > (s.lugar === 'casa' ? (soloElla ? BB.ECO.dormir.limite : E().casaCierra) : BB.ECO.viaje.cierra)) return no('e_tarde');
     for (const k of [id, ...otras]) if (vive(s, k)) (s.gente[k].hechas = s.gente[k].hechas || {})[act] = s.dia;
     s.hora = Math.round((s.hora + dura) * 4) / 4; const fx = {}; for (const k of [id, ...otras]) fx[k] = vez(s, k, 'salida');
-    sube(s, id, E().salida * fx[id]); g.salio = s.dia; g.despues = !cita; s.hizoHoy = true;
-    for (const k of otras) { const g2 = s.gente[k]; sube(s, k, E().salida * fx[k]); g2.salio = s.dia; g2.despues = true; }
-    BB.L.recuerda(s, act === 'evento' ? 'evento_' + s.lugar : ['pastel', 'fiesta'].includes(act) ? act : 'sal_' + act); s.album[0].quien = id; if (otras.length) s.album[0].con = [...otras]; BB.L.marca(s, 'salida');
-    if (cita && BB.PAREJA.efecto) BB.PAREJA.efecto(s, id, act);
+    sube(s, id, E().salida * fx[id]); g.salio = s.dia; g.despues = id !== cid; s.hizoHoy = true;
+    for (const k of otras) { const g2 = s.gente[k]; sube(s, k, E().salida * fx[k]); g2.salio = s.dia; g2.despues = k !== cid; }
+    BB.L.tiempo(s, dura, BB.ECO.animo.salida * fx[id]); // (ánimo suave) salir la pone contenta; repetir nunca la baja
+    BB.L.recuerda(s, act === 'evento' ? 'evento_' + s.lugar : ['pastel', 'fiesta'].includes(act) ? act : 'sal_' + act); const qn = cid || id, resto = con(s).filter(k => k !== qn); s.album[0].quien = qn; if (resto.length) s.album[0].con = resto; BB.L.marca(s, 'salida');
+    if (cita && BB.PAREJA.efecto) BB.PAREJA.efecto(s, cid, act);
     // su novia en el grupo: un poquito de cariño; otra candidata en el grupo: celos tiernos (con amigas y mamá, nunca)
-    if (cita) BB.PAREJA.salida(s, id, act, fx[id]); else if (BB.PAREJA) { const nv = BB.PAREJA.novia(s); if (nv && con(s).includes(nv)) BB.PAREJA.grupo(s, nv, fx[nv] || 1); if (act !== 'fiesta') for (const k of con(s)) BB.PAREJA.celos(s, k); } // su fiesta la arma el juego: ahí no hay celos
+    if (cita) BB.PAREJA.salida(s, cid, act, fx[cid]); else if (BB.PAREJA) { const nv = BB.PAREJA.novia(s); if (nv && con(s).includes(nv)) BB.PAREJA.grupo(s, nv, fx[nv] || 1); if (act !== 'fiesta') for (const k of con(s)) BB.PAREJA.celos(s, k); } // su fiesta la arma el juego: ahí no hay celos
     if (act === 'fotoJuntas' || act === 'fotoCita') { const f = BB.L.foto(s); if (f.ok && f.foto) { f.foto.quien = id; con(s).forEach((k, i) => { f.foto['con' + (i ? i + 1 : '')] = vista(s, k); }); } }
-    const esp = (BB.FAMILIA && BB.FAMILIA.salio(s, id, act)) || (cita && BB.PAREJA.especialHecho && BB.PAREJA.especialHecho(s, id, act));
-    const pl = platica(s, esp ? esp.id : id, esp && esp.clave ? { clave: esp.clave } : {}); if (s.platica) s.platica.f = esp ? 1 : fx[id]; return { ok: true, platica: pl };
+    const esp = (BB.FAMILIA && BB.FAMILIA.salio(s, id, act)) || (cita && BB.PAREJA.especialHecho && BB.PAREJA.especialHecho(s, cid, act));
+    const quien = esp ? esp.id : cid || id, pl = platica(s, quien, esp && esp.clave ? { clave: esp.clave } : {}); if (s.platica) s.platica.f = esp ? 1 : fx[quien] || 1; return { ok: true, platica: pl };
   }
   // ella le arma un look (en el probador): se le queda unos días
   function vestir(s, id, capa, pieza) {
@@ -345,5 +358,5 @@
     if (g.novia) return r + T('g_et_tieneNovia');
     return r + (['amiga', 'pareja'].includes(p.tipo) && !(PA && PA.novia(s)) ? T('g_et_libre') : '');
   }
-  BB.GENTE = { vez, puedeInvitar, yaHizo, etiqueta, abrazo, piropo, PIROPOS, coquetea, pon, acompana, saludo, estado, vista, base, nombre, invitable, familia, con, lista, conocidas, grupo, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
+  BB.GENTE = { cuenta, esNovia, vez, puedeInvitar, yaHizo, etiqueta, abrazo, piropo, PIROPOS, coquetea, pon, acompana, saludo, estado, vista, base, nombre, invitable, familia, con, lista, conocidas, grupo, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
