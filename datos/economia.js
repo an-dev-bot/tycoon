@@ -16,6 +16,11 @@
       skincare: { horas: .5, animo: 3, lugar: 'casa' }, limpiar: { horas: 1.5, animo: 5, lugar: 'casa' }, cocinar: { horas: 1, animo: 6, lugar: 'casa' }, serie: { horas: 1.5, animo: 6, lugar: 'casa' },
       cafe: { horas: .5, animo: 5, lugar: 'cafe' }, desayunoCafe: { horas: 1, animo: 7, lugar: 'cafe' }, escribir: { horas: 1.5, animo: 6, lugar: 'cafe' },
       pasear: { horas: 1, animo: 6, lugar: 'parque' }, picnic: { horas: 1.5, animo: 8, lugar: 'parque' }, leer: { horas: 1, animo: 6, lugar: 'parque' },
+      // (parte 8) cosas nuevas en cada lugar
+      arteLatte: { horas: .5, animo: 5, lugar: 'cafe' }, verGente: { horas: 1, animo: 5, lugar: 'cafe' },
+      columpios: { horas: .5, animo: 6, lugar: 'parque' }, papalote: { horas: 1, animo: 7, lugar: 'parque' }, alimentarPatos: { horas: .5, animo: 5, lugar: 'parque' },
+      mascarilla: { horas: 1, animo: 6, lugar: 'salon' }, trenza: { horas: 1, animo: 5, lugar: 'salon' }, pasarela: { horas: .5, animo: 5, lugar: 'probador' },
+      hornearSola: { horas: 1.5, animo: 7, lugar: 'casa' }, yoga: { horas: 1, animo: 6, lugar: 'casa' }, diario: { horas: .5, animo: 4, lugar: 'casa' },
       probarse: { horas: 1, animo: 6, lugar: 'probador' }, consentirse: { horas: 1.5, animo: 8, lugar: 'salon' },
     },
     // ir a un lugar: el camino, y la primera visita del día (un rato ahí, sube el ánimo y queda en su álbum)
@@ -27,7 +32,7 @@
     gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5, recientes: 9, abrazo: 1.5, piropo: 1.5,
       // las novias de ellas: a veces llegan con su pareja; algunas quedan solteras (con cariño) tal día
       // (parte 6) en casa: se invita hasta las 22 h y se puede estar juntas hasta medianoche; lo que hacen con amigas
-      casaHasta: 22, casaCierra: 24, casa: ['peli', 'cocinarJuntas', 'teCasa', 'unasCasa'],
+      casaHasta: 22, casaCierra: 24, casa: ['peli', 'cocinarJuntas', 'teCasa', 'unasCasa', 'hornearAmigas'],
       noviasDe: { visita: .4, evento: .5, invitar: .25, separan: { kasia: 40 } },
       // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
       pareja: { abrazo: 2, piropo: 2,
@@ -47,7 +52,7 @@
       // el año del juego: 60 días; ella cumple cada 60 (día 61, 121…) y su fiesta sorpresa es en el café
       cumple: { anio: 60, fiesta: 'cafe', fiestaAnimo: 12 },
       lookDias: 3, telHasta: 23, grupo: { prob: .6, gana: 1.5 }, cambio: { cada: [4, 8] },
-      actividades: { cafe: ['tomar'], probador: ['vestir'], salon: ['unasJuntas'], parque: ['pasearJuntas', 'fotoJuntas'] } },
+      actividades: { cafe: ['tomar', 'juegoMesa'], probador: ['vestir'], salon: ['unasJuntas', 'trenzasJuntas'], parque: ['pasearJuntas', 'fotoJuntas', 'columpiosJuntas'] } },
     misionesDia: 3, looksMax: 12, fotosMax: 80, albumMax: 200, mensajesMax: 400, mensajesHilo: 80,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

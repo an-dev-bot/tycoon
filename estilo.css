@@ -233,3 +233,18 @@ h3 b{color:var(--tinta)}
 /* (parte 7) momentitos con su novia en la hoja de cariñitos */
 h3.momentitos{margin:10px 0 4px}.fila.momentitos .bt{flex:1 1 45%;min-height:44px}
 .acciones>.linea.carinito,.acciones>h3.momentitos,.acciones>.fila.momentitos,.acciones>.bt.ancho{grid-column:1/-1}
+
+/* (parte 8) animaciones cortitas en la escena: cómo se mueven y la cosita que les sale */
+@keyframes a-mece{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@keyframes a-rebota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes a-columpio{0%,100%{transform:rotate(-7deg) translateX(-4px)}50%{transform:rotate(7deg) translateX(4px)}}
+@keyframes a-baila{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fig.mov-mece{transform-origin:50% 100%;animation:a-mece .9s steps(4) infinite}.fig.mov-rebota{animation:a-rebota .45s steps(2) infinite}
+.fig.mov-columpio{transform-origin:50% -30%;animation:a-columpio 1.1s ease-in-out infinite}.fig.mov-baila{animation:a-baila .7s steps(4) infinite}
+.cosa-anima{position:absolute;z-index:3;pointer-events:none;opacity:0;animation:a-sube 1.4s ease-out forwards}.cosa-anima .px{display:block}
+.cosa-anima.c-migas,.cosa-anima.c-hojas{animation-name:a-cae}.cosa-anima.c-paginas,.cosa-anima.c-pincel{animation-name:a-voltea}
+@keyframes a-sube{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes a-cae{0%{opacity:0;transform:translate(0,-6px) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(10px,22px) rotate(40deg)}}
+@keyframes a-voltea{0%{opacity:0;transform:scaleX(1)}15%{opacity:1}35%{transform:scaleX(-1)}55%{transform:scaleX(1)}75%{transform:scaleX(-1)}90%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+@keyframes a-aparece{0%,100%{opacity:0}20%,80%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fig.anima{animation:none}.cosa-anima{animation:a-aparece 1s forwards}}

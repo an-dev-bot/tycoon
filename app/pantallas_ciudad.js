@@ -49,7 +49,7 @@
   };
 
   /* ---------- adentro de cada lugar: cada uno tiene sus actividades ---------- */
-  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir'], parque: ['pasear', 'picnic', 'leer'], probador: ['probarse'], salon: ['consentirse'] };
+  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir', 'arteLatte', 'verGente'], parque: ['pasear', 'picnic', 'leer', 'columpios', 'papalote', 'alimentarPatos'], probador: ['probarse', 'pasarela'], salon: ['consentirse', 'mascarilla', 'trenza'] };
   const hazlo = k => P.actua(T('act_' + k), k, q => L.actividad(q, k));
   const salon = k => { ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
   const ropa = () => U.hoja(T('z_ropa'), () => P.ropa(), { alta: true });
@@ -74,7 +74,7 @@
     // después del pastel de cumpleaños: regalarle un look armado por ella (una vez al año)
     const F = BB.FAMILIA, fa = s.familia || {}, regaloDe = F && todas.find(q => fa.pastel && fa.pastel[q] === F.anio(s) && !(fa.regalo && fa.regalo[q] === F.anio(s)));
     const EV = { salon: 'consentirse', cafe: 'leer', probador: 'probarse', parque: 'pasear' }, nom = k => T(k === 'evento' ? 'act_evento_' + id : 'act_' + k);
-    const acts = am ? G.lista(s) : [], icoDe = k => k === 'evento' ? EV[id] : ICO[k] || (BB.ICONOS['sal_' + k] ? 'sal_' + k : k), hazla = k => P.hace(BB.GENTE.salir(A.s, k), () => despues(k));
+    const acts = am ? G.lista(s) : [], icoDe = k => k === 'evento' ? EV[id] : ICO[k] || (BB.ICONOS['sal_' + k] ? 'sal_' + k : k), hazla = k => P.salida(k, nom(k), icoDe(k), () => despues(k));
     // (parte 7) con muchas citas, un solo botón «Hacer algo juntas» abre la hoja
     const juntas = am ? (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', () => P.hojaJuntas(icoDe, hazla), { k: 'juntas' })] : acts.map(k => U.accion(icoDe(k), nom(k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
       .concat(regaloDe ? [U.accion('ropa', T('g_regalo_look'), '', () => P.hace(F.regalo(A.s, regaloDe), () => P.vestirla(regaloDe)), { k: 'regaloLook' })] : [])
@@ -83,7 +83,10 @@
     // invitar a alguien (una por una, hasta 3); con Ilona en su evento, no
     if (G.cuenta(s) < E.gente.grupoMax && am !== 'mentora') juntas.push(U.accion('invitar', T('g_invitar'), '', P.invitar, { k: 'invitar' }));
     // con muchas cosas (las de cita), la barra baja a dos renglones para que nada se corte a media palabra
-    const b = U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
+    // (parte 8) con muchas cosas para hacer sola, 3 a la vista y las demás en «Más»; con alguien, las de sola van todas en «Más»
+    const sol = QUE[id] || [], directas = am ? [] : sol.length > 4 ? sol.slice(0, 3) : sol, resto = sol.filter(k => !directas.includes(k));
+    const masB = resto.length ? [U.accion('mas', T('b_mas_aqui'), '', () => U.hoja(T('z_mas_aqui'), () => el('div', 'acciones', resto.map(k => { const q = boton('', () => { U.cierraHoja(); hazlo(k); }, 'bt grandota', { k: 'a' + k, no: !P.puedeHacer(x => L.actividad(x, k)) }); q.append(U.icono(k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: E.actividades[k].horas })))); return q; }))), { k: 'amas' })] : [];
+    const b = U.barraAcc(directas.map(ac).concat(masB), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
   // (parte 6) pedirle a su novia que vivan juntas: aparece cuando ya pasó un tiempo de novias
   P.botonMudarse = s => { const PA = BB.PAREJA, nv = PA && PA.novia(s), g = nv && s.gente[nv]; return g && !g.vive && BB.GENTE.con(s).includes(nv) && s.dia - g.desde >= E.gente.pareja.mudanza.dias ? U.accion('casa', T('p_mudarse'), '', () => P.hace(PA.mudarse(A.s), () => P.platica()), { k: 'pMudarse', no: g.pidioMudanza === s.dia }) : null; };

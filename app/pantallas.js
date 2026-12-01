@@ -11,9 +11,14 @@
   // hace algo: si sale mal avisa por qué; si sale bien guarda y vuelve a dibujar
   const hace = P.hace = (r, bien) => { if (!r.ok) { U.aviso(T(r.error)); return false; } if (bien) bien(r); A.cambio(); return true; };
   // una actividad con reloj: primero la animación, luego el resultado
-  const actua = P.actua = (texto, ico, fn, bien) => {
+  const actua = P.actua = (texto, ico, fn, bien, anim) => {
     if (U.ocupada) return; const prueba = L.copia(A.s), r = fn(prueba); if (!r.ok) { U.aviso(T(r.error)); return; }
-    U.haciendo(texto, r.horas, () => hace(fn(A.s), bien), ico);
+    U.haciendo(texto, r.horas, () => hace(fn(A.s), bien), ico, null, anim || (BB.ANIMA && BB.ANIMA[ico]) || null);
+  };
+  // (parte 8) hacer algo juntas: primero se revisa en una copia, luego su animación cortita en la escena y después platican
+  P.salida = (k, nombre, ico, bien) => {
+    if (U.ocupada) return; const r = BB.GENTE.salir(L.copia(A.s), k); if (!r.ok) { U.aviso(T(r.error)); return; }
+    U.haciendo(nombre, P.horasDe ? P.horasDe(k) : null, () => hace(BB.GENTE.salir(A.s, k), bien), ico, null, BB.animaDe ? BB.animaDe(k) : null);
   };
   // ¿le alcanza el tiempo? (se prueba en una copia)
   P.puedeHacer = fn => fn(L.copia(A.s)).ok;

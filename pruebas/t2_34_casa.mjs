@@ -1,7 +1,7 @@
 import { cargar, revisa } from './comun.mjs';
 export const titulo = 'Fase 2 parte 6: invitar a casa (amigas, su novia, mamá; Ilona no), lo que hacen en casa según con quién y la hora, y al dormir se van';
 
-export const CASA_AMIGAS = ['peli', 'cocinarJuntas', 'teCasa', 'unasCasa'];
+export const CASA_AMIGAS = ['peli', 'cocinarJuntas', 'teCasa', 'unasCasa', 'hornearAmigas'];
 export const CASA_PAREJA = ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas'];
 
 export default async function () {
@@ -15,7 +15,7 @@ export default async function () {
     revisa(!r.ok && T.es[r.error] && T.en[r.error], 'muy tarde (después de las 22 h) ya no viene nadie', r); }
   // 2. qué hacen en casa
   { const s = enCasa(1603); G.invitar(s, 'amelie');
-    revisa(JSON.stringify(G.lista(s)) === JSON.stringify(CASA_AMIGAS), 'con amigas: peli, cocinar, té y uñas', G.lista(s));
+    revisa(JSON.stringify(G.lista(s)) === JSON.stringify(CASA_AMIGAS), 'con amigas: peli, cocinar, té, uñas y hornear galletas', G.lista(s));
     const s2 = enCasa(1604); G.invitar(s2, 'mama'); revisa(JSON.stringify(G.lista(s2)) === JSON.stringify(BB.ECO.gente.familia.casa), 'con mamá sola: lo de su visita (té y cocinar)', G.lista(s2));
     const nov = h => { const x = enCasa(1605, h); Object.assign(x.gente.liesel, { conocida: true, nivel: 70, estado: 'novias', carino: 70, desde: 1 }); G.invitar(x, 'liesel'); return G.lista(x); };
     const m = nov(12), n = nov(20), d = nov(9);

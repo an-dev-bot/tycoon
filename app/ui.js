@@ -84,12 +84,20 @@
   // una actividad: 1 a 2 segundos de animación y sigue
   // si hay una escena a la vista, pasa ahí mismo, en un globito sobre ella; si no, en una ventanita
   let ocupada = false;
-  function haciendo(txt, horas, luego, ico, cls) {
+  // (parte 8) con anim ({ mov, cosa }): las que están en la escena se mueven tantito y les sale una cosita (vapor, notas, corazones…)
+  function animaEscena(esc, a) {
+    const figs = [...esc.querySelectorAll('.fig')].slice(0, 6), cosas = [], quieto = menosMov.matches, k = BB.ANIMA_COSA && BB.ANIMA_COSA[a.cosa];
+    figs.forEach((f, n) => { if (!quieto) f.classList.add('mov-' + a.mov); f.classList.add('anima'); if (!k || !BB.ICONOS[k]) return;
+      const w = parseFloat(f.style.width) || 0, h = parseFloat(f.style.height) || 0, e = Math.max(2, Math.round(w / CORTE[1] * 1.2)), x0 = parseFloat(f.style.left) || 0, y0 = parseFloat(f.style.top) || 0;
+      for (let j = 0; j < 2; j++) { const c = copiaDe(icono(k, e), e), b = el('i', 'cosa-anima c-' + a.cosa, c); b.style.left = x0 + w * (j ? .74 : .06) + 'px'; b.style.top = y0 + h * (j ? .3 : .36) + 'px'; b.style.animationDelay = (n * .18 + j * .5) + 's'; esc.append(b); cosas.push(b); } });
+    return () => { figs.forEach(f => f.classList.remove('mov-' + a.mov, 'anima')); cosas.forEach(b => b.remove()); };
+  }
+  function haciendo(txt, horas, luego, ico, cls, anim) {
     if (ocupada) return; ocupada = true; BB.UI.cierraHoja();
-    const ms = menosMov.matches ? 1000 : 1300, i = el('i'), esc = doc.querySelector('#main .escena.libre .encima'), caja = el('div', 'ventana mini', el('div', 'salta', icono(ico || 'animo', 4)), el('p', 'grande', txt, horas ? el('small', '', ' · ' + T('horas', { n: horas })) : null), el('div', 'avance', i));
+    const esc = doc.querySelector('#main .escena.libre .encima'), a = esc && anim ? anim : null, ms = menosMov.matches ? 1000 : a ? 1800 : 1300, i = el('i'), caja = el('div', 'ventana mini', el('div', 'salta', icono(ico || 'animo', 4)), el('p', 'grande', txt, horas ? el('small', '', ' · ' + T('horas', { n: horas })) : null), el('div', 'avance', i));
     const v = el('div', esc ? 'freno' : 'velo haciendo', esc ? null : caja), g = esc ? el('div', 'hace' + (cls ? ' ' + cls : ''), caja) : null;
-    v.setAttribute('role', 'status'); doc.body.append(v); if (g) { v.setAttribute('aria-label', txt); esc.append(g); } i.style.transition = `width ${ms - 80}ms linear`; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = '100%'; }));
-    setTimeout(() => { ocupada = false; v.remove(); if (g) g.remove(); luego && luego(); }, root.BB_RAPIDO ? 10 : ms);
+    v.setAttribute('role', 'status'); doc.body.append(v); if (g) { v.setAttribute('aria-label', txt); esc.append(g); } const quita = a ? animaEscena(esc, a) : null; i.style.transition = `width ${ms - 80}ms linear`; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = '100%'; }));
+    setTimeout(() => { ocupada = false; v.remove(); if (g) g.remove(); if (quita) quita(); luego && luego(); }, root.BB_RAPIDO ? root.BB_RAPIDO_MS || 10 : ms);
   }
   // el momento de estrenar: la bolsa se abre y aparece puesta
   function momento(titulo, sub, dibujo, bolsa) {

@@ -79,11 +79,40 @@
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],
   };
   // las salidas con una amiga, en Momentos
+  // (parte 8) cosas nuevas en cada lugar y las cositas que salen en las animaciones
+  Object.assign(BB.ICONOS, {
+    columpios: ['kkkkkkkkk', '.k.....k.', '.k.....k.', '.k.....k.', '.k.....k.', '.ooooooo.', '.rrrrrrr.', '.........'],
+    papalote: ['....o....', '...ooo...', '..oobaa..', '.oobbbaa.', '..oobaa..', '...ooo...', '....k....', '.....k.k.'],
+    mascarilla: ['..ggggg..', '.ggggggg.', '.gaagaag.', '.ggggggg.', '.gggrggg.', '.ggggggg.', '..ggggg..', '.........'],
+    yoga: ['....o....', '.r..r..r.', '..rrrrr..', '....r....', '....r....', '...r.r...', '..r...r..', 'ppppppppp'],
+    juegoMesa: ['.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.bbbrbbb.', '.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.........'],
+    a_vapor: ['..k..k...', '.k..k....', '..k..k...', '...k..k..', '..k..k...', '.k..k....', '.........', '.........'],
+    a_nota: ['....ppp..', '....p.pp.', '....p....', '....p....', '..ppp....', '.pppp....', '..pp.....', '.........'],
+    a_burbuja: ['..ccc....', '.c.a.c...', '.c...c...', '..ccc....', '......cc.', '.....c.ac', '......cc.', '.........'],
+    a_brillo: ['....y....', '....y....', '..yyyyy..', '....y....', '....y....', '.y.....y.', 'yyy...yyy', '.y.....y.'],
+    a_hoja: ['......gg.', '....gggg.', '...ggggg.', '..gggggg.', '..ggggg..', '..gggg...', '.g.......', 'g........'],
+    a_zzz: ['.....pppp', '.......p.', '......p..', '.....pppp', 'ppp......', '..p......', '.p.......', 'ppp......'],
+    a_miga: ['.........', '..m......', '......m..', '...m.....', '.m....m..', '....m....', '..m...m..', '.........'] });
+  // cómo se mueven (CSS: .mov-<mov>) y qué cosita sale sobre ellas mientras hacen algo
+  BB.ANIMA_MOV = ['mece', 'rebota', 'columpio', 'baila', 'quieta'];
+  BB.ANIMA_COSA = { vapor: 'a_vapor', paginas: 'leer', pincel: 'escribir', notas: 'a_nota', corazones: 'corazon', burbujas: 'a_burbuja', brillos: 'a_brillo', hojas: 'a_hoja', zzz: 'a_zzz', migas: 'a_miga', estrellas: 'estrellas', flores: 'flores' };
+  const an = (mov, cosa) => ({ mov, cosa }), V = (l, a) => Object.fromEntries(l.split(' ').map(k => [k, a]));
+  BB.ANIMA = {
+    ...V('cafe desayunoCafe tomar teCasa te cafeManana verGente', an('mece', 'vapor')), ...V('cocinar hornearSola cocinarJuntas hornear hornearAmigas', an('rebota', 'vapor')),
+    ...V('siesta siestaJuntas dormir', an('quieta', 'zzz')), ...V('banarse banoJuntas', an('mece', 'burbujas')), ...V('mascarilla spa', an('quieta', 'burbujas')),
+    ...V('descansar skincare unasJuntas unasCasa maquillarnos yoga', an('quieta', 'brillos')), ...V('limpiar probarse vestir aJuego teVisteElla pasarela', an('baila', 'brillos')), ...V('consentirse trenza trenzasJuntas peinadosIguales', an('mece', 'brillos')),
+    ...V('serie peli maraton estrellas estrellasParque', an('quieta', 'estrellas')), ...V('fotoJuntas fotoCita pastel papalote juegoMesa', an('rebota', 'estrellas')),
+    ...V('escribir diario notitas', an('quieta', 'pincel')), leer: an('quieta', 'paginas'),
+    ...V('pasear pasearJuntas bici excursion', an('baila', 'hojas')), ...V('columpios columpiosJuntas', an('columpio', 'hojas')), plantas: an('mece', 'hojas'),
+    ...V('picnic picnicCita', an('mece', 'migas')), ...V('alimentarPatos patos', an('rebota', 'migas')),
+    ...V('arteLatte cenaCasa cena postre malteada atardecer picnicAtardecer aniversario', an('mece', 'corazones')), ...V('fuerte sorpresa', an('rebota', 'corazones')), flores: an('mece', 'flores'),
+    evento: an('rebota', 'notas'), fiesta: an('baila', 'notas') };
+  BB.animaDe = k => BB.ANIMA[k] || an('mece', 'corazones');
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // (parte 7) citas nuevas
-  Object.assign(I, { sal_malteada: I.desayunoCafe, sal_notitas: I.notas, sal_estrellasParque: I.estrellas, sal_bici: I.pasear, sal_patos: I.picnic, sal_picnicAtardecer: I.picnic, sal_maquillarnos: I.mk, sal_peinadosIguales: I.pelo, sal_teVisteElla: I.ropa, sal_siestaJuntas: I.siesta, sal_banoJuntas: I.banarse });
+  Object.assign(I, { sal_malteada: I.desayunoCafe, sal_notitas: I.notas, sal_estrellasParque: I.estrellas, sal_bici: I.pasear, sal_patos: I.picnic, sal_picnicAtardecer: I.picnic, sal_maquillarnos: I.mk, sal_peinadosIguales: I.pelo, sal_teVisteElla: I.ropa, sal_siestaJuntas: I.siesta, sal_banoJuntas: I.banarse, arteLatte: I.cafe, verGente: I.ella, alimentarPatos: I.picnic, trenza: I.pelo, hornearSola: I.cocinar, diario: I.notas, pasarela: I.probarse, sal_juegoMesa: I.juegoMesa, sal_columpiosJuntas: I.columpios, sal_trenzasJuntas: I.pelo, sal_hornearAmigas: I.cocinar });
   Object.assign(I, { sal_sorpresa: I.regalo, sal_excursion: I.mapa, sal_aniversario: I.corazon, excursion_lago: I.mapa, excursion_montana: I.mapa, excursion_costa: I.mapa });
   // las citas y los momentos de pareja
   Object.assign(I, { sal_cena: I.cafe, sal_postre: I.desayunoCafe, sal_flores: I.flores, sal_atardecer: I.pasear, sal_picnicCita: I.picnic, sal_fotoCita: I.fotos, sal_spa: I.consentirse, sal_aJuego: I.ropa, beso: I.corazon, novias: I.corazon, primeraCita: I.corazon, regalo: I.regalo });

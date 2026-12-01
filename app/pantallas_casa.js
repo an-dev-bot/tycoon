@@ -13,14 +13,15 @@
     const s = A.s;
     if (k === 'dormir') return duerme();
     if (k === 'salir') { if (s.lugar !== 'casa') { P.viaja('casa'); return; } A.tab('ciudad'); return; }
-    if (k === 'mas') return U.hoja(T('z_mas'), () => opcionesDe(['dormir', 'siesta', 'descansar', 'cocinar', 'serie', 'banarse', 'skincare', 'limpiar', 'salir']));
+    if (k === 'mas') return U.hoja(T('z_mas'), () => opcionesDe(['dormir', 'siesta', 'descansar', 'cocinar', 'hornearSola', 'serie', 'yoga', 'diario', 'banarse', 'skincare', 'limpiar', 'salir']));
     P.actua(T('act_' + k), k, q => L.actividad(q, k));
   }
   const sub = (k, s) => ({ dormir: () => T('b_dormir_d'), limpiar: () => T('b_sucia_' + sucio(s)), salir: () => T('b_salir_d'), mas: () => '' }[k]?.() ?? T('horas', { n: E.actividades[k].horas }));
   const puede = (k, s) => s.lugar === 'casa' && (['dormir', 'salir', 'mas'].includes(k) || P.puedeHacer(q => L.actividad(q, k)));
   // botones grandes con iconito, para las hojas
   const opcionesDe = l => el('div', 'acciones', l.map(k => { const s = A.s, b = boton('', () => { U.cierraHoja(); haz(k); }, 'bt grandota', { k: 'a' + k, no: !puede(k, s) }); b.append(U.icono(k === 'mas' ? 'mas' : k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', sub(k, s)))); return b; }));
-  const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], comedor: ['cocinar', 'limpiar'], vestidor: ['limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
+  // (parte 8) cada cuarto con 4 botones como mucho (con «Invitar»), para que la barra no brinque a 320 px
+  const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], comedor: ['cocinar', 'diario', 'limpiar'], vestidor: ['yoga', 'limpiar'], cocina: ['cocinar', 'hornearSola', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
   // (parte 6 y 7) la hoja «Hacer algo juntas»: todas las cosas que pueden hacer, en botones grandes (en casa y en la ciudad)
   P.horasDe = k => k === 'excursion' ? E.gente.pareja.excursion.horas : E.gente.salidaHoras;
   P.hojaJuntas = (ico, hazla) => U.hoja(T('g_juntas'), () => { const G = BB.GENTE, s = A.s; return el('div', 'acciones', G.lista(s).map(k => { const b = boton('', () => { U.cierraHoja(); hazla(k); }, 'bt grandota', { k: 'sal' + k }); b.append(U.icono(ico(k), 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: P.horasDe(k) })))); return b; })); });
@@ -28,7 +29,7 @@
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
     // (parte 6) con invitadas (o mamá de visita): lo que pueden hacer juntas; con muchas cosas (con su novia), en una hoja
     const G = BB.GENTE, PA = BB.PAREJA; if (BB.FAMILIA) BB.FAMILIA.recibe(s); const c = G.con(s), am = s.conQuien, acts = c.length ? G.lista(s) : [];
-    const ico = k => BB.ICONOS['sal_' + k] ? 'sal_' + k : k, hazla = k => P.hace(G.salir(A.s, k), () => P.platica());
+    const ico = k => BB.ICONOS['sal_' + k] ? 'sal_' + k : k, hazla = k => P.salida(k, T('act_' + k), ico(k), () => P.platica());
     const hoja = () => P.hojaJuntas(ico, hazla);
     const nv = PA && PA.novia(s), gn = nv && s.gente[nv];
     const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
@@ -142,6 +143,6 @@
   /* ---------- dormir ---------- */
   function duerme() {
     const s = A.s; if (s.lugar !== 'casa') { U.aviso(T('e_en_casa')); return; }
-    U.haciendo(T('act_dormir'), null, () => P.hace(L.dormir(s), r => U.aviso(T('du_buenos') + ' · ' + T('du_dia', { n: s.dia }) + (r.juntas ? ' · ' + T('du_juntas', { nombre: BB.GENTE.nombre(r.juntas) }) : ''))), 'dormir', 'noche');
+    U.haciendo(T('act_dormir'), null, () => P.hace(L.dormir(s), r => U.aviso(T('du_buenos') + ' · ' + T('du_dia', { n: s.dia }) + (r.juntas ? ' · ' + T('du_juntas', { nombre: BB.GENTE.nombre(r.juntas) }) : ''))), 'dormir', 'noche', BB.animaDe ? BB.animaDe('dormir') : null);
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
