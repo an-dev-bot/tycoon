@@ -20,7 +20,7 @@ export default async function () {
     for (let i = 0; i < 4; i++) noche(s);
     revisa(g.carino === 0 && g.estado === 'saliendo', '3 días con la app cerrada y 4 noches: también llegan a 0', g.carino); }
   // celos
-  { const s = nueva(203), g = s.gente.liesel; s.hora = 10; L.ir(s, 'cafe'); s.conQuien = 'saskia'; s.platica = null; G.salir(s, 'tomar');
+  { const s = nueva(203), g = s.gente.liesel; s.gente.saskia.citas = 1; /* (parte 5) celos solo de una con la que tuvo citas */ s.hora = 10; L.ir(s, 'cafe'); s.conQuien = 'saskia'; s.platica = null; G.salir(s, 'tomar');
     revisa(g.carino === 50 - Z.celos && g.celos === s.dia && g.toca === 'liesel.celos' && de(s, todos(PZ.celos)).length === 1, 'salir con Saskia teniendo novia: un mensajito celoso tierno y el cariño baja poquito', g.carino);
     PA.celos(s, 'saskia'); revisa(g.carino === 50 - Z.celos && de(s, todos(PZ.celos)).length === 1, 'una vez al día como máximo');
     noche(s); s.hora = 10; L.ir(s, 'parque'); s.conQuien = 'giulia'; s.platica = null; const c = g.carino; G.salir(s, 'pasearJuntas');

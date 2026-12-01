@@ -514,7 +514,7 @@
         { nombre: t('Un esmalte vino', 'A wine nail polish'), dice: t('El esmalte vino. Gracias a ti me atreví. 💅', 'The wine polish. Thanks to you I dared. 💅') },
         { nombre: t('Una carta en papel crema', 'A letter on cream paper'), dice: t('Escribí lo que no sé decir en voz alta. Aquí está. 💌', 'I wrote what I can’t say out loud. Here it is. 💌') },
         { nombre: t('Un broche de perla', 'A pearl brooch'), dice: t('Un broche de perla, elegante como tú. 🤍', 'A pearl brooch, elegant like you. 🤍') },
-        { nombre: t('Una grabación de piano', 'A piano recording'), dice: t('Grabé tu canción para que la escuches antes de dormir. 🎹', 'I recorded your song so you can listen before bed. 🎹') },
+        { nombre: t('Una grabación de piano', 'A piano recording'), dice: t('Grabé tu canción para que la escuches antes de dormir. 🎹', 'I recorded your song so you can listen before you sleep. 🎹') },
       ],
     },
     despuesCita: {

@@ -22,9 +22,9 @@ export default async function () {
     revisa(s.album[0].quien === 'amelie' && JSON.stringify(s.album[0].con) === '["mama","liesel"]', 'el álbum guarda quiénes fueron', s.album[0]);
     revisa(PA.besito(s).ok, 'el besito también se puede en grupo');
     L.ir(s, 'parque'); revisa(s.conQuien === null && Array.isArray(s.tambien) && !s.tambien.length, 'al irse a otro lugar, el grupo se despide'); }
-  // celos: solo si viene otra candidata
-  { const s = nueva(502); G.invitar(s, 'amelie'); G.invitar(s, 'saskia'); const c = s.gente.liesel.carino; G.salir(s, 'tomar');
-    revisa(celosos(s) === 1 && s.gente.liesel.carino === c - Z.celos, 'con Saskia en el grupo (otra candidata), su novia tiene celos tiernos', s.gente.liesel.carino); }
+  // celos: solo si viene otra con la que ya tuvo citas (parte 5)
+  { const s = nueva(502); s.gente.saskia.citas = 1; G.invitar(s, 'amelie'); G.invitar(s, 'saskia'); const c = s.gente.liesel.carino; G.salir(s, 'tomar');
+    revisa(celosos(s) === 1 && s.gente.liesel.carino === c - Z.celos, 'con Saskia en el grupo (ya tuvieron citas), su novia tiene celos tiernos', s.gente.liesel.carino); }
   { const s = nueva(503); G.invitar(s, 'amelie'); G.invitar(s, 'mama'); const c = s.gente.liesel.carino; G.salir(s, 'tomar');
     revisa(celosos(s) === 0 && s.gente.liesel.carino === c, 'con amigas y mamá no hay celos'); }
   // a solas con su novia sigue siendo cita

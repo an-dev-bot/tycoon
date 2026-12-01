@@ -10,7 +10,7 @@
   function lista(s) {
     return el('div', 'hilos', TEL.hilos(s).map(h => {
       const b = boton('', () => { ui.hilo = h.de; A.dibuja(true); }, 'bt hilo', { k: 'hilo' + h.de });
-      b.append(el('span', 'crece', el('b', '', nombre(h.de)), el('small', '', h.ultimo ? corta(TEL.texto(h.ultimo), 70) : T('tel_sin_mensajes'))));
+      b.append(el('span', 'crece', el('b', '', nombre(h.de), BB.PERSONAS[h.de] ? el('i', 'etiqueta', G.etiqueta(s, h.de)) : null), el('small', '', h.ultimo ? corta(TEL.texto(h.ultimo), 70) : T('tel_sin_mensajes'))));
       if (h.sinLeer) b.append(el('em', 'num', String(h.sinLeer)));
       return b;
     }));
@@ -35,11 +35,11 @@
     TEL.lee(s, de);
     const p = s.platica, amiga = !!(s.gente && s.gente[de]), conmigo = p && p.tel && p.id === de, pend = de === 'grupo' && s.grupo && s.grupo.pend, ms = TEL.mensajes(s, de);
     let abajo = null;
-    if (conmigo) abajo = el('div', 'respuestas', G.texto(s).opciones.map((o, i) => boton(o.texto, () => { G.responde(A.s, i); A.cambio(); }, 'bt respuesta', { k: 'tresp' + i })));
+    if (conmigo) abajo = el('div', 'respuestas', G.texto(s).opciones.map((o, i) => boton(o.texto, () => { G.responde(A.s, i); A.cambio(); }, 'bt respuesta' + (o.tono === 'coqueta' ? ' coqueta' : ''), { k: 'tresp' + i })));
     else if (pend) { const op = BB.PLATICAS.piezas.grupo.op[pend.tipo]; abajo = el('div', 'respuestas', ['dulce', 'chistosa', 'tranquila'].map((t, i) => boton(op[t][BB.I.cual()] || op[t].es, () => P.hace(G.respondeGrupo(A.s, i)), 'bt respuesta', { k: 'gresp' + i }))); }
     else if (amiga) abajo = el('div', '', el('div', 'fila', boton(T('tel_platicar'), () => P.hace(G.platicaTel(A.s, de)), 'bt fuerte crece', { k: 'telPlaticar', no: s.gente[de].tel === s.dia }), G.invitable(de) ? boton(T('tel_invitar'), () => invitar(de), 'bt crece', { k: 'telInvitar', no: s.gente[de].salio === s.dia }) : null), pareja(s, de));
     setTimeout(() => { const c = doc.querySelector('.chat'); if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({ block: 'end' }); });
-    return [botonI('regresar', T('tel_hilos'), () => { ui.hilo = null; A.dibuja(true); }, 'bt', { k: 'hilos' }), el('h2', '', nombre(de)),
+    return [botonI('regresar', T('tel_hilos'), () => { ui.hilo = null; A.dibuja(true); }, 'bt', { k: 'hilos' }), el('h2', '', nombre(de), BB.PERSONAS[de] ? el('small', 'etiqueta', G.etiqueta(s, de)) : null),
       el('div', 'chat', ms.length ? ms.map(m => globo(s, de, m)) : nota(T('tel_sin_mensajes')), abajo)];
   }
   P.mensajes = s => ui.hilo ? hilo(s, ui.hilo) : lista(s);

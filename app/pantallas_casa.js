@@ -24,8 +24,9 @@
   function barra(s) {
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
     // mamá de visita: tomar un té o cocinar juntas (y luego platican)
-    const visita = BB.FAMILIA && BB.FAMILIA.recibe(s) ? E.gente.familia.casa.map(k => U.accion(k === 'te' ? 'cafe' : 'cocinar', T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => P.platica()), { k: 'sal' + k, no: s.gente.mama.salio === s.dia })) : [];
-    return U.barraAcc(visita.concat((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' }))));
+    const visita = BB.FAMILIA && BB.FAMILIA.recibe(s) ? E.gente.familia.casa.map(k => U.accion(k === 'te' ? 'cafe' : 'cocinar', T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => P.platica()), { k: 'sal' + k, no: s.gente.mama.salio === s.dia })).concat([U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })]) : [];
+    const b = U.barraAcc(visita.concat((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' }))));
+    if (b.children.length > 5) b.classList.add('dos'); return b; // con mamá de visita, dos renglones para que nada se corte
   }
 
   /* ---------- la escena ---------- */
@@ -44,7 +45,9 @@
       if (aqui) {
         const f = U.figura({ ...L.vista(s), sinSombra: true }, e, noche); f.style.left = (50 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; f.style.top = (ar + 183 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
         // mamá de visita, a su lado
-        if (s.conQuien === 'mama') { const m = U.figura({ ...BB.GENTE.vista(s, 'mama'), sinSombra: true }, e, noche); m.style.left = (88 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = 'mama'; m.setAttribute('aria-label', BB.GENTE.nombre('mama')); r.push(m); }
+        if (s.conQuien === 'mama') { const m = U.figura({ ...BB.GENTE.vista(s, 'mama'), sinSombra: true }, e, noche); m.style.left = (88 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = 'mama'; m.setAttribute('aria-label', BB.GENTE.nombre('mama')); r.push(m);
+          // (parte 5) a veces viene con Margit
+          const ac = BB.GENTE.acompana(s); if (ac) { const g = U.figura({ ...BB.GENTE.vista(s, ac), sinSombra: true }, e, noche); g.style.left = (12 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'acompana'; g.dataset.quien = ac; g.setAttribute('aria-label', BB.GENTE.nombre(ac)); r.push(g); } }
         for (const z of BB.DEPA.toca({ ...o, ella: true }).map(z => ({ ...z, y: z.y + ar }))) r.push(U.toca(z, e, W, hh, { ico: TOCA[z.k][0], nombre: cosa(z.k, s), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
       }
       return r;
@@ -61,7 +64,7 @@
   P.casa = () => {
     const s = A.s;
     if (ui.decorar) return decorar(s);
-    return el('div', 'hoja cuadro', barra(s), escena(s), cuartos(null, null, botonI('decorar', T('deco_boton'), () => { ui.decorar = true; ui.decoSel = null; A.dibuja(true); }, 'bt', { k: 'decorar' })));
+    return el('div', 'hoja cuadro', barra(s), escena(s), P.acompanaNota ? P.acompanaNota(s) : null, cuartos(null, null, botonI('decorar', T('deco_boton'), () => { ui.decorar = true; ui.decoSel = null; A.dibuja(true); }, 'bt', { k: 'decorar' })));
   };
 
   /* ---------- decorar: todos los muebles, todas las paredes y todos los pisos ---------- */

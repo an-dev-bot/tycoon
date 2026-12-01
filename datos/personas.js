@@ -103,5 +103,30 @@
         { base: ['blusaSatin', '#9a3350'], abajo: ['palazzo', '#4a4257'], encima: ['abrigo', '#bba595'], pies: ['mocasines', '#4a4257'], cuello: ['collarLargo', '#e9bd62'] },
       ],
     },
+    /* ---------- las novias de ellas (Fase 2 parte 5): no se invitan ni se enamoran; aparecen a veces con su pareja ---------- */
+    margit: {
+      tipo: 'novia_de', de: 'mama', nombre: 'Margit', tonos: ['chistosa'], conoce: 'nunca', cumple: 12,
+      es: 'La novia de mamá: jardinera, chistosa y ríe fuerte.', en: 'Mom’s girlfriend: a gardener, funny, with a big laugh.',
+      ap: { iris: 'verde', pestanas: 'cortas', pecas: 'ligeras', pelo: 'rizos', colorPelo: 'rubioCenizo' },
+      looks: [ { base: ['henley', '#9bb38a'], abajo: ['midiLisa', '#8f5f48'], encima: ['cardiganLargo', '#f7ecd9'], pies: ['mocasines', '#8f5f48'] } ],
+    },
+    solveig: {
+      tipo: 'novia_de', de: 'mentora', nombre: 'Solveig', tonos: ['dulce'], conoce: 'nunca', cumple: 19,
+      es: 'La pareja de Ilona: fotógrafa, dulce y tranquila.', en: 'Ilona’s partner: a photographer, sweet and calm.',
+      ap: { iris: 'azulgris', pestanas: 'largas', pelo: 'melena', colorPelo: 'platino' },
+      looks: [ { vestido: ['vestidoSatinLargo', '#bba595'], encima: ['blazerTweed', '#4a4257'], pies: ['tacones', '#4a4257'], cuello: ['perlas', '#fffaf5'] } ],
+    },
+    elke: {
+      tipo: 'novia_de', de: 'giulia', nombre: 'Elke', tonos: ['tranquila'], conoce: 'nunca', cumple: 34,
+      es: 'La novia de Giulia: tranquila, estudia música.', en: 'Giulia’s girlfriend: calm, she studies music.',
+      ap: { iris: 'gris', pestanas: 'medianas', lunar: 'mejilla', pelo: 'coletaBaja', colorPelo: 'rubio' },
+      looks: [ { base: ['blusaLino', '#d7e3f0'], abajo: ['jeansAnchos', '#5b6f8f'], pies: ['tenisGruesos', '#fffaf5'], bolsa: ['bolsaBandolera', '#8f5f48'] } ],
+    },
+    maren: {
+      tipo: 'novia_de', de: 'kasia', nombre: 'Maren', tonos: ['dulce'], conoce: 'nunca', cumple: 57,
+      es: 'La novia de Kasia: dulce, hornea pan.', en: 'Kasia’s girlfriend: sweet, she bakes bread.',
+      ap: { iris: 'miel', pestanas: 'largas', pecas: 'nariz', pelo: 'bobOndas', colorPelo: 'miel' },
+      looks: [ { vestido: ['vestidoFloral', '#f6c3d2'], pies: ['flatsListones', '#f7ecd9'], orejas: ['aretesFlor', '#fffaf5'] } ],
+    },
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

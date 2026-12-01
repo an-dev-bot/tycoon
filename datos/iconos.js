@@ -72,6 +72,7 @@
     buscar: ['..kkk....', '.k...k...', 'k..a..k..', 'k.....k..', 'k.....k..', '.k...k...', '..kkkkk..', '......kk.', '.......kk'],
     azar: ['ooooooo', 'oaoooao', 'ooooooo', 'oooaooo', 'ooooooo', 'oaoooao', 'ooooooo'],
     corazon: ['.oo.oo.', 'oaooooo', 'ooooooo', 'ooooooo', '.ooooo.', '..ooo..', '...o...'],
+    abrazo: ['.oo...pp.', 'oaoo.ppap', 'oooopppp.', '.oooppp..', '..oopp...', '..ooppp..', '.oo..ppp.'],
     flores: ['.o...p.', 'oyo.pyp', '.o...p.', '.g...g.', '..g.g..', '...g...', '...g...'],
     regalo: ['..o.o..', '...o...', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy'],
     guardar: ['ooooooo','oobbboo', 'oobbboo', 'ooooooo', 'obbbbbo', 'obaaabo', 'obbbbbo'],

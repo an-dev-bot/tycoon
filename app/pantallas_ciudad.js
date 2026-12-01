@@ -64,9 +64,11 @@
     // con quien sale o su novia: cosas de cita, y los pasos de pareja (invitarla a una cita, pedirle ser novia, el besito)
     const PA = BB.PAREJA, G = BB.GENTE, ga = am && s.gente[am], todas = G.con(s), solas = todas.length === 1, cita = solas && !!(PA && PA.enCita(s, am)), nv = PA && PA.novia(s), gn = nv && s.gente[nv], despues = k => k === 'vestir' ? P.vestirla(am) : k === 'aJuego' ? P.aJuego() : P.platica();
     const pareja = ga && PA ? [
-      solas && PA.es(am) && ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
+      solas && PA.libre(s, am) && ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
       solas && PA.es(am) && ga.estado === 'saliendo' ? U.accion('corazon', T('p_pedir'), '', () => P.hace(PA.pedir(A.s, am), () => P.platica()), { k: 'pPedir', no: ga.pidio === s.dia }) : null,
       gn && todas.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
+      // (parte 5) cariñitos: abrazo, algo bonito y de la mano, en una hoja para que la barra no crezca
+      U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' }),
     ].filter(Boolean) : [];
     // después del pastel de cumpleaños: regalarle un look armado por ella (una vez al año)
     const F = BB.FAMILIA, fa = s.familia || {}, regaloDe = F && todas.find(q => fa.pastel && fa.pastel[q] === F.anio(s) && !(fa.regalo && fa.regalo[q] === F.anio(s)));
@@ -80,21 +82,45 @@
     // con muchas cosas (las de cita), la barra baja a dos renglones para que nada se corte a media palabra
     const b = U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
+  // los cariñitos con cada una que está con ella; su reacción sale como aviso, en su voz
+  const reacciona = (id, r) => U.aviso(T('p_reacciona', { nombre: BB.GENTE.nombre(id), dice: r.dice[BB.I.cual()] }));
+  P.carinitos = () => U.hoja(T('p_carinitos'), () => {
+    const s = A.s, G = BB.GENTE, PA = BB.PAREJA, hoy = s.dia;
+    const ac = G.acompana(s), filas = G.con(s).concat(ac ? [ac] : []).map(id => el('div', 'linea carinito', el('span', 'crece', el('b', '', G.nombre(id))), el('div', 'fila',
+      boton(T('p_abrazo'), () => { U.cierraHoja(); P.hace(G.abrazo(A.s, id), r => reacciona(id, r)); }, 'bt', { k: 'abrazo' + id, no: G.estado(s, id).abrazo === hoy }),
+      boton(T('p_piropo'), () => U.hoja(T('p_piropo_t', { nombre: G.nombre(id) }), () => el('div', 'acciones', G.PIROPOS.map(q => boton(T('p_piropo_' + q), () => { U.cierraHoja(); P.hace(G.piropo(A.s, id, q), r => U.aviso(T('p_reacciona', { nombre: T('p_tu'), dice: r.digo[BB.I.cual()] }) + ' ' + T('p_reacciona', { nombre: G.nombre(id), dice: r.dice[BB.I.cual()] }))); }, 'bt grandota', { k: 'piropo' + q })))), 'bt', { k: 'piropo' + id, no: G.estado(s, id).piropo === hoy }))));
+    const m = PA && G.con(s).find(k => PA.enCita(s, k)), mano = m && s.gente[m].salio === hoy && PA.manos(s) !== m ? boton(T('p_mano', { nombre: G.nombre(m) }), () => { U.cierraHoja(); P.hace(PA.mano(A.s)); }, 'bt fuerte ancho', { k: 'pMano' }) : null;
+    return el('div', 'acciones', filas, mano);
+  });
+  // quién vino con su pareja y lo que le dice al verla
+  function acompanaNota(s) {
+    const G = BB.GENTE, ac = G.acompana && G.acompana(s), sal = ac && G.saludo(s); if (!ac) return null;
+    return el('p', 'acompana-nota', (s.acompana.de === 'mama' ? T('g_acompana_mama', { nombre: G.nombre(ac) }) : T('g_acompana', { nombre: G.nombre(ac), de: G.nombre(s.acompana.de) })) + (sal ? ' ' + T('p_reacciona', { nombre: G.nombre(ac), dice: sal[BB.I.cual()] }) : ''));
+  }
+  P.acompanaNota = acompanaNota;
   function lugar(s, noche) {
     // el besito: con su novia, ese día, las dos cerquita y un corazón arriba
     // con quién está (hasta 3) y dónde va cada una; con el besito, ella y su novia juntitas (26 px) y las demás a los lados
-    const con = BB.GENTE.con(s), nv = BB.PAREJA && BB.PAREJA.novia(s), bz = !!(nv && con.includes(nv) && s.gente[nv].beso === s.dia);
-    const orden = bz ? [nv, ...con.filter(k => k !== nv)] : con, n = orden.length;
-    const X = bz ? [[24, 50], [12, 38, 88], [-20, 6, 50, 92]][n - 1] : [[40], [18, 62], [12, 50, 88], [-20, 18, 56, 94]][n];
+    const con = BB.GENTE.con(s), nv = BB.PAREJA && BB.PAREJA.novia(s), bz = !!(nv && con.includes(nv) && s.gente[nv].beso === s.dia), mn = BB.PAREJA && BB.PAREJA.manos ? BB.PAREJA.manos(s) : null;
+    // (parte 5) de la mano: también juntitas, con quien sale o su novia a su lado
+    const junto = bz ? nv : mn, orden = junto ? [junto, ...con.filter(k => k !== junto)] : con, n = orden.length;
+    // (parte 5) la novia de una que vino con ella: va al final, junto a su pareja
+    const ac = BB.GENTE.acompana ? BB.GENTE.acompana(s) : null, n2 = n + (ac ? 1 : 0);
+    const X = junto ? [[24, 50], [12, 38, 88], [-20, 6, 50, 92]][n2 - 1] : [[40], [18, 62], [12, 50, 88], [-20, 18, 56, 94]][n2];
     const id = s.lugar, esc = BB.CIUDAD ? U.escena2(LW, LH, e => {
       const sombra = id === 'parque' ? '#8fb894' : '#c9a98f', r = [U.escena('lugar' + id + noche, () => BB.CIUDAD.lugar(id, { noche }), e)], f = U.figura({ ...L.vista(s), colorSombra: sombra }, e); f.style.left = (X[0] + U.CORTE[0]) * e + 'px'; f.style.top = (179 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
       orden.forEach((k, i) => { const g = U.figura({ ...BB.GENTE.vista(s, k), colorSombra: sombra }, e); g.style.left = (X[i + 1] + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'amiga' + (i ? i + 1 : ''); g.dataset.quien = k; g.setAttribute('aria-label', BB.GENTE.nombre(k)); r.push(g); });
+      if (ac) { const g = U.figura({ ...BB.GENTE.vista(s, ac), colorSombra: sombra }, e); g.style.left = (X[n + 1] + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'acompana'; g.dataset.quien = ac; g.setAttribute('aria-label', BB.GENTE.nombre(ac)); r.push(g); }
+      // de la mano: un corazoncito entre las dos, a la altura de las manos
+      if (mn) { const c = U.icono('corazon', e * .6); c.classList.add('corazon', 'mano'); c.dataset.k = 'mano'; c.setAttribute('aria-hidden', 'true'); c.style.left = ((X[0] + X[1]) / 2 + U.CORTE[0] + 23) * e + 'px'; c.style.top = (179 - BB.ELLA.SUELO + BB.ELLA.H * .5) * e + 'px'; r.push(c); }
+      // después de un abrazo, un corazoncito sobre ella
+      orden.forEach((k, i) => { if (s.gente[k] && s.gente[k].abrazo === s.dia) { const c = U.icono('corazon', e * .7); c.classList.add('corazon', 'abrazo'); c.dataset.k = 'abrazado' + k; c.setAttribute('aria-hidden', 'true'); c.style.left = (X[i + 1] + U.CORTE[0] + 23) * e + 'px'; c.style.top = 14 * e + 'px'; r.push(c); } });
       if (bz) { const c = U.icono('corazon', e); c.classList.add('corazon'); c.dataset.k = 'corazon'; c.setAttribute('aria-hidden', 'true'); c.style.left = ((X[0] + X[1]) / 2 + 1 + U.CORTE[0] + 21) * e + 'px'; c.style.top = 24 * e + 'px'; r.push(c); }
       if (BB.FAMILIA && BB.FAMILIA.fiestaAqui(s)) { const c = U.icono('pastel', e * 3), cx = n > 1 ? (X[1] + X[2]) / 2 + 41 : LW / 2; c.classList.add('corazon'); c.dataset.k = 'pastel'; c.setAttribute('aria-hidden', 'true'); c.style.left = (cx - 13.5) * e + 'px'; c.style.top = (LH - 26) * e + 'px'; r.push(c); }
       for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && n ? { ...z0, x: z0.x - (40 - X[0]) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }
       return r;
     }) : cargando(320, 368);
     P.abrePlatica();
-    return el('div', 'hoja cuadro', barra(s, id), esc, el('div', 'fila nav', el('b', 'crece', T('l_' + id)), botonI('mapa', T('ver_mapa_c'), () => { ui.mapa = true; A.dibuja(true); }, 'bt', { nombre: T('ver_mapa'), k: 'vermapa' }), botonI('casa', T('ir_casa_c'), () => P.viaja('casa'), 'bt', { nombre: T('ir_casa'), k: 'ircasa' })));
+    return el('div', 'hoja cuadro', barra(s, id), esc, acompanaNota(s), el('div', 'fila nav', el('b', 'crece', T('l_' + id)), botonI('mapa', T('ver_mapa_c'), () => { ui.mapa = true; A.dibuja(true); }, 'bt', { nombre: T('ver_mapa'), k: 'vermapa' }), botonI('casa', T('ir_casa_c'), () => P.viaja('casa'), 'bt', { nombre: T('ir_casa'), k: 'ircasa' })));
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

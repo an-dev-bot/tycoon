@@ -88,7 +88,7 @@
     if (lugar !== 'casa' && s.hora >= E.viaje.cierra) return no('e_cerrado');
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
-    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null;
+    reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null; s.mano = null;
     if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
     // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
     if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar);

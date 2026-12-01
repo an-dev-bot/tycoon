@@ -4,7 +4,9 @@
 (function (root) {
   'use strict';
   const BB = root.BB, Z = () => BB.ECO.gente.pareja, PZ = () => BB.PLATICAS.piezas.pareja, copia = x => JSON.parse(JSON.stringify(x));
-  const no = error => ({ ok: false, error }), es = id => !!(BB.PERSONAS[id] && BB.PERSONAS[id].tipo === 'pareja');
+  const no = error => ({ ok: false, error }), es = id => !!(BB.PERSONAS[id] && ['amiga', 'pareja'].includes(BB.PERSONAS[id].tipo));
+  // (parte 5) todas las amigas se pueden enamorar; las que tienen novia (Giulia con Elke…) no están libres
+  const libre = (s, id) => !!(es(id) && s.gente[id] && !s.gente[id].novia);
   const uno = (s, n) => Math.floor(BB.L.azar(s) * n);
   // su novia (una a la vez) y si con ella las salidas son citas
   const novia = s => Object.keys(s.gente || {}).find(id => es(id) && s.gente[id].estado === 'novias') || null;
@@ -18,7 +20,7 @@
   // invitarla a una cita: está aquí con ella, son amigas de verdad y no tiene novia
   function cita(s, id) {
     const g = s.gente[id]; if (!es(id) || !g || !g.conocida || s.conQuien !== id) return no('e_no_pareja');
-    if (g.estado !== 'amigas') return no('e_nada'); if (novia(s)) return no('e_tiene_novia'); if (g.nivel < Z().cita) return no('e_falta_amistad');
+    if (g.estado !== 'amigas') return no('e_nada'); if (!libre(s, id)) return no('e_ella_tiene_novia'); if (novia(s)) return no('e_tiene_novia'); if (g.nivel < Z().cita) return no('e_falta_amistad');
     g.estado = 'saliendo'; g.carino = Z().inicial; BB.L.recuerda(s, 'primeraCita'); s.album[0].quien = id; escrita(s, id, id + '.cita'); return { ok: true };
   }
   // pedirle ser novia (una vez al día): con cariño dice que sí (y hay besito); si no, «todavía no, pero me encantas»
@@ -36,6 +38,14 @@
     const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id) || g.salio !== s.dia) return no('e_nada');
     if (g.beso === s.dia) return no('e_ya_beso'); g.beso = s.dia; BB.L.recuerda(s, 'beso'); s.album[0].quien = id; return { ok: true };
   }
+  // tomarse de la mano: con su novia o con quien sale, después de salir hoy; se sueltan al irse del lugar (L.ir)
+  function mano(s) {
+    const id = BB.GENTE.con(s).find(k => enCita(s, k)), g = id && s.gente[id]; if (!g || g.salio !== s.dia) return no('e_nada');
+    if (manos(s) === id) return no('e_ya_mano'); s.mano = { id, dia: s.dia, lugar: s.lugar }; return { ok: true, id };
+  }
+  const manos = s => { const m = s.mano; return m && m.dia === s.dia && m.lugar === s.lugar && enCita(s, m.id) && BB.GENTE.con(s).includes(m.id) ? m.id : null; };
+  // el cariño que suben un abrazo o algo bonito (solo si salen o son novias)
+  function quiere(s, id, n) { if (enCita(s, id)) mas(s.gente[id], n); }
   // terminar: con cariño, y quedan como amigas (la amistad no cambia)
   function terminar(s, id) {
     const g = s.gente[id]; if (!enCita(s, id)) return no('e_nada');
@@ -52,7 +62,7 @@
   // salir en grupo con su novia: un poquito de cariño (las citas a solas suben más)
   function grupo(s, id) { mas(s.gente[id], Z().grupoSube); }
   // platicar con ella (en persona o por teléfono) también sube el cariño, poquito por respuesta
-  function platico(s, id, pasos) { if (enCita(s, id)) mas(s.gente[id], Z().platica / pasos); }
+  function platico(s, id, pasos, k = 1) { if (enCita(s, id)) mas(s.gente[id], k * Z().platica / pasos); }
   // vestirse a juego: su novia (o con quien sale) se pone unos días prendas de ese color
   function aJuego(s, color) {
     const id = enCita(s, s.conQuien) ? s.conQuien : novia(s), g = id && s.gente[id]; if (!g) return no('e_nada');
@@ -101,11 +111,11 @@
       if (g.estado === 'novias' && g.carino <= 0) { g.estado = 'saliendo'; g.toca = id + '.bajo'; escribe(s, id, pick(s, PZ().bajo[tono(id)])); }
     }
   }
-  // celos: salir con otra de las que pueden ser su pareja teniendo novia (una vez al día); con sus amigas, nunca
+  // celos: salir con otra con la que ya tuvo citas, teniendo novia (una vez al día); de sus amigas de siempre, nunca
   function celos(s, otra) {
-    const nv = novia(s); if (!nv || nv === otra || !es(otra)) return; const g = s.gente[nv]; if (g.celos === s.dia) return;
+    const nv = novia(s); if (!nv || nv === otra || !es(otra) || !(s.gente[otra] && s.gente[otra].citas > 0)) return; const g = s.gente[nv]; if (g.celos === s.dia) return;
     g.celos = s.dia; mas(g, -Z().celos); g.toca = nv + '.celos'; escribe(s, nv, pick(s, PZ().celos[tono(nv)]));
   }
 
-  BB.PAREJA = { es, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
+  BB.PAREJA = { es, libre, mano, manos, quiere, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

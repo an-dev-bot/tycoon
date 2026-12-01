@@ -47,11 +47,11 @@
     // a veces mamá avisa que pasa a verla (nunca muy seguido)
     const mama = s.gente.mama;
     if (mama && mama.conocida && s.dia >= z.visitaDesde && s.dia - (f.ultVisita || -99) >= z.visitaCada && BB.L.azar(s) < z.visita) {
-      f.visita = { dia: s.dia, hecho: false }; f.ultVisita = s.dia; escribe(s, 'mama', pick(s, PZ().mamaVisita));
+      f.visita = { dia: s.dia, hecho: false, con: s.gente.mama.novia && BB.L.azar(s) < BB.ECO.gente.noviasDe.visita ? s.gente.mama.novia : null }; f.ultVisita = s.dia; escribe(s, 'mama', pick(s, PZ().mamaVisita));
     }
     // a veces Ilona la invita a un evento especial hoy (le dice dónde y hasta qué hora)
     if (s.gente.mentora && s.gente.mentora.conocida && s.dia >= z.eventoDesde && s.dia - (f.ultEvento || -99) >= z.eventoCada && BB.L.azar(s) < z.evento) {
-      const lugar = pick(s, z.eventos), x = pick(s, PZ().ilonaEvento[lugar]), T = BB.TEXTOS; f.evento = { lugar, dia: s.dia, hecho: false }; f.ultEvento = s.dia;
+      const lugar = pick(s, z.eventos), x = pick(s, PZ().ilonaEvento[lugar]), T = BB.TEXTOS; f.evento = { lugar, dia: s.dia, hecho: false, con: s.gente.mentora.novia && BB.L.azar(s) < BB.ECO.gente.noviasDe.evento ? s.gente.mentora.novia : null }; f.ultEvento = s.dia;
       escribe(s, 'mentora', { es: x.es.replace('{lugar}', T.es['l_' + lugar]), en: x.en.replace('{lugar}', T.en['l_' + lugar]) });
     }
   }
@@ -75,7 +75,7 @@
   // al llegar a un lugar: el día del evento, antes de la hora, si no hay nadie con ella, Ilona la está esperando
   function llegaEvento(s, lugar) {
     if (!hoyEvento(s) || est(s).evento.lugar !== lugar || s.hora >= Z().eventoHasta || s.conQuien) return false;
-    s.conQuien = 'mentora'; s.tambien = []; return true;
+    s.conQuien = 'mentora'; s.tambien = []; if (est(s).evento.con) G().pon(s, est(s).evento.con, 'mentora'); return true;
   }
   // al llegar a cualquier lugar (lo llama L.ir): primero la fiesta, luego Ilona
   function llega(s, lugar) { llegaFiesta(s, lugar) || llegaEvento(s, lugar); }
@@ -90,7 +90,7 @@
   // la pantalla de su casa la recibe: mamá queda con ella en la escena
   // y cuando ya terminaron (y ya no platican), se despide
   function recibe(s) {
-    if (enCasa(s) && s.conQuien !== 'mama') { s.conQuien = 'mama'; s.tambien = []; }
+    if (enCasa(s) && s.conQuien !== 'mama') { s.conQuien = 'mama'; s.tambien = []; if (est(s).visita.con) G().pon(s, est(s).visita.con, 'mama'); }
     else if (!enCasa(s) && s.conQuien === 'mama' && s.lugar === 'casa' && !s.platica) s.conQuien = null;
     return s.conQuien === 'mama' && s.lugar === 'casa';
   }
