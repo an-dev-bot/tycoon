@@ -85,6 +85,10 @@
     papalote: ['....o....', '...ooo...', '..oobaa..', '.oobbbaa.', '..oobaa..', '...ooo...', '....k....', '.....k.k.'],
     mascarilla: ['..ggggg..', '.ggggggg.', '.gaagaag.', '.ggggggg.', '.gggrggg.', '.ggggggg.', '..ggggg..', '.........'],
     yoga: ['....o....', '.r..r..r.', '..rrrrr..', '....r....', '....r....', '...r.r...', '..r...r..', 'ppppppppp'],
+    // (parte 9) la panadería
+    desayunoPan: ['.........', '...mmm...', '.mmyyymm.', 'myymyymym', 'myyyyyyym', '.mmyyymm.', 'mm.....mm', '.........'],
+    decorarCupcake: ['....r....', '...ooo...', '..obobo..', '.ooooooo.', '.mmmmmmm.', '..m.m.m..', '..mmmmm..', '.........'],
+    olerPan: ['..k...k..', '.k...k...', '..k...k..', '.........', '.mmmmmmm.', 'myymymyym', 'myyyyyyym', '.mmmmmmm.'],
     juegoMesa: ['.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.bbbrbbb.', '.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.........'],
     a_vapor: ['..k..k...', '.k..k....', '..k..k...', '...k..k..', '..k..k...', '.k..k....', '.........', '.........'],
     a_nota: ['....ppp..', '....p.pp.', '....p....', '....p....', '..ppp....', '.pppp....', '..pp.....', '.........'],
@@ -107,8 +111,11 @@
     ...V('picnic picnicCita', an('mece', 'migas')), ...V('alimentarPatos patos', an('rebota', 'migas')),
     ...V('arteLatte cenaCasa cena postre malteada atardecer picnicAtardecer aniversario', an('mece', 'corazones')), ...V('fuerte sorpresa', an('rebota', 'corazones')), flores: an('mece', 'flores'),
     evento: an('rebota', 'notas'), fiesta: an('baila', 'notas') };
+  Object.assign(BB.ANIMA, { desayunoPan: an('mece', 'vapor'), olerPan: an('quieta', 'vapor'), decorarCupcake: an('rebota', 'brillos'), compartirPostre: an('mece', 'migas'), clasePasteles: an('rebota', 'vapor'), cupcakeDos: an('rebota', 'corazones'), pastelCorazon: an('mece', 'corazones') });
   BB.animaDe = k => BB.ANIMA[k] || an('mece', 'corazones');
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
+  // (parte 9) en la panadería, con amigas y con su novia
+  Object.assign(I, { sal_compartirPostre: I.pastel, sal_clasePasteles: I.decorarCupcake, sal_cupcakeDos: I.decorarCupcake, sal_pastelCorazon: I.pastel });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // (parte 7) citas nuevas

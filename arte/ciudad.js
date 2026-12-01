@@ -11,6 +11,7 @@
     cafe: { x: 110, y: 26, w: 44, h: 48, color: '#f3dcc0', techo: '#9a6a4e' },
     parque: { x: 6, y: 108, w: 46, h: 52, color: '#cfe8c8', techo: '#6f9a7c', abierto: 1 },
     probador: { x: 58, y: 106, w: 46, h: 54, color: '#fbe6ee', techo: '#d98aa6' },
+    panaderia: { x: 110, y: 108, w: 44, h: 52, color: '#fde7c8', techo: '#d9a066' },
   };
   function parqueMapa(L, q, noche) {
     const t = new Capa(W, H), v = rampa('#9ccfa0'), y1 = q.y + q.h;
@@ -183,17 +184,15 @@
     if (id === 'salon') t.dibujo(cx - 5, sy, ['..b......b', '.bb.....bb', 'b.bbbbbbb.', '..b..b..b.', '.bb.....bb', '..b......b'], { b: '#9a83c4' });
     if (id === 'cafe') t.dibujo(cx - 5, sy, ['bbbbbbb...', 'bbbbbbbbb.', 'bbbbbbb.b.', 'bbbbbbbbb.', '.bbbbb....', 'bbbbbbbb..'], { b: '#9a6a4e' });
     if (id === 'probador') t.dibujo(cx - 5, sy, ['...b..b...', '...bbbb...', '..bbbbbb..', '..b.bb.b..', '...bbbb...', '..bbbbbb..'], { b: '#d98aa6' });
+    if (id === 'panaderia') t.dibujo(cx - 5, sy, ['..bbbbbb..', '.bb.bb.bb.', 'bbbbbbbbbb', 'bb......bb', 'b........b', '..........'], { b: '#c98a4a' });
     if (id !== 'casa') {
       const vy = q.y + 40;
+      if (id === 'panaderia') for (const x of [0, 8, 16]) { t.elipse(s + x + 2, vy - 1, 3, 2, '#d99a5a'); t.hl(s + x, s + x + 3, vy - 2, '#f3c98a'); }
       if (id === 'cafe') for (const x of [0, 7, 14]) { t.rect(s + x, vy, 4, 3, '#fffaf3'); t.px(s + x + 1, vy - 2, '#ffffff'); }
       if (id === 'probador') { t.dibujo(s, vy - 6, ['.bb.', 'bbbb', '.bb.', 'bbbb', 'bbbb'], { b: '#f58fb0' }); t.dibujo(s + 8, vy - 6, ['.bb.', 'bbbb', '.bb.', '.bb.', '.bb.'], { b: '#b9a3ea' }); t.dibujo(s + 16, vy - 6, ['.b.b.', 'bbbbb', 'bbbbb', 'bbbbb'], { b: '#fbd3a0' }); }
       if (id === 'salon') { t.elipse(s + 5, vy - 2, 4, 5, '#f6fbff'); t.elipse(s + 15, vy - 2, 4, 5, '#f6fbff'); }
     }
     t.contorno(mix(q.techo, '#3d2a45', .45)); L.sobre(t);
-  }
-  function jardin(L) {
-    const t = new Capa(W, H); t.elipse(132, 140, 18, 9, '#e6dde2'); t.elipse(132, 139, 12, 5.5, '#bcd9ee'); t.rect(131, 128, 3, 10, '#e6dde2'); t.elipse(132.5, 127, 3, 2, '#dff0fb'); t.contorno('#8d8598'); L.sobre(t);
-    for (const [x, y, c] of [[114, 124, '#f6c3d2'], [118, 122, '#fbe3a6'], [146, 124, '#cbb7ee'], [150, 128, '#f6c3d2'], [116, 154, '#fbe3a6'], [148, 154, '#f6c3d2']]) { L.px(x, y, c); L.px(x + 1, y + 1, '#7cbf95'); }
   }
   const arbol = (L, x, y, noche) => { const v = rampa('#9ccfa0'); L.rect(x - 1, y - 6, 3, 8, '#9a6a4e'); const t = new Capa(W, H); t.elipse(x, y - 11, 7, 7, v.b); t.elipse(x + 3, y - 14, 5, 5, v.b); t.sombrear(1, 0, 2, v.b, v.s); t.sombrear(-1, 0, 1, v.b, v.l); t.contorno(v.o); L.sobre(t); if (noche) for (const [a, b] of [[-3, -10], [2, -13], [4, -8], [0, -16]]) L.px(x + a, y + b, '#fff3b0'); };
   /* ---------- ambientes del mapa: antes (se oscurece de noche junto con todo) y después (brilla) ---------- */
@@ -203,17 +202,14 @@
     if (amb === 'nevada') {
       const cambia = new Map([['#cfe0c6', '#f2f4fa'], ['#b7cfae', '#dde3f0'], ['#b9dcb0', '#eef1f8'], ['#a3cd99', '#d9e0ee']].map(([a, b]) => [col(a), col(b)]));
       L.cada((x, y, c) => y >= 60 && cambia.has(c) ? cambia.get(c) : undefined);
-      for (const id of ['salon', 'cafe', 'probador']) { const q = LUGARES[id]; L.hl(q.x - 1, q.x + q.w, q.y + 4, '#ffffff'); L.hl(q.x - 1, q.x + q.w, q.y + 5, '#eef1f8'); }
+      for (const id of ['salon', 'cafe', 'probador', 'panaderia']) { const q = LUGARES[id]; L.hl(q.x - 1, q.x + q.w, q.y + 4, '#ffffff'); L.hl(q.x - 1, q.x + q.w, q.y + 5, '#eef1f8'); }
       for (const [x, y] of ARBOLES) { L.elipse(x + 1, y - 17, 4.5, 1.6, '#ffffff'); L.elipse(x + 4, y - 19, 2.5, 1, '#ffffff'); }
-      L.elipse(132, 139, 12, 5.5, '#e8f2fb'); for (const x of [126, 131, 137]) L.px(x, 138, '#ffffff');
-      // puesto navideño junto a la fuente
-      const t = new Capa(W, H); t.rect(146, 150, 12, 8, '#c9a27a'); for (let x = 145; x < 159; x += 2) { t.vl(x, 145, 149, '#e05a6a'); t.vl(x + 1, 145, 149, '#fffaf3'); } t.hl(145, 158, 144, '#ffffff'); t.rect(148, 152, 8, 2, '#f3e3cf'); t.contorno('#8d6a5a'); L.sobre(t);
     }
     if (amb === 'lluvia') { L.cada((x, y, c) => y >= 60 ? mult(c, [.9, .92, .98]) : undefined); for (const [x, y, a] of [[40, 93, 9], [126, 97, 7], [92, 180, 10], [24, 184, 6]]) { L.elipse(x, y, a, 1.6, '#c3c9d8'); L.hl(x - a + 3, x - 1, y - 1, '#dfe4ee'); } }
   }
   function ambienteDespues(L, amb, noche) {
     if (amb === 'nevada') {
-      for (const id of ['salon', 'cafe', 'probador']) { const q = LUGARES[id]; for (let x = q.x, i = 0; x < q.x + q.w; x += 3, i++) L.px(x, q.y + 10 + (i & 1), FOCOS[i % FOCOS.length]); }
+      for (const id of ['salon', 'cafe', 'probador', 'panaderia']) { const q = LUGARES[id]; for (let x = q.x, i = 0; x < q.x + q.w; x += 3, i++) L.px(x, q.y + 10 + (i & 1), FOCOS[i % FOCOS.length]); }
       if (noche) for (const [x, y] of ARBOLES) for (let i = 0; i < 6; i++) L.px(x - 5 + i * 2, y - 13 + (i % 3) * 2, FOCOS[i % FOCOS.length]);
       for (let i = 0; i < 90; i++) L.px((i * 37 + 11) % W, (i * 61 + 5) % H, noche ? '#d8dcf0' : '#ffffff');
     }
@@ -242,7 +238,6 @@
     for (const [y, h] of [[84, 18], [170, 20]]) { L.rect(0, y - 5, W, 5, '#e6dde2'); L.hl(0, W, y - 1, '#c3b5c0'); L.rect(0, y, W, h, '#a9a0b3'); L.rect(0, y + h, W, 4, '#e6dde2'); for (let x = 4; x < W; x += 14) L.rect(x, y + h / 2 - 1, 7, 1, '#fff6df'); }
     for (let x = 60; x < 84; x += 5) L.rect(x, 85, 3, 16, '#f3eef6');
     for (const id in LUGARES) edificio(L, id, LUGARES[id], false, o);
-    jardin(L);
     for (const [x, y] of [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168]]) arbol(L, x, y, noche);
     // carrito y farol
     const t = new Capa(W, H); t.rect(118, 92, 22, 6, '#f58fb0'); t.rect(122, 87, 13, 6, '#f9b9cb'); t.rect(124, 88, 4, 4, '#dff0fb'); t.rect(130, 88, 4, 4, '#dff0fb'); t.contorno('#a85b78'); t.elipse(123, 98.5, 2.4, 2.4, '#4a4257'); t.elipse(135, 98.5, 2.4, 2.4, '#4a4257'); L.sobre(t);
@@ -287,6 +282,7 @@
   const TOCA = {
     probador: [['ropa', 4, 78, 58, 70], ['espejo', 100, 78, 58, 70]], parque: [['banca', 4, 120, 58, 40], ['fuente', 104, 104, 54, 50]],
     salon: [['pelo', 8, 72, 46, 80], ['unas', 108, 72, 46, 80]], cafe: [['menu', 104, 88, 54, 60], ['laptop', 10, 118, 50, 38]],
+    panaderia: [['horno', 4, 90, 48, 54], ['vitrina', 104, 96, 54, 54]],
   };
   const toca = id => [...(TOCA[id] || []).map(([k, x, y, w, h]) => ({ k, x, y, w, h })), { k: 'ella', x: 62, y: 38, w: 38, h: 144 }];
   /* ---------- interiores ---------- */
@@ -313,7 +309,19 @@
     if (id === 'probador') { ropaColgada(L, 4, 62, 16, ['#f6c3d2', '#cbb7ee', '#fffaf5', '#f58fb0']); ropaColgada(L, 98, 156, 16, ['#4a4257', '#f7ecd9', '#9a3350', '#bdd5ee']); pon(t => { t.elipse(80, 34, 13, 18, '#efd09a'); t.elipse(80, 34, 11, 16, '#dce9f6'); t.linea(74, 40, 84, 22, '#f6fbff'); }, '#b58f5a'); pon(t => { t.rect(10, 62, 44, 4, '#fffaf5'); t.rect(14, 66, 3, 18, '#e6c27a'); t.rect(47, 66, 3, 18, '#e6c27a'); t.rect(14, 56, 10, 6, '#f6c3d2'); t.rect(27, 57, 10, 5, '#cbb7ee'); t.rect(40, 55, 9, 7, '#fbe3a6'); }, MALVA); pon(t => { t.rect(108, 56, 44, 28, '#fffaf5'); t.hl(108, 151, 66, '#e9d6e4'); t.rect(116, 48, 10, 8, '#f58fb0'); t.vl(119, 45, 47, '#d96f93'); t.vl(122, 45, 47, '#d96f93'); }, MALVA); }
     if (id === 'salon') { for (const x of [12, 62, 112]) { pon(t => { t.elipse(x + 18, 30, 15, 19, '#e6c27a'); t.elipse(x + 18, 30, 13, 17, '#dce9f6'); t.linea(x + 11, 36, x + 22, 18, '#f6fbff'); for (let a = 0; a < 360; a += 45) t.rect(r(x + 18 + Math.cos(a * Math.PI / 180) * 14), r(30 + Math.sin(a * Math.PI / 180) * 18), 2, 2, '#fff3d6'); }, '#b58f5a'); pon(t => { const c = rampa('#f6b7c8'); t.rect(x + 8, 58, 20, 16, c.b); t.rect(x + 5, 72, 26, 5, c.s); t.rect(x + 16, 77, 4, 8, '#a79aa8'); t.rect(x + 10, 85, 16, 2, '#a79aa8'); }, rampa('#f6b7c8').o); } pon(t => { t.rect(48, 52, 10, 3, '#fffaf5'); ['#f58fb0', '#9c2f4c', '#b9a3ea'].forEach((c, i) => t.rect(49 + i * 3, 47, 2, 5, c)); t.rect(100, 52, 10, 3, '#fffaf5'); ['#f3dcae', '#a9cdf0', '#d23a4e'].forEach((c, i) => t.rect(101 + i * 3, 47, 2, 5, c)); }, MALVA); }
     if (id === 'cafe') { pon(t => { t.rect(90, 44, 66, 40, '#9a6a4e'); t.rect(88, 40, 70, 5, '#f3e3cf'); for (let x = 94; x < 156; x += 8) t.vl(x, 48, 82, '#86583f'); t.rect(96, 28, 18, 12, '#b9aeb6'); t.rect(99, 31, 5, 4, '#4a4257'); t.rect(126, 30, 22, 10, '#e8f2f8'); for (const [x, c] of [[128, '#e0b070'], [134, '#f6c3d2'], [141, '#8f5f48']]) t.rect(x, 35, 5, 4, c); }, '#5a3b2f'); pon(t => { t.rect(94, 8, 56, 14, '#4a4257'); for (let y = 11; y < 20; y += 3) { t.hl(98, 112, y, '#f3ead8'); t.hl(120, 144, y, '#f3ead8'); } }, '#2b1d26'); pon(t => { t.rect(8, 12, 60, 40, '#fffaf3'); t.rect(11, 15, 54, 34, noche ? '#3a356f' : '#cfe0f2'); t.vl(38, 15, 48, '#fffaf3'); t.rect(16, 34, 10, 15, noche ? '#57508c' : '#b9b3d6'); t.rect(44, 28, 12, 21, noche ? '#57508c' : '#b9b3d6'); if (noche) for (const [x, y] of [[18, 37], [22, 41], [46, 32], [52, 36], [48, 42]]) t.rect(x, y, 2, 2, '#ffe2a0'); }, MALVA); pon(t => { t.elipse(32, 72, 18, 4, '#f3e3cf'); t.rect(31, 75, 3, 14, '#86583f'); t.rect(24, 64, 6, 5, '#fffaf5'); t.rect(34, 60, 12, 8, '#e9d6e4'); t.rect(35, 61, 10, 6, '#b9cdf0'); }, '#5a3b2f'); for (const x of [40, 80, 120]) { L.vl(x, 0, 8, '#5a3b2f'); L.elipse(x + .5, 11, 5, 3.4, '#f6d9a0'); L.hl(x - 3, x + 3, 13, '#fff3d6'); } }
-    if (noche && id !== 'cafe' && id !== 'parque') for (let x = 20; x < IW; x += 40) L.elipse(x, 3, 6, 2, '#fff3d6');
+    // (parte 9) la panadería: toldito a rayas, el horno de ladrillo, la vitrina con panes y una mesita
+    if (id === 'panaderia') {
+      pon(t => { for (let x = 0; x < IW; x += 8) { const c = (x >> 3) & 1 ? '#fffaf3' : '#f6a3bd'; t.rect(x, 0, 8, 7, c); t.elipse(x + 3.5, 7, 4, 2.2, c); } }, '#c9768f');
+      pon(t => { const lad = rampa('#d68a66'); t.rect(4, 22, 46, 56, lad.b); for (let y = 26; y < 78; y += 5) { t.hl(4, 49, y, lad.s); for (let x = 4 + ((y / 5) & 1) * 5; x < 50; x += 10) t.vl(x, y - 4, y - 1, lad.s); }
+        t.rect(12, 14, 30, 9, '#d8cfd6'); t.hl(12, 41, 22, '#b9aeb6'); t.elipse(27, 58, 14, 12, '#5a3b3b'); t.rect(13, 58, 29, 12, '#5a3b3b'); t.elipse(27, 63, 10, 6, '#f2a05a'); t.elipse(27, 65, 7, 3.5, '#fbd38a');
+        for (const x of [20, 27, 34]) t.elipse(x, 66, 3, 1.6, '#c98a4a'); t.rect(4, 70, 46, 8, lad.s); t.hl(4, 49, 70, lad.l); }, '#8f5a48');
+      pon(t => { t.rect(92, 54, 66, 30, '#c98a5a'); for (let x = 98; x < 156; x += 10) t.vl(x, 58, 82, '#b5764a'); t.rect(90, 52, 70, 3, '#f3e3cf'); t.rect(92, 30, 66, 22, '#e8f2f8'); t.hl(92, 157, 41, '#cfdfe9'); t.linea(96, 50, 104, 32, '#f6fbff');
+        for (let x = 96, i = 0; x < 154; x += 10, i++) { t.elipse(x + 3, 38, 4, 2.2, i & 1 ? '#e0a860' : '#d18e4e'); t.hl(x + 1, x + 4, 37, '#f3c98a'); }
+        for (let x = 96, i = 0; x < 154; x += 10, i++) { if (i % 3 === 2) { t.rect(x + 1, 47, 5, 3, '#c98a5a'); t.elipse(x + 3.5, 46, 3, 2, '#f6a3bd'); t.px(x + 3, 44, '#d96f93'); } else { t.elipse(x + 3.5, 48, 4, 2.5, '#f3c98a'); t.elipse(x + 3.5, 47, 3, 1.4, i % 3 ? '#fbe6ee' : '#fff3d6'); } }
+        t.rect(118, 22, 22, 8, '#4a4257'); t.hl(121, 136, 25, '#fff3d6'); t.hl(121, 131, 27, '#f6c3d2'); }, '#8f6a48');
+      pon(t => { t.elipse(24, 98, 15, 3.6, '#fffaf3'); t.vl(24, 101, 112, '#b58f5a'); t.hl(18, 30, 112, '#b58f5a'); t.rect(20, 92, 6, 4, '#c98a5a'); t.elipse(23, 91, 4, 2.2, '#f6a3bd'); t.elipse(32, 95, 3.5, 1.4, '#ffffff'); }, '#b58f5a');
+    }
+    if (noche && id !== 'cafe' && id !== 'parque' && id !== 'panaderia') for (let x = 20; x < IW; x += 40) L.elipse(x, 3, 6, 2, '#fff3d6');
     // pared alta arriba y ella al centro, de cuerpo completo
     const T = new Capa(IW, 184), alto = 184 - IH;
     if (q.abierto) T.rect(0, 0, IW, alto, noche ? '#25245a' : '#c6d9f4');

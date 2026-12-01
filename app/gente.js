@@ -100,8 +100,9 @@
     const nv = (pz.temaNovia || {})[id]; if (nv && (familia(id) ? lugar === 'telefono' : s.gente[id] && s.gente[id].novia)) nv.forEach((x, i) => l.push(['n', i]));
     return l;
   }
-  const temaDe = (id, lugar, x) => { const pz = PL().piezas; return x[0] === 'c' ? pz.tema[lugar][x[1]] : x[0] === 'p' ? pz.temaDe[id][lugar][x[1]] : pz.temaNovia[id][x[1]]; };
-  function armar(s, id, donde) {
+  const temaDe = (id, lugar, x) => { const pz = PL().piezas; return x[0] === 'c' ? pz.tema[lugar][x[1]] : x[0] === 'p' ? pz.temaDe[id][lugar][x[1]] : x[0] === 'a' ? pz.temaAct[x[1]][x[2]] : pz.temaNovia[id][x[1]]; };
+  // (parte 9) act: lo que acaban de hacer; si tiene temas propios, el primero es sobre eso
+  function armar(s, id, donde, act) {
     const g = s.gente[id], tono = persona(id).tonos[0], pz = PL().piezas, td = (pz.temaDe || {})[id] || {};
     const lugar = donde || (pz.tema[s.lugar] || td[s.lugar] ? s.lugar : 'cafe'), sal = (pz.saludoDe || {})[id] || pz.saludo[tono];
     // los temas recientes con ella no vuelven mientras haya otros
@@ -111,6 +112,8 @@
     while (temas.length < 3 && frescos.length) temas.push(frescos.splice(uno(s, frescos.length), 1)[0]);
     const viejos = todos.filter(x => !temas.includes(x)).sort((a, b) => rec.indexOf(clave(a)) - rec.indexOf(clave(b)));
     while (temas.length < 3 && viejos.length) temas.push(viejos.shift());
+    const ta = act && (pz.temaAct || {})[act];
+    if (ta && ta.length) { const ks = ta.map((x, i) => ['a', act, i]), f = ks.filter(x => !rec.includes(clave(x))); temas.unshift(f.length ? f[uno(s, f.length)] : ks.sort((a, b) => rec.indexOf(clave(a)) - rec.indexOf(clave(b)))[0]); temas.splice(3); }
     for (const k of temas.map(clave)) { const i = rec.indexOf(k); if (i >= 0) rec.splice(i, 1); }
     rec.push(...temas.map(clave)); if (rec.length > E().recientes) rec.splice(0, rec.length - E().recientes);
     const br = g.bromas.length && BB.L.azar(s) < .5 ? g.bromas[uno(s, g.bromas.length)].k : null;
@@ -131,7 +134,7 @@
     else if (o.clave && E2[o.clave]) clave = o.clave; // una especial (la visita de mamá, un evento, un cumpleaños)
     else if (g.toca && E2[g.toca]) { clave = g.toca; g.toca = null; } // lo que quedó pendiente (celos, aniversario…)
     else if (r > g.nivelVisto && E2[id + '.nivel' + r]) clave = id + '.nivel' + r;
-    s.platica = clave ? { id, clave, paso: 0 } : { id, clave: null, paso: 0, armada: armar(s, id) };
+    s.platica = clave ? { id, clave, paso: 0 } : { id, clave: null, paso: 0, armada: armar(s, id, null, o.act) };
     return s.platica;
   }
   const pasos = p => p.clave ? PL().escritas[p.clave].pasos.length : 3 + (p.armada && p.armada.nuevo ? 1 : 0);
@@ -260,7 +263,7 @@
     if (cita) BB.PAREJA.salida(s, cid, act, fx[cid]); else if (BB.PAREJA) { const nv = BB.PAREJA.novia(s); if (nv && con(s).includes(nv)) BB.PAREJA.grupo(s, nv, fx[nv] || 1); if (act !== 'fiesta') for (const k of con(s)) BB.PAREJA.celos(s, k); } // su fiesta la arma el juego: ahí no hay celos
     if (act === 'fotoJuntas' || act === 'fotoCita') { const f = BB.L.foto(s); if (f.ok && f.foto) { f.foto.quien = id; con(s).forEach((k, i) => { f.foto['con' + (i ? i + 1 : '')] = vista(s, k); }); } }
     const esp = (BB.FAMILIA && BB.FAMILIA.salio(s, id, act)) || (cita && BB.PAREJA.especialHecho && BB.PAREJA.especialHecho(s, cid, act));
-    const quien = esp ? esp.id : cid || id, pl = platica(s, quien, esp && esp.clave ? { clave: esp.clave } : {}); if (s.platica) s.platica.f = esp ? 1 : fx[quien] || 1; return { ok: true, platica: pl };
+    const quien = esp ? esp.id : cid || id, pl = platica(s, quien, esp && esp.clave ? { clave: esp.clave } : { act }); if (s.platica) s.platica.f = esp ? 1 : fx[quien] || 1; return { ok: true, platica: pl };
   }
   // ella le arma un look (en el probador): se le queda unos días
   function vestir(s, id, capa, pieza) {
