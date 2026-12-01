@@ -163,4 +163,50 @@
     t('Si me sigues diciendo eso, voy a salir corriendo… pero de emoción. 😳', 'If you keep saying that I’ll run off… out of excitement. 😳'),
     t('Mira nada más, me puse roja. Y tú tan tranquila. Me gustas, ¿sabías? 🌼', 'Look at that, I turned red. And you’re so calm. I like you, you know? 🌼'),
   ];
+
+  // ---- Parte 6: en casa de la jugadora y mudarse juntas ----
+  const o = (tono, es, en, res, ren, broma) => ({ tono, es, en, responde: t(res, ren), ...(broma ? { broma } : {}) });
+  const paso = (es, en, ...opciones) => ({ dice: t(es, en), opciones });
+
+  pz.temaDe[ID].casa = [
+    tm('¡Qué luz tan buena entra por tu ventana! Voy a sacar mi cámara, no te muevas. 📸', 'What great light comes through your window! I’m getting my camera, don’t move. 📸',
+      ['Me quedo quietita, solo por ti.', 'I’ll stay still, just for you.'],
+      ['Soy una modelo muy profesional: cero movimiento.', 'I’m a very professional model: zero movement.'],
+      ['Va, aprovecha la luz antes de que cambie.', 'Go on, use the light before it changes.']),
+    tm('Hice un fuerte con tus cojines. Es oficial: ahora este rincón es mío. 🏕️', 'I built a fort with your cushions. It’s official: this corner is mine now. 🏕️',
+      ['Con gusto te lo regalo. ¿Me dejas entrar?', 'Gladly, it’s yours. Can I come in?'],
+      ['Pido permiso para entrar al reino de los cojines.', 'Requesting permission to enter the cushion kingdom.'],
+      ['Se ve muy cómodo, quédate ahí.', 'It looks really comfy, stay there.']),
+    tm('¿Y esta plantita? Creo que se parece a mi ardilla. Tiene la misma cara de curiosa. 🪴', 'And this little plant? I think it looks like my squirrel. Same curious face. 🪴',
+      ['Entonces la cuidaremos juntas.', 'Then we’ll take care of it together.'],
+      ['Le voy a poner Ardilla Segunda.', 'I’ll name it Squirrel the Second.'],
+      ['Sí, tiene su personalidad.', 'Yes, it has its own personality.']),
+    tm('Me ofrezco a hacer chocolate caliente en tu cocina. Prometo no derramar nada. Casi. ☕', 'I volunteer to make hot chocolate in your kitchen. I promise not to spill anything. Almost. ☕',
+      ['Sí, y lo tomamos juntas bajo la cobija.', 'Yes, and we’ll drink it together under the blanket.'],
+      ['Tengo trapos listos para el «casi».', 'I have rags ready for the “almost”.'],
+      ['Claro, te muestro dónde está todo.', 'Sure, I’ll show you where everything is.']),
+    tm('Mira el techo, tiene una mancha con forma de isla. Le voy a poner nombre: Isla Saskia. 🏝️', 'Look at the ceiling, there’s a spot shaped like an island. I’ll name it: Saskia Island. 🏝️',
+      ['Qué buen nombre. Ahora es oficial.', 'What a good name. Now it’s official.'],
+      ['Entonces ya tengo vecina: la isla.', 'So now I have a neighbor: the island.'],
+      ['Jaja, nunca me había fijado, qué bien.', 'Haha, I’d never noticed, nice.']),
+    tm('¿Hacemos noche de peli? Yo traigo la manta de exploradora y una linterna, por si acaso. 🔦', 'Shall we do a movie night? I’ll bring my explorer’s blanket and a flashlight, just in case. 🔦',
+      ['Me encanta la idea, y me siento cerquita de ti.', 'I love the idea, and I’ll sit close to you.'],
+      ['¿Linterna para qué? ¿Hay monstruos en la peli?', 'Flashlight for what? Are there monsters in the movie?'],
+      ['Sí, pongamos algo tranquilo y nos arropamos.', 'Yes, let’s put on something quiet and bundle up.']),
+  ];
+
+  PL.escritas['saskia.mudanza'] = { pasos: [
+    paso('¿Que me mude contigo? ¡SÍ! Perdón, grité. Es que estoy feliz hasta los zapatos. 🥹', 'Move in with you? YES! Sorry, I yelled. I’m just happy all the way down to my shoes. 🥹',
+      o('dulce', 'Quiero que mi casa sea nuestra casa.', 'I want my home to be our home.', 'Ay, me derrito. Nuestra casa… qué bonito suena. 💛', 'Aww, I’m melting. Our home… it sounds so lovely. 💛'),
+      o('chistosa', 'Ya le avisé a tu ardilla, está de acuerdo.', 'I already told your squirrel, she agrees.', '¡Jajaja! Entonces ya es oficial. 🐿️', 'Hahaha! Then it’s official. 🐿️'),
+      o('tranquila', 'Me da gusto que quieras. Lo hacemos con calma.', 'I’m glad you want to. We’ll take it easy.', 'Gracias. Contigo todo se siente tranquilo. 🌿', 'Thanks. With you everything feels calm. 🌿')),
+    paso('Traigo mi cámara, mil fotos impresas y una mochila de tesoros. ¿Dónde los acomodo? 🎒', 'I’m bringing my camera, a thousand printed photos and a backpack of treasures. Where do I put them? 🎒',
+      o('dulce', 'Hay una pared perfecta para tus fotos.', 'There’s a perfect wall for your photos.', '¡Una pared de recuerdos! Ya me emocioné. 📸', 'A wall of memories! I’m excited already. 📸'),
+      o('chistosa', 'Los tesoros, bajo el sofá; las fotos, por todos lados.', 'Treasures under the couch; photos everywhere.', 'Aceptado: la casa será un museo. 😂', 'Accepted: the house will be a museum. 😂'),
+      o('tranquila', 'Pon cada cosa donde te guste. Es tu casa también.', 'Put everything wherever you like. It’s your home too.', 'Qué bueno oírlo. Voy a empezar por la ventana. ✨', 'So good to hear. I’ll start with the window. ✨')),
+    paso('Primera noche: peli, chocolate caliente y la manta de exploradora. ¿Te late? 🍫', 'First night: a movie, hot chocolate and the explorer’s blanket. Sound good? 🍫',
+      o('dulce', 'Será mi noche favorita, porque estás tú.', 'It’ll be my favorite night, because you’re in it.', 'Ay, qué linda eres. Yo igual, de verdad. 💛', 'Aww, you’re so lovely. Me too, truly. 💛'),
+      o('chistosa', 'Me toca elegir la peli. Será de ardillas.', 'My turn to pick the movie. It’ll be about squirrels.', 'Con tal de que tenga final feliz, lo acepto. 😂', 'As long as it has a happy ending, I accept. 😂'),
+      o('tranquila', 'Suena ideal. Pongamos una peli suave.', 'Sounds ideal. Let’s put on something gentle.', 'Sí, y nos quedamos juntitas en el sofá. 🌙', 'Yes, and we stay snug together on the couch. 🌙')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

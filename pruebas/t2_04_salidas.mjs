@@ -11,7 +11,7 @@ export default async function () {
   { const s = L.nueva({}, 'Mía', 43); s.dia = 3; L.ir(s, 'cafe'); revisa((!s.conQuien || s.conQuien === 'liesel') && G.grupo(s).length === 2, 'en el café no hay amigas nuevas que conocer (solo puede aparecer Liesel)'); }
   // invitar
   const enCafe = () => { const s = L.nueva({}, 'Mía', 44); L.ir(s, 'cafe'); return s; };
-  { const s = L.nueva({}, 'Mía', 45); revisa(G.invitar(s, 'amelie').error === 'e_en_casa', 'desde su casa no se invita (se invita en un lugar)'); }
+  { const s = L.nueva({}, 'Mía', 45); s.hora = 12; revisa(G.invitar(s, 'amelie').ok && s.lugar === 'casa', 'desde su casa también se invita (parte 6: invitar a casa)'); }
   { const s = enCafe(); revisa(G.invitar(s, 'freja').error === 'e_no_conoce', 'a alguien que no conoce, no'); }
   { const s = enCafe(); s.hora = 21.5; const h = s.hora; revisa(G.invitar(s, 'amelie').error === 'e_tarde' && s.hora === h && !s.conQuien, 'a las 21:30 ya no alcanza el tiempo y el reloj no se mueve'); s.hora = EV.viaje.cierra; revisa(G.invitar(s, 'amelie').error === 'e_cerrado', 'a las 22:00 ya está cerrado'); }
   { const s = enCafe(), h = s.hora; revisa(G.invitar(s, 'amelie').ok && s.conQuien === 'amelie' && s.hora === h, 'invitar a Amélie: llega y el reloj no se mueve'); }

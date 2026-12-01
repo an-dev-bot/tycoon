@@ -14,7 +14,7 @@
   const mas = (g, n) => { g.carino = Math.max(0, Math.min(100, Math.round((g.carino + n) * 10) / 10)); };
   const escrita = (s, id, clave) => (s.platica = { id, clave, paso: 0 });
   // vuelve a ser su amiga: sin cariño y sin pendientes de cuando salían
-  const aAmigas = g => Object.assign(g, { estado: 'amigas', carino: 0, toca: null, regresa: null, despuesCita: null, extrana: false });
+  const aAmigas = g => Object.assign(g, { vive: false, estado: 'amigas', carino: 0, toca: null, regresa: null, despuesCita: null, extrana: false });
   const escribe = (s, id, x, extra) => BB.L.mensaje(s, id, null, null, { t: { es: x.es, en: x.en }, ...(extra || {}) });
 
   // invitarla a una cita: está aquí con ella, son amigas de verdad y no tiene novia
@@ -46,6 +46,22 @@
   const manos = s => { const m = s.mano; return m && m.dia === s.dia && m.lugar === s.lugar && enCita(s, m.id) && BB.GENTE.con(s).includes(m.id) ? m.id : null; };
   // el cariño que suben un abrazo o algo bonito (solo si salen o son novias)
   function quiere(s, id, n) { if (enCita(s, id)) mas(s.gente[id], n); }
+  /* ---------- (parte 6) vivir juntas ---------- */
+  // su novia vive con ella (y desde ahí va con ella a todos lados)
+  const vive = (s, id) => { const nv = novia(s); return !!(nv && s.gente[nv].vive && (id === undefined || id === nv)); };
+  const conmigo = s => vive(s) ? novia(s) : null;
+  // pedirle que viva con ella: novias hace un tiempo y con cariño; si no le alcanza, «todavía no» con cariño (nada baja)
+  function mudarse(s) {
+    const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id)) return no('e_nada'); if (g.vive) return no('e_ya_viven');
+    if (s.dia - g.desde < Z().mudanza.dias) return no('e_mudanza_pronto'); if (g.pidioMudanza === s.dia) return no('e_ya_pidio');
+    g.pidioMudanza = s.dia; if (g.carino < Z().mudanza.carino) return no('e_mudanza_aun');
+    g.vive = true; BB.L.recuerda(s, 'mudanza'); s.album[0].quien = id; escrita(s, id, id + '.mudanza'); return { ok: true };
+  }
+  // al llegar a un lugar (o al despertar) su novia va con ella: primera si no hay nadie, o se suma si cabe; al evento de Ilona no
+  function llegaConmigo(s) {
+    const id = conmigo(s), c = BB.GENTE.con(s); if (!id || c.includes(id) || s.conQuien === 'mentora') return;
+    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), id];
+  }
   // terminar: con cariño, y quedan como amigas (la amistad no cambia)
   function terminar(s, id) {
     const g = s.gente[id]; if (!enCita(s, id)) return no('e_nada');
@@ -117,5 +133,5 @@
     g.celos = s.dia; mas(g, -Z().celos); g.toca = nv + '.celos'; escribe(s, nv, pick(s, PZ().celos[tono(nv)]));
   }
 
-  BB.PAREJA = { es, libre, mano, manos, quiere, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
+  BB.PAREJA = { es, libre, mano, manos, quiere, vive, conmigo, mudarse, llegaConmigo, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

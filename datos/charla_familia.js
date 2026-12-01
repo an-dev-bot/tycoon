@@ -215,4 +215,81 @@
       t('Haces que todo se sienta más bonito.', 'You make everything feel lovelier.'),
     ],
   };
+
+  /* ---------- parte 6: en casa de la jugadora (temas compartidos) y más temas de mamá ---------- */
+  pz.tema = pz.tema || {};
+  pz.tema.casa = [
+    tm('¡Qué linda tu casa! Se siente muy tú.', 'Your place is so lovely! It feels so you.',
+      ['Gracias, la fui armando con cariño.', 'Thanks, I put it together with love.'], ['Es un caos organizado. Más o menos. 😄', 'It’s organized chaos. Sort of. 😄'], ['Me alegra que te guste. Ponte cómoda.', 'I’m glad you like it. Make yourself comfortable.']),
+    tm('¿Me enseñas tu cocina? Quiero ver dónde haces la magia.', 'Will you show me your kitchen? I want to see where the magic happens.',
+      ['Ven, te preparo algo calientito. 🍲', 'Come, I’ll make you something warm. 🍲'], ['La magia es abrir el refri y esperar un milagro. 😂', 'The magic is opening the fridge and hoping for a miracle. 😂'], ['Claro, es por aquí.', 'Of course, it’s this way.']),
+    tm('Tu sillón está suavecito. Me podría quedar horas aquí.', 'Your couch is so soft. I could stay here for hours.',
+      ['Quédate el rato que quieras. 🤍', 'Stay as long as you like. 🤍'], ['Cuidado, que ese sillón se traga a la gente. 😂', 'Careful, that couch swallows people. 😂'], ['Es mi lugar favorito de la casa.', 'It’s my favorite spot in the house.']),
+    tm('¿Ponemos una peli? Yo me encargo de las palomitas.', 'Shall we put on a movie? I’ll take care of the popcorn.',
+      ['Sí, y nos tapamos con la cobija. 🍿', 'Yes, and we cover up with the blanket. 🍿'], ['Escojo yo, pero sin llorar al final. 😂', 'I pick, but no crying at the end. 😂'], ['Buen plan. Apago la luz grande.', 'Good plan. I’ll turn off the big light.']),
+    tm('Tus plantas se ven felices. ¿Cuál es su secreto?', 'Your plants look happy. What’s their secret?',
+      ['Platicarles y darles mucha luz. 🌿', 'Talking to them and lots of light. 🌿'], ['Miedo. Saben que si no crecen, se acabó. 😂', 'Fear. They know if they don’t grow, that’s it. 😂'], ['Les toco la tierra cada mañana.', 'I check their soil every morning.']),
+    tm('Me encantan tus cuadritos de la pared. ¿Dónde los conseguiste?', 'I love the little pictures on your wall. Where did you find them?',
+      ['Cada uno me recuerda algo bonito.', 'Each one reminds me of something lovely.'], ['Uno lo pinté yo. Adivina cuál. 😂', 'I painted one myself. Guess which. 😂'], ['Poco a poco, en paseos y mercados.', 'Little by little, on walks and at markets.']),
+    tm('Aquí se siente tanta paz. Se me quita todo el cansancio.', 'It feels so peaceful here. All my tiredness melts away.',
+      ['Qué bonito que te sientas así aquí.', 'I’m so glad you feel that way here.'], ['Es el efecto de las pantuflas. 😄', 'It’s the slipper effect. 😄'], ['Esa es la idea de mi casa: descansar.', 'That’s the idea of my home: resting.']),
+    tm('Qué rico huele. ¿Es el té o la vela?', 'It smells so good. Is it the tea or the candle?',
+      ['Las dos. Te sirvo una taza. 🍵', 'Both. I’ll pour you a cup. 🍵'], ['Es mi perfume de «recién limpié». Dura poco. 😂', 'It’s my “just cleaned” scent. Doesn’t last long. 😂'], ['Es la vela de vainilla. Me relaja.', 'It’s the vanilla candle. It relaxes me.']),
+  ];
+
+  const mm = pz.temaDe.mama;
+  mm.cafe.push(
+    tm('Dicen que el café con canela da suerte. Pidamos uno para ti.', 'They say coffee with cinnamon brings luck. Let’s order one for you.',
+      ['Contigo ya tengo toda la suerte, mamá.', 'With you I already have all the luck, Mom.'], ['Que sean dos, la suerte es doble. 😄', 'Make it two, luck comes in doubles. 😄'], ['Sí, me encanta con canela.', 'Yes, I love it with cinnamon.']),
+    tm('Mueves las manos al hablar igualito que yo. Me da risa.', 'You move your hands when you talk just like me. It makes me laugh.',
+      ['Qué bonito parecerme a ti. 🤍', 'It’s sweet to be like you. 🤍'], ['Es herencia. Y la receta secreta también. 😂', 'It’s inherited. So is the secret recipe. 😂'], ['No me había fijado. Qué lindo.', 'I hadn’t noticed. How sweet.']),
+    tm('¿Tienes planes este fin de semana? Ven a comer a la casa.', 'Do you have plans this weekend? Come have lunch at the house.',
+      ['Claro que sí, mamá. Llevo el postre.', 'Of course, Mom. I’ll bring dessert.'], ['Si hay arroz, ya llegué. 😂', 'If there’s rice, I’m already there. 😂'], ['Me encantaría, gracias.', 'I’d love to, thank you.']),
+    tm('Mira esa mesa, qué ambiente tan bonito. Da gusto ver gente contenta.', 'Look at that table, such a nice mood. It’s a joy to see happy people.',
+      ['Y aquí estamos nosotras, contentas también.', 'And here we are, happy too.'], ['Nosotras somos las que más ríen. 😂', 'We’re the ones laughing the most. 😂'], ['Sí, es un lugar muy alegre.', 'Yes, it’s a very cheerful place.']));
+  mm.parque.push(
+    tm('Hoy amanecí con ganas de caminar. Qué bueno que viniste conmigo.', 'I woke up wanting to walk today. I’m so glad you came with me.',
+      ['Siempre quiero caminar contigo.', 'I always want to walk with you.'], ['Yo vine por la banca, no por la caminata. 😂', 'I came for the bench, not the walk. 😂'], ['Qué bonito día para salir.', 'What a nice day to go out.']),
+    tm('Mira a ese niño con su globo. Tú querías uno de cada color.', 'Look at that little boy with his balloon. You wanted one of every color.',
+      ['Y tú siempre me hacías caso. 🎈', 'And you always gave in. 🎈'], ['Aún quiero. No me juzgues. 😄', 'I still want them. Don’t judge. 😄'], ['Qué recuerdo tan lindo.', 'What a lovely memory.']),
+    tm('Traje pan para los patos. Bueno, la mitad. La otra es para mí, jeje.', 'I brought bread for the ducks. Well, half. The other half is for me, hehe.',
+      ['Te ayudo con la mitad de los patos. 🦆', 'I’ll help with the ducks’ half. 🦆'], ['Los patos y yo vamos a pelear por la tuya. 😂', 'The ducks and I will fight over yours. 😂'], ['Qué ocurrente, mamá.', 'How clever, Mom.']),
+    tm('Esta banca tiene sombrita. Siéntate y platícame de tus cosas.', 'This bench has a bit of shade. Sit down and tell me about your things.',
+      ['Tengo mucho que contarte, mamá. 🤍', 'I have so much to tell you, Mom. 🤍'], ['¿Todas? Trae té, va a ser larga. 😂', 'All of it? Bring tea, it’ll be a long one. 😂'], ['Con gusto. Estoy bien, de verdad.', 'Gladly. I’m doing well, really.']));
+  mm.probador.push(
+    tm('¿Y este vestido de flores? Me recuerda al que usaba tu abuela en primavera.', 'And this flowered dress? It reminds me of the one your grandma wore in spring.',
+      ['Me lo pruebo por ella. 🌸', 'I’ll try it on for her. 🌸'], ['Con él parezco jardín andante. 😂', 'In it I look like a walking garden. 😂'], ['Qué bonito recuerdo.', 'What a lovely memory.']),
+    tm('Pruébatelo, yo te espero sentadita. Sin prisa, hija.', 'Try it on, I’ll wait right here sitting. No rush, sweetheart.',
+      ['Gracias, mamá. Ya salgo.', 'Thanks, Mom. Coming right out.'], ['Si me tardo, mándame un té. 😄', 'If I take long, send me a tea. 😄'], ['Voy con calma, entonces.', 'I’ll take my time, then.']),
+    tm('Los zapatos cómodos son lo más importante. Te lo digo por experiencia.', 'Comfortable shoes are the most important thing. I’m telling you from experience.',
+      ['Escucho a la experta. 🤍', 'I’m listening to the expert. 🤍'], ['Mis zapatos y yo ya somos amigos del sillón. 😂', 'My shoes and I are already couch friends. 😂'], ['Tienes razón, mamá.', 'You’re right, Mom.']),
+    tm('Déjame acomodarte el cuello de la blusa. Se te volteó tantito.', 'Let me fix your collar. It flipped over a little.',
+      ['Gracias, mamá. Siempre me cuidas.', 'Thanks, Mom. You always look after me.'], ['Sigo tan chiquita para ti. 😂', 'I’m still so little to you. 😂'], ['Listo, ya quedó bien.', 'There, it looks right now.']));
+  mm.salon.push(
+    tm('Dicen que un corte nuevo cambia el ánimo. ¿Tú qué opinas?', 'They say a new haircut changes your mood. What do you think?',
+      ['Contigo, cualquier peinado se ve bonito.', 'Any hairstyle looks lovely on you.'], ['Entonces me corto el flequillo y ya soy otra. 😄', 'Then I cut bangs and I’m a new person. 😄'], ['Puede ser. A veces hace falta un cambio.', 'Maybe. Sometimes a change is good.']),
+    tm('De niña me pedías trenzas todas las mañanas. Me encantaba hacerlas.', 'As a little girl you asked for braids every morning. I loved making them.',
+      ['Eran las mejores trenzas del mundo.', 'They were the best braids in the world.'], ['Y me las deshacía a los diez minutos. 😂', 'And I undid them within ten minutes. 😂'], ['Qué bonito recuerdo, mamá.', 'What a lovely memory, Mom.']),
+    tm('Esa revista tiene peinados hermosos. Mira este, ¿te gusta?', 'That magazine has gorgeous hairstyles. Look at this one, do you like it?',
+      ['Sí, te quedaría hermoso. 🤍', 'Yes, it would look gorgeous on you. 🤍'], ['Yo me lo pido igualito. Ya veremos cómo me queda. 😂', 'I’ll ask for the same. We’ll see how it turns out. 😂'], ['Está muy lindo, sí.', 'It’s very nice, yes.']),
+    tm('Me da un poquito de pena arreglarme tanto a mi edad. ¿Se me ve bien?', 'I feel a bit shy getting so dolled up at my age. Do I look okay?',
+      ['Te ves hermosa, mamá. De verdad.', 'You look beautiful, Mom. Really.'], ['Pareces mi hermana mayor. La mayor mayor. 😂', 'You look like my big sister. The very big sister. 😂'], ['Te ves muy bien, tranquila.', 'You look great, relax.']));
+  mm.telefono.push(
+    tm('Hoy vi un atardecer hermoso desde el balcón y pensé en ti.', 'Today I saw a lovely sunset from the balcony and thought of you.',
+      ['Mándame una foto, mamá. 🌅', 'Send me a photo, Mom. 🌅'], ['Yo vi la pantalla de mi cel. Casi igual. 😂', 'I saw my phone screen. Almost the same. 😂'], ['Qué bonito. Me alegra que lo disfrutaras.', 'How nice. I’m glad you enjoyed it.']),
+    tm('Tu tío contó el mismo chiste otra vez. Nos reímos igual. 😂', 'Your uncle told the same joke again. We laughed anyway. 😂',
+      ['Quiero estar ahí para reírme contigo.', 'I want to be there laughing with you.'], ['Ya me sé el final. Se lo digo en su cara. 😄', 'I know the ending. I’ll tell him to his face. 😄'], ['Qué bien. Dale un abrazo de mi parte.', 'Nice. Give him a hug from me.']),
+    tm('Regué las plantas y les hablé de ti. Dicen que te extrañan.', 'I watered the plants and told them about you. They say they miss you.',
+      ['Yo también las extraño, y a ti. 🌿', 'I miss them too, and you. 🌿'], ['Diles que pronto voy, con galletas. 😂', 'Tell them I’m coming soon, with cookies. 😂'], ['Salúdalas de mi parte.', 'Say hi to them for me.']),
+    tm('¿Ya cenaste? Mira que se te pasa la hora cuando te emocionas.', 'Have you had dinner? You lose track of time when you get excited.',
+      ['Voy a cenar ahorita, mamá. Te lo prometo.', 'I’m about to eat, Mom. I promise.'], ['Cené galletas. ¿Verdad que valen? 😂', 'I had cookies for dinner. They’re a meal, right? 😂'], ['Sí, ya casi. Gracias por acordarte.', 'Yes, almost. Thanks for remembering.']));
+  mm.casa.push(
+    tm('Esta sala es muy tú. ¿Me enseñas qué libros tienes?', 'This living room is so you. Will you show me what books you have?',
+      ['Claro, te presto el que quieras. 📚', 'Of course, I’ll lend you any you like. 📚'], ['Casi todos son de adorno. Shhh. 😂', 'Most are for decoration. Shhh. 😂'], ['Mira, esos son mis favoritos.', 'Look, those are my favorites.']),
+    tm('Te traje una maceta de albahaca. Alegra la cocina.', 'I brought you a basil plant. It brightens up the kitchen.',
+      ['Qué lindo detalle, mamá. 🌿', 'What a lovely gesture, Mom. 🌿'], ['La voy a cuidar. Creo. Ayúdame. 😂', 'I’ll take care of it. I think. Help me. 😂'], ['La pongo en la ventana. Gracias.', 'I’ll put it by the window. Thank you.']),
+    tm('Ven, te ayudo a doblar la ropa. Platicando se hace más rápido.', 'Come, let me help you fold the laundry. It goes faster while we chat.',
+      ['Contigo hasta la ropa es divertida.', 'With you even laundry is fun.'], ['Doblar es mucho decir. Yo la acomodo en montañas. 😂', 'Folding is a big word. I stack it in mountains. 😂'], ['Gracias, mamá. Qué buena ayuda.', 'Thanks, Mom. That’s a great help.']),
+    tm('Qué rico huele aquí. ¿Prendiste una velita?', 'It smells so good here. Did you light a little candle?',
+      ['Sí, la prendí para recibirte. 🕯️', 'Yes, I lit it to welcome you. 🕯️'], ['Es de «olor a casa limpia». Funciona poco. 😂', 'It’s “clean house scent.” Barely works. 😂'], ['Sí, es de vainilla. Me relaja.', 'Yes, it’s vanilla. It relaxes me.']));
 })(typeof globalThis !== 'undefined' ? globalThis : this);

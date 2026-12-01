@@ -62,7 +62,7 @@
   // al llegar al café ese día: su novia, mamá y sus amigas más cercanas (hasta 3, las que no han salido hoy)
   function llegaFiesta(s, lugar) {
     if (!hoyFiesta(s) || lugar !== C().fiesta || s.conQuien || s.hora + BB.ECO.gente.salidaHoras > BB.ECO.viaje.cierra) return false; // sin tiempo para festejar, no se arma
-    const libre = id => s.gente[id] && s.gente[id].conocida && s.gente[id].salio !== s.dia && G().invitable(id);
+    const libre = id => s.gente[id] && s.gente[id].conocida && G().puedeInvitar(s, id) && G().invitable(id);
     const nv = BB.PAREJA && BB.PAREJA.novia(s), amigas = G().conocidas(s).filter(id => !['mama', 'mentora', nv].includes(id) && !(BB.PAREJA && BB.PAREJA.enCita(s, id))).sort((a, b) => s.gente[b].nivel - s.gente[a].nivel);
     const van = [nv, 'mama', ...amigas].filter(id => id && libre(id)).slice(0, BB.ECO.gente.grupoMax); if (!van.length) return false;
     s.conQuien = van[0]; s.tambien = van.slice(1); est(s).fiesta.aqui = true; return true;
@@ -90,9 +90,11 @@
   // la pantalla de su casa la recibe: mamá queda con ella en la escena
   // y cuando ya terminaron (y ya no platican), se despide
   function recibe(s) {
-    if (enCasa(s) && s.conQuien !== 'mama') { s.conQuien = 'mama'; s.tambien = []; if (est(s).visita.con) G().pon(s, est(s).visita.con, 'mama'); }
-    else if (!enCasa(s) && s.conQuien === 'mama' && s.lugar === 'casa' && !s.platica) s.conQuien = null;
-    return s.conQuien === 'mama' && s.lugar === 'casa';
+    // (parte 6) si ya hay invitadas, mamá se suma (si cabe); al terminar su visita se despide (si la invitó, se queda)
+    const c = G().con(s), v = est(s).visita;
+    if (enCasa(s) && !c.includes('mama')) { if (!s.conQuien) { s.conQuien = 'mama'; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), 'mama']; else return false; if (v.con) G().pon(s, v.con, 'mama'); }
+    else if (!enCasa(s) && v && v.dia === s.dia && s.conQuien === 'mama' && !(s.tambien || []).length && s.lugar === 'casa' && !s.platica) s.conQuien = null;
+    return G().con(s).includes('mama') && s.lugar === 'casa';
   }
 
   /* ---------- lo que pueden hacer juntas y lo que pasa después ---------- */
@@ -107,7 +109,7 @@
     if (act === 'fiesta' && fiestaAqui(s)) { f.fiesta.hecho = true; BB.L.animo(s, C().fiestaAnimo); return { clave: 'fiesta', id }; }
     if (act === 'pastel') { const q = festejada(s); if (q) { f.pastel[q] = anio(s); if (s.lugar === 'casa' && hoyVisita(s)) f.visita.hecho = true; return { clave: q + '.cumple', id: q }; } }
     if (act === 'evento' && id === 'mentora' && hoyEvento(s)) { f.evento.hecho = true; BB.L.animo(s, BB.ECO.animo.estreno); return { clave: 'mentora.evento.' + s.lugar, id }; }
-    if (s.lugar === 'casa' && id === 'mama' && hoyVisita(s)) { f.visita.hecho = true; return { clave: 'mama.visita', id }; }
+    if (s.lugar === 'casa' && G().con(s).includes('mama') && hoyVisita(s) && !f.visita.hecho) { f.visita.hecho = true; return { clave: 'mama.visita', id: 'mama' }; }
     return null;
   }
   // regalarle un look en su cumpleaños (después del pastel, una vez al año): le da las gracias por mensaje

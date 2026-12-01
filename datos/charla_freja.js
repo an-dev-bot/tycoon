@@ -248,4 +248,36 @@
         o('tranquila', 'Sí. Contigo, sí.', 'Yes. With you, yes.', 'Te quiero mucho. 🌿', 'I care about you so much. 🌿')),
     ] },
   });
+
+  /* En casa de la jugadora (su depa) y mudarse juntas. */
+  pz.temaDe[ID].casa = [
+    tm('Tu depa se siente tibio. Como si las paredes te abrazaran. 🌿', 'Your place feels warm. Like the walls are hugging you. 🌿',
+      ['Es que hoy viniste tú. 💗', 'That’s because you came today. 💗'], ['Son paredes muy cariñosas, ya las conocerás.', 'They’re very affectionate walls, you’ll get to know them.'], ['Qué bueno que se sienta así.', 'I’m glad it feels that way.']),
+    tm('Tus plantas están contentas. Se nota en cómo estiran las hojas.', 'Your plants are happy. You can tell by how they stretch their leaves.',
+      ['Les hablo todas las mañanas.', 'I talk to them every morning.'], ['Les pongo música. Una es muy fan del jazz. 🌱', 'I play them music. One is a huge jazz fan. 🌱'], ['Les da bien la luz de aquí.', 'They get good light here.']),
+    tm('¿Puedo sentarme en el suelo, junto a la ventana? Ahí dibujo mejor.', 'Can I sit on the floor by the window? I draw better there.',
+      ['Claro, te llevo una cobija.', 'Of course, I’ll bring you a blanket.'], ['Es tu silla oficial desde hoy. 🪟', 'It’s your official chair from today on. 🪟'], ['Pues ahí estás perfecta.', 'You look perfect right there.']),
+    tm('Preparé té de jazmín en tu cocina. Espero que no te moleste que la use.', 'I made jasmine tea in your kitchen. I hope you don’t mind me using it.',
+      ['Esta cocina también es tuya.', 'This kitchen is yours too.'], ['Mientras no uses mis tazas buenas. Mentira, úsalas. 😂', 'As long as you don’t use my good mugs. Kidding, use them. 😂'], ['Huele rico, gracias.', 'It smells lovely, thank you.']),
+    tm('Hagamos una tarde de peli con cobija y sin hacer nada más. 🎬', 'Let’s have a movie afternoon with a blanket and nothing else. 🎬',
+      ['La mejor idea del mundo.', 'The best idea in the world.'], ['Yo pongo la peli, tú pones el pato. 🦆', 'I’ll pick the movie, you bring the duck. 🦆'], ['Me gusta el plan.', 'I like that plan.']),
+    tm('Me encanta cómo huele tu casa. A ti, un poquito, y a algo recién hecho.', 'I love how your home smells. Like you, a little, and something freshly made.',
+      ['Qué lindo que me lo digas. 💗', 'How lovely of you to say that. 💗'], ['Es el olor a “no he lavado los trastes”. 😅', 'It’s the smell of “I haven’t done the dishes”. 😅'], ['Gracias, a mí también me gusta.', 'Thank you, I like it too.']),
+  ];
+  Object.assign(PL.escritas, {
+    'freja.mudanza': { pasos: [
+      paso('¿De verdad quieres que viva contigo? Sí. Mil veces sí. 🌿 Estoy tan contenta que no sé dónde poner las manos.', 'Do you really want me to live with you? Yes. A thousand times yes. 🌿 I’m so happy I don’t know where to put my hands.',
+        o('dulce', 'Quiero despertar y verte dibujando en la ventana.', 'I want to wake up and see you drawing at the window.', 'Qué bonito me lo pintas. 💙', 'What a lovely picture you paint. 💙'),
+        o('chistosa', 'Ponlas aquí, conmigo, como un abrazo.', 'Put them here, with me, like a hug.', 'Jaja, listo. Ya tienen lugar. 🌿', 'Haha, done. They have a place now. 🌿'),
+        o('tranquila', 'Me da mucha alegría. Vamos con calma.', 'It makes me very happy. Let’s take it slowly.', 'Sí, sin prisa, como nos gusta.', 'Yes, no rush, just how we like it.')),
+      paso('Voy a llevar mi tapete de yoga, mis cuadernos de dibujo y una planta chiquita. ¿Dónde ponemos todo?', 'I’ll bring my yoga mat, my sketchbooks and a little plant. Where should we put everything?',
+        o('dulce', 'Tu tapete junto a la ventana, y la planta con las mías.', 'Your mat by the window, and the plant with mine.', 'Así se va a sentir como mi casa también. 💙', 'That way it’ll feel like my home too. 💙'),
+        o('chistosa', 'El tapete en la sala. Yo hago yoga contigo, de lejitos. 😂', 'The mat in the living room. I’ll do yoga with you, from far away. 😂', 'Aceptada, aunque seas un árbol con viento.', 'Accepted, even if you’re a tree in the wind.'),
+        o('tranquila', 'Lo vamos acomodando juntas.', 'We’ll set it up together.', 'Me gusta cómo suena eso.', 'I like the sound of that.')),
+      paso('Y la primera noche, ¿hacemos peli con cobija y té de jazmín? Nuestra primera noche en casa. 🎬', 'And the first night, can we have a movie with a blanket and jasmine tea? Our first night at home. 🎬',
+        o('dulce', 'Sí. Una peli, una cobija y tú.', 'Yes. A movie, a blanket and you.', 'Ya estoy lista para acurrucarme contigo. 💙', 'I’m ready to cuddle up next to you. 💙'),
+        o('chistosa', 'Con palomitas y sin dormirnos antes del final.', 'With popcorn and no falling asleep before the end.', 'Imposible, pero lo intento. 😂', 'Impossible, but I’ll try. 😂'),
+        o('tranquila', 'Suena perfecta. Yo escojo la peli.', 'It sounds perfect. I’ll pick the movie.', 'Trato hecho. Qué ganas.', 'Deal. I can’t wait.')),
+    ] },
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

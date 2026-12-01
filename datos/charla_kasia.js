@@ -272,4 +272,36 @@
     { nombre: t('Un marcador de tela', 'A fabric bookmark'), dice: t('Un marcador con un retazo de seda. Suave y elegante, como tú. 📖', 'A bookmark from a scrap of silk. Soft and elegant, like you. 📖') },
     { nombre: t('Una lista de tus mejores looks', 'A list of your best outfits'), dice: t('Te escribí una lista de tus mejores looks. Es larga. 📝', 'I wrote you a list of your best outfits. It’s long. 📝') },
   ];
+
+  /* En casa de la jugadora (su depa) y mudarse juntas. */
+  pz.temaDe[ID].casa = [
+    tm('Tu sala tiene buena luz. Con dos cojines nuevos quedaría de revista. 🛋️', 'Your living room has great light. With two new cushions it would look like a magazine spread. 🛋️',
+      ['Tú me ayudas a elegirlos, ¿sí?', 'You’ll help me pick them, right?'], ['Me fascina que ya tengas plan para mi sala.', 'I love that you already have a plan for my living room.'], ['Me parece buena idea.', 'Sounds like a good idea.']),
+    tm('Voy a ser sincera: tu clóset necesita una revisión. Con cariño, ¿eh?', 'I’ll be honest: your closet needs a review. With love, okay?',
+      ['Contigo lo hago con gusto.', 'I’ll gladly do it with you.'], ['Solo si me das un trofeo de jurado. 🏆', 'Only if I get a judge’s trophy. 🏆'], ['Está bien, lo hacemos con calma.', 'Alright, we’ll do it calmly.']),
+    tm('Me gusta cómo tienes los libros. Por colores. Al fin alguien con criterio. 📚', 'I like how you arranged your books. By color. Finally someone with taste. 📚',
+      ['Lo hice pensando en ti, jeje.', 'I did it thinking of you, hehe.'], ['Cero lectura, pero se ven espectaculares.', 'Zero reading, but they look spectacular.'], ['Se ven muy ordenados.', 'They look very tidy.']),
+    tm('Prepárame un café en tu cocina y te cuento mi día entero, sin filtros. ☕', 'Make me a coffee in your kitchen and I’ll tell you my whole day, unfiltered. ☕',
+      ['Va un café con mucho cariño.', 'One coffee with lots of love, coming up.'], ['Sin filtro, pero con filtro de café, ¿verdad?', 'Unfiltered, but with a coffee filter, right?'], ['Claro, siéntate.', 'Of course, sit down.']),
+    tm('Esta cobija es suavísima. Me la quedo para toda la peli. 🎬', 'This blanket is super soft. I’m keeping it for the whole movie. 🎬',
+      ['Compartimos, hay lugar para las dos.', 'We’ll share, there’s room for both of us.'], ['Guardo la mitad para mí. Soy una anfitriona justa.', 'I’m keeping half for myself. I’m a fair host.'], ['Que te la pases bien viendo la peli.', 'Enjoy the movie.']),
+    tm('Tus plantas tienen más estilo que muchas personas que conozco. 🌿', 'Your plants have more style than a lot of people I know. 🌿',
+      ['Qué linda, les voy a decir lo que dijiste.', 'How sweet, I’ll tell them what you said.'], ['Se visten solas, es talento.', 'They dress themselves, it’s talent.'], ['Les gusta cómo las cuido.', 'They like how I take care of them.']),
+  ];
+  Object.assign(PL.escritas, {
+    'kasia.mudanza': { pasos: [
+      paso('¿Quieres que viva contigo? Sí. Sin vueltas, sí. 💅 Me tiembla la voz otra vez y todo.', 'You want me to live with you? Yes. No beating around the bush, yes. 💅 My voice is shaking again and everything.',
+        o('dulce', 'Quiero que esta sea tu casa también.', 'I want this to be your home too.', 'Ya lo es. Me siento muy afortunada.', 'It already is. I feel very lucky.'),
+        o('chistosa', 'Cuidado, la voz temblorosa es adictiva. 😂', 'Careful, the shaky voice is addictive. 😂', 'No lo repitas, que tengo fama de dura.', 'Don’t repeat it, I have a tough reputation.'),
+        o('tranquila', 'Respira. Estamos bien.', 'Breathe. We’re okay.', 'Gracias. Contigo respiro mejor.', 'Thank you. With you I breathe better.')),
+      paso('Traigo tres maletas de ropa, mi maniquí y mis botas altas. Te advierto que ocupo medio clóset. 👗', 'I’m bringing three suitcases of clothes, my mannequin and my tall boots. Fair warning: I take half the closet. 👗',
+        o('dulce', 'Todo el clóset, si lo quieres.', 'The whole closet, if you want it.', 'No exageres, la mitad me basta. Pero gracias. 💗', 'Don’t exaggerate, half is enough. But thank you. 💗'),
+        o('chistosa', 'El maniquí se queda en la sala, de portero.', 'The mannequin stays in the living room, as a doorman.', 'Perfecto. Lo voy a vestir cada semana.', 'Perfect. I’ll dress it every week.'),
+        o('tranquila', 'Hay espacio. Lo acomodamos juntas.', 'There’s room. We’ll arrange it together.', 'Así me gusta, con orden.', 'That’s how I like it, with order.')),
+      paso('Y la primera noche, peli con cobija. Yo elijo la peli, tú el lugar en el sillón. Nuestra primera noche aquí. 🎬', 'And the first night, a movie with a blanket. I pick the movie, you pick the spot on the couch. Our first night here. 🎬',
+        o('dulce', 'Me sentaré pegadita a ti.', 'I’ll sit right next to you.', 'Eso me lo guardo para siempre. 💗', 'I’m keeping that forever. 💗'),
+        o('chistosa', 'Mientras no sea un maratón de moda… ya, también. 😂', 'As long as it’s not a fashion marathon… okay, that too. 😂', 'Sabía que eras de las mías.', 'I knew you were one of mine.'),
+        o('tranquila', 'Suena perfecto. Hago palomitas.', 'Sounds perfect. I’ll make popcorn.', 'Me encanta. Qué buena noche va a ser.', 'I love it. What a good night this will be.')),
+    ] },
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

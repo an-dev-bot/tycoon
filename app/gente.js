@@ -50,7 +50,7 @@
   function dia(s, auto) {
     const f = E().enfria;
     for (const id of conocidas(s)) {
-      const g = s.gente[id];
+      const g = s.gente[id]; if (BB.PAREJA && BB.PAREJA.vive(s, id)) g.contacto = s.dia; // viven juntas: se ven diario
       if (g.despues) { g.despues = false; BB.L.mensaje(s, id, 'g_despues_' + voz(id), null, suya(s, 'despuesDe', id)); }
       if (s.dia - g.contacto < f.dias) continue;
       if (!g.extrano && !(BB.PAREJA && BB.PAREJA.enCita(s, id))) { g.extrano = true; BB.L.mensaje(s, id, 'g_extrano_' + voz(id), null, suya(s, 'extranoDe', id)); }
@@ -183,7 +183,9 @@
     const id = s.conQuien; if (!id) return []; const F = BB.FAMILIA;
     if (id === 'mentora') return F && F.eventoAqui(s) ? ['evento'] : [];
     const cita = !(s.tambien || []).length && !!(BB.PAREJA && BB.PAREJA.enCita(s, id));
-    const l = s.lugar === 'casa' ? (id === 'mama' ? E().familia.casa : []) : (cita ? E().pareja.citas : E().actividades)[s.lugar] || [];
+    // (parte 6) en casa: con mamá sola lo de su visita; a solas con su novia, cita en casa (algunas a su hora); si no, cosas de amigas
+    const hora = k => { const h = E().pareja.casaHoras[k]; return !h || (s.hora >= h[0] && s.hora < h[1]); };
+    const l = s.lugar === 'casa' ? (id === 'mama' && !(s.tambien || []).length ? E().familia.casa : (cita ? E().pareja.casa : E().casa).filter(hora)) : (cita ? E().pareja.citas : E().actividades)[s.lugar] || [];
     // lo especial de hoy: pastel si alguien cumple años; en su fiesta, soplar las velas
     return F ? F.extra(s, l) : l;
   }
@@ -207,21 +209,29 @@
   // invitar a una amiga al lugar donde está ella: llega (el reloj no se mueve)
   function invitar(s, id) {
     const g = s.gente[id], EV = BB.ECO;
-    if (s.lugar === 'casa') return no('e_en_casa'); if (!g || !g.conocida) return no('e_no_conoce'); if (!invitable(id)) return no('e_no_invita'); if (g.salio === s.dia) return no('e_ya_salio');
-    if (s.hora >= EV.viaje.cierra) return no('e_cerrado'); if (s.hora + E().salidaHoras > BB.ECO.viaje.cierra) return no('e_tarde');
+    if (!g || !g.conocida) return no('e_no_conoce'); if (!invitable(id)) return no('e_no_invita'); if (!puedeInvitar(s, id)) return no('e_ya_salio');
+    // (parte 6) a su casa se invita hasta las 22 h; afuera, mientras los lugares sigan abiertos
+    if (s.lugar === 'casa') { if (s.hora >= E().casaHasta) return no('e_tarde_casa'); }
+    else { if (s.hora >= EV.viaje.cierra) return no('e_cerrado'); if (s.hora + E().salidaHoras > BB.ECO.viaje.cierra) return no('e_tarde'); }
     // invita una por una: la primera es con quien platica; caben hasta 3. Con Ilona en su evento no se invita a nadie
     if (s.conQuien === 'mentora') return no('e_evento'); const ya = con(s); if (ya.includes(id)) return { ok: true };
     // con quien ya salió hoy se despide: la nueva empieza otra salida (sumarla al grupo lo dejaría todo bloqueado)
-    if (!ya.length || (s.gente[s.conQuien] && s.gente[s.conQuien].salio === s.dia)) { s.conQuien = id; s.tambien = []; if (persona(id).tipo === 'amiga' && g.novia && BB.L.azar(s) < E().noviasDe.invitar) pon(s, g.novia, id); return { ok: true }; } if (ya.length >= E().grupoMax) return no('e_grupo_lleno');
+    if (!ya.length || (s.gente[s.conQuien] && s.gente[s.conQuien].salio === s.dia && !(BB.PAREJA && BB.PAREJA.vive(s, s.conQuien)))) { s.conQuien = id; s.tambien = []; if (persona(id).tipo === 'amiga' && g.novia && BB.L.azar(s) < E().noviasDe.invitar) pon(s, g.novia, id); if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); return { ok: true }; } if (ya.length >= E().grupoMax) return no('e_grupo_lleno');
     s.tambien = [...(s.tambien || []), id]; return { ok: true };
   }
   // hacer algo juntas: mueve el reloj, sube la amistad, queda en el álbum (y la foto en Fotos) y platican
+  // ¿ya hicieron esto hoy? Con su novia que vive con ella, cada cosa una vez al día; con las demás, una salida al día
+  const vive = (s, id) => !!(BB.PAREJA && BB.PAREJA.vive(s, id));
+  // ¿se le puede invitar? (a su novia que vive con ella, siempre; a las demás, si no han salido hoy)
+  const puedeInvitar = (s, id) => !!s.gente[id] && (s.gente[id].salio !== s.dia || vive(s, id));
+  function yaHizo(s, id, act) { const g = s.gente[id]; return BB.PAREJA && BB.PAREJA.vive(s, id) ? !!(g.hechas && g.hechas[act] === s.dia) : g.salio === s.dia; }
   function salir(s, act) {
     // con quien sale o su novia, las salidas son citas (con sus propias actividades)
     // en grupo son cosas de amigas; las de cita son para ella y su novia (o con quien sale) solas
     const id = s.conQuien, g = id && s.gente[id], otras = s.tambien || [], cita = !otras.length && !!(BB.PAREJA && BB.PAREJA.enCita(s, id));
     if (!g || !lista(s).includes(act)) return no('e_nada');
-    if (g.salio === s.dia) return no('e_ya_salio'); if (s.hora + E().salidaHoras > BB.ECO.viaje.cierra) return no('e_tarde');
+    if (yaHizo(s, id, act) || otras.some(k => s.gente[k] && s.gente[k].salio === s.dia && !vive(s, k))) return no('e_ya_salio'); if (s.hora + E().salidaHoras > (s.lugar === 'casa' ? E().casaCierra : BB.ECO.viaje.cierra)) return no('e_tarde');
+    for (const k of [id, ...otras]) if (vive(s, k)) (s.gente[k].hechas = s.gente[k].hechas || {})[act] = s.dia;
     s.hora = Math.round((s.hora + E().salidaHoras) * 4) / 4; sube(s, id, E().salida); g.salio = s.dia; g.despues = !cita; s.hizoHoy = true;
     for (const k of otras) { const g2 = s.gente[k]; sube(s, k, E().salida); g2.salio = s.dia; g2.despues = true; }
     BB.L.recuerda(s, act === 'evento' ? 'evento_' + s.lugar : ['pastel', 'fiesta'].includes(act) ? act : 'sal_' + act); s.album[0].quien = id; if (otras.length) s.album[0].con = [...otras]; BB.L.marca(s, 'salida');
@@ -241,7 +251,7 @@
 
   // invitarla desde su hilo: se revisa todo en una copia; si se puede, ella camina al lugar, la amiga llega y le escribe
   function invitarA(s, id, lugar) {
-    const g = s.gente[id]; if (!g || !g.conocida) return no('e_no_conoce'); if (g.salio === s.dia) return no('e_ya_salio');
+    const g = s.gente[id]; if (!g || !g.conocida) return no('e_no_conoce'); if (!puedeInvitar(s, id)) return no('e_ya_salio');
     const c = BB.L.copia(s); if (c.lugar !== lugar) { const r = BB.L.ir(c, lugar); if (!r.ok) return r; }
     const r = invitar(c, id); if (!r.ok) return r;
     if (s.lugar !== lugar) BB.L.ir(s, lugar); invitar(s, id);
@@ -280,7 +290,7 @@
   // solo las que no han salido hoy (si una ya salió, llega la otra sola)
   function llegaPlan(s, lugar) {
     const p = s.grupo && s.grupo.plan; if (!p || p.hecho || p.dia !== s.dia || p.lugar !== lugar || s.conQuien) return null;
-    const libre = k => s.gente[k] && s.gente[k].conocida && s.gente[k].salio !== s.dia;
+    const libre = k => s.gente[k] && s.gente[k].conocida && puedeInvitar(s, k);
     const van = [p.quien, ...grupo(s).filter(k => k !== p.quien).sort((a, b) => s.gente[b].nivel - s.gente[a].nivel)].filter(libre);
     p.hecho = true; if (!van.length) return null; s.conQuien = van[0]; s.tambien = van[1] ? [van[1]] : []; return van[0];
   }
@@ -322,10 +332,10 @@
   function etiqueta(s, id) {
     const T = BB.I.T, p = persona(id), g = s.gente[id] || {}, PA = BB.PAREJA;
     if (familia(id)) return T('g_et_' + p.tipo);
-    if (g.estado === 'novias') return T('g_et_novia'); if (g.estado === 'saliendo') return T('g_et_saliendo');
+    if (g.estado === 'novias') return T(g.vive ? 'g_et_vive' : 'g_et_novia'); if (g.estado === 'saliendo') return T('g_et_saliendo');
     const r = T('g_rango_' + rango(g.nivel || 0));
     if (g.novia) return r + T('g_et_tieneNovia');
     return r + (['amiga', 'pareja'].includes(p.tipo) && !(PA && PA.novia(s)) ? T('g_et_libre') : '');
   }
-  BB.GENTE = { etiqueta, abrazo, piropo, PIROPOS, coquetea, pon, acompana, saludo, estado, vista, base, nombre, invitable, familia, con, lista, conocidas, grupo, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
+  BB.GENTE = { puedeInvitar, yaHizo, etiqueta, abrazo, piropo, PIROPOS, coquetea, pon, acompana, saludo, estado, vista, base, nombre, invitable, familia, con, lista, conocidas, grupo, rango, sube, dia, platica, texto, responde, aparece, invitar, salir, vestir, platicaTel, invitarA, respondeGrupo, llegaPlan };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

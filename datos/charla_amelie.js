@@ -305,4 +305,47 @@
     { nombre: t('Una pulserita de listón', 'A little ribbon bracelet'), dice: t('Te hice otra pulserita, igualita a la mía. 🎀', 'I made you another bracelet, just like mine. 🎀') },
     { nombre: t('Un dibujo de las dos', 'A drawing of the two of us'), dice: t('Dibujé a las dos en nuestro café, con taza y todo. ☕', 'I drew the two of us at our café, cups and all. ☕') },
   ];
+
+  /* Parte 6: en casa de la jugadora y mudanza. */
+  pz.temaDe[ID].casa = [
+    tm('¡Qué lindo tu depa! 🌷 Se siente tan acogedor. ¿Puedo ver tus plantitas?', 'Your place is so lovely! 🌷 It feels so cozy. Can I see your little plants?',
+      ['Claro, y la más bonita eres tú.', 'Of course, and the prettiest one is you.'],
+      ['Ya les dije que venías. Se peinaron.', 'I told them you were coming. They combed their leaves.'],
+      ['Pasa, están junto a la ventana.', 'Come in, they’re by the window.']),
+    tm('Esta cobijita es suavecita. ¿Me envuelvo un poquito mientras haces chocolate caliente?', 'This blanket is so soft. Can I wrap up a little while you make hot chocolate?',
+      ['Te lo hago con mucho cariño.', 'I’ll make it with lots of love.'],
+      ['Lo preparo con malvaviscos de gala.', 'I’ll make it with fancy marshmallows.'],
+      ['Claro, ponte cómoda.', 'Sure, make yourself comfortable.']),
+    tm('Me encanta tu cocinita. Tiene todo en su lugar. ¿Hacemos galletas?', 'I love your little kitchen. Everything has its place. Shall we bake cookies?',
+      ['Sí, y las decoramos con corazones.', 'Yes, and we decorate them with hearts.'],
+      ['Yo pongo la harina y también mi nariz.', 'I’ll add the flour, and also my nose.'],
+      ['Me parece un buen plan.', 'Sounds like a good plan.']),
+    tm('¿Y si vemos una peli en tu sala? Traje mi lista de las que me hacen llorar bonito. 🎬', 'What if we watch a movie in your living room? I brought my list of the ones that make me cry in a good way. 🎬',
+      ['Quiero verlas todas contigo.', 'I want to watch them all with you.'],
+      ['Yo traigo pañuelos y tú los corazones.', 'I’ll bring tissues and you bring the hearts.'],
+      ['Elige tú, yo me acomodo.', 'You pick, I’ll get settled.']),
+    tm('Ese rincón junto al sillón se vería perfecto con una florcita. 🌸 ¿Le pongo una?', 'That corner by the couch would look perfect with a little flower. 🌸 Shall I put one there?',
+      ['Sí, así me acuerdo de ti.', 'Yes, so I’ll think of you.'],
+      ['Si es de tela, no me la mato.', 'If it’s a fake one, I won’t kill it.'],
+      ['Buena idea, le va bien.', 'Good idea, it suits the spot.']),
+    tm('Aquí huele rico, a café y a hogar. ☕ Me siento muy tranquila.', 'It smells so good here, like coffee and home. ☕ I feel so calm.',
+      ['Me alegra que te sientas así.', 'I’m glad you feel that way.'],
+      ['Es mi perfume de casa: Eau de Tostada.', 'It’s my house perfume: Eau de Toast.'],
+      ['Aquí siempre eres bienvenida.', 'You’re always welcome here.']),
+  ];
+  PL.escritas = PL.escritas || {};
+  PL.escritas['amelie.mudanza'] = { pasos: [
+    paso('¡Sí, sí, sí! 🥹 Quiero vivir contigo. Ya empecé a guardar mis cositas en cajitas con florecitas.', 'Yes, yes, yes! 🥹 I want to live with you. I already started packing my things into little flowery boxes.',
+      o('dulce', 'Me haces tan feliz, Amélie.', 'You make me so happy, Amélie.', '💗 Y tú a mí, muchísimo.', '💗 And you make me so happy too.'),
+      o('chistosa', 'Con tantas cajitas, ¿cabré yo?', 'With so many little boxes, will I still fit?', '¡Jaja! Tú te quedas en el mejor lugar.', 'Haha! You get the best spot.'),
+      o('tranquila', 'Qué bonito. Te espero con calma.', 'How lovely. I’ll be waiting, nice and calm.', 'Gracias por darme un lugar.', 'Thank you for making room for me.')),
+    paso('Traigo mi taza de florecitas, mis plantitas y mi cobija suavecita. ¿Dónde las pongo? 🌷', 'I’m bringing my flower cup, my little plants and my soft blanket. Where should I put them? 🌷',
+      o('dulce', 'Donde quieras, esta ya es tu casa.', 'Wherever you like, this is your home too.', 'Qué ternura, me emociona. 🌸', 'How sweet, I’m so moved. 🌸'),
+      o('chistosa', 'Las plantas junto a la ventana, la cobija en el sillón.', 'Plants by the window, blanket on the couch.', '¡Jaja! Ya tengo mapa de mi nuevo hogar.', 'Haha! Now I have a map of my new home.'),
+      o('tranquila', 'Hay un espacio vacío en el estante.', 'There’s an empty spot on the shelf.', 'Perfecto, ahí va mi taza.', 'Perfect, my cup goes there.')),
+    paso('Nuestra primera noche aquí, ¿vemos una peli abrazadas con chocolate caliente? ☕', 'Our first night here, shall we cuddle up with a movie and hot chocolate? ☕',
+      o('dulce', 'Es el mejor plan del mundo.', 'It’s the best plan in the world.', '💗💗 Ya quiero que sea hoy.', '💗💗 I can’t wait for tonight.'),
+      o('chistosa', 'Yo me duermo a media peli, como siempre.', 'I’ll nod off halfway through, as usual.', '¡Jaja! Te tapo con mi cobija.', 'Haha! I’ll cover you with my blanket.'),
+      o('tranquila', 'Sí. Una noche tranquila contigo.', 'Yes. A quiet night with you.', '🌷 Eso es todo lo que quiero.', '🌷 That’s all I want.')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

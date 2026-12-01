@@ -8,7 +8,7 @@
   P.invitar = () => U.hoja(T('g_invitar_t'), () => {
     const s = A.s;
     return el('div', 'acciones invitar', G.conocidas(s).filter(id => G.invitable(id) && !G.con(s).includes(id)).map(id => {
-      const b = boton('', () => { U.cierraHoja(); P.hace(G.invitar(A.s, id)); }, 'bt grandota', { k: 'inv' + id, no: s.gente[id].salio === s.dia });
+      const b = boton('', () => { U.cierraHoja(); P.hace(G.invitar(A.s, id)); }, 'bt grandota', { k: 'inv' + id, no: !G.puedeInvitar(s, id) });
       b.append(el('span', 'crece', el('b', '', nombre(id)), el('small', '', G.etiqueta(s, id))));
       return b;
     }));

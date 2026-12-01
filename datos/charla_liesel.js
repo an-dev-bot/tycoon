@@ -203,4 +203,50 @@
     t('¡Liesel, respira! …Respiré. Y me sigues gustando. 😊', 'Liesel, breathe! …I breathed. And I still like you. 😊'),
     t('Me tomé de la mesa para no volar como pétalo. 🌸', 'I held on to the table so I wouldn’t fly away like a petal. 🌸'),
   ];
+
+  // ---- Parte 6: en casa de la jugadora y mudarse juntas ----
+  const o = (tono, es, en, res, ren, broma) => ({ tono, es, en, responde: t(res, ren), ...(broma ? { broma } : {}) });
+  const paso = (es, en, ...opciones) => ({ dice: t(es, en), opciones });
+
+  pz.temaDe[ID].casa = [
+    tm('Tu depa huele a hogar. ¿Tienes una maceta libre? Le traje un esqueje a tu ventana. 🌱', 'Your place smells like home. Do you have an empty pot? I brought a cutting for your window. 🌱',
+      ['Para tu esqueje, la mejor ventana.', 'The best window for your cutting.'],
+      ['Si se muere, le hacemos un funeral bonito.', 'If it dies, we’ll give it a lovely funeral.'],
+      ['Sí, aquí le da buena luz.', 'Yes, it gets good light here.']),
+    tm('Ay, qué suave está tu cobija. ¿Me la prestas un ratito? Me envuelvo como capullo. 🦋', 'Oh, your blanket is so soft. Can I borrow it for a bit? I’ll wrap up like a cocoon. 🦋',
+      ['Quédate con ella, te ves tan a gusto.', 'Keep it, you look so comfy.'],
+      ['Cuando salgas del capullo, ¿serás mariposa?', 'When you come out of the cocoon, will you be a butterfly?'],
+      ['Claro, ponte cómoda.', 'Of course, make yourself comfortable.']),
+    tm('Me gusta cómo acomodaste la sala. Se ve que cada cosita tiene su lugar. 🛋️', 'I like how you arranged the living room. You can tell every little thing has its place. 🛋️',
+      ['Se siente más bonito contigo aquí.', 'It feels prettier with you here.'],
+      ['Tiene su lugar… menos las calcetas, claro.', 'Everything has its place… except the socks, of course.'],
+      ['Gracias, me llevó un buen rato.', 'Thanks, it took me a good while.']),
+    tm('¿Preparo yo el té? Traje manzanilla con un poquito de lavanda. 🍵', 'Shall I make the tea? I brought chamomile with a little lavender. 🍵',
+      ['Sí, por favor, huele delicioso.', 'Yes, please, it smells delicious.'],
+      ['Tú el té, yo la galleta. Trabajo en equipo.', 'You make the tea, I’ll bring the cookie. Teamwork.'],
+      ['Me parece muy bien, gracias.', 'Sounds great, thanks.']),
+    tm('Si pongo estas peonías en tu mesa, ¿te late? Un ramito para que tu casa me sonría. 💐', 'If I put these peonies on your table, do you like it? A little bouquet so your home smiles at me. 💐',
+      ['Con flores y contigo, mi casa es feliz.', 'With flowers and you, my home is happy.'],
+      ['Una peonía más y esto ya es florería.', 'One more peony and this is a flower shop.'],
+      ['Se van a ver lindas ahí.', 'They’ll look lovely there.']),
+    tm('¿Vemos una peli en tu sofá? Yo llevo palomitas con canela y tú eliges la peli. 🍿', 'Shall we watch a movie on your couch? I’ll bring cinnamon popcorn and you pick the movie. 🍿',
+      ['Me encantaría, hazte un lugarcito junto a mí.', 'I’d love that, make yourself a spot next to me.'],
+      ['Yo elijo la peli y tú te duermes a la mitad.', 'I pick the movie and you fall asleep halfway.'],
+      ['Va, una tranquila y nos quedamos acurrucadas.', 'Deal, a quiet one and we stay cozy.']),
+  ];
+
+  PL.escritas['liesel.mudanza'] = { pasos: [
+    paso('Me pediste que viva contigo… ¡sí, sí, mil veces sí! Se me llenó el pecho de flores. 🌷', 'You asked me to live with you… yes, yes, a thousand times yes! My chest filled up with flowers. 🌷',
+      o('dulce', 'Quiero verte cada mañana al despertar.', 'I want to see you every morning when I wake up.', '¡Ay, qué bonito! Ya me imagino los desayunos juntas. 💗', 'Aww, so lovely! I can already picture our breakfasts together. 💗'),
+      o('chistosa', 'Aviso: la casa ya es medio florería, vas a encajar.', 'Heads up: the place is half flower shop already, you’ll fit right in.', '¡Jaja! Entonces no voy a extrañar nada. 🌸', 'Haha! Then I won’t miss a thing. 🌸'),
+      o('tranquila', 'Qué bueno que aceptes. Con calma lo organizamos.', 'I’m glad you said yes. We’ll sort it out slowly.', 'Sí, sin prisa, paso a paso. Gracias por confiar en mí. 🌿', 'Yes, no rush, step by step. Thanks for trusting me. 🌿')),
+    paso('Llevaré mis plantitas, mi tetera y un cojín de tulipanes. ¿Dónde pongo mis cosas? 🪴', 'I’ll bring my little plants, my teapot and a tulip cushion. Where do I put my things? 🪴',
+      o('dulce', 'Donde tú quieras, esta casa también es tuya.', 'Wherever you like, this home is yours too.', 'Qué ternura. Entonces las plantas van en la ventana grande. 🌱', 'How sweet. Then the plants go in the big window. 🌱'),
+      o('chistosa', 'Las plantas en la ventana; el cojín, de dueño del sofá.', 'Plants in the window; the cushion, as the couch’s owner.', '¡Hecho! El cojín va a mandar en la sala. 😂', 'Done! The cushion will rule the living room. 😂'),
+      o('tranquila', 'Te hago un huequito en cada cuarto.', 'I’ll make a little spot for you in every room.', 'Con eso me basta. Gracias, linda. 🌷', 'That’s all I need. Thanks, lovely. 🌷')),
+    paso('Para nuestra primera noche juntas, ¿qué tal una peli, té y la cobija grande? 🍿', 'For our first night together, how about a movie, tea and the big blanket? 🍿',
+      o('dulce', 'Sí, con tu mano en la mía todo el rato.', 'Yes, with your hand in mine the whole time.', 'Ay, me muero de ternura. Será la mejor noche. 🥹', 'Aww, I’m melting. It’ll be the best night. 🥹'),
+      o('chistosa', 'Yo traigo las palomitas, tú los ronquidos, ¿va?', 'I’ll bring the popcorn, you bring the snoring, deal?', '¡Yo no ronco! …Bueno, solo un poquito. 😂', 'I don’t snore! …Okay, just a little. 😂'),
+      o('tranquila', 'Suena perfecto. Una peli suave y a descansar.', 'Sounds perfect. A gentle movie and some rest.', 'Perfecto. Será nuestra primera costumbre juntas. 🌙', 'Perfect. It’ll be our first little tradition together. 🌙')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

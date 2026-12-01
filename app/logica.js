@@ -91,14 +91,14 @@
     reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null; s.mano = null;
     if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
     // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
-    if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar);
+    if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar); if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); // (parte 6) su novia que vive con ella va con ella
     return { ok: true, horas: h, nueva };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día
   function dormir(s) {
     if (s.lugar !== 'casa') return no('e_en_casa');
-    const tarde = s.hora > E.dormir.tarde; cierraDia(s, false);
-    s.hora = tarde ? E.dormir.despiertaTarde : E.dormir.despierta;
+    const tarde = s.hora > E.dormir.tarde; s.conQuien = null; s.tambien = []; s.acompana = null; s.platica = null; cierraDia(s, false); // sus invitadas se van a sus casas
+    s.hora = tarde ? E.dormir.despiertaTarde : E.dormir.despierta; if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); // despiertan juntas
     return { ok: true };
   }
   function desmaquillar(s) { s.ap.mk = {}; }
@@ -227,7 +227,7 @@
     const horas = (ahora - s.ultimaVez) / 3600000, dias = Math.max(0, Math.min(E.ausente.maxDias, Math.floor(horas / E.ausente.horasPorDia)));
     s.ultimaVez = ahora; if (s.ajustes.ausente !== 'auto' || dias < 1) return { dias: 0 };
     s.lugar = 'casa'; for (let d = 0; d < dias; d++) cierraDia(s, d === dias - 1 ? 'llega' : true); // el último es el día al que vuelve
-    s.hora = E.dormir.despierta;
+    s.hora = E.dormir.despierta; if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); // su novia que vive con ella, ahí está
     const frase = 'm_extrana_' + entero(s, 1, E.ausente.frases); mensaje(s, 'sistema', frase); // un aviso del juego, no lo firma Ilona
     return { dias, frase, misiones: misiones(s).lista.length };
   }

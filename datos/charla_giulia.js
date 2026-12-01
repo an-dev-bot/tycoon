@@ -257,4 +257,47 @@
     { nombre: t('Un cartel de nuestra telenovela', 'A poster of our soap opera'), dice: t('Dibujé el cartel de nuestra telenovela. Tú sales en grande, claro. 📺', 'I drew the poster for our soap opera. You’re in big letters, of course. 📺') },
     { nombre: t('Una piedrita brillosa', 'A sparkly little stone'), dice: t('Encontré esta piedrita que brilla como tú cuando te ríes. ✨', 'I found this little stone that sparkles like you when you laugh. ✨') },
   ];
+
+  /* Parte 6: en casa de la jugadora y mudanza. */
+  pz.temaDe[ID].casa = [
+    tm('¡Tu depa es un set de película! 🎬 Ya me imagino aquí la escena del drama… y el final feliz.', 'Your place is a movie set! 🎬 I can already picture the drama scene here… and the happy ending.',
+      ['Y tú eres la estrella de mis días.', 'And you’re the star of my days.'],
+      ['Silencio, que estamos grabando.', 'Quiet on set, we’re rolling.'],
+      ['Pasa y siéntete como en casa.', 'Come in and make yourself at home.']),
+    tm('Necesito saludar a tus plantas. Hola, hola. ¿Ya conocen a Doña Rosa? Es un poco famosa. 🌱', 'I need to say hi to your plants. Hello, hello. Have they met Lady Rose? She’s kind of famous. 🌱',
+      ['Les encantaría conocerla.', 'They’d love to meet her.'],
+      ['Mis plantas son de pocas palabras.', 'My plants are people of few words.'],
+      ['Ven, te las presento.', 'Come on, let me introduce them.']),
+    tm('Tu sofá es un abrazo gigante. Me voy a quedar a vivir aquí un ratito, ¿eh?', 'Your couch is one giant hug. I’m going to live here for a little while, okay?',
+      ['Quédate todo lo que quieras.', 'Stay as long as you like.'],
+      ['Para quedarte, se necesitan palomitas.', 'To stay, popcorn is required.'],
+      ['Ponte cómoda, voy por una manta.', 'Get comfy, I’ll grab a blanket.']),
+    tm('Yo preparo el chisme y tú la cena, ¿trato? Hoy tengo uno bien picante. 🍝', 'I’ll prepare the gossip and you make dinner, deal? Today I have a really spicy one. 🍝',
+      ['Trato. Platícame todo.', 'Deal. Tell me everything.'],
+      ['Yo pongo la pasta, tú el drama.', 'I’ll bring the pasta, you bring the drama.'],
+      ['Va, así platicamos mientras cocino.', 'Sure, we can chat while I cook.']),
+    tm('¿Y si hacemos noche de peli? Yo escojo y tú opinas. Bueno, tú opinas, pero yo escojo. 😌', 'What if we have movie night? I pick and you weigh in. Well, you weigh in, but I pick. 😌',
+      ['Elige la que quieras, yo ya gané.', 'Pick any one, I already won.'],
+      ['Entonces yo escojo las palomitas.', 'Then I pick the popcorn.'],
+      ['Me parece perfecto.', 'Sounds perfect to me.']),
+    tm('Me gusta cómo huele tu casa. A café y a sábado por la tarde. ☕', 'I like how your home smells. Like coffee and a Saturday afternoon. ☕',
+      ['Es porque tú estás aquí.', 'It’s because you’re here.'],
+      ['Es la vela de «tarde de chisme».', 'It’s the “gossip afternoon” candle.'],
+      ['Gracias, es mi lugar favorito.', 'Thanks, it’s my favorite place.']),
+  ];
+  PL.escritas = PL.escritas || {};
+  PL.escritas['giulia.mudanza'] = { pasos: [
+    paso('¡¿Quieres que viva contigo?! 😭 Dame un segundo, voy a hacer un discurso… ¡SÍ! ¡Mil veces sí!', 'You want me to live with you?! 😭 Give me a second, I’m about to give a speech… YES! A thousand times yes!',
+      o('dulce', 'Sabía que dirías que sí.', 'I knew you’d say yes.', '💕 Eres la mejor persona del mundo.', '💕 You’re the best person in the world.'),
+      o('chistosa', '¿El discurso va con luces y música?', 'Does the speech come with lights and music?', '¡Jajaja! Ya lo tengo ensayado.', 'Hahaha! I’ve already rehearsed it.'),
+      o('tranquila', 'Gracias por decir que sí.', 'Thank you for saying yes.', 'Gracias a ti por pedírmelo.', 'Thank you for asking me.')),
+    paso('Llevo mis disfraces, mis listones y a Doña Rosa, ¡que sea la primera en mudarse! 🌱 ¿Dónde pongo todo?', 'I’m bringing my costumes, my ribbons and Lady Rose, she moves in first! 🌱 Where do I put everything?',
+      o('dulce', 'Donde quieras, aquí también es tuyo.', 'Wherever you like, this is yours too.', 'Aww, me vas a hacer llorar de felicidad.', 'Aww, you’re going to make me tear up with joy.'),
+      o('chistosa', 'Doña Rosa se queda con la mejor ventana.', 'Lady Rose gets the best window.', '¡Jaja! Ya era hora de que la respetaran.', 'Haha! About time someone respected her.'),
+      o('tranquila', 'Hay lugar en el estante y junto a la ventana.', 'There’s room on the shelf and by the window.', 'Perfecto, todo cabe. Casi.', 'Perfect, it all fits. Almost.')),
+    paso('Nuestra primera noche de peli en casa. Yo escojo la peli, tú las palomitas, y las dos la cobija. 🍿', 'Our first movie night at home. I pick the movie, you pick the popcorn, and we share the blanket. 🍿',
+      o('dulce', 'Qué ganas de estrenar nuestra casa así.', 'I can’t wait to start our home like this.', '💕 Va a ser perfecto.', '💕 It’s going to be perfect.'),
+      o('chistosa', 'Con tal de que no sea otra telenovela de cuarenta capítulos.', 'As long as it’s not another forty-episode soap.', '¡Jajaja! Ya veremos… 📺', 'Hahaha! We’ll see… 📺'),
+      o('tranquila', 'Suena genial. Una noche tranquila.', 'Sounds great. A quiet night.', '🌷 Contigo, mi plan favorito.', '🌷 With you, my favorite plan.')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

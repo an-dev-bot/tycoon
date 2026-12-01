@@ -23,8 +23,16 @@
   const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], comedor: ['cocinar', 'limpiar'], vestidor: ['limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
   function barra(s) {
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
-    // mamá de visita: tomar un té o cocinar juntas (y luego platican)
-    const visita = BB.FAMILIA && BB.FAMILIA.recibe(s) ? E.gente.familia.casa.map(k => U.accion(k === 'te' ? 'cafe' : 'cocinar', T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => P.platica()), { k: 'sal' + k, no: s.gente.mama.salio === s.dia })).concat([U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })]) : [];
+    // (parte 6) con invitadas (o mamá de visita): lo que pueden hacer juntas; con muchas cosas (con su novia), en una hoja
+    const G = BB.GENTE, PA = BB.PAREJA; if (BB.FAMILIA) BB.FAMILIA.recibe(s); const c = G.con(s), am = s.conQuien, acts = c.length ? G.lista(s) : [];
+    const ico = k => BB.ICONOS['sal_' + k] ? 'sal_' + k : k, ya = k => G.yaHizo ? G.yaHizo(s, am, k) : s.gente[am].salio === s.dia, hazla = k => P.hace(G.salir(A.s, k), () => P.platica());
+    const hoja = () => U.hoja(T('g_juntas'), () => el('div', 'acciones', G.lista(A.s).map(k => { const b = boton('', () => { U.cierraHoja(); hazla(k); }, 'bt grandota', { k: 'sal' + k, no: ya(k) }); b.append(U.icono(ico(k), 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: E.gente.salidaHoras })))); return b; })));
+    const nv = PA && PA.novia(s), gn = nv && s.gente[nv];
+    const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => hazla(k), { k: 'sal' + k, no: ya(k) })))
+      .concat(gn && c.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
+      .concat(P.extrasCasa ? P.extrasCasa(s) : [])
+      .concat(c.length ? [U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })] : [])
+      .concat(s.hora < E.gente.casaHasta && c.length < E.gente.grupoMax && ui.vista !== 'cuarto' ? [U.accion('invitar', T('g_invitar_corto'), '', P.invitar, { k: 'invitar', nombre: T('g_invitar') })] : []);
     const b = U.barraAcc(visita.concat((BARRA[ui.vista] || ['limpiar']).map(k => U.accion(k, T('b_' + k), sub(k, s), () => haz(k), { k: 'a' + k, no: !puede(k, s), cls: k === 'dormir' && s.hora >= 21 ? 'fuerte' : '' }))));
     if (b.children.length > 5) b.classList.add('dos'); return b; // con mamá de visita, dos renglones para que nada se corte
   }
@@ -44,10 +52,11 @@
       const c = { ...o, noche, ella: aqui, sinElla: true, ...reparte(hh) }, ar = c.arriba, r = [U.escena('casa' + JSON.stringify(c), () => BB.DEPA.casa(c), e)];
       if (aqui) {
         const f = U.figura({ ...L.vista(s), sinSombra: true }, e, noche); f.style.left = (50 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; f.style.top = (ar + 183 - BB.ELLA.SUELO) * e + 'px'; r.push(f);
-        // mamá de visita, a su lado
-        if (s.conQuien === 'mama') { const m = U.figura({ ...BB.GENTE.vista(s, 'mama'), sinSombra: true }, e, noche); m.style.left = (88 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = 'mama'; m.setAttribute('aria-label', BB.GENTE.nombre('mama')); r.push(m);
-          // (parte 5) a veces viene con Margit
-          const ac = BB.GENTE.acompana(s); if (ac) { const g = U.figura({ ...BB.GENTE.vista(s, ac), sinSombra: true }, e, noche); g.style.left = (12 + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; g.style.top = f.style.top; g.dataset.k = 'acompana'; g.dataset.quien = ac; g.setAttribute('aria-label', BB.GENTE.nombre(ac)); r.push(g); } }
+        // (parte 6) sus invitadas (o mamá de visita) a su lado; con 3, más juntitas para que quepan
+        const G = BB.GENTE, ac = G.acompana(s), quienes = G.con(s).concat(ac ? [ac] : []), X = quienes.length >= 3 ? [82, 18, -14] : [88, 12];
+        quienes.slice(0, 3).forEach((id, i) => { const m = U.figura({ ...G.vista(s, id), sinSombra: true }, e, noche); m.style.left = (X[i] + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0]) * e + 'px'; m.style.top = f.style.top; m.dataset.k = id === 'mama' ? 'mama' : id === ac ? 'acompana' : 'invitada' + (i ? i + 1 : ''); m.dataset.quien = id; m.setAttribute('aria-label', G.nombre(id)); r.push(m);
+          // después de un abrazo, un corazoncito sobre ella (también mamá y Margit)
+          const gk = G.estado(s, id); if (gk && gk.abrazo === s.dia) { const c = U.icono('corazon', e * .7); c.classList.add('corazon', 'abrazo'); c.dataset.k = 'abrazado' + id; c.setAttribute('aria-hidden', 'true'); c.style.left = (X[i] + (BB.DEPA.DX[o.vista] || 0) + U.CORTE[0] + 23) * e + 'px'; c.style.top = (ar + 18) * e + 'px'; r.push(c); } });
         for (const z of BB.DEPA.toca({ ...o, ella: true }).map(z => ({ ...z, y: z.y + ar }))) r.push(U.toca(z, e, W, hh, { ico: TOCA[z.k][0], nombre: cosa(z.k, s), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' }));
       }
       return r;

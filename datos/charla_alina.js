@@ -136,4 +136,37 @@
     t('Qué bonito. Me late rápido, como en un allegro.', 'How lovely. My heart’s going fast, like an allegro.'),
     t('Me sonrojo y no hay peinado que lo esconda. 🙈', 'I’m blushing and no hairstyle can hide it. 🙈'),
   ];
+  const o = (tono, es, en, res, ren, broma) => ({ tono, es, en, responde: t(res, ren), ...(broma ? { broma } : {}) });
+  const paso = (es, en, ...opciones) => ({ dice: t(es, en), opciones });
+  /* ---------- en casa de la jugadora y mudarse juntas ---------- */
+  pz.temaDe[ID].casa = [
+    tm('Qué bonita luz entra por tu ventana. Aquí se podría tocar un vals.', 'What lovely light comes through your window. You could play a waltz in here.',
+      ['Algún día lo bailamos aquí mismo.', 'Someday we’ll dance it right here.'], ['Con mis muebles de obstáculo, sería un vals extremo. 😄', 'With my furniture as obstacles, it’d be an extreme waltz. 😄'], ['Sí, a esta hora se ve muy linda la sala.', 'Yes, the living room looks lovely at this hour.']),
+    tm('Me gusta cómo acomodaste los cojines. Cada uno tiene su lugar.', 'I like how you arranged the cushions. Each one has its place.',
+      ['Los acomodé pensando en que te sentaras tú.', 'I arranged them thinking you’d sit here.'], ['En realidad se cayeron así y los dejé. 😂', 'Honestly they fell like that and I left them. 😂'], ['Gracias, me gusta que esté ordenadito.', 'Thanks, I like it tidy.']),
+    tm('¿Me prestas tu cobija? La de tonos suaves. Se ve calientita.', 'May I borrow your blanket? The one in soft tones. It looks so warm.',
+      ['Claro, y te la acomodo yo. 🤍', 'Of course, and I’ll tuck it around you. 🤍'], ['Solo si me dejas la mitad, yo también tengo frío.', 'Only if you leave me half, I’m cold too.'], ['Toma, está recién lavada.', 'Here, it’s freshly washed.']),
+    tm('Tus plantas están contentas. Se nota que las cuidas con cariño.', 'Your plants are happy. You can tell you look after them with love.',
+      ['Les hablo todas las mañanas, ¿tú crees? 🌿', 'I talk to them every morning, can you believe it? 🌿'], ['Esa de ahí ya casi se muere, pero no le digas.', 'That one over there is nearly gone, but don’t tell her.'], ['Gracias, cada una tiene su rincón de luz.', 'Thanks, each one has its own corner of light.']),
+    tm('Huele a hogar aquí. ¿Pongo agua para un té? Me muevo en tu cocina como en la mía.', 'It smells like home in here. Shall I put water on for tea? I move around your kitchen like my own.',
+      ['Hazlo, estás en tu casa también.', 'Please do, this is your home too.'], ['Cuidado, que la estufa tiene carácter. 😂', 'Careful, the stove has a personality. 😂'], ['Sí, gracias. Las tazas están ahí arriba.', 'Yes, thanks. The cups are up there.']),
+    tm('¿Y si vemos una peli? Con la luz bajita y algo calientito.', 'What if we watch a movie? With soft light and something warm.',
+      ['Me encantaría, pegaditas en el sillón.', 'I’d love that, cuddled up on the couch.'], ['Yo pongo las palomitas, tú la peli que me dé miedo. 🍿', 'I’ll make the popcorn, you pick the one that scares me. 🍿'], ['Buen plan. Escoge tú.', 'Good plan. You choose.']),
+  ];
+  Object.assign(PL.escritas, {
+    'alina.mudanza': { pasos: [
+      paso('Sí, quiero vivir contigo. Llevo días imaginándolo y ya me sonrojé tres veces. 🎹', 'Yes, I want to live with you. I’ve been imagining it for days and I’ve already blushed three times. 🎹',
+        o('dulce', 'Me haces muy feliz, Alina.', 'You make me so happy, Alina.', 'Y tú a mí. Todo se siente en su sitio.', 'And you, me. Everything feels in its place.'),
+        o('chistosa', 'Cuatro sonrojos y te mudas a mi corazón. 😄', 'Four blushes and you move into my heart. 😄', 'Jaja, ese ya lo tenía ocupado. Aquí voy.', 'Haha, I already live there. Here I come.'),
+        o('tranquila', 'Qué bonito. Te estaba esperando.', 'How lovely. I was waiting for you.', 'Qué calma me da escucharte decir eso.', 'It calms me so much to hear you say that.')),
+      paso('Voy a traer mi teclado, mis partituras y mi taza de siempre. ¿Dónde los pongo?', 'I’ll bring my keyboard, my sheet music and my usual cup. Where do I put them?',
+        o('dulce', 'Junto a la ventana, donde entra la luz.', 'By the window, where the light comes in.', 'Perfecto. Ahí tocaré para ti.', 'Perfect. I’ll play for you there.'),
+        o('chistosa', 'En donde quieras, menos encima de mis galletas. 🍪', 'Anywhere you like, except on top of my cookies. 🍪', 'Trato hecho. Las galletas son sagradas.', 'Deal. The cookies are sacred.'),
+        o('tranquila', 'Haremos un rinconcito solo tuyo.', 'We’ll make a little corner just for you.', 'Gracias. Lo acomodaré con mucho cuidado.', 'Thank you. I’ll arrange it very carefully.')),
+      paso('Nuestra primera noche de peli juntas en casa. Yo llevo la cobija, tú escoges la peli.', 'Our first movie night together at home. I’ll bring the blanket, you pick the movie.',
+        o('dulce', 'Me encantan las noches contigo. 🤍', 'I love the nights with you. 🤍', 'Y esta será la primera de muchas.', 'And this will be the first of many.'),
+        o('chistosa', 'Voy a escoger una donde se asusten los dos. 😂', 'I’ll pick one where we both get scared. 😂', 'Entonces tomaré tu mano. Para los nervios.', 'Then I’ll hold your hand. For the nerves.'),
+        o('tranquila', 'Suena perfecto. Té y peli.', 'Sounds perfect. Tea and a movie.', 'Qué tranquilidad tan linda. Gracias.', 'What a lovely calm. Thank you.')),
+    ] },
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -72,6 +72,7 @@
     buscar: ['..kkk....', '.k...k...', 'k..a..k..', 'k.....k..', 'k.....k..', '.k...k...', '..kkkkk..', '......kk.', '.......kk'],
     azar: ['ooooooo', 'oaoooao', 'ooooooo', 'oooaooo', 'ooooooo', 'oaoooao', 'ooooooo'],
     corazon: ['.oo.oo.', 'oaooooo', 'ooooooo', 'ooooooo', '.ooooo.', '..ooo..', '...o...'],
+    estrellas: ['...y.....', '..yyy..y.', '...y.....', '.......c.', '..c...ccc', '.ccc...c.', '..c..y...', '....yyy..', '.....y...'],
     abrazo: ['.oo...pp.', 'oaoo.ppap', 'oooopppp.', '.oooppp..', '..oopp...', '..ooppp..', '.oo..ppp.'],
     flores: ['.o...p.', 'oyo.pyp', '.o...p.', '.g...g.', '..g.g..', '...g...', '...g...'],
     regalo: ['..o.o..', '...o...', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy', 'yyyoyyy'],
@@ -79,6 +80,8 @@
   };
   // las salidas con una amiga, en Momentos
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
+  // (parte 6) lo que hacen en casa
+  Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // las citas y los momentos de pareja
   Object.assign(I, { sal_cena: I.cafe, sal_postre: I.desayunoCafe, sal_flores: I.flores, sal_atardecer: I.pasear, sal_picnicCita: I.picnic, sal_fotoCita: I.fotos, sal_spa: I.consentirse, sal_aJuego: I.ropa, beso: I.corazon, novias: I.corazon, primeraCita: I.corazon, regalo: I.regalo });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -27,7 +27,7 @@
   // ir a un lugar: se revisa que se pueda, se ve el mapa, camina y entra
   P.viaja = (lugar, fn) => {
     const s = A.s, de = s.lugar, hazlo = fn || (q => L.ir(q, lugar)); if (U.ocupada) return; const r = hazlo(L.copia(s)); if (!r.ok) { U.aviso(T(r.error)); return; }
-    if (fn && s.lugar === lugar) { P.hace(fn(s), () => { ui.mapa = false; ui.tab = 'ciudad'; }); return; }
+    if (fn && s.lugar === lugar) { P.hace(fn(s), () => { ui.mapa = false; ui.tab = lugar === 'casa' ? 'casa' : 'ciudad'; }); return; }
     const llega = () => P.hace(hazlo(A.s), q => { ui.mapa = false; if (lugar === 'casa') { ui.tab = 'casa'; ui.decorar = false; } else { ui.tab = 'ciudad'; if (q.nueva) U.aviso(T('al_visita_' + lugar)); } });
     if (!BB.CIUDAD) { P.actua(T('act_viaje'), 'ciudad', hazlo, () => { ui.mapa = false; ui.tab = lugar === 'casa' ? 'casa' : 'ciudad'; }); return; }
     if (!doc.querySelector('.escena.mapa .encima')) { ui.tab = 'ciudad'; ui.mapa = true; A.dibuja(true); }
@@ -69,11 +69,12 @@
       gn && todas.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
       // (parte 5) cariñitos: abrazo, algo bonito y de la mano, en una hoja para que la barra no crezca
       U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' }),
+      P.botonMudarse(s),
     ].filter(Boolean) : [];
     // después del pastel de cumpleaños: regalarle un look armado por ella (una vez al año)
     const F = BB.FAMILIA, fa = s.familia || {}, regaloDe = F && todas.find(q => fa.pastel && fa.pastel[q] === F.anio(s) && !(fa.regalo && fa.regalo[q] === F.anio(s)));
     const EV = { salon: 'consentirse', cafe: 'leer', probador: 'probarse', parque: 'pasear' }, nom = k => T(k === 'evento' ? 'act_evento_' + id : 'act_' + k);
-    const juntas = am ? G.lista(s).map(k => U.accion(k === 'evento' ? EV[id] : ICO[k], nom(k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: A.s.gente[am].salio === A.s.dia }))
+    const juntas = am ? G.lista(s).map(k => U.accion(k === 'evento' ? EV[id] : ICO[k], nom(k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: G.yaHizo(A.s, am, k) }))
       .concat(regaloDe ? [U.accion('ropa', T('g_regalo_look'), '', () => P.hace(F.regalo(A.s, regaloDe), () => P.vestirla(regaloDe)), { k: 'regaloLook' })] : [])
       .concat(id === 'probador' && am !== 'mentora' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.GENTE.nombre(am) }), '', () => P.vestirla(am), { k: 'vestirla' })] : []).concat(pareja)
       : [];
@@ -82,6 +83,9 @@
     // con muchas cosas (las de cita), la barra baja a dos renglones para que nada se corte a media palabra
     const b = U.barraAcc((QUE[id] || []).map(ac), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
+  // (parte 6) pedirle a su novia que vivan juntas: aparece cuando ya pasó un tiempo de novias
+  P.botonMudarse = s => { const PA = BB.PAREJA, nv = PA && PA.novia(s), g = nv && s.gente[nv]; return g && !g.vive && BB.GENTE.con(s).includes(nv) && s.dia - g.desde >= E.gente.pareja.mudanza.dias ? U.accion('casa', T('p_mudarse'), '', () => P.hace(PA.mudarse(A.s), () => P.platica()), { k: 'pMudarse', no: g.pidioMudanza === s.dia }) : null; };
+  P.extrasCasa = s => [P.botonMudarse(s)].filter(Boolean);
   // los cariñitos con cada una que está con ella; su reacción sale como aviso, en su voz
   const reacciona = (id, r) => U.aviso(T('p_reacciona', { nombre: BB.GENTE.nombre(id), dice: r.dice[BB.I.cual()] }));
   P.carinitos = () => U.hoja(T('p_carinitos'), () => {
@@ -114,7 +118,7 @@
       // de la mano: un corazoncito entre las dos, a la altura de las manos
       if (mn) { const c = U.icono('corazon', e * .6); c.classList.add('corazon', 'mano'); c.dataset.k = 'mano'; c.setAttribute('aria-hidden', 'true'); c.style.left = ((X[0] + X[1]) / 2 + U.CORTE[0] + 23) * e + 'px'; c.style.top = (179 - BB.ELLA.SUELO + BB.ELLA.H * .5) * e + 'px'; r.push(c); }
       // después de un abrazo, un corazoncito sobre ella
-      orden.forEach((k, i) => { if (s.gente[k] && s.gente[k].abrazo === s.dia) { const c = U.icono('corazon', e * .7); c.classList.add('corazon', 'abrazo'); c.dataset.k = 'abrazado' + k; c.setAttribute('aria-hidden', 'true'); c.style.left = (X[i + 1] + U.CORTE[0] + 23) * e + 'px'; c.style.top = 14 * e + 'px'; r.push(c); } });
+      [...orden, ...(ac ? [ac] : [])].forEach((k, i) => { const gk = BB.GENTE.estado(s, k); if (gk && gk.abrazo === s.dia) { const c = U.icono('corazon', e * .7); c.classList.add('corazon', 'abrazo'); c.dataset.k = 'abrazado' + k; c.setAttribute('aria-hidden', 'true'); c.style.left = (X[i + 1] + U.CORTE[0] + 23) * e + 'px'; c.style.top = 14 * e + 'px'; r.push(c); } });
       if (bz) { const c = U.icono('corazon', e); c.classList.add('corazon'); c.dataset.k = 'corazon'; c.setAttribute('aria-hidden', 'true'); c.style.left = ((X[0] + X[1]) / 2 + 1 + U.CORTE[0] + 21) * e + 'px'; c.style.top = 24 * e + 'px'; r.push(c); }
       if (BB.FAMILIA && BB.FAMILIA.fiestaAqui(s)) { const c = U.icono('pastel', e * 3), cx = n > 1 ? (X[1] + X[2]) / 2 + 41 : LW / 2; c.classList.add('corazon'); c.dataset.k = 'pastel'; c.setAttribute('aria-hidden', 'true'); c.style.left = (cx - 13.5) * e + 'px'; c.style.top = (LH - 26) * e + 'px'; r.push(c); }
       for (const z0 of BB.CIUDAD.toca(id)) { const z = z0.k === 'ella' && n ? { ...z0, x: z0.x - (40 - X[0]) } : z0; r.push(U.toca(z, e, LW, LH, { ico: TOCA[z.k][0], nombre: z.k === 'ella' ? T('z_ella', { nombre: s.nombre }) : T('z_' + z.k), fn: TOCA[z.k][1], cls: z.k === 'ella' ? 'sobre-ella' : '' })); }

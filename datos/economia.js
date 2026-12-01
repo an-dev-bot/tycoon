@@ -23,9 +23,15 @@
     // la amistad (0–100): niveles conocidas, amigas, buenas amigas, mejores amigas; se enfría sin contacto
     gente: { inicial: 30, niveles: [25, 50, 75], salida: 8, platica: 4, tono: 3, contenta: 1.25, enfria: { dias: 3, baja: 2, piso: 25 }, conocer: { desde: 2, prob: .5, nivel: 5 }, salidaHoras: 1.5, recientes: 9, abrazo: 1.5, piropo: 1.5,
       // las novias de ellas: a veces llegan con su pareja; algunas quedan solteras (con cariño) tal día
+      // (parte 6) en casa: se invita hasta las 22 h y se puede estar juntas hasta medianoche; lo que hacen con amigas
+      casaHasta: 22, casaCierra: 24, casa: ['peli', 'cocinarJuntas', 'teCasa', 'unasCasa'],
       noviasDe: { visita: .4, evento: .5, invitar: .25, separan: { kasia: 40 } },
       // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
-      pareja: { abrazo: 2, piropo: 2, cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, grupoSube: 4, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
+      pareja: { abrazo: 2, piropo: 2,
+        // (parte 6) a solas con su novia (o con quien sale) en casa; algunas solo a ciertas horas
+        casa: ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas'], casaHoras: { estrellas: [19, 24], cafeManana: [0, 11] },
+        // mudarse juntas: novias desde hace 14 días y con cariño
+        mudanza: { dias: 14, carino: 70 }, cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, grupoSube: 4, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
         citas: { cafe: ['cena', 'postre', 'flores'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores'], salon: ['spa', 'unasJuntas'], probador: ['aJuego', 'vestir'] } },
       // mamá e Ilona: ya la conocen (buenas amigas); mamá escribe seguido
       familia: { inicial: 60, mamaEscribe: .5, visita: .15, visitaCada: 5, visitaDesde: 3, visitaHoras: [10, 20], casa: ['te', 'cocinarJuntas'],

@@ -44,10 +44,11 @@
   function completa(s) {
     const base = BB.L.nueva({}, s.nombre, s.semilla, s.uid);
     const llena = (d, b) => { for (const k in b) if (d[k] === undefined) d[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && d[k] && typeof d[k] === 'object' && !['ropa', 'mk', 'mkLook', 'muebles', 'pos', 'usosHoy', 'unas'].includes(k)) llena(d[k], b[k]); return d; };
-    const sinGente = !s.gente; llena(s, base); if (sinGente && BB.GENTE) s.gente = BB.GENTE.base(s);
+    const sinGente = !s.gente, sinNovia = s.gente ? Object.keys(s.gente).filter(id => s.gente[id] && s.gente[id].novia === undefined) : []; llena(s, base); if (sinGente && BB.GENTE) s.gente = BB.GENTE.base(s);
     // las personas que llegaron después (mamá e Ilona en la parte 4) se agregan como en una partida nueva
     // y a las que ya estaban les llega lo nuevo de cada una (su novia, sus temas recientes, lo de pareja de la parte 5)
-    else if (BB.GENTE) { const b = BB.GENTE.base(s); for (const id in b) { if (!s.gente[id]) s.gente[id] = b[id]; else for (const k in b[id]) if (s.gente[id][k] === undefined) s.gente[id][k] = b[id][k]; } }
+    // (una partida de antes de las novias que ya pasó el día en que quedaba soltera: llega soltera, sin contarle de una novia que nunca mencionó)
+    else if (BB.GENTE) { const b = BB.GENTE.base(s), sep = BB.ECO.gente.noviasDe.separan; for (const id in b) { if (!s.gente[id]) s.gente[id] = b[id]; else for (const k in b[id]) if (s.gente[id][k] === undefined) s.gente[id][k] = b[id][k]; } for (const id of sinNovia) if (sep[id] && s.dia >= sep[id]) s.gente[id].novia = null; }
     // el grupo de la salida ahora es una lista (antes una sola acompañante)
     for (const m of s.mensajes || []) if (m.de === 'mentora' && /^m_(extrana_|novedad)/.test(m.llave || '')) m.de = 'sistema'; // los avisos del juego no los firma Ilona
     if ('conTambien' in s) { s.tambien = s.conTambien ? [s.conTambien] : []; delete s.conTambien; } if (!Array.isArray(s.tambien)) s.tambien = []; s.ap.manos = s.unas.manos; s.ap.pies = s.unas.pies;
