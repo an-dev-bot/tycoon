@@ -538,4 +538,110 @@
       },
     },
   };
+
+  /* ---------- parte 7: momentitos, sorpresa, notitas (lo dice su novia, cualquiera; por tono) ---------- */
+  Object.assign(PL.piezas.pareja, {
+    momento: {
+      // se recarga en su hombro
+      hombro: tres(
+        [t('Aquí me quedo un ratito, ¿sí? Tu hombro es mi lugar favorito. 💗', 'I’m staying here a little while, okay? Your shoulder is my favorite spot. 💗'), t('Qué calientito se está aquí contigo.', 'It’s so cozy right here with you.'), t('Podría quedarme así toda la tarde. 🌷', 'I could stay like this all afternoon. 🌷'), t('Contigo todo se siente tranquilo y bonito.', 'With you everything feels calm and lovely.')],
+        [t('Este hombro ya es oficialmente mío. Lo siento. 😌', 'This shoulder is officially mine now. Sorry. 😌'), t('Cinco minutitos más… o cincuenta. 😂', 'Five more minutes… or fifty. 😂'), t('¿Ves? Encajo perfecto, como pieza de rompecabezas. 🧩', 'See? I fit perfectly, like a puzzle piece. 🧩'), t('Si me quedo dormida, no me despiertes. Es una orden. 😴', 'If I fall asleep, don’t wake me. That’s an order. 😴')],
+        [t('Mmm… qué bien se está así.', 'Mmm… this feels nice.'), t('No digas nada. Solo quedémonos así un ratito.', 'Don’t say anything. Let’s just stay like this a bit.'), t('Me gusta escuchar el mundo desde aquí.', 'I like listening to the world from right here.'), t('Gracias por dejarme recargarme en ti.', 'Thanks for letting me lean on you.')]),
+      // se toman una selfie juntas
+      selfie: tres(
+        [t('¡Salimos lindísimas! Esta va directo a mi álbum. 💗', 'We look so cute! This one goes straight into my album. 💗'), t('Mira cómo sonríes en esta. Me encanta. 🥹', 'Look at your smile in this one. I love it. 🥹'), t('Otra más, ¿sí? Nunca tengo suficientes fotos contigo.', 'One more, okay? I never have enough photos with you.'), t('Esta foto la voy a ver cada vez que te extrañe. 📸', 'I’ll look at this photo every time I miss you. 📸')],
+        [t('¡Cerraste los ojos! Otra vez. 😂', 'You blinked! Again. 😂'), t('Ahora una de caras chistosas. ¡A la de tres! 🤪', 'Now a silly-face one. On three! 🤪'), t('Somos demasiado guapas para una sola foto. Diez más. 📸', 'We’re way too cute for just one photo. Ten more. 📸'), t('Salió un pajarito atrás. Ya es parte del equipo. 🐦', 'A little bird snuck into the back. It’s part of the team now. 🐦')],
+        [t('Qué bonita salió. Se nota que estamos contentas.', 'It came out so nice. You can tell we’re happy.'), t('Esta me gusta mucho. Sin filtros, así como somos.', 'I really like this one. No filters, just us.'), t('Ahorita te la mando. 📸', 'I’ll send it to you right now. 📸'), t('Una foto para acordarnos de este día.', 'A photo to remember this day.')]),
+      // comparten audífonos y una canción
+      audifonos: tres(
+        [t('Esta canción me recuerda a ti. Escúchala conmigo. 🎶', 'This song reminds me of you. Listen with me. 🎶'), t('Un audífono para ti y uno para mí. Así se comparte. 💗', 'One earbud for you, one for me. That’s how sharing works. 💗'), t('¿Te gusta? La puse en mi lista de nosotras.', 'Do you like it? I put it on our playlist.'), t('Cuando suena esta parte, siempre pienso en ti. 🥹', 'When this part plays, I always think of you. 🥹')],
+        [t('Advertencia: voy a cantar el coro. Muy mal. 🎤', 'Warning: I’m going to sing the chorus. Very badly. 🎤'), t('Si no te gusta, finge. Por favor. 😂', 'If you don’t like it, pretend. Please. 😂'), t('Ahora te toca elegir a ti. Sin presión… mucha presión. 😏', 'Now it’s your turn to pick. No pressure… lots of pressure. 😏'), t('¿Bailamos sentadas? Solo con los hombros. 💃', 'Seated dance? Just the shoulders. 💃')],
+        [t('Cierra los ojos y nada más escucha.', 'Close your eyes and just listen.'), t('Esta canción es para tardes como esta. 🎶', 'This song is for afternoons like this one. 🎶'), t('Me gusta compartir esto contigo, sin decir nada.', 'I like sharing this with you without saying anything.'), t('Mmm, otra vez. Desde el principio.', 'Mmm, again. From the start.')]),
+      // la jugadora le da una notita de amor en persona
+      notita: tres(
+        [t('¿Una notita para mí? 🥹 La voy a guardar siempre.', 'A little note for me? 🥹 I’m keeping it forever.'), t('La leí tres veces y sigo sonriendo. 💗', 'I read it three times and I’m still smiling. 💗'), t('Nadie me había escrito algo tan bonito.', 'No one’s ever written me something so lovely.'), t('Me la voy a llevar en el bolsillo todo el día. 🌷', 'I’m carrying it in my pocket all day. 🌷')],
+        [t('¿La escribiste a mano? ¡Qué letra tan bonita! Bueno, casi. 😂', 'You handwrote this? Such pretty handwriting! Well, almost. 😂'), t('Ok, ahora tengo que escribirte una mejor. Reto aceptado. ✍️', 'Okay, now I have to write you a better one. Challenge accepted. ✍️'), t('Me puse roja. No me veas. 🙈', 'I’m blushing. Don’t look at me. 🙈'), t('La voy a enmarcar y colgar en la sala. Es en serio. 🖼️', 'I’m framing it and hanging it in the living room. I’m serious. 🖼️')],
+        [t('Gracias. Esto significa mucho para mí.', 'Thank you. This means a lot to me.'), t('La voy a leer otra vez en la noche, con calma.', 'I’ll read it again tonight, slowly.'), t('Qué bonito lo que escribiste. Me lo quedo.', 'What you wrote is so lovely. I’m keeping it.'), t('Me hiciste el día con unas cuantas palabras.', 'You made my day with just a few words.')]),
+      // bailan lento un ratito
+      baile: tres(
+        [t('Bailar contigo es mi cosa favorita. 💗', 'Dancing with you is my favorite thing. 💗'), t('No me sueltes todavía, ¿sí?', 'Don’t let go yet, okay?'), t('Así, despacito. Como si nadie nos viera. 🌙', 'Like this, slowly. Like no one’s watching. 🌙'), t('Me siento en una película bonita. 🥹', 'I feel like I’m in a lovely movie. 🥹')],
+        [t('¡Ay! Perdón, te pisé. Es parte de mi estilo. 😂', 'Oops! Sorry, I stepped on your foot. It’s part of my style. 😂'), t('Ahora una vuelta… ¡no tan rápido! 💫', 'Now a twirl… not so fast! 💫'), t('Somos las mejores bailarinas de aquí. Las únicas, pero las mejores.', 'We’re the best dancers here. The only ones, but the best.'), t('Tú guías. No, mejor yo. No, tú. 😂', 'You lead. No, I’ll lead. No, you. 😂')],
+        [t('Para esto ni hace falta música.', 'We don’t even need music for this.'), t('Me gusta ir así, despacio, contigo.', 'I like going slowly like this, with you.'), t('Un ratito más. Nada más un ratito.', 'A little longer. Just a little.'), t('Me das mucha paz.', 'You give me so much peace.')]),
+    },
+    // en la mañana: «te tengo una sorpresa»; {lugar} ya trae el artículo («el café» / «the café»)
+    sorpresaAviso: tres(
+      [t('¡Buenos días! Te tengo una sorpresa en {lugar}. Ven hoy 💗', 'Good morning! I have a surprise for you at {lugar}. Come today 💗'), t('Preparé algo especial para ti en {lugar}. ¿Vienes hoy? 🌷', 'I made something special for you at {lugar}. Coming today? 🌷'), t('Hoy te espero en {lugar}. Es sorpresa, no preguntes. 🥹', 'I’ll be waiting at {lugar} today. It’s a surprise, don’t ask. 🥹'), t('Desperté con una idea bonita. Te espero en {lugar}. 💗', 'I woke up with a sweet idea. I’ll be waiting at {lugar}. 💗')],
+      [t('Misión secreta: hoy te toca ir a buscarme en {lugar}. Sin preguntas. 🕵️', 'Secret mission: come find me at {lugar} today. No questions. 🕵️'), t('Tengo una sorpresa en {lugar}. Pista: es una sorpresa. 😂', 'I have a surprise at {lugar}. Hint: it’s a surprise. 😂'), t('Hoy, en {lugar}. Si no vienes, la sorpresa se pone triste. 🙈', 'Today, at {lugar}. If you don’t come, the surprise gets sad. 🙈'), t('Alerta de sorpresa en {lugar}. Repito: alerta de sorpresa. 🚨', 'Surprise alert at {lugar}. Repeat: surprise alert. 🚨')],
+      [t('Buenos días. Te preparé algo en {lugar}. Ven cuando puedas.', 'Good morning. I set something up for you at {lugar}. Come by when you can.'), t('Hoy tengo una sorpresa para ti en {lugar}. Te espero.', 'I have a surprise for you at {lugar} today. I’ll be waiting.'), t('Si puedes, pasa hoy por {lugar}. Hay algo para ti. 🌿', 'If you can, stop by {lugar} today. There’s something for you. 🌿'), t('Planeé algo sencillo en {lugar}. Me haría ilusión verte hoy.', 'I planned something simple at {lugar}. I’d love to see you today.')]),
+    // la notita que ella le deja en Notas (después de «notitas en servilletas»)
+    notitas: tres(
+      [t('Eres lo más bonito de mis días. 💗', 'You’re the loveliest part of my days. 💗'), t('Hoy pensé en ti como mil veces. 🌷', 'I thought of you about a thousand times today. 🌷'), t('Gracias por existir. Así de simple. 💌', 'Thank you for existing. That simple. 💌'), t('Mi lugar favorito es a tu lado.', 'My favorite place is next to you.'), t('Que tengas un día tan lindo como tú. ☀️', 'Have a day as lovely as you. ☀️'), t('Te guardo un abrazo para cuando nos veamos. 🤗', 'I’m saving you a hug for when we see each other. 🤗')],
+      [t('Nota oficial: eres la más guapa. Firma: yo. ✍️', 'Official note: you’re the prettiest. Signed: me. ✍️'), t('Me robé una servilleta para decirte que me encantas. 😂', 'I stole a napkin to tell you I adore you. 😂'), t('Si encuentras esta nota, me debes un abrazo. 🙈', 'If you find this note, you owe me a hug. 🙈'), t('Esta notita trae un abrazo invisible incluido. 🤗', 'This note comes with an invisible hug included. 🤗'), t('Recordatorio: eres mi persona favorita. Fin. 📝', 'Reminder: you’re my favorite person. The end. 📝'), t('Dibujé un corazón. Parece papa, pero es corazón. 🥔💗', 'I drew a heart. It looks like a potato, but it’s a heart. 🥔💗')],
+      [t('Que tengas un buen día. Pienso en ti.', 'Have a good day. I’m thinking of you.'), t('Gracias por lo de ayer. Me hizo bien.', 'Thanks for yesterday. It did me good.'), t('Contigo todo es más fácil.', 'Everything’s easier with you.'), t('Tómate tu café con calma. Aquí estoy. ☕', 'Have your coffee slowly. I’m here. ☕'), t('Me gusta la vida que tenemos.', 'I like the life we have.'), t('Nos vemos al rato. 🌿', 'See you later. 🌿')]),
+    // su mensaje después de que la jugadora le deja una notita de amor
+    notitaResponde: tres(
+      [t('¡Encontré tu notita! Me derretí toda. 🥹💗', 'I found your note! I completely melted. 🥹💗'), t('Leí tu notita y se me alegró todo el día. 🌷', 'I read your note and it brightened my whole day. 🌷'), t('La pegué en mi espejo para verla cada mañana. 💗', 'I stuck it on my mirror so I see it every morning. 💗'), t('Tu notita es lo más lindo que me pasó hoy.', 'Your note is the sweetest thing that happened to me today.')],
+      [t('¿Quién dejó esta notita tan bonita? Ah, ya sé. 😏', 'Who left this lovely little note? Oh, I know. 😏'), t('Tu notita me hizo sonreír en público. Qué vergüenza. 😂', 'Your note made me smile in public. How embarrassing. 😂'), t('Ok, ahora estamos en guerra de notitas. Prepárate. ✍️', 'Okay, now we’re in a note war. Get ready. ✍️'), t('Le enseñé tu notita a una paloma. Dice que eres un amor. 🐦', 'I showed your note to a pigeon. She says you’re a sweetheart. 🐦')],
+      [t('Vi tu notita. Gracias, de verdad. 💗', 'I saw your note. Thank you, really. 💗'), t('Tu notita me acompañó todo el día.', 'Your note kept me company all day.'), t('La guardé en mi libreta. Ahí se queda.', 'I tucked it into my notebook. It’s staying there.'), t('Qué bonito detalle. Me hizo sentir muy querida.', 'What a sweet gesture. It made me feel so loved.')]),
+  });
+
+  /* ---------- parte 7: excursiones y cita de aniversario (las dice su novia, cualquiera) ---------- */
+  Object.assign(PL.escritas, {
+    'novia.excursion.lago': { pasos: [
+      paso('¡Llegamos al lago! Mira qué azul está el agua hoy. 💙', 'We made it to the lake! Look how blue the water is today. 💙',
+        o('dulce', 'Es hermoso. Y más contigo aquí.', 'It’s beautiful. Even more with you here.', 'Ay, ya empezaste con lo bonito. 🥹', 'Aww, you’re already being sweet. 🥹'),
+        o('chistosa', 'Los patos ya nos vieron. Somos famosas.', 'The ducks spotted us. We’re famous now.', '¡Jaja! Saluda a tus fans. 🦆', 'Haha! Wave to your fans. 🦆'),
+        o('tranquila', 'Qué paz se siente aquí.', 'It feels so peaceful here.', 'Sí… justo por eso quise venir contigo.', 'Yes… that’s exactly why I wanted to come with you.')),
+      paso('Traje sándwiches y fruta para comer junto al agua. ¿Nos sentamos aquí? 🧺', 'I brought sandwiches and fruit to eat by the water. Shall we sit here? 🧺',
+        o('dulce', 'Pensaste en todo. Gracias.', 'You thought of everything. Thank you.', 'Por ti, siempre. 💗', 'For you, always. 💗'),
+        o('chistosa', 'Solo si después me dejas lanzar piedritas.', 'Only if you let me skip stones after.', '¡Trato! Pero yo llego a cinco saltos. 😎', 'Deal! But I’m getting five skips. 😎'),
+        o('tranquila', 'Sí, aquí está perfecto.', 'Yes, this spot is perfect.', 'Con sombrita y todo. 🌿', 'Shade and everything. 🌿')),
+      paso('El sol ya se está metiendo en el agua. Hoy fue un día muy bonito. 🌅', 'The sun is sinking into the water. Today was such a lovely day. 🌅',
+        o('dulce', 'El mejor día, contigo.', 'The best day, with you.', 'Para mí también. Gracias por venir. 💗', 'For me too. Thanks for coming. 💗'),
+        o('chistosa', 'Y los patos nos despiden. Qué educados.', 'And the ducks are seeing us off. So polite.', '¡Jaja! Adiós, patos. Volveremos. 🦆', 'Haha! Bye, ducks. We’ll be back. 🦆'),
+        o('tranquila', 'Quedémonos a verlo hasta el final.', 'Let’s stay and watch it till the end.', 'Sí. Recárgate en mí. 🌅', 'Yes. Lean on me. 🌅')),
+    ] },
+    'novia.excursion.montana': { pasos: [
+      paso('¡Ya vamos subiendo! El aire aquí huele a pino. 🌲', 'We’re on our way up! The air here smells like pine. 🌲',
+        o('dulce', 'Me encanta caminar contigo.', 'I love walking with you.', 'Y a mí contigo. Dame la mano. 💗', 'Me too, with you. Give me your hand. 💗'),
+        o('chistosa', 'Si me canso, ¿me cargas?', 'If I get tired, will you carry me?', '¡Jaja! Te cargo la mochila. Tú vas solita. 😂', 'Haha! I’ll carry your backpack. You’re on your own. 😂'),
+        o('tranquila', 'Vamos despacio, sin prisa.', 'Let’s go slowly, no rush.', 'Sí. Lo bonito es el camino.', 'Yes. The trail is the best part.')),
+      paso('Mira, una flor chiquita entre las piedras. ¿Descansamos un ratito aquí? 🌼', 'Look, a tiny flower between the rocks. Shall we rest here a bit? 🌼',
+        o('dulce', 'Sí, y tomamos agua juntas.', 'Yes, and let’s have some water together.', 'Toma, te traje tu botella. 💧', 'Here, I brought your bottle. 💧'),
+        o('chistosa', 'Gracias, flor. Nos salvaste la vida.', 'Thank you, flower. You saved our lives.', '¡Jaja! La heroína de la montaña. 🌼', 'Haha! The hero of the mountain. 🌼'),
+        o('tranquila', 'Qué bonito detenerse a ver estas cosas.', 'It’s nice to stop and notice these things.', 'Contigo me fijo en más cosas. 🌿', 'With you I notice more things. 🌿')),
+      paso('¡Llegamos al mirador! Desde aquí se ve todo el valle. ✨', 'We reached the lookout! You can see the whole valley from here. ✨',
+        o('dulce', 'Lo mejor de la vista eres tú.', 'The best part of the view is you.', 'Ay… me derretiste en plena montaña. 🥹', 'Oh… you melted me right on the mountain. 🥹'),
+        o('chistosa', '¡Lo logramos! Ahora a bajar. 😂', 'We made it! Now we go back down. 😂', '¡No me lo recuerdes! Primero cinco minutos de gloria. 😂', 'Don’t remind me! Five minutes of glory first. 😂'),
+        o('tranquila', 'Respira. Qué silencio tan bonito.', 'Breathe. What a lovely silence.', 'Sí… me quedaría aquí contigo un buen rato.', 'Yes… I could stay here with you a long while.')),
+    ] },
+    'novia.excursion.costa': { pasos: [
+      paso('¡Mira las casitas de colores! Este pueblito parece de cuento. 🏘️', 'Look at the colorful little houses! This town looks like a storybook. 🏘️',
+        o('dulce', 'Contigo todo parece de cuento.', 'With you everything looks like a storybook.', 'Ay, qué cursi. Me encanta. 💗', 'Aww, so cheesy. I love it. 💗'),
+        o('chistosa', 'Yo quiero vivir en la amarilla.', 'I want to live in the yellow one.', '¡Y yo en la de al lado! Vecinas. 😂', 'And I’ll take the one next door! Neighbors. 😂'),
+        o('tranquila', 'Qué rico huele a mar.', 'It smells so nice, like the sea.', 'Sí. Me encanta ese olor.', 'Yes. I love that smell.')),
+      paso('Vamos a caminar por el muelle. Hay gaviotas por todos lados. 🌊', 'Let’s walk along the pier. There are seagulls everywhere. 🌊',
+        o('dulce', 'Tómame de la mano, que hay viento.', 'Hold my hand, it’s windy.', 'Con gusto. No te suelto. 💗', 'Gladly. I won’t let go. 💗'),
+        o('chistosa', 'Cuida tu sándwich de las gaviotas.', 'Guard your sandwich from the seagulls.', '¡Jaja! Ya me miró una con hambre. 🐦', 'Haha! One already gave me a hungry look. 🐦'),
+        o('tranquila', 'Me gusta el sonido de las olas.', 'I like the sound of the waves.', 'A mí también. Me calma mucho.', 'Me too. It really calms me.')),
+      paso('Encontré una conchita en la arena. Es para ti, para que te acuerdes de hoy. 🐚', 'I found a little shell in the sand. It’s for you, so you remember today. 🐚',
+        o('dulce', 'La voy a cuidar mucho. Gracias.', 'I’ll take good care of it. Thank you.', 'Y yo voy a cuidar este recuerdo. 💗', 'And I’ll take care of this memory. 💗'),
+        o('chistosa', 'Si la acerco al oído, dice que me quieres.', 'If I hold it to my ear, it says you like me.', '¡Jaja! Esa conchita sabe mucho. 🐚', 'Haha! That shell knows a lot. 🐚'),
+        o('tranquila', 'Hoy fue un día perfecto.', 'Today was a perfect day.', 'Sí. Volvamos algún día. 🌊', 'Yes. Let’s come back someday. 🌊')),
+    ] },
+    'novia.aniversarioCita': { pasos: [
+      paso('¡Feliz aniversario! 💗 Hoy quería que todo fuera especial para nosotras.', 'Happy anniversary! 💗 I wanted everything to be special for us today.',
+        o('dulce', 'Ya lo es, porque estás aquí.', 'It already is, because you’re here.', '🥹 Ay, empezamos bonito.', '🥹 Aww, what a sweet start.'),
+        o('chistosa', '¿Hay pastel? Pregunto por una amiga.', 'Is there cake? Asking for a friend.', '¡Jaja! Sí hay. Y es todo nuestro. 🍰', 'Haha! There is. And it’s all ours. 🍰'),
+        o('tranquila', 'Feliz aniversario. Qué rápido se pasa el tiempo contigo.', 'Happy anniversary. Time flies with you.', 'Sí… y quiero mucho más tiempo así.', 'It does… and I want lots more time like this.')),
+      paso('¿Te acuerdas de nuestra primera cita? Estaba tan nerviosa que no sabía qué decir. 🙈', 'Remember our first date? I was so nervous I didn’t know what to say. 🙈',
+        o('dulce', 'Yo también. Y desde ese día me encantas.', 'Me too. And I’ve adored you since that day.', 'Ay… yo también. 💗', 'Aww… me too. 💗'),
+        o('chistosa', 'Te temblaba la voz. Fue adorable.', 'Your voice was shaking. It was adorable.', '¡Oye! Bueno, sí. Un poquito. 😂', 'Hey! Okay, yes. A little. 😂'),
+        o('tranquila', 'Me acuerdo de todo. Fue un día muy bonito.', 'I remember all of it. It was a lovely day.', 'Para mí también. Lo guardo con cariño.', 'For me too. I hold it close.')),
+      paso('Gracias por todo este tiempo juntas. Brindemos por nosotras… con limonada. 🥂', 'Thank you for all this time together. Let’s toast to us… with lemonade. 🥂',
+        o('dulce', 'Por nosotras, y por muchos más.', 'To us, and to many more.', '¡Por muchos más! 💗', 'To many more! 💗'),
+        o('chistosa', 'Por nosotras… y por la limonada.', 'To us… and to the lemonade.', '¡Jaja! La limonada también se lo merece. 🍋', 'Haha! The lemonade deserves it too. 🍋'),
+        o('tranquila', 'Por nosotras. Gracias a ti.', 'To us. Thank you.', 'Gracias a ti. Te quiero mucho.', 'Thank you. You mean so much to me.')),
+    ] },
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

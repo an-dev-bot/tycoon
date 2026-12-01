@@ -25,13 +25,13 @@ export default async function () {
     revisa(!G.abrazo(s, 'amelie').ok, 'solo se abraza a una que está con ella');
     conElla(s, 'amelie'); const a = G.abrazo(s, 'amelie');
     revisa(a.ok && pz.abrazoDe.amelie.map(es).includes(a.dice.es) && s.gente.amelie.nivel > n0, 'abrazo a Amélie: ella reacciona con lo suyo y sube la amistad', a);
-    const a2 = G.abrazo(s, 'amelie'); revisa(!a2.ok && a2.error === 'e_ya_abrazo' && BB.TEXTOS.es.e_ya_abrazo, 'un abrazo por día con cada una');
+    const a2 = G.abrazo(s, 'amelie'); revisa(a2.ok, 'otro abrazo el mismo día (parte 7: cuenta un poco menos)');
     Object.assign(s.gente.amelie, { estado: 'saliendo', carino: 30 }); s.dia++; const a3 = G.abrazo(s, 'amelie');
     revisa(a3.ok && s.gente.amelie.carino > 30, 'al día siguiente sí; si salen, el abrazo sube el cariño'); }
   // 4. decirle algo bonito: ella escoge qué (su look, su risa, su forma de ser)
   { const s = nueva(1304); conElla(s, 'freja'); const n0 = s.gente.freja.nivel, p = G.piropo(s, 'freja', 'risa');
     revisa(p.ok && pz.piropo.risa.map(es).includes(p.digo.es) && pz.piropoDe.freja.map(es).includes(p.dice.es) && s.gente.freja.nivel > n0, 'le dice algo bonito de su risa y Freja reacciona a su manera', p);
-    const p2 = G.piropo(s, 'freja', 'look'); revisa(!p2.ok && p2.error === 'e_ya_piropo' && BB.TEXTOS.en.e_ya_piropo, 'una vez al día');
+    const p2 = G.piropo(s, 'freja', 'look'); revisa(p2.ok, 'algo bonito otra vez el mismo día (parte 7)');
     revisa(!G.piropo(s, 'amelie', 'nada').ok, 'solo su look, su risa o su forma de ser'); }
   // 5. respuesta coqueta: 4.ª opción con las que se pueden enamorar y están libres
   { const s = nueva(1305); conElla(s, 'amelie'); G.platica(s, 'amelie'); const o = G.texto(s, 'es').opciones;

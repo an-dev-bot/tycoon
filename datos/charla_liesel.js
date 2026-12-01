@@ -249,4 +249,19 @@
       o('chistosa', 'Yo traigo las palomitas, tú los ronquidos, ¿va?', 'I’ll bring the popcorn, you bring the snoring, deal?', '¡Yo no ronco! …Bueno, solo un poquito. 😂', 'I don’t snore! …Okay, just a little. 😂'),
       o('tranquila', 'Suena perfecto. Una peli suave y a descansar.', 'Sounds perfect. A gentle movie and some rest.', 'Perfecto. Será nuestra primera costumbre juntas. 🌙', 'Perfect. It’ll be our first little tradition together. 🌙')),
   ] };
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['liesel.sorpresa'] = { pasos: [
+    paso('Hoy te toca a ti recibir flores. 🌷 Planeé todo desde temprano y no se me quita la sonrisa.', 'Today it’s your turn to get flowers. 🌷 I planned it all since early morning and I can’t stop smiling.',
+      o('dulce', 'Tu sonrisa ya es mi regalo favorito.', 'Your smile is already my favorite gift.', 'Ay, qué bonito. Me pongo roja como tulipán. 🌷', 'Aww, so sweet. I’m turning red as a tulip. 🌷'),
+      o('chistosa', 'Ojo, que tanta sonrisa se contagia.', 'Careful, all that smiling is contagious.', '¡Esa es la idea! 😄', 'That’s the idea! 😄'),
+      o('tranquila', 'Qué bonito que pensaras en esto.', 'How lovely that you thought of this.', 'Pienso en ti a cada rato, la verdad. 🌿', 'I think about you all the time, honestly. 🌿')),
+    paso('Armé un ramito donde cada flor dice algo: lavanda por la calma, margaritas por tu risa. 💐', 'I made a little bouquet where every flower says something: lavender for calm, daisies for your laugh. 💐',
+      o('dulce', 'Y tú eres la flor más bonita de todas.', 'And you’re the prettiest flower of all.', '¡Ay! Eso no venía en mi plan. 🥹', 'Oh! That wasn’t in my plan. 🥹'),
+      o('chistosa', '¿Y cuál significa «más galletas»?', 'And which one means “more cookies”?', '¡Jaja! Esa la inventamos hoy. 🌼', 'Haha! We’ll invent that one today. 🌼'),
+      o('tranquila', 'Me gusta que cada una diga algo.', 'I love that each one says something.', 'Como nosotras: todo tiene su sentido. 🌿', 'Like us: everything has its meaning. 🌿')),
+    paso('Tenía miedo de que no te gustara… pero con verte la carita ya respiré. ¿Nos quedamos un rato? 💗', 'I was afraid you wouldn’t like it… but seeing your face, I can breathe again. Shall we stay a while? 💗',
+      o('dulce', 'Todo el rato que quieras, de la mano.', 'As long as you want, hand in hand.', 'Así, justito así. 💗', 'Like this, just like this. 💗'),
+      o('chistosa', 'Me quedo hasta que se marchiten. Mentira, más.', 'I’ll stay until they wilt. Kidding, longer.', '¡Jaja! Entonces traigo más flores. 🌸', 'Haha! Then I’ll bring more flowers. 🌸'),
+      o('tranquila', 'Sí, quedémonos un rato tranquilas.', 'Yes, let’s stay a while, nice and calm.', 'Qué rico se siente este momento. 🌷', 'This moment feels so nice. 🌷')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

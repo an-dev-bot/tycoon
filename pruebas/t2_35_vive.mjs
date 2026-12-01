@@ -23,7 +23,7 @@ export default async function () {
   s.gente.amelie.conocida = true; revisa(G.invitar(s, 'amelie').ok && G.con(s).includes('liesel') && G.con(s).includes('amelie'), 'invita a Amélie y su novia sigue ahí');
   L.ir(s, 'parque'); s.platica = null; s.conQuien = 'liesel'; s.tambien = []; // (a solas; a veces en el parque conoce a alguien)
   // 4. varias cosas al día, cada una una vez
-  revisa(G.salir(s, 'atardecer').ok && (s.platica = null, !G.salir(s, 'atardecer').ok) && G.salir(s, 'picnicCita').ok, 'con su novia hacen varias cosas al día (cada una una vez)');
+  revisa(G.salir(s, 'atardecer').ok && (s.platica = null, G.salir(s, 'atardecer').ok) && (s.platica = null, G.salir(s, 'picnicCita').ok), 'con su novia hacen varias cosas al día (y repiten las que quieran)');
   s.platica = null; revisa(G.yaHizo(s, 'liesel', 'atardecer') && !G.yaHizo(s, 'liesel', 'fotoCita'), 'el botón sabe qué ya hicieron hoy');
   // 5. no se enfría
   for (let d = 0; d < 8; d++) { s.lugar = 'casa'; s.platica = null; L.dormir(s); }

@@ -28,7 +28,7 @@ export default async function () {
   revisa(!mal.length, 'cada actividad: mueve el reloj, sube la amistad, queda en el álbum con ella, abre una plática; la foto juntas queda en Fotos; esa noche le escribe', mal);
   { const s = enCafe(); G.invitar(s, 'amelie'); revisa(G.salir(s, 'pasear').error === 'e_nada', 'en el café no se pasea (cada lugar tiene sus actividades)'); }
   { const s = enCafe(); revisa(G.salir(s, 'tomar').error === 'e_nada', 'sin invitar a nadie no hay salida'); }
-  { const s = enCafe(); G.invitar(s, 'amelie'); G.salir(s, 'tomar'); s.platica = null; revisa(G.invitar(s, 'amelie').error === 'e_ya_salio', 'con la misma amiga, una salida por día'); revisa(G.invitar(s, 'giulia').ok, 'pero puede salir con otra'); }
+  { const s = enCafe(); G.invitar(s, 'amelie'); G.salir(s, 'tomar'); s.platica = null; revisa(G.invitar(s, 'amelie').ok && G.salir(s, 'tomar').ok, 'con la misma amiga, otra salida el mismo día (parte 7: se repite lo que quiera)'); s.platica = null; revisa(G.invitar(s, 'giulia').ok, 'pero puede salir con otra'); }
   revisa(['e_no_conoce', 'e_ya_salio'].every(k => T.es[k] && T.en[k]), 'los avisos se leen en los dos idiomas');
   // irse o dormir: la amiga se va y la plática se cierra
   { const s = enCafe(); G.invitar(s, 'amelie'); G.salir(s, 'tomar'); L.ir(s, 'parque'); revisa(s.conQuien === null && s.platica === null, 'al irse a otro lugar, la amiga se queda y la plática se cierra'); }

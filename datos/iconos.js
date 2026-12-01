@@ -82,6 +82,9 @@
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
+  // (parte 7) citas nuevas
+  Object.assign(I, { sal_malteada: I.desayunoCafe, sal_notitas: I.notas, sal_estrellasParque: I.estrellas, sal_bici: I.pasear, sal_patos: I.picnic, sal_picnicAtardecer: I.picnic, sal_maquillarnos: I.mk, sal_peinadosIguales: I.pelo, sal_teVisteElla: I.ropa });
+  Object.assign(I, { sal_sorpresa: I.regalo, sal_excursion: I.mapa, sal_aniversario: I.corazon, excursion_lago: I.mapa, excursion_montana: I.mapa, excursion_costa: I.mapa });
   // las citas y los momentos de pareja
   Object.assign(I, { sal_cena: I.cafe, sal_postre: I.desayunoCafe, sal_flores: I.flores, sal_atardecer: I.pasear, sal_picnicCita: I.picnic, sal_fotoCita: I.fotos, sal_spa: I.consentirse, sal_aJuego: I.ropa, beso: I.corazon, novias: I.corazon, primeraCita: I.corazon, regalo: I.regalo });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

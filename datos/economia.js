@@ -29,14 +29,18 @@
       // la pareja: amistad para la primera cita, cariño para ser novias, el cariño se enfría más rápido (de 50 a 0 en ~7 días)
       pareja: { abrazo: 2, piropo: 2,
         // (parte 6) a solas con su novia (o con quien sale) en casa; algunas solo a ciertas horas
-        casa: ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas'], casaHoras: { estrellas: [19, 24], cafeManana: [0, 11] },
+        casa: ['cenaCasa', 'estrellas', 'peli', 'cocinarJuntas', 'hornear', 'maraton', 'fuerte', 'cafeManana', 'plantas'], horas: { estrellas: [19, 24], cafeManana: [0, 11], estrellasParque: [19, 24], picnicAtardecer: [17, 20], excursion: [0, 10] },
+        // (parte 7) momentitos, cita sorpresa, excursión (rota el destino) y cita de aniversario
+        momento: 2, sorpresa: { desde: 5, prob: .2, cada: 6, lugares: ['cafe', 'parque', 'salon', 'probador'], sube: 1.5 }, excursion: { horas: 8, cada: 7, destinos: ['lago', 'montana', 'costa'] }, aniversarioSube: 2,
         // mudarse juntas: novias desde hace 14 días y con cariño
         mudanza: { dias: 14, carino: 70 }, cita: 50, inicial: 30, citaSube: 12, platica: 3, novia: 60, enfria: { dias: 2, baja: 9 }, celos: 6, grupoSube: 4, aniversario: 30, regaloCada: 3, aJuegoNo: ['bralette', 'braDeportivo', 'camiEncaje', 'shortOsitos'], buenosDias: .35,
-        citas: { cafe: ['cena', 'postre', 'flores'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores'], salon: ['spa', 'unasJuntas'], probador: ['aJuego', 'vestir'] } },
+        citas: { cafe: ['cena', 'postre', 'flores', 'malteada', 'notitas'], parque: ['atardecer', 'picnicCita', 'fotoCita', 'flores', 'estrellasParque', 'bici', 'patos', 'picnicAtardecer'], salon: ['spa', 'unasJuntas', 'maquillarnos', 'peinadosIguales'], probador: ['aJuego', 'vestir', 'teVisteElla'] } },
       // mamá e Ilona: ya la conocen (buenas amigas); mamá escribe seguido
       familia: { inicial: 60, mamaEscribe: .5, visita: .15, visitaCada: 5, visitaDesde: 3, visitaHoras: [10, 20], casa: ['te', 'cocinarJuntas'],
         evento: .18, eventoCada: 7, eventoDesde: 4, eventoHasta: 20, eventos: ['salon', 'cafe', 'probador', 'parque'] },
       grupoMax: 3,
+      // (parte 7) repetir: cada vez del mismo día cuenta base^n (la primera completo), nunca menos que min
+      repite: { base: .6, min: .15 },
       // el año del juego: 60 días; ella cumple cada 60 (día 61, 121…) y su fiesta sorpresa es en el café
       cumple: { anio: 60, fiesta: 'cafe', fiestaAnimo: 12 },
       lookDias: 3, telHasta: 23, grupo: { prob: .6, gana: 1.5 }, cambio: { cada: [4, 8] },

@@ -68,15 +68,15 @@
     aAmigas(g); if (s.platica && s.platica.id === id && !s.platica.tel) s.platica = null; escribe(s, id, PZ().termina[id]); return { ok: true };
   }
   // después de una cita (la llama G.salir): cariño, cuántas citas y dónde; cada tantas, un regalito
-  function salida(s, id, act) {
-    const g = s.gente[id]; mas(g, Z().citaSube); g.citas = (g.citas || 0) + 1; g.lugares = g.lugares || {}; g.lugares[s.lugar] = (g.lugares[s.lugar] || 0) + 1; g.despuesCita = act;
+  function salida(s, id, act, f = 1) {
+    const g = s.gente[id]; mas(g, Z().citaSube * f); g.citas = (g.citas || 0) + 1; g.lugares = g.lugares || {}; g.lugares[s.lugar] = (g.lugares[s.lugar] || 0) + 1; g.despuesCita = act;
     if (g.citas % Z().regaloCada === 0) {
       const lista = PZ().regalos[id], k = lista.findIndex((x, i) => !g.regalos.includes(i));
       if (k >= 0) { g.regalos.push(k); BB.L.recuerda(s, 'regalo'); s.album[0].quien = id; escribe(s, id, lista[k].dice, { regalo: k }); }
     }
   }
   // salir en grupo con su novia: un poquito de cariño (las citas a solas suben más)
-  function grupo(s, id) { mas(s.gente[id], Z().grupoSube); }
+  function grupo(s, id, f = 1) { mas(s.gente[id], Z().grupoSube * f); }
   // platicar con ella (en persona o por teléfono) también sube el cariño, poquito por respuesta
   function platico(s, id, pasos, k = 1) { if (enCita(s, id)) mas(s.gente[id], k * Z().platica / pasos); }
   // vestirse a juego: su novia (o con quien sale) se pone unos días prendas de ese color
@@ -119,7 +119,8 @@
       // se lo regresó como le gustaba
       if (g.regresa && s.dia >= g.regresa.dia) { const e = g.estilo = { ...(g.estilo || {}) }; for (const [k, v] of Object.entries(g.regresa.valor || {})) { if (v === null) delete e[k]; else e[k] = copia(v); } g.regresa = null; escribe(s, id, pick(s, PZ().regresa[tono(id)])); }
       if (!auto) manana(s, id, g);
-      if (g.estado === 'novias' && g.desde && s.dia > g.desde && (s.dia - g.desde) % Z().aniversario === 0) { escribe(s, id, pick(s, PZ().aniversario[tono(id)])); g.toca = id + '.aniversario'; }
+      if (g.estado === 'novias' && g.desde && s.dia > g.desde && (s.dia - g.desde) % Z().aniversario === 0) { escribe(s, id, pick(s, PZ().aniversario[tono(id)])); g.toca = id + '.aniversario'; g.aniv = s.dia; }
+      if (!auto) sorpresa(s, id, g);
       // sin verse: primero le escribe que la extraña; luego el cariño baja cada día
       if (s.dia - g.contacto < f.dias) g.extrana = false;
       else { if (!g.extrana) { g.extrana = true; escribe(s, id, pick(s, PZ().extrano[tono(id)])); } mas(g, -f.baja); }
@@ -133,5 +134,53 @@
     g.celos = s.dia; mas(g, -Z().celos); g.toca = nv + '.celos'; escribe(s, nv, pick(s, PZ().celos[tono(nv)]));
   }
 
-  BB.PAREJA = { es, libre, mano, manos, quiere, vive, conmigo, mudarse, llegaConmigo, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
+  /* ---------- parte 7: lo que deja cada cita nueva ---------- */
+  // notitas: te deja una en Notas; peinados iguales y maquillarnos: unos días trae tu peinado o tu maquillaje
+  function efecto(s, id, act) {
+    const g = s.gente[id], hasta = s.dia + BB.ECO.gente.lookDias;
+    if (act === 'peinadosIguales') g.peinado = { pelo: s.ap.pelo, hasta };
+    if (act === 'maquillarnos' && Object.keys(s.ap.mk || {}).length) g.mkIgual = { mk: copia(s.ap.mk || {}), hasta };
+    if (act === 'notitas') { const l = (PZ().notitas || {})[tono(id)] || [], x = l.length ? l[uno(s, l.length)] : null; if (x) BB.L.nota(s, BB.GENTE.nombre(id) + ': ' + x[BB.I ? BB.I.cual() : 'es']); }
+  }
+  /* ---------- parte 7: días especiales ---------- */
+  // la cita sorpresa: a veces (novias desde hace unos días, no muy seguido) le avisa en la mañana dónde
+  function sorpresa(s, id, g) {
+    const z = Z().sorpresa, l = (PZ().sorpresaAviso || {})[tono(id)];
+    if (!l || g.estado !== 'novias' || s.dia - (g.desde || s.dia) < z.desde || (g.sorpresa && s.dia - g.sorpresa.dia < z.cada) || BB.L.azar(s) >= z.prob) return;
+    const lugar = z.lugares[uno(s, z.lugares.length)], x = pick(s, l), T = BB.TEXTOS; g.sorpresa = { dia: s.dia, lugar, hecho: false };
+    escribe(s, id, { es: x.es.replace('{lugar}', T.es['en_lugar_' + lugar]), en: x.en.replace('{lugar}', T.en['en_lugar_' + lugar]) });
+  }
+  // ese día, al llegar a ese lugar, ella ya está ahí
+  function llegaSorpresa(s) {
+    const id = novia(s), g = id && s.gente[id], sp = g && g.sorpresa, c = BB.GENTE.con(s); if (!sp || sp.dia !== s.dia || sp.hecho || sp.lugar !== s.lugar || c.includes(id) || s.conQuien === 'mentora') return;
+    if (!s.conQuien) { s.conQuien = id; s.tambien = []; } else if (c.length < BB.ECO.gente.grupoMax) s.tambien = [...(s.tambien || []), id];
+  }
+  // lo especial de hoy con su novia, a solas: la cita de aniversario, la sorpresa, la excursión (en casa, temprano, cada tantos días)
+  function especial(s, l, cita) {
+    const id = s.conQuien, g = id && s.gente[id]; if (!cita || !g || g.estado !== 'novias') return l;
+    const sp = g.sorpresa, h = Z().horas.excursion, pre = [];
+    if (g.aniv === s.dia && g.anivHecho !== s.dia) pre.push('aniversario');
+    if (sp && sp.dia === s.dia && !sp.hecho && sp.lugar === s.lugar) pre.push('sorpresa');
+    if (s.lugar === 'casa' && s.hora >= h[0] && s.hora < h[1] && !(g.excursion && s.dia - g.excursion < Z().excursion.cada)) pre.push('excursion');
+    return [...pre, ...l];
+  }
+  // después de hacerlo: queda hecho, más cariño y su plática escrita
+  function especialHecho(s, id, act) {
+    const g = s.gente[id], E2 = BB.PLATICAS.escritas, da = clave => ({ clave: E2[clave] ? clave : null, id }); if (!g) return null;
+    if (act === 'sorpresa' && g.sorpresa) { g.sorpresa.hecho = true; mas(g, Z().citaSube * (Z().sorpresa.sube - 1)); return da(id + '.sorpresa'); }
+    if (act === 'aniversario') { g.anivHecho = s.dia; mas(g, Z().citaSube * (Z().aniversarioSube - 1)); return da('novia.aniversarioCita'); }
+    if (act === 'excursion') { const d = Z().excursion.destinos, dest = d[(g.excursiones || 0) % d.length]; g.excursiones = (g.excursiones || 0) + 1; g.excursion = s.dia; const a = s.album.find(x => x.k === 'sal_excursion' && x.dia === s.dia); if (a) a.k = 'excursion_' + dest; return da('novia.excursion.' + dest); }
+    return null;
+  }
+  // momentitos con su novia (o con quien sale) aquí: cada uno una vez al día, sube el cariño y ella contesta
+  const MOMENTOS = ['hombro', 'selfie', 'audifonos', 'notita', 'baile'];
+  function momento(s, id, k) {
+    const g = s.gente[id]; if (!g || !MOMENTOS.includes(k) || !enCita(s, id) || !BB.GENTE.con(s).includes(id)) return no('e_nada');
+    const m = g.momentos || (g.momentos = {}); m[k] = s.dia; mas(g, Z().momento * BB.GENTE.vez(s, id, 'm_' + k));
+    const l = ((PZ().momento || {})[k] || {})[tono(id)] || [], dice = l.length ? pick(s, l) : { es: '💗', en: '💗' };
+    if (k === 'selfie') { const f = BB.L.foto(s); if (f.ok && f.foto) { f.foto.quien = id; f.foto.con = BB.GENTE.vista(s, id); } }
+    if (k === 'notita') { const r = (PZ().notitaResponde || {})[tono(id)] || []; if (r.length) escribe(s, id, pick(s, r)); }
+    return { ok: true, id, dice };
+  }
+  BB.PAREJA = { llegaSorpresa, especial, especialHecho, MOMENTOS, momento, efecto, es, libre, mano, manos, quiere, vive, conmigo, mudarse, llegaConmigo, novia, enCita, cita, pedir, besito, terminar, salida, grupo, platico, aJuego, dia, celos, opina, OPINA };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

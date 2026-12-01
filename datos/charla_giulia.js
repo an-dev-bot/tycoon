@@ -300,4 +300,19 @@
       o('chistosa', 'Con tal de que no sea otra telenovela de cuarenta capítulos.', 'As long as it’s not another forty-episode soap.', '¡Jajaja! Ya veremos… 📺', 'Hahaha! We’ll see… 📺'),
       o('tranquila', 'Suena genial. Una noche tranquila.', 'Sounds great. A quiet night.', '🌷 Contigo, mi plan favorito.', '🌷 With you, my favorite plan.')),
   ] };
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['giulia.sorpresa'] = { pasos: [
+    paso('¡Ta-rán! 🎉 Damas y damas: hoy la organizadora oficial soy yo. Planeé TODO. Bueno, casi todo.', 'Ta-da! 🎉 Ladies and ladies: today I’m the official planner. I planned EVERYTHING. Well, almost.',
+      o('dulce', 'Me encanta que lo hayas hecho por mí.', 'I love that you did this for me.', '💕 Por ti hago planes hasta de madrugada.', '💕 For you I’d make plans until dawn.'),
+      o('chistosa', '¿Qué parte no planeaste? Me preocupa.', 'Which part didn’t you plan? I’m worried.', '¡Jaja! La parte en que me pongo nerviosa.', 'Haha! The part where I get nervous.'),
+      o('tranquila', 'Qué bonito. Aquí estoy, lista.', 'How lovely. I’m here, ready.', 'Perfecto, el público ya llegó. 😌', 'Perfect, the audience has arrived. 😌')),
+    paso('Te hice un programita a mano, con portada y todo. Acto uno: tú. Acto dos: también tú. 📜', 'I made you a little handmade program, cover and all. Act one: you. Act two: also you. 📜',
+      o('dulce', 'Es lo más lindo que me han hecho.', 'It’s the sweetest thing anyone’s made for me.', 'Aww, no me hagas llorar antes del acto tres.', 'Aww, don’t make me cry before act three.'),
+      o('chistosa', '¿Y el intermedio? Necesito palomitas.', 'And the intermission? I need popcorn.', '¡Ya estaban en el guion! Por aquí. 🍿', 'They were already in the script! Right this way. 🍿'),
+      o('tranquila', 'Lo voy a leer con calma, página por página.', 'I’ll read it slowly, page by page.', 'Así se lee una obra maestra. 😌', 'That’s how you read a masterpiece. 😌')),
+    paso('Confieso: ensayé este momento frente al espejo como diez veces. Y aun así me tiemblan las rodillas. 😳', 'Confession: I rehearsed this moment in the mirror like ten times. And my knees are still shaking. 😳',
+      o('dulce', 'Te quedó perfecto, de verdad.', 'It turned out perfect, really.', '💕 Entonces valió cada ensayo.', '💕 Then every rehearsal was worth it.'),
+      o('chistosa', 'Diez ensayos y nadie te da un premio.', 'Ten rehearsals and still no award.', '¡Jajaja! El premio eres tú. Cursi, pero cierto.', 'Hahaha! You’re the award. Cheesy, but true.'),
+      o('tranquila', 'Ven, tómame la mano y descansa.', 'Come, hold my hand and relax.', 'Ya. Así las rodillas se portan bien. 🌷', 'There. Now my knees are behaving. 🌷')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

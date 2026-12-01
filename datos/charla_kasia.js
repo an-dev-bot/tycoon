@@ -304,4 +304,19 @@
         o('tranquila', 'Suena perfecto. Hago palomitas.', 'Sounds perfect. I’ll make popcorn.', 'Me encanta. Qué buena noche va a ser.', 'I love it. What a good night this will be.')),
     ] },
   });
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['kasia.sorpresa'] = { pasos: [
+    paso('Sorpresa. Sí, yo, la que no hace cursilerías. Planeé todo y no me arrepiento. 💅', 'Surprise. Yes, me, the one who doesn’t do cheesy stuff. I planned everything and I regret nothing. 💅',
+      o('dulce', 'Me encanta tu lado cursi, Kasia.', 'I love your cheesy side, Kasia.', 'Que no se entere nadie. Pero gracias. 💗', 'Don’t tell anyone. But thank you. 💗'),
+      o('chistosa', '¿Quién eres y qué hiciste con Kasia?', 'Who are you and what did you do with Kasia?', 'Aquí sigo, solo que enamorada. 😂', 'Still here, just in love. 😂'),
+      o('tranquila', 'Se nota que lo pensaste mucho.', 'You can tell you thought it through.', 'Mucho. Cada detalle, como un look.', 'A lot. Every detail, like an outfit.')),
+    paso('Te tejí una bufanda. Elegí el color pensando en tus ojos. Sinceramente, te queda perfecta. 🧣', 'I knitted you a scarf. I picked the color thinking of your eyes. Honestly, it suits you perfectly. 🧣',
+      o('dulce', 'Me la voy a poner siempre.', 'I’m going to wear it all the time.', 'Eso quería oír. Te ves increíble. 💗', 'That’s what I wanted to hear. You look amazing. 💗'),
+      o('chistosa', '¿Viene con asesoría de moda incluida?', 'Does it come with styling advice included?', 'De por vida, y aunque no la pidas. 😂', 'For life, whether you ask or not. 😂'),
+      o('tranquila', 'Qué suavecita. Gracias, Kasia.', 'It’s so soft. Thank you, Kasia.', 'De nada. Me tardé, pero valió la pena.', 'You’re welcome. It took a while, but it was worth it.')),
+    paso('Te lo digo directo, como siempre: estaba nerviosísima. Pero verte sonreír lo arregla todo.', 'I’ll say it straight, like always: I was super nervous. But seeing you smile fixes everything.',
+      o('dulce', 'Entonces voy a sonreír todo el día.', 'Then I’ll smile all day.', 'Trato. Y yo no te quito la vista. 💗', 'Deal. And I won’t take my eyes off you. 💗'),
+      o('chistosa', '¿Tú, nerviosa? Lo anoto en tu diario de moda.', 'You, nervous? I’m noting it in your fashion diary.', 'Ni se te ocurra. Bueno, anótalo. 😂', 'Don’t you dare. Okay, note it. 😂'),
+      o('tranquila', 'Lo hiciste muy bien. Gracias.', 'You did really well. Thank you.', 'Contigo es fácil que todo salga bien.', 'With you it’s easy to get it right.')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

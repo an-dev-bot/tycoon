@@ -16,7 +16,7 @@ export default async function () {
   { const s = L.nueva({}, 'Mía', 1102); s.hora = 10; L.ir(s, 'cafe'); s.conQuien = null; s.tambien = []; s.platica = null;
     G.invitar(s, 'amelie'); const r1 = G.salir(s, 'tomar'); while (s.platica) G.responde(s, 0);
     const r2 = G.invitar(s, 'giulia'), r3 = G.salir(s, 'tomar');
-    revisa(r1.ok && r2.ok && G.con(s).join() === 'giulia' && r3.ok, 'después de salir con Amélie, invitar a Giulia empieza otra salida con ella (Amélie se despide) y sí pueden hacer algo', { r2, r3, con: G.con(s) }); }
+    revisa(r1.ok && r2.ok && G.con(s).join() === 'amelie,giulia' && r3.ok, 'después de salir con Amélie, invitar a Giulia: Amélie se queda y pueden hacer algo las tres (parte 7)', { r2, r3, con: G.con(s) }); }
   // 3. al volver de estar fuera: los días que no vio pasan callados, pero el día al que llega es una mañana normal
   { const s = L.nueva({}, 'Mía', 1103); hasta(s, 58); s.ajustes.ausente = 'auto'; s.ultimaVez = Date.now() - 100 * 3600e3; const n0 = s.mensajes.length; L.ausente(s, Date.now());
     const fel = Object.values(PZ.felicita).flat(), nuevos = s.mensajes.slice(0, s.mensajes.length - n0);

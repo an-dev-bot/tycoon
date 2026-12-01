@@ -9,7 +9,7 @@ export default async function () {
   // 1. su novia + Amélie: Amélie solo una salida al día
   { const s = vive(3801); s.gente.amelie.conocida = true; G.invitar(s, 'amelie'); const n0 = s.gente.amelie.nivel;
     const a = G.salir(s, 'peli'); s.platica = null; const b = G.salir(s, 'teCasa'); s.platica = null;
-    revisa(a.ok && !b.ok && b.error === 'e_ya_salio', 'con su novia y Amélie: una cosa juntas; la segunda ya no (Amélie ya salió hoy)', { a, b, n: [n0, s.gente.amelie.nivel] }); }
+    revisa(a.ok && b.ok, 'con su novia y Amélie: varias cosas juntas el mismo día (parte 7)', { a, b, n: [n0, s.gente.amelie.nivel] }); }
   // 2. mamá de visita con su novia en casa: su plática de visita
   { const s = vive(3802); s.familia.visita = { dia: s.dia, hecho: false }; s.hora = 12; F.recibe(s); const k = G.lista(s)[0], r = G.salir(s, k);
     revisa(r.ok && s.platica && s.platica.clave === 'mama.visita' && s.familia.visita.hecho, 'mamá de visita con ella y su novia: platican de su visita', { con: G.con(s), k, p: s.platica && s.platica.clave }); }

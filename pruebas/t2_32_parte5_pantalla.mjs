@@ -37,7 +37,7 @@ export default async function () {
     // 4. de la mano con su novia
     await en('parque', "Object.assign(BB.app.s.gente.liesel,{conocida:true,nivel:70,tope:70,nivelVisto:3,estado:'novias',carino:70,desde:1}),");
     await N.js("(BB.app.s.conQuien=null,BB.app.s.tambien=[],BB.GENTE.invitar(BB.app.s,'liesel'),BB.app.s.platica=null,BB.app.dibuja(true),1)"); await espera(250);
-    await clic('salatardecer'); await espera(250); await contesta(); await clic('carinitos'); await espera(200);
+    await clic('juntas'); await espera(200); await clic('salatardecer'); await espera(250); await contesta(); await clic('carinitos'); await espera(200);
     revisa(await hay('[data-k="pMano"]'), 'después de salir, «De la mano con Liesel»'); await clic('pMano'); await espera(300);
     const pos = await N.js("(()=>{const r=k=>document.querySelector('[data-k=\"'+k+'\"]').getBoundingClientRect();const a=r('amiga'),m=r('mano');return {mx:m.left+m.width/2,al:a.left,ar:a.right};})()");
     revisa(pos.mx > pos.al - 30 && pos.mx < pos.ar, 'de la mano: juntitas y un corazoncito entre las dos', pos); await foto('mano');

@@ -783,7 +783,9 @@
     if (o.ella) {
       const dx = DX[vista] || 0, oy = ar + 183 - BB.ELLA.SUELO, sx = (noche ? 100 : 92) + dx, sy = ar + 184.5, rx = noche ? 22 : 16, ry = noche ? 2.6 : 2;
       for (let y = Math.floor(sy - ry); y <= sy + ry; y++) for (let x = Math.floor(sx - rx); x <= sx + rx; x++) if (Math.pow((x + .5 - sx) / rx, 2) + Math.pow((y + .5 - sy) / ry, 2) < 1) T.px(x, y, mix(T.get(x, y), noche ? '#241e4a' : '#8a6a9a', noche ? .45 : .22));
-      if (!o.sinElla) { const fig = BB.ELLA.figura({ ...o.ella, sinSombra: true }); T.sobre(noche ? U.iluminada(fig) : fig, 50 + dx, oy); }
+      if (!o.sinElla) { const fig = BB.ELLA.figura({ ...o.ella, sinSombra: true }); T.sobre(noche ? U.iluminada(fig) : fig, (o.amiga ? 34 : 50) + dx, oy); }
+      // (parte 7) en una foto juntas en casa (la selfie), ella a su lado
+      if (o.amiga && !o.sinElla) { const fa = BB.ELLA.figura({ ...o.amiga, sinSombra: true }); T.sobre(noche ? U.iluminada(fa) : fa, 74 + dx, oy); }
     }
     return T;
   }

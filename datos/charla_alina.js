@@ -169,4 +169,19 @@
         o('tranquila', 'Suena perfecto. Té y peli.', 'Sounds perfect. Tea and a movie.', 'Qué tranquilidad tan linda. Gracias.', 'What a lovely calm. Thank you.')),
     ] },
   });
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['alina.sorpresa'] = { pasos: [
+    paso('Hoy quise sorprenderte yo. Lo planeé con calma, cada detalle. Aun así, me tiemblan un poco las manos. 🎹', 'Today I wanted to surprise you. I planned it calmly, every detail. Even so, my hands are shaking a little. 🎹',
+      o('dulce', 'Me encanta cómo cuidas cada detalle.', 'I love how you look after every detail.', 'Es que contigo todo importa. 🤍', 'With you, everything matters. 🤍'),
+      o('chistosa', 'Manos temblorosas de pianista, qué peligro.', 'A pianist with shaky hands, how dangerous.', 'Jaja, por suerte hoy no toco escalas.', 'Haha, luckily no scales today.'),
+      o('tranquila', 'Respira. Todo está perfecto.', 'Breathe. Everything is perfect.', 'Gracias. Tu voz me ayuda.', 'Thank you. Your voice helps.')),
+    paso('Compuse una melodía corta para ti y la grabé. Se llama como tú. ¿Quieres escucharla?', 'I composed a short melody for you and recorded it. It’s named after you. Do you want to hear it?',
+      o('dulce', 'Sí, quiero escucharla mil veces.', 'Yes, I want to hear it a thousand times.', 'Entonces la tocaré mil veces para ti. 🤍', 'Then I’ll play it a thousand times for you. 🤍'),
+      o('chistosa', '¿Tiene una parte donde canto yo? Pobres tus oídos.', 'Is there a part where I sing? Sorry, ears.', 'Hay un huequito justo para tu voz. 😄', 'There’s a little gap just for your voice. 😄'),
+      o('tranquila', 'Sí. Escuchémosla juntas, despacio.', 'Yes. Let’s listen together, slowly.', 'Ponte cómoda. Dura tres minutos.', 'Get comfortable. It’s three minutes long.')),
+    paso('También traje tu té favorito; me fijé en cuál pides siempre. Quería que todo se sintiera tuyo.', 'I also brought your favorite tea; I noticed which one you always ask for. I wanted everything to feel like yours.',
+      o('dulce', 'Te fijas en todo. Me siento muy querida.', 'You notice everything. I feel so loved.', 'Eres muy fácil de querer. 🤍', 'You’re very easy to love. 🤍'),
+      o('chistosa', '¿Qué más sabes de mí? Ya me dio miedito. 😂', 'What else do you know about me? Now I’m a bit scared. 😂', 'Solo cosas bonitas, te lo prometo.', 'Only lovely things, I promise.'),
+      o('tranquila', 'Gracias, Alina. Está perfecto.', 'Thank you, Alina. It’s perfect.', 'Qué alivio. Ya puedo respirar.', 'What a relief. Now I can breathe.')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

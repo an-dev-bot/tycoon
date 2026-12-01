@@ -38,10 +38,10 @@ export default async function () {
     // 4. va con ella al café; hacen varias cosas el mismo día
     await N.js("(BB.app.s.hora=11,BB.L.ir(BB.app.s,'cafe'),BB.app.s.platica=null,BB.app.s.tambien=[],BB.app.tab('ciudad'),BB.app.dibuja(true),1)"); await espera(300);
     revisa(await N.js("BB.app.s.conQuien==='liesel'") && await hay('[data-k="amiga"]'), 'llega al café con Liesel');
-    const acts = await N.js("[...document.querySelectorAll('[data-k^=\"sal\"]')].map(b=>b.dataset.k)");
-    await clic(acts[0]); await espera(250); await contesta();
+    await clic('juntas'); await espera(200); const acts = await N.js("[...document.querySelectorAll('[data-k^=\"sal\"]')].map(b=>b.dataset.k)");
+    await clic(acts[0]); await espera(250); await contesta(); await clic('juntas'); await espera(200);
     const tras = await N.js(`({uno:document.querySelector('[data-k="${acts[0]}"]').classList.contains('no'),otro:document.querySelector('[data-k="${acts[1]}"]').classList.contains('no')})`);
-    revisa(acts.length >= 2 && tras.uno && !tras.otro, 'después de una cita, la otra sigue disponible ese día', { acts, tras });
+    revisa(acts.length >= 2 && !tras.uno && !tras.otro, 'después de una cita, todas siguen disponibles (parte 7: se repite)', { acts, tras }); await N.js('(BB.UI.cierraHoja(),1)'); await espera(200);
     const m4 = await mide(); revisa(!m4.m.length && m4.ancho, 'el café con su novia cabe a 375 px', m4); await foto('cafe');
     // 5. desde el teléfono: «vente a mi casa»
     await en('cafe', "BB.app.s.gente.amelie.conocida=true,BB.L.mensaje(BB.app.s,'amelie',null,null,{t:{es:'¡Hola!',en:'Hi!'}}),");

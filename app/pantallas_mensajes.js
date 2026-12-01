@@ -37,7 +37,7 @@
     let abajo = null;
     if (conmigo) abajo = el('div', 'respuestas', G.texto(s).opciones.map((o, i) => boton(o.texto, () => { G.responde(A.s, i); A.cambio(); }, 'bt respuesta' + (o.tono === 'coqueta' ? ' coqueta' : ''), { k: 'tresp' + i })));
     else if (pend) { const op = BB.PLATICAS.piezas.grupo.op[pend.tipo]; abajo = el('div', 'respuestas', ['dulce', 'chistosa', 'tranquila'].map((t, i) => boton(op[t][BB.I.cual()] || op[t].es, () => P.hace(G.respondeGrupo(A.s, i)), 'bt respuesta', { k: 'gresp' + i }))); }
-    else if (amiga) abajo = el('div', '', el('div', 'fila', boton(T('tel_platicar'), () => P.hace(G.platicaTel(A.s, de)), 'bt fuerte crece', { k: 'telPlaticar', no: s.gente[de].tel === s.dia }), G.invitable(de) ? boton(T('tel_invitar'), () => invitar(de), 'bt crece', { k: 'telInvitar', no: !G.puedeInvitar(s, de) }) : null), pareja(s, de));
+    else if (amiga) abajo = el('div', '', el('div', 'fila', boton(T('tel_platicar'), () => P.hace(G.platicaTel(A.s, de)), 'bt fuerte crece', { k: 'telPlaticar' }), G.invitable(de) ? boton(T('tel_invitar'), () => invitar(de), 'bt crece', { k: 'telInvitar', no: !G.puedeInvitar(s, de) }) : null), pareja(s, de));
     setTimeout(() => { const c = doc.querySelector('.chat'); if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({ block: 'end' }); });
     return [botonI('regresar', T('tel_hilos'), () => { ui.hilo = null; A.dibuja(true); }, 'bt', { k: 'hilos' }), el('h2', '', nombre(de), BB.PERSONAS[de] ? el('small', 'etiqueta', G.etiqueta(s, de)) : null),
       el('div', 'chat', ms.length ? ms.map(m => globo(s, de, m)) : nota(T('tel_sin_mensajes')), abajo)];

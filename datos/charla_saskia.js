@@ -209,4 +209,19 @@
       o('chistosa', 'Me toca elegir la peli. Será de ardillas.', 'My turn to pick the movie. It’ll be about squirrels.', 'Con tal de que tenga final feliz, lo acepto. 😂', 'As long as it has a happy ending, I accept. 😂'),
       o('tranquila', 'Suena ideal. Pongamos una peli suave.', 'Sounds ideal. Let’s put on something gentle.', 'Sí, y nos quedamos juntitas en el sofá. 🌙', 'Yes, and we stay snug together on the couch. 🌙')),
   ] };
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['saskia.sorpresa'] = { pasos: [
+    paso('¡Misión sorpresa cumplida! 📸 Lo planeé como una expedición: con mapa, lista y nervios incluidos.', 'Surprise mission complete! 📸 I planned it like an expedition: map, checklist and nerves included.',
+      o('dulce', 'La mejor exploradora del mundo.', 'The best explorer in the world.', '¡Ay, para! Me vas a hacer reír de nervios. 💛', 'Oh, stop! You’ll make me laugh from nerves. 💛'),
+      o('chistosa', '¿El mapa tiene una X donde estoy yo?', 'Does the map have an X where I am?', '¡Sí! Tú eres el tesoro, obvio. 🗺️', 'Yes! You’re the treasure, obviously. 🗺️'),
+      o('tranquila', 'Qué bonito. Platícame tu plan.', 'How lovely. Tell me your plan.', 'Paso uno: verte. Ya lo cumplí. ✨', 'Step one: see you. Done already. ✨')),
+    paso('Traje la cámara y un álbum vacío. La idea es llenarlo hoy, solo con fotos de las dos. 📷', 'I brought my camera and an empty album. The plan is to fill it today, only with photos of us two. 📷',
+      o('dulce', 'Quiero que sea el primero de muchos.', 'I want it to be the first of many.', 'Ya tengo hojas para el segundo. 💛', 'I already have pages for the second one. 💛'),
+      o('chistosa', 'Aviso: en todas salgo parpadeando.', 'Warning: I blink in every single one.', '¡Esas son las mejores! 😂', 'Those are the best ones! 😂'),
+      o('tranquila', 'Me gusta. Una foto a la vez.', 'I like that. One photo at a time.', 'Sin prisa. Que cada una sea especial. 🌿', 'No rush. Let each one be special. 🌿')),
+    paso('Confieso que ensayé con una ardilla y ni me peló. Pero tu carita ahora lo vale todo. 🐿️', 'Confession: I rehearsed with a squirrel and she ignored me. But your face right now makes it all worth it. 🐿️',
+      o('dulce', 'Yo sí te hago caso, siempre.', 'I’ll always listen to you.', 'Lo sé, y por eso te quiero tanto. 💛', 'I know, and that’s why I love you so much. 💛'),
+      o('chistosa', 'La ardilla tiene mal gusto, claramente.', 'The squirrel clearly has bad taste.', '¡Jajaja! Se lo voy a decir. 🐿️', 'Hahaha! I’ll tell her. 🐿️'),
+      o('tranquila', 'Lo hiciste increíble. Gracias, Saskia.', 'You did amazing. Thank you, Saskia.', 'Gracias a ti por dejarte sorprender. ✨', 'Thank you for letting me surprise you. ✨')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

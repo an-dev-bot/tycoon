@@ -24,7 +24,14 @@
         BB.FAMILIA ? [el('h3', '', T('cal_cumples')), BB.FAMILIA.proximos(s, 5).map(({ id, faltan }) => el('div', 'linea cumple' + (faltan === 0 ? ' hoy' : ''), U.icono('pastel', 2), el('span', 'crece', el('div', '', id === 'ella' ? T('cal_tu_cumple') : BB.GENTE.nombre(id)), el('small', '', faltan === 0 ? T('cal_hoy') : faltan === 1 ? T('cal_manana') : T('cal_faltan', { n: faltan })))))] : []];
     },
     fotos(s) {
-      const tabs = chips(['fotos', 'momentos'].map(k => P.chip(T('fo_' + k), ui.fotos === k, () => { ui.fotos = k; A.dibuja(); }, 'fo' + k)));
+      // (parte 7) con novia, una pestaña «Nosotras»: días juntas, citas, aniversarios, sus fotos y recuerdos juntas
+      const PA = BB.PAREJA, nv = PA && PA.novia(s), gn = nv && s.gente[nv]; if (ui.fotos === 'nosotras' && !gn) ui.fotos = 'fotos';
+      const recuerdo = a => linea([T(a.k === 'visita' ? 'al_visita_' + a.lugar : 'al_' + a.k), el('small', '', T('dia', { n: a.dia }) + ' · ' + BB.I.hora(a.hora))], U.icono(a.k === 'visita' ? 'mapa' : a.k, 2));
+      const polas = l => el('div', 'album', l.map(f => { const b = boton('', () => verFoto(f), 'polaroid', { nombre: T('dia', { n: f.dia }) }); b.append(P.con('depa', 128, 170, () => polaroid(f, 1)), el('small', '', T('dia', { n: f.dia }))); return b; }));
+      const tabs = chips(['fotos', 'momentos', ...(gn ? ['nosotras'] : [])].map(k => P.chip(T('fo_' + k), ui.fotos === k, () => { ui.fotos = k; A.dibuja(); }, 'fo' + k)));
+      if (ui.fotos === 'nosotras') { const z = BB.ECO.gente.pareja, d = Math.max(0, s.dia - (gn.desde || s.dia)), fo = s.fotos.filter(f => f.quien === nv), al = s.album.filter(a => a.quien === nv || (a.con || []).includes(nv));
+        return [tabs, el('p', 'grande', BB.GENTE.nombre(nv) + ' 💗'), el('p', 'nos-datos', [T('fo_nos_dias', { n: d }), T('fo_nos_citas', { n: gn.citas || 0 }), T('fo_nos_aniv', { n: Math.floor(d / z.aniversario) })].join(' · ')),
+          fo.length || al.length ? [fo.length ? [el('h3', '', T('fo_nos_fotos')), polas(fo)] : [], al.length ? [el('h3', '', T('fo_nos_recuerdos')), al.map(recuerdo)] : []] : nota(T('fo_nos_vacio'))]; }
       if (ui.fotos === 'momentos') return [tabs, el('p', 'grande', T('al_momentos', { n: s.momentos })), s.album.length ? s.album.map(a => linea([T(a.k === 'visita' ? 'al_visita_' + a.lugar : 'al_' + a.k), el('small', '', T('dia', { n: a.dia }) + ' · ' + BB.I.hora(a.hora))], U.icono(a.k === 'visita' ? 'mapa' : a.k, 2))) : nota(T('al_vacio'))];
       return [tabs, botonI('fotos', T('fo_tomar'), () => P.hace(L.foto(s), r => setTimeout(() => verFoto(r.foto))), 'bt fuerte ancho', { k: 'foto' }), s.fotos.length ? el('div', 'album', s.fotos.map(f => { const b = boton('', () => verFoto(f), 'polaroid', { nombre: T('dia', { n: f.dia }) }); b.append(P.con('depa', 128, 170, () => polaroid(f, 1)), el('small', '', T('dia', { n: f.dia }))); return b; })) : nota(T('fo_vacio'))];
     },
@@ -42,7 +49,7 @@
   function capaFoto(f) {
     const W = 108, H = 132, cv = document.createElement('canvas'); cv.width = 128; cv.height = 170; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fffaf5'; x.fillRect(0, 0, 128, 170);
     let esc, ox = 26, oy = 50;
-    if (f.lugar === 'casa' || !BB.CIUDAD) { esc = U.aLienzo(BB.DEPA.casa({ ...(f.casa || { pared: 'gris', piso: 'gastado', muebles: {} }), noche: f.noche, ella: f.vista })); oy = 48; }
+    if (f.lugar === 'casa' || !BB.CIUDAD) { esc = U.aLienzo(BB.DEPA.casa({ ...(f.casa || { pared: 'gris', piso: 'gastado', muebles: {} }), noche: f.noche, ella: f.vista, amiga: f.con })); oy = 48; }
     else { esc = U.aLienzo(BB.CIUDAD.lugar(f.lugar, { noche: f.noche, ella: f.vista, amiga: f.con, amiga2: f.con2, amiga3: f.con3 })); oy = 8; ox = f.con3 ? 25 : f.con2 ? 36 : 26; }
     if (f.lugar === 'casa') oy = 20; x.drawImage(esc, ox, oy, W, H, 10, 10, W, H); x.strokeStyle = '#e6d6ea'; x.strokeRect(.5, .5, 127, 169); x.fillStyle = '#86698c'; x.font = '10px system-ui'; x.textAlign = 'center'; x.fillText(A.s.nombre + ' · ' + T('dia', { n: f.dia }), 64, 160);
     return cv;

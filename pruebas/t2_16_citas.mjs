@@ -42,7 +42,7 @@ export default async function () {
   }
   // cada actividad de cita en su lugar
   { const mal = [];
-    for (const [lugar, acts] of Object.entries(Z.citas)) for (const act of acts) { const s = nueva(170, { nivel: 60, estado: 'saliendo', carino: 30 }); llega(s, lugar, 'liesel'); const r = G.salir(s, act); if (!r.ok) mal.push(lugar + ' ' + act + ' ' + r.error); }
+    for (const [lugar, acts] of Object.entries(Z.citas)) for (const act of acts) { const s = nueva(170, { nivel: 60, estado: 'saliendo', carino: 30 }); llega(s, lugar, 'liesel'); const h = (Z.horas || {})[act]; if (h) s.hora = h[0]; const r = G.salir(s, act); if (!r.ok) mal.push(lugar + ' ' + act + ' ' + r.error); }
     revisa(!mal.length, 'cada actividad de cita funciona en su lugar', mal); }
   // la foto de cita queda en Fotos
   { const s = nueva(171, { nivel: 60, estado: 'saliendo', carino: 30 }); llega(s, 'parque', 'liesel'); const n = s.fotos.length; G.salir(s, 'fotoCita');

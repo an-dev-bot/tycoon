@@ -91,7 +91,7 @@
     reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null; s.mano = null;
     if (nueva) { usa(s, 'v_' + lugar); animo(s, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
     // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
-    if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar); if (BB.PAREJA) BB.PAREJA.llegaConmigo(s); // (parte 6) su novia que vive con ella va con ella
+    if (BB.FAMILIA) BB.FAMILIA.llega(s, lugar); if (BB.PAREJA) BB.PAREJA.llegaSorpresa(s); BB.GENTE.llegaPlan(s, lugar); if (nueva) BB.GENTE.aparece(s, lugar); if (BB.PAREJA) { BB.PAREJA.llegaConmigo(s); BB.PAREJA.llegaSorpresa(s); } // (parte 6) su novia que vive con ella va con ella
     return { ok: true, horas: h, nueva };
   }
   // dormir: se puede a cualquier hora en su casa, y termina el día

@@ -13,7 +13,7 @@ export default async function () {
     revisa(s.conQuien === 'giulia' && s.tambien.join() === 'amelie', 'si acepta un plan donde ya está, las amigas llegan', [s.conQuien, s.tambien]); }
   // 4b. quien propuso ya salió hoy: llega la que sí puede y nadie se queda atorada
   { const s = L.nueva({}, 'Mía', 133); s.hora = 10; s.gente.giulia.salio = s.dia; s.grupo.plan = { lugar: 'parque', dia: s.dia, quien: 'giulia' }; L.ir(s, 'parque');
-    revisa(s.conQuien === 'amelie' && !s.tambien.length && G.salir(s, 'pasearJuntas').ok, 'si Giulia ya salió hoy, llega Amélie sola y pueden hacer algo juntas', [s.conQuien, s.tambien]); }
+    revisa(s.conQuien === 'giulia' && s.tambien.join() === 'amelie' && G.salir(s, 'pasearJuntas').ok, 'aunque Giulia ya salió hoy, llegan las dos y pueden hacer algo juntas (parte 7)', [s.conQuien, s.tambien]); }
   // 5. el tope de mensajes es por hilo: platicar mucho no borra a la mentora
   { const s = L.nueva({}, 'Mía', 134);
     for (let d = 0; d < 40; d++) { s.hora = 10; for (const id of ['amelie', 'giulia']) { if (G.platicaTel(s, id).ok) while (s.platica) G.responde(s, 0); } L.dormir(s); }

@@ -21,14 +21,17 @@
   // botones grandes con iconito, para las hojas
   const opcionesDe = l => el('div', 'acciones', l.map(k => { const s = A.s, b = boton('', () => { U.cierraHoja(); haz(k); }, 'bt grandota', { k: 'a' + k, no: !puede(k, s) }); b.append(U.icono(k === 'mas' ? 'mas' : k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', sub(k, s)))); return b; }));
   const BARRA = { cuarto: ['dormir', 'siesta', 'descansar', 'limpiar'], sala: ['descansar', 'serie', 'limpiar'], comedor: ['cocinar', 'limpiar'], vestidor: ['limpiar'], cocina: ['cocinar', 'serie', 'limpiar'], entrada: ['salir', 'limpiar'], bano: ['banarse', 'skincare', 'limpiar'] };
+  // (parte 6 y 7) la hoja «Hacer algo juntas»: todas las cosas que pueden hacer, en botones grandes (en casa y en la ciudad)
+  P.horasDe = k => k === 'excursion' ? E.gente.pareja.excursion.horas : E.gente.salidaHoras;
+  P.hojaJuntas = (ico, hazla) => U.hoja(T('g_juntas'), () => { const G = BB.GENTE, s = A.s; return el('div', 'acciones', G.lista(s).map(k => { const b = boton('', () => { U.cierraHoja(); hazla(k); }, 'bt grandota', { k: 'sal' + k }); b.append(U.icono(ico(k), 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: P.horasDe(k) })))); return b; })); });
   function barra(s) {
     if (s.lugar !== 'casa') return U.barraAcc(U.accion('casa', T('ir_casa'), T('aqui') + ': ' + T('l_' + s.lugar), () => P.viaja('casa'), { k: 'avolver', cls: 'larga fuerte' }));
     // (parte 6) con invitadas (o mamá de visita): lo que pueden hacer juntas; con muchas cosas (con su novia), en una hoja
     const G = BB.GENTE, PA = BB.PAREJA; if (BB.FAMILIA) BB.FAMILIA.recibe(s); const c = G.con(s), am = s.conQuien, acts = c.length ? G.lista(s) : [];
-    const ico = k => BB.ICONOS['sal_' + k] ? 'sal_' + k : k, ya = k => G.yaHizo ? G.yaHizo(s, am, k) : s.gente[am].salio === s.dia, hazla = k => P.hace(G.salir(A.s, k), () => P.platica());
-    const hoja = () => U.hoja(T('g_juntas'), () => el('div', 'acciones', G.lista(A.s).map(k => { const b = boton('', () => { U.cierraHoja(); hazla(k); }, 'bt grandota', { k: 'sal' + k, no: ya(k) }); b.append(U.icono(ico(k), 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: E.gente.salidaHoras })))); return b; })));
+    const ico = k => BB.ICONOS['sal_' + k] ? 'sal_' + k : k, hazla = k => P.hace(G.salir(A.s, k), () => P.platica());
+    const hoja = () => P.hojaJuntas(ico, hazla);
     const nv = PA && PA.novia(s), gn = nv && s.gente[nv];
-    const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: E.gente.salidaHoras }), () => hazla(k), { k: 'sal' + k, no: ya(k) })))
+    const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
       .concat(gn && c.includes(nv) && gn.salio === s.dia && gn.beso !== s.dia ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
       .concat(P.extrasCasa ? P.extrasCasa(s) : [])
       .concat(c.length ? [U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })] : [])

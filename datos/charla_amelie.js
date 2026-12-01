@@ -348,4 +348,19 @@
       o('chistosa', 'Yo me duermo a media peli, como siempre.', 'I’ll nod off halfway through, as usual.', '¡Jaja! Te tapo con mi cobija.', 'Haha! I’ll cover you with my blanket.'),
       o('tranquila', 'Sí. Una noche tranquila contigo.', 'Yes. A quiet night with you.', '🌷 Eso es todo lo que quiero.', '🌷 That’s all I want.')),
   ] };
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['amelie.sorpresa'] = { pasos: [
+    paso('¡Sorpresa! 💗 Hoy planeé todo yo. Llevo toda la semana con el corazón haciendo tucutú.', 'Surprise! 💗 I planned everything today. My heart’s been going pitter-patter all week.',
+      o('dulce', 'Amélie, qué detalle tan bonito.', 'Amélie, what a lovely gesture.', '¿De verdad te gusta? Ay, qué alivio. 🥹', 'You really like it? Oh, what a relief. 🥹'),
+      o('chistosa', '¿Tucutú? Pues ya somos dos.', 'Pitter-patter? Well, that makes two of us.', '¡Jaja! Hacemos dueto de corazones.', 'Haha! A duet of hearts, then.'),
+      o('tranquila', 'Respira, ya estoy aquí contigo.', 'Breathe, I’m here with you now.', 'Sí… contigo se me calma todo. 🌷', 'Yes… with you, everything settles. 🌷')),
+    paso('Te traje una flor por cada cosa que me gusta de ti. Me faltaron flores, la verdad. 🌸', 'I brought you one flower for every thing I love about you. I ran out of flowers, honestly. 🌸',
+      o('dulce', 'Es el ramo más bonito que he visto.', 'It’s the prettiest bouquet I’ve ever seen.', 'Porque está hecho de puro cariño. 💗', 'Because it’s made of pure love. 💗'),
+      o('chistosa', 'Entonces mañana traes las que faltan, ¿va?', 'Then you’ll bring the missing ones tomorrow, okay?', '¡Trato! Voy a vaciar el jardín.', 'Deal! I’ll empty the whole garden.'),
+      o('tranquila', 'Las pongo en agua en cuanto llegue a casa.', 'I’ll put them in water as soon as I get home.', 'Qué bien, así te duran mucho.', 'Good, that way they’ll last a long time.')),
+    paso('También escribí una cartita con corazones, pero me da pena. ¿La leemos juntas al final? 💌', 'I also wrote a little letter with hearts, but I’m shy about it. Shall we read it together at the end? 💌',
+      o('dulce', 'Sí, y la voy a guardar para siempre.', 'Yes, and I’ll keep it forever.', 'Ay, ya me sonrojé toda. 💗', 'Oh, now I’m blushing all over. 💗'),
+      o('chistosa', 'Prometo no leerla en voz alta… mucho.', 'I promise not to read it out loud… much.', '¡No! Bueno, un poquito sí. 😳', 'No! Well, maybe a little. 😳'),
+      o('tranquila', 'Cuando tú quieras, sin prisa.', 'Whenever you want, no rush.', 'Gracias por dejarme ir a mi ritmo. 🌷', 'Thank you for letting me go at my own pace. 🌷')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

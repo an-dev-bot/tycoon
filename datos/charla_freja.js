@@ -280,4 +280,19 @@
         o('tranquila', 'Suena perfecta. Yo escojo la peli.', 'It sounds perfect. I’ll pick the movie.', 'Trato hecho. Qué ganas.', 'Deal. I can’t wait.')),
     ] },
   });
+  /* Parte 7: su cita sorpresa (ella planeó todo). */
+  PL.escritas['freja.sorpresa'] = { pasos: [
+    paso('Hoy quise darte algo yo. Planeé un rato tranquilo, solo para las dos. 🌿 Estoy un poco nerviosa.', 'Today I wanted to give you something. I planned a quiet moment, just for the two of us. 🌿 I’m a little nervous.',
+      o('dulce', 'No te pongas nerviosa, ya me encanta.', 'Don’t be nervous, I already love it.', 'Gracias. Eso me quita el peso. 💙', 'Thank you. That takes the weight off. 💙'),
+      o('chistosa', '¿Freja nerviosa? Esto es histórico.', 'Freja, nervous? This is historic.', 'Jaja, apúntalo. Pasa poco. 🌿', 'Haha, write it down. It doesn’t happen often. 🌿'),
+      o('tranquila', 'Me gusta todo lo que planeas.', 'I like everything you plan.', 'Entonces vamos despacio. 💙', 'Then let’s go slowly. 💙')),
+    paso('Te pinté una acuarela pequeñita: tus manos y las mías. Los dedos me tomaron tres tardes. 🎨', 'I painted you a tiny watercolor: your hands and mine. The fingers took me three afternoons. 🎨',
+      o('dulce', 'Es hermosa, Freja.', 'It’s beautiful, Freja.', 'Me alegra. La pinté pensando en ti. 💙', 'I’m glad. I painted it thinking of you. 💙'),
+      o('chistosa', 'Mis dedos nunca se vieron tan elegantes.', 'My fingers have never looked so elegant.', 'Les puse un poquito de cariño extra. 😌', 'I gave them a little extra love. 😌'),
+      o('tranquila', 'La voy a colgar donde la vea cada día.', 'I’ll hang it where I can see it every day.', 'Qué bonito lugar para ella. 🌿', 'What a lovely place for it. 🌿')),
+    paso('También traje té de jazmín. Pensé: un té, un rato de silencio y tú. No necesito más.', 'I also brought jasmine tea. I thought: tea, a little silence, and you. I don’t need anything else.',
+      o('dulce', 'Yo tampoco. Contigo me basta.', 'Me neither. You’re all I need.', 'Lo mismo siento yo. 💙', 'I feel the same. 💙'),
+      o('chistosa', 'Yo aguanto el silencio… unos dos minutos.', 'I can handle silence… for about two minutes.', 'Jaja, con dos me basta. 🌿', 'Haha, two is plenty. 🌿'),
+      o('tranquila', 'Respiremos juntas un ratito.', 'Let’s breathe together for a bit.', 'Sí. Inhala… y aquí estamos. 💙', 'Yes. Breathe in… and here we are. 💙')),
+  ] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -74,7 +74,9 @@
     // después del pastel de cumpleaños: regalarle un look armado por ella (una vez al año)
     const F = BB.FAMILIA, fa = s.familia || {}, regaloDe = F && todas.find(q => fa.pastel && fa.pastel[q] === F.anio(s) && !(fa.regalo && fa.regalo[q] === F.anio(s)));
     const EV = { salon: 'consentirse', cafe: 'leer', probador: 'probarse', parque: 'pasear' }, nom = k => T(k === 'evento' ? 'act_evento_' + id : 'act_' + k);
-    const juntas = am ? G.lista(s).map(k => U.accion(k === 'evento' ? EV[id] : ICO[k], nom(k), T('horas', { n: E.gente.salidaHoras }), () => P.hace(BB.GENTE.salir(A.s, k), () => despues(k)), { k: 'sal' + k, no: G.yaHizo(A.s, am, k) }))
+    const acts = am ? G.lista(s) : [], icoDe = k => k === 'evento' ? EV[id] : ICO[k] || (BB.ICONOS['sal_' + k] ? 'sal_' + k : k), hazla = k => P.hace(BB.GENTE.salir(A.s, k), () => despues(k));
+    // (parte 7) con muchas citas, un solo botón «Hacer algo juntas» abre la hoja
+    const juntas = am ? (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', () => P.hojaJuntas(icoDe, hazla), { k: 'juntas' })] : acts.map(k => U.accion(icoDe(k), nom(k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
       .concat(regaloDe ? [U.accion('ropa', T('g_regalo_look'), '', () => P.hace(F.regalo(A.s, regaloDe), () => P.vestirla(regaloDe)), { k: 'regaloLook' })] : [])
       .concat(id === 'probador' && am !== 'mentora' ? [U.accion('ropa', T('g_vestirla', { nombre: BB.GENTE.nombre(am) }), '', () => P.vestirla(am), { k: 'vestirla' })] : []).concat(pareja)
       : [];
@@ -91,10 +93,12 @@
   P.carinitos = () => U.hoja(T('p_carinitos'), () => {
     const s = A.s, G = BB.GENTE, PA = BB.PAREJA, hoy = s.dia;
     const ac = G.acompana(s), filas = G.con(s).concat(ac ? [ac] : []).map(id => el('div', 'linea carinito', el('span', 'crece', el('b', '', G.nombre(id))), el('div', 'fila',
-      boton(T('p_abrazo'), () => { U.cierraHoja(); P.hace(G.abrazo(A.s, id), r => reacciona(id, r)); }, 'bt', { k: 'abrazo' + id, no: G.estado(s, id).abrazo === hoy }),
+      boton(T('p_abrazo'), () => { U.cierraHoja(); P.hace(G.abrazo(A.s, id), r => reacciona(id, r)); }, 'bt', { k: 'abrazo' + id }),
       boton(T('p_piropo'), () => U.hoja(T('p_piropo_t', { nombre: G.nombre(id) }), () => el('div', 'acciones', G.PIROPOS.map(q => boton(T('p_piropo_' + q), () => { U.cierraHoja(); P.hace(G.piropo(A.s, id, q), r => U.aviso(T('p_reacciona', { nombre: T('p_tu'), dice: r.digo[BB.I.cual()] }) + ' ' + T('p_reacciona', { nombre: G.nombre(id), dice: r.dice[BB.I.cual()] }))); }, 'bt grandota', { k: 'piropo' + q })))), 'bt', { k: 'piropo' + id, no: G.estado(s, id).piropo === hoy }))));
     const m = PA && G.con(s).find(k => PA.enCita(s, k)), mano = m && s.gente[m].salio === hoy && PA.manos(s) !== m ? boton(T('p_mano', { nombre: G.nombre(m) }), () => { U.cierraHoja(); P.hace(PA.mano(A.s)); }, 'bt fuerte ancho', { k: 'pMano' }) : null;
-    return el('div', 'acciones', filas, mano);
+    // (parte 7) momentitos con ella: cada uno una vez al día
+    const gm = m && s.gente[m], mom = gm && PA.momento ? [el('h3', 'momentitos', T('p_momentitos', { nombre: G.nombre(m) })), el('div', 'fila envuelve momentitos', PA.MOMENTOS.map(k => boton(T('p_m_' + k), () => { U.cierraHoja(); P.hace(PA.momento(A.s, m, k), r => reacciona(m, r)); }, 'bt', { k: 'm' + k })))] : [];
+    return el('div', 'acciones', filas, mano, ...mom);
   });
   // quién vino con su pareja y lo que le dice al verla
   function acompanaNota(s) {

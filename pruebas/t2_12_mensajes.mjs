@@ -19,7 +19,7 @@ export default async function () {
     // platicar por teléfono
     await clic('hiloamelie'); await espera(150); await clic('telPlaticar'); await espera(200);
     let n = 0; while (await hay('[data-k^="tresp"]') && n < 5) { await clic('tresp0'); await espera(150); n++; }
-    revisa(n === 3 && await N.js("document.querySelectorAll('.chat .globo.de-ella').length>=3") && await N.js("document.querySelector('[data-k=\"telPlaticar\"]').classList.contains('no')"), 'platica por teléfono eligiendo respuestas; sus globos salen a la derecha y ya no puede volver a platicar hoy', n);
+    revisa(n === 3 && await N.js("document.querySelectorAll('.chat .globo.de-ella').length>=3") && !(await N.js("document.querySelector('[data-k=\"telPlaticar\"]').classList.contains('no')")), 'platica por teléfono eligiendo respuestas; sus globos salen a la derecha y puede volver a platicar (parte 7)', n);
     const m2 = await mide(); revisa(!m2.m.length && m2.ancho, 'el hilo cabe a 375 px con botones de 44 px', m2);
     await N.js("(BB.app.idioma('en'),BB.app.dibuja(true),1)"); await espera(150);
     const txt = await N.js("(document.querySelector('.chat')||{}).innerText||''");

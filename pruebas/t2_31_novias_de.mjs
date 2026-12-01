@@ -16,7 +16,7 @@ export default async function () {
   { let s; for (let k = 0; k < 60; k++) { s = nueva(1460 + k); G.invitar(s, 'giulia'); if (G.acompana(s)) break; }
     revisa(G.acompana(s) === 'elke', 'encontré una salida con Elke');
     const a = G.abrazo(s, 'elke'); revisa(a.ok && pz.abrazoDe.elke.map(x => x.es).includes(a.dice.es) && !s.gente.elke, 'abrazo a Elke: reacciona con lo suyo (sin volverse contacto)', a);
-    revisa(!G.abrazo(s, 'elke').ok, 'un abrazo al día también con ella');
+    revisa(G.abrazo(s, 'elke').ok, 'otro abrazo con ella el mismo día (parte 7)');
     const sal = G.saludo(s); revisa(sal && pz.saludoDe.elke.map(x => x.es).includes(sal.es), 'Elke la saluda con su saludo', sal);
     s.gente.freja.conocida = true; G.invitar(s, 'amelie'); G.invitar(s, 'freja'); revisa(G.acompana(s) === null, 'con un grupo de tres amigas, Elke se despide');
     L.ir(s, 'parque'); revisa(G.acompana(s) === null, 'al irse del lugar ya no está'); }

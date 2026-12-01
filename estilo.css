@@ -230,3 +230,6 @@ h3 b{color:var(--tinta)}
 
 .acompana-nota{margin:6px 2px 0;font-size:.9em;color:var(--suave)}
 .linea.carinito>.fila{max-width:none;flex-wrap:nowrap}
+/* (parte 7) momentitos con su novia en la hoja de cariñitos */
+h3.momentitos{margin:10px 0 4px}.fila.momentitos .bt{flex:1 1 45%;min-height:44px}
+.acciones>.linea.carinito,.acciones>h3.momentitos,.acciones>.fila.momentitos,.acciones>.bt.ancho{grid-column:1/-1}

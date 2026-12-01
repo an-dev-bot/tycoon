@@ -11,7 +11,7 @@ export default async function () {
     const l = TEL.mensajes(s, 'amelie').slice(n0);
     revisa(pasos === 3 && l.length === 9 && l.filter(m => m.yo).length === 3 && s.gente.amelie.nivel > a0 && s.gente.amelie.contacto === 3 && s.hora === 10, 'contesta 3 veces: quedan 9 líneas en el hilo (3 de ella), sube la amistad, cuenta como contacto y el reloj no se mueve', [pasos, l.length]);
     revisa(l.every(m => m.t && m.t.es && m.t.en && m.t.es !== m.t.en), 'cada línea del hilo está guardada en español e inglés');
-    revisa(G.platicaTel(s, 'amelie').error === 'e_ya_platicaron', 'con la misma amiga, una plática por teléfono al día'); }
+    revisa(G.platicaTel(s, 'amelie').ok, 'con la misma amiga, otra plática por teléfono el mismo día (parte 7)'); }
   { const s = L.nueva({}, 'Mía', 92); s.hora = 23; revisa(G.platicaTel(s, 'giulia').error === 'e_dormida', 'a las 23:00 ya no contesta (está dormida)'); }
   { const s = L.nueva({}, 'Mía', 93); s.hora = 10; revisa(G.platicaTel(s, 'freja').error === 'e_no_conoce', 'a alguien que no conoce no le puede escribir'); }
   { const s = L.nueva({}, 'Mía', 94); s.hora = 10; L.ir(s, 'cafe'); G.invitar(s, 'giulia'); G.salir(s, 'tomar');
@@ -27,7 +27,7 @@ export default async function () {
   { const s = L.nueva({}, 'Mía', 97); s.hora = 21.5; const r = G.invitarA(s, 'giulia', 'parque');
     revisa(['e_tarde', 'e_cerrado'].includes(r.error) && s.lugar === 'casa' && s.hora === 21.5 && !s.conQuien, 'a las 21:30 no alcanza: no camina y el reloj no se mueve', r); }
   { const s = L.nueva({}, 'Mía', 98); s.hora = 10; L.ir(s, 'cafe'); G.invitar(s, 'giulia'); G.salir(s, 'tomar'); s.platica = null; L.ir(s, 'casa'); const h = s.hora;
-    revisa(G.invitarA(s, 'giulia', 'parque').error === 'e_ya_salio' && s.lugar === 'casa' && s.hora === h, 'si ya salieron hoy, no camina'); }
+    revisa(G.invitarA(s, 'giulia', 'parque').ok && s.lugar === 'parque' && s.conQuien === 'giulia', 'aunque ya salieron hoy, la invita otra vez y camina (parte 7)'); }
   { const s = L.nueva({}, 'Mía', 99); s.hora = 10; revisa(G.invitarA(s, 'freja', 'parque').error === 'e_no_conoce' && s.lugar === 'casa', 'a quien no conoce no la invita'); }
   { const s = L.nueva({}, 'Mía', 100); s.hora = 10; L.ir(s, 'cafe'); const h = s.hora; revisa(G.invitarA(s, 'amelie', 'cafe').ok && s.hora === h && s.conQuien === 'amelie', 'si ya está en ese lugar, no camina y la amiga llega'); }
   revisa(['dulce', 'chistosa', 'tranquila'].every(t => PZ.voy[t] && PZ.voy[t].length >= 3 && PZ.voy[t].every(x => x.es.includes('{lugar}') && x.en.includes('{lugar}'))), 'las frases de «voy para allá» están en los dos idiomas y dicen el lugar');
