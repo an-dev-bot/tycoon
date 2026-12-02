@@ -101,6 +101,10 @@
     pintarCuadro: ['.aaaaaaa.', '.acccyya.', '.accyyya.', '.aggggga.', '.aaaaaaa.', '..m...m..', '.m.....m.', 'm.......m'],
     ceramica: ['.........', '.oooooo..', '.obbbbooo', '.obbbbo.o', '.obbbbo.o', '.obbbbooo', '.oooooo..', '..mmmm...'],
     dibujarBoceto: ['aaaaaaa..', 'a.....a..', 'a.kk..a.y', 'a.kkk.ay.', 'a..k.ay..', 'a....yaa.', 'aaaayaa..', '...m.....'],
+    // (parte 13) el cine
+    verPelicula: ['kkkkkkkkk', 'kccacccck', 'kccaaccck', 'kccaaacck', 'kccaaccck', 'kccacccck', 'kkkkkkkkk', '..k...k..'],
+    palomitas: ['.a.ay.a..', 'aayaayaa.', '.rararar.', '.rararar.', '.rararar.', '..rarar..', '..rarar..', '..rarar..'],
+    verCartelera: ['.kkkkkkk.', '.koooook.', '.kooyook.', '.koyyyok.', '.kpppppk.', '.kpaaapk.', '.kkkkkkk.', '...k.k...'],
     juegoMesa: ['.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.bbbrbbb.', '.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.........'],
     a_vapor: ['..k..k...', '.k..k....', '..k..k...', '...k..k..', '..k..k...', '.k..k....', '.........', '.........'],
     a_nota: ['....ppp..', '....p.pp.', '....p....', '....p....', '..ppp....', '.pppp....', '..pp.....', '.........'],
@@ -127,6 +131,7 @@
   Object.assign(BB.ANIMA, { armarRamo: an('mece', 'flores'), coronaFlores: an('rebota', 'flores'), olerFlores: an('quieta', 'flores'), ramosJuntas: an('mece', 'flores'), coronasJuntas: an('baila', 'flores'), ramoNovia: an('mece', 'corazones'), florPelo: an('mece', 'corazones') });
   Object.assign(BB.ANIMA, { leerNovela: an('quieta', 'paginas'), buscarLibro: an('baila', 'paginas'), poesia: an('mece', 'paginas'), clubLectura: an('quieta', 'paginas'), leerJuntas: an('quieta', 'paginas'), notaLibro: an('mece', 'corazones'), leerHombro: an('quieta', 'corazones') });
   Object.assign(BB.ANIMA, { pintarCuadro: an('quieta', 'pincel'), ceramica: an('mece', 'brillos'), dibujarBoceto: an('quieta', 'pincel'), pintarJuntas: an('mece', 'pincel'), ceramicaJuntas: an('rebota', 'brillos'), retratoNovia: an('mece', 'corazones'), tazasIguales: an('mece', 'corazones') });
+  Object.assign(BB.ANIMA, { verPelicula: an('quieta', 'estrellas'), palomitas: an('mece', 'migas'), verCartelera: an('quieta', 'estrellas'), peliJuntas: an('mece', 'estrellas'), comediaJuntas: an('rebota', 'brillos'), peliRomantica: an('mece', 'corazones'), palomitasDos: an('mece', 'corazones') });
   BB.animaDe = k => BB.ANIMA[k] || an('mece', 'corazones');
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
   // (parte 9) en la panadería, con amigas y con su novia
@@ -137,6 +142,8 @@
   Object.assign(I, { sal_clubLectura: I.buscarLibro, sal_leerJuntas: I.leerNovela, sal_notaLibro: I.notas, sal_leerHombro: I.corazon });
   // (parte 12) en el estudio de arte
   Object.assign(I, { sal_pintarJuntas: I.pintarCuadro, sal_ceramicaJuntas: I.ceramica, sal_retratoNovia: I.pintarCuadro, sal_tazasIguales: I.ceramica });
+  // (parte 13) en el cine
+  Object.assign(I, { sal_peliJuntas: I.verPelicula, sal_comediaJuntas: I.verPelicula, sal_peliRomantica: I.verPelicula, sal_palomitasDos: I.palomitas });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // (parte 7) citas nuevas

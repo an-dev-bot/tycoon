@@ -4,7 +4,7 @@
   'use strict';
   const BB = root.BB, { Capa, col, mix, mult, rampa, trama, acl } = BB, U = BB.ESCENAS.util, r = Math.round;
   // (parte 10) la ciudad crece hacia abajo: tres calles; en la pantalla se ve como antes y lo demás se desliza
-  const W = 160, H = 286, MALVA = '#8d7394';
+  const W = 160, H = 372, MALVA = '#8d7394';
   // dónde está cada lugar en el mapa (x, y, ancho, alto en pixeles del dibujo)
   const LUGARES = {
     casa: { x: 6, y: 18, w: 46, h: 56, color: '#f6c3d2', techo: '#c9768f' },
@@ -16,6 +16,7 @@
     floreria: { x: 6, y: 194, w: 46, h: 54, color: '#e3f1df', techo: '#e58fa8' },
     biblioteca: { x: 58, y: 194, w: 46, h: 54, color: '#dde7f3', techo: '#6f8fb8' },
     estudio: { x: 110, y: 194, w: 44, h: 54, color: '#fde2e0', techo: '#e27c6e' },
+    cine: { x: 6, y: 280, w: 46, h: 54, color: '#f4dde3', techo: '#b8485e' },
   };
   function parqueMapa(L, q, noche) {
     const t = new Capa(W, H), v = rampa('#9ccfa0'), y1 = q.y + q.h;
@@ -188,12 +189,14 @@
     if (id === 'salon') t.dibujo(cx - 5, sy, ['..b......b', '.bb.....bb', 'b.bbbbbbb.', '..b..b..b.', '.bb.....bb', '..b......b'], { b: '#9a83c4' });
     if (id === 'cafe') t.dibujo(cx - 5, sy, ['bbbbbbb...', 'bbbbbbbbb.', 'bbbbbbb.b.', 'bbbbbbbbb.', '.bbbbb....', 'bbbbbbbb..'], { b: '#9a6a4e' });
     if (id === 'probador') t.dibujo(cx - 5, sy, ['...b..b...', '...bbbb...', '..bbbbbb..', '..b.bb.b..', '...bbbb...', '..bbbbbb..'], { b: '#d98aa6' });
+    if (id === 'cine') t.dibujo(cx - 5, sy, ['abababab..', 'bbbbbbbbb.', 'b.......b.', 'b..rr...b.', 'b..rrr..b.', 'bbbbbbbbb.'], { b: '#2f2a33', a: '#fffaf3', r: '#e05a6a' });
     if (id === 'estudio') t.dibujo(cx - 5, sy, ['..bbbbbb..', '.baabbrbb.', 'bbbbbbbbyb', 'bgbbb..bbb', '.bbbbbbbb.', '..bbbbb...'], { b: '#e0a860', a: '#fffaf3', r: '#d96f93', y: '#f2c057', g: '#7cbf95' });
     if (id === 'biblioteca') t.dibujo(cx - 5, sy, ['.bbbbbbbb.', 'baaabbaaab', 'baaabbaaab', 'baaabbaaab', 'bbbbbbbbbb', '....bb....'], { b: '#6f8fb8', a: '#fffaf3' });
     if (id === 'floreria') t.dibujo(cx - 5, sy, ['..b.bb.b..', '..bbbbbb..', '...bbbb...', '....gg....', '..g.gg.g..', '...gggg...'], { b: '#e58fa8', g: '#6fae7c' });
     if (id === 'panaderia') t.dibujo(cx - 5, sy, ['..bbbbbb..', '.bb.bb.bb.', 'bbbbbbbbbb', 'bb......bb', 'b........b', '..........'], { b: '#c98a4a' });
     if (id !== 'casa') {
       const vy = q.y + 40;
+      if (id === 'cine') { [0, 8, 16].forEach((x, i) => { t.rect(s + x, vy - 4, 5, 6, '#fffaf3'); t.rect(s + x + 1, vy - 3, 3, 4, ['#8fbdf0', '#f58fb0', '#b9a3ea'][i]); t.px(s + x + 2, vy - 2, '#f2c057'); }); for (let x = q.x + 1; x < q.x + q.w; x += 3) t.px(x, q.y + 21, noche ? '#fff3b0' : '#fbe3a6'); }
       if (id === 'estudio') [0, 8, 16].forEach((x, i) => { t.rect(s + x, vy - 3, 5, 4, '#fffaf3'); t.rect(s + x + 1, vy - 2, 3, 2, ['#f58fb0', '#8fbdf0', '#f2c057'][i]); t.px(s + x + 1, vy + 1, '#9a6a4e'); t.px(s + x + 3, vy + 1, '#9a6a4e'); });
       if (id === 'biblioteca') [0, 8, 16].forEach((x, i) => { t.rect(s + x, vy, 5, 1, ['#d96f93', '#8fbdf0', '#f2c057'][i]); t.rect(s + x + 1, vy - 1, 4, 1, ['#7cbf95', '#d96f93', '#b9a3ea'][i]); t.rect(s + x, vy - 2, 5, 1, ['#8fbdf0', '#f2c057', '#d96f93'][i]); });
       if (id === 'floreria') [0, 8, 16].forEach((x, i) => { t.rect(s + x, vy, 4, 3, '#c98a5a'); t.elipse(s + x + 2, vy - 2, 2.6, 2.2, ['#f58fb0', '#fbe3a6', '#b9a3ea'][i]); t.px(s + x + 2, vy - 2, '#fffaf3'); });
@@ -204,22 +207,29 @@
     }
     t.contorno(mix(q.techo, '#3d2a45', .45)); L.sobre(t);
   }
+  // (parte 13) la fuentecita vuelve: en la plaza de la cuarta calle, mientras llegan los demás lugares
+  function plaza(L) {
+    const t = new Capa(W, H); t.elipse(106, 312, 18, 9, '#e6dde2'); t.elipse(106, 311, 12, 5.5, '#bcd9ee'); t.rect(105, 300, 3, 10, '#e6dde2'); t.elipse(106.5, 299, 3, 2, '#dff0fb'); t.contorno('#8d8598'); L.sobre(t);
+    const b = new Capa(W, H); b.hl(130, 145, 318, '#b07a50'); b.hl(130, 145, 320, '#b07a50'); b.px(131, 321, '#3d3540'); b.px(144, 321, '#3d3540'); b.contorno('#3d3540'); L.sobre(b);
+    for (const [x, y, c] of [[64, 296, '#f6c3d2'], [70, 300, '#fbe3a6'], [86, 292, '#cbb7ee'], [126, 292, '#f6c3d2'], [142, 298, '#fbe3a6'], [148, 304, '#cbb7ee'], [66, 326, '#fbe3a6'], [84, 330, '#f6c3d2'], [150, 328, '#f6c3d2']]) { L.px(x, y, c); L.px(x + 1, y + 1, '#7cbf95'); }
+  }
   const arbol = (L, x, y, noche) => { const v = rampa('#9ccfa0'); L.rect(x - 1, y - 6, 3, 8, '#9a6a4e'); const t = new Capa(W, H); t.elipse(x, y - 11, 7, 7, v.b); t.elipse(x + 3, y - 14, 5, 5, v.b); t.sombrear(1, 0, 2, v.b, v.s); t.sombrear(-1, 0, 1, v.b, v.l); t.contorno(v.o); L.sobre(t); if (noche) for (const [a, b] of [[-3, -10], [2, -13], [4, -8], [0, -16]]) L.px(x + a, y + b, '#fff3b0'); };
   /* ---------- ambientes del mapa: antes (se oscurece de noche junto con todo) y después (brilla) ---------- */
-  const ARBOLES = [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [16, 130], [42, 128], [32, 122], [55, 254], [107, 254], [156, 254]];
+  const ARBOLES = [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [16, 130], [42, 128], [32, 122], [55, 254], [107, 254], [156, 254], [55, 340], [156, 340]];
   const FOCOS = ['#ff8a8a', '#ffe08a', '#8affc1', '#8ac8ff', '#ffb3e6'];
   function ambienteAntes(L, amb) {
     if (amb === 'nevada') {
       const cambia = new Map([['#cfe0c6', '#f2f4fa'], ['#b7cfae', '#dde3f0'], ['#b9dcb0', '#eef1f8'], ['#a3cd99', '#d9e0ee']].map(([a, b]) => [col(a), col(b)]));
       L.cada((x, y, c) => y >= 60 && cambia.has(c) ? cambia.get(c) : undefined);
-      for (const id of ['salon', 'cafe', 'probador', 'panaderia', 'floreria', 'biblioteca', 'estudio']) { const q = LUGARES[id]; L.hl(q.x - 1, q.x + q.w, q.y + 4, '#ffffff'); L.hl(q.x - 1, q.x + q.w, q.y + 5, '#eef1f8'); }
+      for (const id of ['salon', 'cafe', 'probador', 'panaderia', 'floreria', 'biblioteca', 'estudio', 'cine']) { const q = LUGARES[id]; L.hl(q.x - 1, q.x + q.w, q.y + 4, '#ffffff'); L.hl(q.x - 1, q.x + q.w, q.y + 5, '#eef1f8'); }
       for (const [x, y] of ARBOLES) { L.elipse(x + 1, y - 17, 4.5, 1.6, '#ffffff'); L.elipse(x + 4, y - 19, 2.5, 1, '#ffffff'); }
+      L.elipse(106, 311, 12, 5.5, '#e8f2fb'); for (const x of [100, 105, 111]) L.px(x, 310, '#ffffff');
     }
     if (amb === 'lluvia') { L.cada((x, y, c) => y >= 60 ? mult(c, [.9, .92, .98]) : undefined); for (const [x, y, a] of [[40, 93, 9], [126, 97, 7], [92, 180, 10], [24, 184, 6]]) { L.elipse(x, y, a, 1.6, '#c3c9d8'); L.hl(x - a + 3, x - 1, y - 1, '#dfe4ee'); } }
   }
   function ambienteDespues(L, amb, noche) {
     if (amb === 'nevada') {
-      for (const id of ['salon', 'cafe', 'probador', 'panaderia', 'floreria', 'biblioteca', 'estudio']) { const q = LUGARES[id]; for (let x = q.x, i = 0; x < q.x + q.w; x += 3, i++) L.px(x, q.y + 10 + (i & 1), FOCOS[i % FOCOS.length]); }
+      for (const id of ['salon', 'cafe', 'probador', 'panaderia', 'floreria', 'biblioteca', 'estudio', 'cine']) { const q = LUGARES[id]; for (let x = q.x, i = 0; x < q.x + q.w; x += 3, i++) L.px(x, q.y + 10 + (i & 1), FOCOS[i % FOCOS.length]); }
       if (noche) for (const [x, y] of ARBOLES) for (let i = 0; i < 6; i++) L.px(x - 5 + i * 2, y - 13 + (i % 3) * 2, FOCOS[i % FOCOS.length]);
       for (let i = 0; i < 90; i++) L.px((i * 37 + 11) % W, (i * 61 + 5) % H, noche ? '#d8dcf0' : '#ffffff');
     }
@@ -229,7 +239,7 @@
       // terraza del café: mesitas con sombrilla en la banqueta
       for (const [x, c] of [[115, '#f58fb0'], [128, '#8fbdf0']]) { const t = new Capa(W, H); t.poli([[x - 6, 74], [x, 69], [x + 6, 74]], c); for (let i = x - 5; i <= x + 5; i += 3) t.vl(i, 72, 73, '#fffaf3'); t.vl(x, 75, 81, '#8d8598'); t.hl(x - 3, x + 3, 79, '#fffaf3'); t.px(x - 4, 80, '#9a6a4e'); t.px(x + 4, 80, '#9a6a4e'); t.contorno(fierro); L.sobre(t); }
       for (const [x, y] of [[40, 80], [94, 80], [16, 166], [146, 166]]) { const t = new Capa(W, H); t.hl(x, x + 7, y - 2, '#b07a50'); t.hl(x, x + 7, y, '#b07a50'); t.px(x, y + 1, fierro); t.px(x + 7, y + 1, fierro); t.contorno(fierro); L.sobre(t); }
-      for (const x of [30, 82, 132]) for (const y of [80, 166, 252]) {
+      for (const x of [30, 82, 132]) for (const y of [80, 166, 252, 338]) {
         L.rect(x, y - 17, 1, 18, fierro); L.rect(x - 1, y - 1, 3, 2, fierro); L.hl(x - 3, x + 3, y - 17, fierro);
         for (const xx of [x - 3, x + 3]) { L.rect(xx - 1, y - 21, 3, 4, fierro); L.px(xx, y - 20, luz); L.px(xx, y - 19, luz); L.px(xx, y - 22, fierro); if (noche) U.halo(L, xx, y - 20, '#fff3b0', .35); }
       }
@@ -245,10 +255,11 @@
     else if (gris) for (const [x, y, a] of [[30, 12, 16], [92, 8, 20], [140, 16, 14]]) { L.elipse(x, y, a, 4, '#959fb3'); L.elipse(x + 4, y - 2, a * .6, 3, '#a9b2c4'); }
     else { L.elipse(70, 10, 10, 2.6, '#ffffff'); L.elipse(128, 7, 8, 2, '#ffffff'); }
     // calles y banquetas
-    for (const [y, h] of [[84, 18], [170, 20], [256, 20]]) { L.rect(0, y - 5, W, 5, '#e6dde2'); L.hl(0, W, y - 1, '#c3b5c0'); L.rect(0, y, W, h, '#a9a0b3'); L.rect(0, y + h, W, 4, '#e6dde2'); for (let x = 4; x < W; x += 14) L.rect(x, y + h / 2 - 1, 7, 1, '#fff6df'); }
-    for (let x = 60; x < 84; x += 5) { L.rect(x, 85, 3, 16, '#f3eef6'); L.rect(x, 172, 3, 16, '#f3eef6'); }
+    for (const [y, h] of [[84, 18], [170, 20], [256, 20], [342, 20]]) { L.rect(0, y - 5, W, 5, '#e6dde2'); L.hl(0, W, y - 1, '#c3b5c0'); L.rect(0, y, W, h, '#a9a0b3'); L.rect(0, y + h, W, 4, '#e6dde2'); for (let x = 4; x < W; x += 14) L.rect(x, y + h / 2 - 1, 7, 1, '#fff6df'); }
+    for (let x = 60; x < 84; x += 5) { L.rect(x, 85, 3, 16, '#f3eef6'); L.rect(x, 172, 3, 16, '#f3eef6'); L.rect(x, 258, 3, 16, '#f3eef6'); }
     for (const id in LUGARES) edificio(L, id, LUGARES[id], false, o);
-    for (const [x, y] of [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [55, 254], [107, 254], [156, 254]]) arbol(L, x, y, noche);
+    plaza(L);
+    for (const [x, y] of [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [55, 254], [107, 254], [156, 254], [55, 340], [156, 340]]) arbol(L, x, y, noche);
     // carrito y farol
     const t = new Capa(W, H); t.rect(118, 92, 22, 6, '#f58fb0'); t.rect(122, 87, 13, 6, '#f9b9cb'); t.rect(124, 88, 4, 4, '#dff0fb'); t.rect(130, 88, 4, 4, '#dff0fb'); t.contorno('#a85b78'); t.elipse(123, 98.5, 2.4, 2.4, '#4a4257'); t.elipse(135, 98.5, 2.4, 2.4, '#4a4257'); L.sobre(t);
     ambienteAntes(L, amb);
@@ -257,8 +268,8 @@
       const G = new Capa(W, H); for (const id in LUGARES) edificio(G, id, LUGARES[id], true, o);
       const luz = col('#ffe2a0'); for (let i = 0; i < G.d.length; i++) if (G.d[i] === luz) L.d[i] = luz;
       for (const [x, y] of [[4, 6], [34, 4], [56, 12], [80, 5], [106, 10], [130, 4], [152, 14]]) L.px(x, y, '#ffffff');
-      for (const x of [30, 82, 132]) for (const y of [80, 166, 252]) { L.vl(x, y - 16, y, '#4a4257'); U.halo(L, x, y - 18, '#fff3b0', .5); }
-    } else for (const x of [30, 82, 132]) for (const y of [80, 166, 252]) { L.vl(x, y - 16, y, '#8d8598'); L.rect(x - 1, y - 18, 3, 3, '#fff3d6'); }
+      for (const x of [30, 82, 132]) for (const y of [80, 166, 252, 338]) { L.vl(x, y - 16, y, '#4a4257'); U.halo(L, x, y - 18, '#fff3b0', .5); }
+    } else for (const x of [30, 82, 132]) for (const y of [80, 166, 252, 338]) { L.vl(x, y - 16, y, '#8d8598'); L.rect(x - 1, y - 18, 3, 3, '#fff3d6'); }
     ambienteDespues(L, amb, noche);
     return L;
   }
@@ -285,7 +296,7 @@
   const puertaDe = id => { const q = LUGARES[id]; return [q.x + q.w - 9.5, q.y + q.h]; };
   function camino(de, a) {
     // (parte 10) una calle por fila; para cambiar de calle cruza por las rayas (x 72) y baja por el pasillo entre lugares (x 55)
-    const CALLES = [82, 168, 254], fila = p => p[1] < 100 ? 0 : p[1] < 186 ? 1 : 2, A = puertaDe(de), B = puertaDe(a), fa = fila(A), fb = fila(B), p = [A, [A[0], CALLES[fa]]];
+    const CALLES = [82, 168, 254, 340], fila = p => p[1] < 100 ? 0 : p[1] < 186 ? 1 : p[1] < 272 ? 2 : 3, A = puertaDe(de), B = puertaDe(a), fa = fila(A), fb = fila(B), p = [A, [A[0], CALLES[fa]]];
     for (let i = fa; i < fb; i++) p.push([72, CALLES[i]], [72, CALLES[i] + 23], [55, CALLES[i] + 23], [55, CALLES[i + 1]]);
     for (let i = fa; i > fb; i--) p.push([55, CALLES[i]], [55, CALLES[i - 1] + 23], [72, CALLES[i - 1] + 23], [72, CALLES[i - 1]]);
     p.push([B[0], CALLES[fb]], B); return p;
@@ -294,7 +305,7 @@
   const TOCA = {
     probador: [['ropa', 4, 78, 58, 70], ['espejo', 100, 78, 58, 70]], parque: [['banca', 4, 120, 58, 40], ['fuente', 104, 104, 54, 50]],
     salon: [['pelo', 8, 72, 46, 80], ['unas', 108, 72, 46, 80]], cafe: [['menu', 104, 88, 54, 60], ['laptop', 10, 118, 50, 38]],
-    panaderia: [['horno', 4, 90, 48, 54], ['vitrina', 104, 96, 54, 54]], floreria: [['cubetas', 4, 92, 52, 56], ['mostrador', 104, 96, 54, 54]], biblioteca: [['estante', 4, 76, 50, 70], ['sillon', 104, 104, 54, 50]], estudio: [['caballete', 4, 80, 52, 64], ['torno', 100, 96, 56, 54]],
+    panaderia: [['horno', 4, 90, 48, 54], ['vitrina', 104, 96, 54, 54]], floreria: [['cubetas', 4, 92, 52, 56], ['mostrador', 104, 96, 54, 54]], biblioteca: [['estante', 4, 76, 50, 70], ['sillon', 104, 104, 54, 50]], estudio: [['caballete', 4, 80, 52, 64], ['torno', 100, 96, 56, 54]], cine: [['maquina', 4, 78, 52, 70], ['sala', 100, 76, 58, 80]],
   };
   const toca = id => [...(TOCA[id] || []).map(([k, x, y, w, h]) => ({ k, x, y, w, h })), { k: 'ella', x: 62, y: 38, w: 38, h: 144 }];
   /* ---------- interiores ---------- */
@@ -366,6 +377,17 @@
       pon(t => { const m = rampa('#c9a27a'); t.rect(98, 28, 58, 3, m.b); [102, 112, 122, 132, 142].forEach((x, i) => { t.rect(x, 20, 6, 8, PC[i]); t.px(x + 6, 22, PC[i]); t.px(x + 6, 25, PC[i]); t.px(x + 7, 23, PC[i]); t.px(x + 7, 24, PC[i]); t.hl(x + 1, x + 4, 21, '#fffaf3'); });
         t.rect(98, 58, 58, 6, m.b); t.rect(100, 64, 4, 18, m.s); t.rect(150, 64, 4, 18, m.s); t.elipse(116, 56, 11, 3, '#8d8598'); t.elipse(116, 49, 6, 6, '#d6a07a'); t.elipse(116, 45, 4, 1.4, '#b98060');
         for (const [x, c] of [[134, '#8fbdf0'], [142, '#f58fb0'], [149, '#f2c057']]) { t.rect(x, 50, 5, 8, '#e8f2f8'); t.rect(x + 1, 54, 3, 3, c); t.vl(x + 2, 44, 50, '#9a6a4e'); t.px(x + 2, 43, c); } }, '#6a4a3a');
+    }
+    // (parte 13) el cine: la máquina de palomitas, la puerta de la sala con su letrero de focos, el cordón y los carteles
+    if (id === 'cine') {
+      pon(t => { t.rect(0, 84, IW, 3, '#b8485e'); for (let x = 2; x < IW; x += 8) t.rect(x, 85, 4, 1, '#e8a0b0'); }, '#8a2f45');
+      pon(t => { t.rect(10, 16, 34, 6, '#d9485e'); for (let x = 12; x < 44; x += 4) t.px(x, 18, '#fbe3a6'); t.rect(12, 22, 30, 34, '#eef7fb'); t.rect(13, 23, 28, 32, '#dff0fb');
+        t.rect(13, 42, 28, 13, '#f5cf6a'); for (let x = 13; x < 41; x++) t.vl(x, 39 + ((x * 7) % 4), 41, '#f5cf6a'); for (let i = 0; i < 90; i++) { const x = 13 + (i * 7) % 28, y = 39 + (i * 5) % 16; t.px(x, y, ['#fffaf3', '#e3a83e', '#fff3c4'][i % 3]); } t.rect(22, 26, 8, 5, '#9aa3ad'); t.vl(26, 22, 25, '#9aa3ad');
+        t.rect(10, 56, 34, 28, '#d9485e'); for (let x = 12; x < 44; x += 6) t.rect(x, 58, 3, 24, '#e8707f'); t.rect(16, 64, 22, 10, '#fffaf3'); t.rect(19, 66, 16, 6, '#f2c057'); t.elipse(15, 88, 3, 3, '#4a4257'); t.elipse(39, 88, 3, 3, '#4a4257'); }, '#7a2a3c');
+      pon(t => { t.rect(108, 12, 46, 11, '#2f2a33'); for (let x = 109; x < 154; x += 3) { t.px(x, 13, '#fbe3a6'); t.px(x, 21, '#fbe3a6'); } t.poli([[127, 15], [127, 20], [132, 17.5]], '#f58fb0'); t.rect(134, 16, 12, 3, '#fffaf3');
+        t.rect(108, 26, 46, 62, '#8a2f45'); t.rect(111, 30, 19, 58, '#b8485e'); t.rect(132, 30, 19, 58, '#b8485e'); t.elipse(120, 44, 4, 4, '#f6c3d2'); t.elipse(141, 44, 4, 4, '#f6c3d2'); t.vl(128, 56, 64, '#e6c27a'); t.vl(134, 56, 64, '#e6c27a');
+        for (const [x, c] of [[60, '#8fbdf0'], [86, '#b9a3ea']]) { t.rect(x, 28, 16, 22, '#fffaf3'); t.rect(x + 1, 29, 14, 20, c); t.elipse(x + 8, 36, 4, 4, '#fbe3a6'); t.rect(x + 3, 44, 10, 2, '#fffaf3'); }
+        for (const x of [102, 156]) { t.rect(x, 90, 2, 14, '#e6c27a'); t.elipse(x + 1, 89, 2, 2, '#f2d27a'); } for (let x = 104; x < 156; x++) t.px(x, 94 + r(Math.sin((x - 104) / 52 * Math.PI) * 4), '#b8485e'); }, '#5a2a3a');
     }
     if (noche && id !== 'cafe' && id !== 'parque' && id !== 'panaderia') for (let x = 20; x < IW; x += 40) L.elipse(x, 3, 6, 2, '#fff3d6');
     // pared alta arriba y ella al centro, de cuerpo completo

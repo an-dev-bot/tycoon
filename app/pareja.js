@@ -35,12 +35,12 @@
   }
   // el besito: con su novia (a solas o en grupo), después de salir hoy, uno al día
   function besito(s) {
-    const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id) || g.salio !== s.dia) return no('e_nada');
+    const id = novia(s), g = id && s.gente[id]; if (!g || !BB.GENTE.con(s).includes(id)) return no('e_nada'); // (novia sin límites) con su novia, siempre que esté con ella
     if (g.beso !== s.dia) { g.beso = s.dia; BB.L.recuerda(s, 'beso'); s.album[0].quien = id; } return { ok: true }; // (novia sin límites) los besitos que quieran; en el álbum, uno por día
   }
   // tomarse de la mano: con su novia o con quien sale, después de salir hoy; se sueltan al irse del lugar (L.ir)
   function mano(s) {
-    const id = BB.GENTE.con(s).find(k => enCita(s, k)), g = id && s.gente[id]; if (!g || g.salio !== s.dia) return no('e_nada');
+    const id = BB.GENTE.con(s).find(k => enCita(s, k)), g = id && s.gente[id]; if (!g || (g.estado !== 'novias' && g.salio !== s.dia)) return no('e_nada'); // con su novia siempre; con quien sale, después de salir
     if (manos(s) === id) return no('e_ya_mano'); s.mano = { id, dia: s.dia, lugar: s.lugar }; return { ok: true, id };
   }
   const manos = s => { const m = s.mano; return m && m.dia === s.dia && m.lugar === s.lugar && enCita(s, m.id) && BB.GENTE.con(s).includes(m.id) ? m.id : null; };

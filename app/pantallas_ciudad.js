@@ -51,7 +51,7 @@
   };
 
   /* ---------- adentro de cada lugar: cada uno tiene sus actividades ---------- */
-  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir', 'arteLatte', 'verGente'], parque: ['pasear', 'picnic', 'leer', 'columpios', 'papalote', 'alimentarPatos'], probador: ['probarse', 'pasarela'], salon: ['consentirse', 'mascarilla', 'trenza'], panaderia: ['desayunoPan', 'decorarCupcake', 'olerPan'], floreria: ['armarRamo', 'coronaFlores', 'olerFlores'], biblioteca: ['leerNovela', 'buscarLibro', 'poesia'], estudio: ['pintarCuadro', 'dibujarBoceto', 'ceramica'] };
+  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir', 'arteLatte', 'verGente'], parque: ['pasear', 'picnic', 'leer', 'columpios', 'papalote', 'alimentarPatos'], probador: ['probarse', 'pasarela'], salon: ['consentirse', 'mascarilla', 'trenza'], panaderia: ['desayunoPan', 'decorarCupcake', 'olerPan'], floreria: ['armarRamo', 'coronaFlores', 'olerFlores'], biblioteca: ['leerNovela', 'buscarLibro', 'poesia'], estudio: ['pintarCuadro', 'dibujarBoceto', 'ceramica'], cine: ['verPelicula', 'verCartelera', 'palomitas'] };
   // (parte 9) sola pero acompañada: si la cosa tiene sus temas, quien está con ella le platica de eso
   const hazlo = k => { const q = A.s.conQuien, ta = (BB.PLATICAS.piezas.temaAct || {})[k]; P.actua(T('act_' + k), k, x => L.actividad(x, k), q && q !== 'mentora' && ta ? () => { BB.GENTE.platica(A.s, q, { act: k }); P.platica(); } : undefined); };
   const salon = k => { ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
@@ -63,7 +63,8 @@
   const cubetas = () => U.hoja(T('z_cubetas'), () => el('div', 'acciones', ['armarRamo', 'coronaFlores'].map(k => grandota(k, () => hazlo(k)))));
   const estante = () => U.hoja(T('z_estante'), () => el('div', 'acciones', ['leerNovela', 'buscarLibro'].map(k => grandota(k, () => hazlo(k)))));
   const caballete = () => U.hoja(T('z_caballete'), () => el('div', 'acciones', ['pintarCuadro', 'dibujarBoceto'].map(k => grandota(k, () => hazlo(k)))));
-  const TOCA = { caballete: ['pintarCuadro', caballete], torno: ['ceramica', () => hazlo('ceramica')], estante: ['buscarLibro', estante], sillon: ['poesia', () => hazlo('poesia')], cubetas: ['armarRamo', cubetas], mostrador: ['olerFlores', () => hazlo('olerFlores')], vitrina: ['desayunoPan', vitrina], horno: ['olerPan', () => hazlo('olerPan')], menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
+  const sala = () => U.hoja(T('z_sala'), () => el('div', 'acciones', ['verPelicula', 'verCartelera'].map(k => grandota(k, () => hazlo(k)))));
+  const TOCA = { sala: ['verPelicula', sala], maquina: ['palomitas', () => hazlo('palomitas')], caballete: ['pintarCuadro', caballete], torno: ['ceramica', () => hazlo('ceramica')], estante: ['buscarLibro', estante], sillon: ['poesia', () => hazlo('poesia')], cubetas: ['armarRamo', cubetas], mostrador: ['olerFlores', () => hazlo('olerFlores')], vitrina: ['desayunoPan', vitrina], horno: ['olerPan', () => hazlo('olerPan')], menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
   function barra(s, id) {
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
     const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
@@ -74,7 +75,7 @@
     const pareja = ga && PA ? [
       solas && PA.libre(s, am) && ga.estado === 'amigas' && ga.nivel >= E.gente.pareja.cita && !PA.novia(s) ? U.accion('corazon', T('p_cita'), '', () => P.hace(PA.cita(A.s, am), () => P.platica()), { k: 'pCita' }) : null,
       solas && PA.es(am) && ga.estado === 'saliendo' ? U.accion('corazon', T('p_pedir'), '', () => P.hace(PA.pedir(A.s, am), () => P.platica()), { k: 'pPedir', no: ga.pidio === s.dia }) : null,
-      gn && todas.includes(nv) && gn.salio === s.dia ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
+      gn && todas.includes(nv) ? U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' }) : null,
       // (parte 5) cariñitos: abrazo, algo bonito y de la mano, en una hoja para que la barra no crezca
       U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' }),
       P.botonMudarse(s),
@@ -97,7 +98,11 @@
     const b = U.barraAcc(directas.map(ac).concat(masB), juntas.concat(extra)); if (b.children.length > 5) b.classList.add('dos'); return b;
   }
   // (parte 6) pedirle a su novia que vivan juntas: aparece cuando ya pasó un tiempo de novias
-  P.botonMudarse = s => { const PA = BB.PAREJA, nv = PA && PA.novia(s), g = nv && s.gente[nv]; return g && !g.vive && BB.GENTE.con(s).includes(nv) && s.dia - g.desde >= E.gente.pareja.mudanza.dias ? U.accion('casa', T('p_mudarse'), '', () => P.hace(PA.mudarse(A.s), () => P.platica()), { k: 'pMudarse', no: g.pidioMudanza === s.dia }) : null; };
+  P.botonMudarse = s => { const PA = BB.PAREJA, nv = PA && PA.novia(s), g = nv && s.gente[nv]; if (!g || g.vive || !BB.GENTE.con(s).includes(nv)) return null;
+    // antes de tiempo: apagado y con los días que faltan, para que sepa cuándo
+    const falta = E.gente.pareja.mudanza.dias - (s.dia - g.desde);
+    if (falta > 0) return U.accion('casa', T('p_mudarse'), T(falta === 1 ? 'p_mudarse_falta1' : 'p_mudarse_faltan', { n: falta }), () => {}, { k: 'pMudarse', no: true });
+    return U.accion('casa', T('p_mudarse'), '', () => P.hace(PA.mudarse(A.s), () => P.platica()), { k: 'pMudarse', no: g.pidioMudanza === s.dia }); };
   P.extrasCasa = s => [P.botonMudarse(s)].filter(Boolean);
   // los cariñitos con cada una que está con ella; su reacción sale como aviso, en su voz
   const reacciona = (id, r) => U.aviso(T('p_reacciona', { nombre: BB.GENTE.nombre(id), dice: r.dice[BB.I.cual()] }));
@@ -106,7 +111,7 @@
     const ac = G.acompana(s), filas = G.con(s).concat(ac ? [ac] : []).map(id => el('div', 'linea carinito', el('span', 'crece', el('b', '', G.nombre(id))), el('div', 'fila',
       boton(T('p_abrazo'), () => { U.cierraHoja(); P.hace(G.abrazo(A.s, id), r => reacciona(id, r)); }, 'bt', { k: 'abrazo' + id }),
       boton(T('p_piropo'), () => U.hoja(T('p_piropo_t', { nombre: G.nombre(id) }), () => el('div', 'acciones', G.PIROPOS.map(q => boton(T('p_piropo_' + q), () => { U.cierraHoja(); P.hace(G.piropo(A.s, id, q), r => U.aviso(T('p_reacciona', { nombre: T('p_tu'), dice: r.digo[BB.I.cual()] }) + ' ' + T('p_reacciona', { nombre: G.nombre(id), dice: r.dice[BB.I.cual()] }))); }, 'bt grandota', { k: 'piropo' + q })))), 'bt', { k: 'piropo' + id, no: G.estado(s, id).piropo === hoy }))));
-    const m = PA && G.con(s).find(k => PA.enCita(s, k)), mano = m && s.gente[m].salio === hoy && PA.manos(s) !== m ? boton(T('p_mano', { nombre: G.nombre(m) }), () => { U.cierraHoja(); P.hace(PA.mano(A.s)); }, 'bt fuerte ancho', { k: 'pMano' }) : null;
+    const m = PA && G.con(s).find(k => PA.enCita(s, k)), mano = m && (s.gente[m].estado === 'novias' || s.gente[m].salio === hoy) && PA.manos(s) !== m ? boton(T('p_mano', { nombre: G.nombre(m) }), () => { U.cierraHoja(); P.hace(PA.mano(A.s)); }, 'bt fuerte ancho', { k: 'pMano' }) : null;
     // (parte 7) momentitos con ella: cada uno una vez al día
     const gm = m && s.gente[m], mom = gm && PA.momento ? [el('h3', 'momentitos', T('p_momentitos', { nombre: G.nombre(m) })), el('div', 'fila envuelve momentitos', PA.MOMENTOS.map(k => boton(T('p_m_' + k), () => { U.cierraHoja(); P.hace(PA.momento(A.s, m, k), r => reacciona(m, r)); }, 'bt', { k: 'm' + k })))] : [];
     return el('div', 'acciones', filas, mano, ...mom);

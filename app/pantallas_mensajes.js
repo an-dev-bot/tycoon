@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   const BB = root.BB, { T } = BB.I, U = BB.UI, { el, boton, botonI, nota } = U, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, G = BB.GENTE, TEL = BB.TEL, doc = root.document;
-  const LUGARES = ['casa', 'cafe', 'parque', 'probador', 'salon', 'panaderia', 'floreria', 'biblioteca', 'estudio']; // (parte 6) también a su casa
+  const LUGARES = ['casa', 'cafe', 'parque', 'probador', 'salon', 'panaderia', 'floreria', 'biblioteca', 'estudio', 'cine']; // (parte 6) también a su casa
   const nombre = de => BB.PERSONAS[de] ? BB.GENTE.nombre(de) : T('de_' + de);
   const corta = (x, n) => x.length > n ? x.slice(0, n - 1) + '…' : x;
   // la lista: un botón por conversación, con la última línea y cuántos sin leer

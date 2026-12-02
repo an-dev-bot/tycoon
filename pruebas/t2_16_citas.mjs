@@ -33,7 +33,7 @@ export default async function () {
     revisa(PA.cita(s, 'saskia').error === 'e_tiene_novia', 'con novia no se puede invitar a otra a una cita');
     // el besito después de una cita
     noche(s); llega(s, 'parque', 'liesel');
-    revisa(PA.besito(s).error === 'e_nada', 'sin cita hoy no hay besito');
+    revisa(PA.besito(s).ok, 'con su novia, besito aunque hoy no hayan salido');
     G.salir(s, 'atardecer'); s.platica = null; const b = PA.besito(s);
     revisa(b.ok && g.beso === s.dia && s.album.some(a => a.k === 'beso') && PA.besito(s).ok && s.album.filter(a => a.k === 'beso').length === 1, 'después del atardecer: un besito (queda en el álbum); otro besito si quiere (en el álbum, uno por día)');
     // terminar con cariño

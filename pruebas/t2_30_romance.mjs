@@ -47,7 +47,7 @@ export default async function () {
     const d0 = delta(0), d3 = delta(3); revisa(d0 > 0 && Math.abs(d3 - 2 * d0) < .11, 'coqueta con quien sale: doble cariño', { d0, d3 }); }
   // 7. tomarse de la mano: con su novia o con quien sale, después de salir hoy; se suelta al irse
   { const s = nueva(1307); Object.assign(s.gente.liesel, { conocida: true, nivel: 70, nivelVisto: 3, estado: 'novias', carino: 70, desde: 1 }); conElla(s, 'liesel');
-    revisa(!PA.mano(s).ok, 'antes de salir juntas hoy, todavía no');
+    revisa(PA.mano(s).ok && !(s.mano = null), 'con su novia, de la mano aunque hoy no hayan salido');
     G.salir(s, G.lista(s)[0]); s.platica = null; const m = PA.mano(s);
     revisa(m.ok && PA.manos(s) === 'liesel', 'después de salir, de la mano con su novia', m);
     L.ir(s, 'parque'); revisa(PA.manos(s) === null, 'al irse del lugar se sueltan');

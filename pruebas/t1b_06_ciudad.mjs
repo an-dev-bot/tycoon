@@ -1,8 +1,8 @@
 import { cargar, revisa } from './comun.mjs';
 export const titulo = 'Ciudad: cada lugar mueve el reloj, sube el ánimo y deja un momento en el álbum';
 export default async function () {
-  const BB = await cargar(), L = BB.L, E = BB.ECO, T = BB.TEXTOS.es, LUG = ['cafe', 'parque', 'probador', 'salon', 'panaderia', 'floreria', 'biblioteca', 'estudio'];
-  revisa(Object.keys(BB.CIUDAD.LUGARES).sort().join() === ['casa', ...LUG].sort().join(), 'en el mapa: casa, café, parque, probador, salón, panadería, florería, biblioteca y estudio de arte', Object.keys(BB.CIUDAD.LUGARES));
+  const BB = await cargar(), L = BB.L, E = BB.ECO, T = BB.TEXTOS.es, LUG = ['cafe', 'parque', 'probador', 'salon', 'panaderia', 'floreria', 'biblioteca', 'estudio', 'cine'];
+  revisa(Object.keys(BB.CIUDAD.LUGARES).sort().join() === ['casa', ...LUG].sort().join(), 'en el mapa: casa, café, parque, probador, salón, panadería, florería, biblioteca, estudio de arte y cine', Object.keys(BB.CIUDAD.LUGARES));
   revisa(LUG.every(l => E.visitas[l] && T['l_' + l] && T['al_visita_' + l] && T['e_en_' + l]), 'cada lugar tiene su visita y sus textos');
   const mal = []; for (const l of LUG) {
     const s = L.nueva({}, '', 61); s.animo = 50; const h = s.hora, a = s.album.length, r = L.ir(s, l), v = E.visitas[l];

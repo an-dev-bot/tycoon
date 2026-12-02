@@ -33,7 +33,7 @@
     const hoja = () => P.hojaJuntas(ico, hazla);
     const nv = PA && PA.novia(s), gn = nv && s.gente[nv];
     const visita = (acts.length > 4 ? [U.accion('juntas', T('g_juntas'), '', hoja, { k: 'juntas' })] : acts.map(k => U.accion(ico(k), T('act_' + k), T('horas', { n: P.horasDe(k) }), () => hazla(k), { k: 'sal' + k })))
-      .concat(gn && c.includes(nv) && gn.salio === s.dia ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
+      .concat(gn && c.includes(nv) ? [U.accion('corazon', T('p_besito'), '', () => P.hace(PA.besito(A.s)), { k: 'pBesito' })] : [])
       .concat(P.extrasCasa ? P.extrasCasa(s) : [])
       .concat(c.length ? [U.accion('abrazo', T('p_carinitos'), '', P.carinitos, { k: 'carinitos' })] : [])
       .concat((s.hora < E.gente.casaHasta || (nv && !c.includes(nv))) && G.cuenta(s) < E.gente.grupoMax && ui.vista !== 'cuarto' ? [U.accion('invitar', T('g_invitar_corto'), '', P.invitar, { k: 'invitar', nombre: T('g_invitar') })] : []);
