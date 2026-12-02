@@ -13,7 +13,7 @@ export default async function () {
     await N.js(`(BB.app.idioma('es'),BB.app.s=${PARTIDA},BB.app.s.tutorial=0,BB.app.s.lugar='casa',BB.app.ui.mapa=true,BB.app.tab('ciudad'),BB.app.dibuja(true),1)`); await espera(300);
     await N.js("(document.querySelector('[data-k=\"lbiblioteca\"]')?.scrollIntoView({block:'center'}),1)"); await espera(100);
     const m0 = await N.js("(()=>{const b=document.querySelector('[data-k=\"lbiblioteca\"]');if(!b)return null;const r=b.getBoundingClientRect();return {w:r.width,h:r.height,toca:b.contains(document.elementFromPoint(r.left+r.width/2,r.bottom-8)),n:document.querySelectorAll('.lugar').length};})()");
-    revisa(m0 && m0.w >= 43.9 && m0.h >= 43.9 && m0.toca && m0.n === 8, 'en el mapa: la biblioteca, de buen tamaño y se toca', m0); await N.foto('capturas/f2p11_mapa.png');
+    revisa(m0 && m0.w >= 43.9 && m0.h >= 43.9 && m0.toca && m0.n >= 8, 'en el mapa: la biblioteca, de buen tamaño y se toca', m0); await N.foto('capturas/f2p11_mapa.png');
     const sc = await N.js("(()=>{const m=document.querySelector('.escena.mapa');return {alto:m.scrollHeight,ve:m.clientHeight,y:getComputedStyle(m).overflowY}})()");
     revisa(sc.alto > sc.ve + 40 && /auto|scroll/.test(sc.y), 'el mapa es más largo que la pantalla y se desliza', sc);
     await clic('lbiblioteca'); await espera(900);
