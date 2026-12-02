@@ -42,7 +42,7 @@ export default async function () {
   { let n = 0; for (let sem = 4600; sem < 4800; sem++) { const s = nueva(sem); s.usosHoy = { v_parque: 1 }; if (L.ir(s, 'parque').suceso) n++; }
     revisa(n > 10 && n < 60, 'a veces: más o menos una de cada siete caminatas', n); }
   // 7. todos los lugares tienen detallitos, y los mensajes son amables y limpios
-  { const ks = Object.keys(A.suceso.lista), lug = ['casa', 'cafe', 'parque', 'salon', 'probador', 'panaderia', 'floreria'];
+  { const ks = Object.keys(A.suceso.lista), lug = ['casa', 'cafe', 'parque', 'salon', 'probador', 'panaderia', 'floreria', 'biblioteca'];
     revisa(lug.every(l => ks.some(k => A.suceso.lista[k] === '*' || A.suceso.lista[k].includes(l))), 'en cada lugar puede pasar algo chiquito');
     const txt = ks.flatMap(k => [T.es['su_' + k], T.en['su_' + k]]);
     revisa(txt.every(Boolean), 'cada detallito en los dos idiomas', ks.filter(k => !T.es['su_' + k] || !T.en['su_' + k]));
