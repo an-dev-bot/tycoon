@@ -12,7 +12,7 @@
   function escena(w, h, pinta, o) {
     const d = el('div', 'escena libre'); d.dataset.mide = '1'; let e0 = 0, h0 = 0;
     d._mide = () => {
-      const e = escala(w, h, d.clientWidth, d.clientHeight, o && o.min), hh = o && o.crece ? Math.max(h, Math.min(Math.round(h * o.crece), Math.floor(d.clientHeight / e + 1e-6))) : h;
+      const e = escala(w, (o && o.vista) || h, d.clientWidth, d.clientHeight, o && o.min), hh = o && o.crece ? Math.max(h, Math.min(Math.round(h * o.crece), Math.floor(d.clientHeight / e + 1e-6))) : h;
       const nueva = e !== e0 || hh !== h0;
       if (nueva) { e0 = e; h0 = hh; const c = el('div', 'encima', pinta(e, hh)); c.style.width = w * e + 'px'; c.style.height = hh * e + 'px'; d.replaceChildren(c); }
       // queda centrada, pero empezando en un pixel entero del teléfono: así ningún pixel del dibujo sale partido

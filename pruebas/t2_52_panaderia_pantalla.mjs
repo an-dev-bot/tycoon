@@ -12,7 +12,7 @@ export default async function () {
     // 1. en el mapa: la panadería se ve y se toca
     await N.js(`(BB.app.idioma('es'),BB.app.s=${PARTIDA},BB.app.s.tutorial=0,BB.app.s.lugar='casa',BB.app.ui.mapa=true,BB.app.tab('ciudad'),BB.app.dibuja(true),1)`); await espera(300);
     const m0 = await N.js("(()=>{const b=document.querySelector('[data-k=\"lpanaderia\"]');if(!b)return null;const r=b.getBoundingClientRect();return {w:r.width,h:r.height,toca:b.contains(document.elementFromPoint(r.left+r.width/2,r.bottom-8)),n:document.querySelectorAll('.lugar').length};})()");
-    revisa(m0 && m0.w >= 43.9 && m0.h >= 43.9 && m0.toca && m0.n === 6, 'en el mapa: la panadería, de buen tamaño y se toca', m0); await N.foto('capturas/f2p9_mapa.png');
+    revisa(m0 && m0.w >= 43.9 && m0.h >= 43.9 && m0.toca && m0.n >= 6, 'en el mapa: la panadería, de buen tamaño y se toca', m0); await N.foto('capturas/f2p9_mapa.png');
     await clic('lpanaderia'); await espera(900);
     revisa(await N.js("BB.app.s.lugar==='panaderia'"), 'tocarla: camina hasta la panadería');
     // 2. adentro: sus botones y lo que se toca

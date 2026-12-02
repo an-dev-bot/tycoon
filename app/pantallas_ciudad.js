@@ -3,7 +3,9 @@
 (function (root) {
   'use strict';
   const BB = root.BB, { T, N } = BB.I, U = BB.UI, { el, boton, botonI } = U, E = BB.ECO, L = BB.L, P = BB.P, A = BB.app, ui = A.ui, doc = root.document;
-  const MW = 160, MH = 200, LW = 160, LH = 184;
+  // (parte 10) el mapa es más alto que la pantalla: se ve del tamaño de antes (200 de alto) y lo demás se desliza
+  const MW = 160, VH = 200, LW = 160, LH = 184; let MH = 286;
+  const sigue = (caja, y) => { const m = caja && caja.parentElement; if (m && m.scrollHeight > m.clientHeight + 1) m.scrollTop = Math.max(0, y * caja._e - m.clientHeight / 2); };
   const cargando = (w, h) => P.con('ciudad', w, h, () => { setTimeout(() => A.dibuja()); return el('div', 'hueco'); });
   const sitio = (p, c, e) => { c.style.left = Math.round(p[0] - 7.5) * e + 'px'; c.style.top = Math.round(p[1] - 32) * e + 'px'; };
   const pasos = v => [0, 1, 2, 3].map(i => U.aLienzo(BB.CIUDAD.caminante(v, i)));
@@ -19,7 +21,7 @@
     const fin = () => { U.ocupada = false; freno.remove(); caja.classList.remove('andando'); luego(); };
     const cuadro = t => {
       const f = Math.min(1, (t - t0) / ms); let r = f * total, i = 0; while (i < lar.length - 1 && r > lar[i]) { r -= lar[i]; i++; } const k = lar[i] ? Math.min(1, r / lar[i]) : 1, A0 = pts[i], B0 = pts[i + 1];
-      if (U.menosMov.matches) { sitio(f < .5 ? pts[0] : pts[pts.length - 1], c, e); } else { x.clearRect(0, 0, c.width, c.height); x.drawImage(cuadros[Math.floor(f * total / 5) & 3], 0, 0); sitio([A0[0] + (B0[0] - A0[0]) * k, A0[1] + (B0[1] - A0[1]) * k], c, e); }
+      if (U.menosMov.matches) { sitio(f < .5 ? pts[0] : pts[pts.length - 1], c, e); } else { x.clearRect(0, 0, c.width, c.height); x.drawImage(cuadros[Math.floor(f * total / 5) & 3], 0, 0); sitio([A0[0] + (B0[0] - A0[0]) * k, A0[1] + (B0[1] - A0[1]) * k], c, e); sigue(caja, A0[1] + (B0[1] - A0[1]) * k); }
       if (f < 1 && c.isConnected) requestAnimationFrame(cuadro); else fin();
     };
     requestAnimationFrame(cuadro);
@@ -34,7 +36,7 @@
     camina(de, lugar, llega);
   };
   P.ciudad = () => {
-    const s = A.s, noche = L.esNoche(s);
+    const s = A.s, noche = L.esNoche(s); if (BB.CIUDAD) MH = BB.CIUDAD.H;
     if (s.lugar !== 'casa' && !ui.mapa) return lugar(s, noche);
     const entra = id => { if (s.lugar !== id) return P.viaja(id); if (id === 'casa') A.tab('casa'); else { ui.mapa = false; A.dibuja(true); } };
     const mapa = BB.CIUDAD ? U.escena2(MW, MH, e => {
@@ -42,14 +44,14 @@
       for (const id in BB.CIUDAD.LUGARES) { const q = BB.CIUDAD.LUGARES[id], b = U.toca({ k: id, x: q.x - 2, y: q.y - 4, w: q.w + 4, h: q.h + 10 }, e, MW, MH, { nombre: T('l_' + id), fn: () => entra(id), cls: 'lugar' + (s.lugar === id ? ' on' : '') }); b.dataset.k = 'l' + id; b.append(el('span', '', T('l_' + id))); r.push(b); }
       const c = doc.createElement('canvas'); c.width = 15; c.height = 34; c.className = 'px cosa camina'; c.style.width = 15 * e + 'px'; c.style.height = 34 * e + 'px'; c.setAttribute('aria-hidden', 'true'); c.getContext('2d').drawImage(pasos(L.vista(s))[0], 0, 0); const p = BB.CIUDAD.camino(s.lugar, s.lugar)[0]; sitio(p, c, e); r.push(c);
       return r;
-    }) : cargando(320, 400);
-    if (BB.CIUDAD) { mapa.classList.add('mapa'); const m = mapa._mide; mapa._mide = () => { m(); const c = mapa.firstElementChild; if (c) c._e = parseFloat(c.style.width) / MW; }; }
+    }, { vista: VH }) : cargando(320, 400);
+    if (BB.CIUDAD) { mapa.classList.add('mapa'); const m = mapa._mide; let ya = false; mapa._mide = () => { m(); const c = mapa.firstElementChild; if (c) { c._e = parseFloat(c.style.width) / MW; if (!ya) { ya = true; sigue(c, BB.CIUDAD.camino(s.lugar, s.lugar)[0][1] - 20); } } }; }
     return el('div', 'hoja cuadro', el('div', 'fila nav', el('b', 'crece', T('aqui') + ': ' + T('l_' + s.lugar)), s.lugar !== 'casa' ? botonI('regresar', T('ver_lugar'), () => { ui.mapa = false; A.dibuja(true); }, 'bt', { k: 'verlugar' }) : el('small', '', T('viaje_h'))), mapa,
       BB.AMBIENTES ? el('div', 'chips ambientes', Object.keys(BB.AMBIENTES).map(id => boton(N(BB.AMBIENTES[id]), () => P.hace(L.pintar(s, 'ambiente', id)), 'chip', { on: (s.casa.ambiente || 'normal') === id, k: 'amb' + id }))) : null);
   };
 
   /* ---------- adentro de cada lugar: cada uno tiene sus actividades ---------- */
-  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir', 'arteLatte', 'verGente'], parque: ['pasear', 'picnic', 'leer', 'columpios', 'papalote', 'alimentarPatos'], probador: ['probarse', 'pasarela'], salon: ['consentirse', 'mascarilla', 'trenza'], panaderia: ['desayunoPan', 'decorarCupcake', 'olerPan'] };
+  const QUE = { cafe: ['cafe', 'desayunoCafe', 'escribir', 'arteLatte', 'verGente'], parque: ['pasear', 'picnic', 'leer', 'columpios', 'papalote', 'alimentarPatos'], probador: ['probarse', 'pasarela'], salon: ['consentirse', 'mascarilla', 'trenza'], panaderia: ['desayunoPan', 'decorarCupcake', 'olerPan'], floreria: ['armarRamo', 'coronaFlores', 'olerFlores'] };
   // (parte 9) sola pero acompañada: si la cosa tiene sus temas, quien está con ella le platica de eso
   const hazlo = k => { const q = A.s.conQuien, ta = (BB.PLATICAS.piezas.temaAct || {})[k]; P.actua(T('act_' + k), k, x => L.actividad(x, k), q && q !== 'mentora' && ta ? () => { BB.GENTE.platica(A.s, q, { act: k }); P.platica(); } : undefined); };
   const salon = k => { ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
@@ -58,7 +60,8 @@
   const menu = () => U.hoja(T('z_menu'), () => el('div', 'acciones', ['cafe', 'desayunoCafe'].map(k => grandota(k, () => hazlo(k)))));
   // (parte 9) en la panadería: la vitrina (pan dulce o un cupcake para decorar) y el horno (oler el pan)
   const vitrina = () => U.hoja(T('z_vitrina'), () => el('div', 'acciones', ['desayunoPan', 'decorarCupcake'].map(k => grandota(k, () => hazlo(k)))));
-  const TOCA = { vitrina: ['desayunoPan', vitrina], horno: ['olerPan', () => hazlo('olerPan')], menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
+  const cubetas = () => U.hoja(T('z_cubetas'), () => el('div', 'acciones', ['armarRamo', 'coronaFlores'].map(k => grandota(k, () => hazlo(k)))));
+  const TOCA = { cubetas: ['armarRamo', cubetas], mostrador: ['olerFlores', () => hazlo('olerFlores')], vitrina: ['desayunoPan', vitrina], horno: ['olerPan', () => hazlo('olerPan')], menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
   function barra(s, id) {
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
     const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
