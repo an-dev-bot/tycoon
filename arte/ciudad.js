@@ -4,7 +4,8 @@
   'use strict';
   const BB = root.BB, { Capa, col, mix, mult, rampa, trama, acl } = BB, U = BB.ESCENAS.util, r = Math.round;
   // (parte 10) la ciudad crece hacia abajo: tres calles; en la pantalla se ve como antes y lo demás se desliza
-  const W = 160, H = 372, MALVA = '#8d7394';
+  // (parte 16) y hasta abajo, la playa a todo lo ancho
+  const W = 160, H = 436, MALVA = '#8d7394';
   // dónde está cada lugar en el mapa (x, y, ancho, alto en pixeles del dibujo)
   const LUGARES = {
     casa: { x: 6, y: 18, w: 46, h: 56, color: '#f6c3d2', techo: '#c9768f' },
@@ -19,7 +20,22 @@
     cine: { x: 6, y: 280, w: 46, h: 54, color: '#f4dde3', techo: '#b8485e' },
     centro: { x: 58, y: 280, w: 46, h: 54, color: '#ebe8f7', techo: '#8a7fc0' },
     arcade: { x: 110, y: 280, w: 44, h: 54, color: '#e3e9fb', techo: '#4f63b8' },
+    playa: { x: 4, y: 370, w: 152, h: 60, color: '#f6e3b8', techo: '#5aaed0', abierto: 1, puerta: [72, 382] },
   };
+  // (parte 16) la playa en el mapa: arena, dos sombrillas con su toalla, un castillo, una palmera y el mar con su espuma
+  function playaMapa(L, q, noche) {
+    const y0 = 366, mar = 412;
+    L.rect(0, y0, W, H - y0, '#f6e3b8'); for (let y = y0 + 3; y < mar - 3; y += 4) for (let x = (y * 7) % 11; x < W; x += 11) L.px(x, y, '#ead09a');
+    L.rect(0, mar - 3, W, 3, '#ecd3a0'); L.rect(0, mar, W, 9, '#8fd0e6'); L.rect(0, mar + 9, W, H - mar - 9, '#72bede');
+    for (const [x, y] of [[14, 422], [52, 427], [98, 420], [138, 428], [30, 432], [118, 433]]) L.hl(x, x + 6, y, '#a8dcef');
+    for (let x = 0; x < W; x++) { const o = r(Math.sin(x / 4) * 1.2); L.px(x, mar + o, '#ffffff'); L.px(x, mar + o - 1, '#f4f9fb'); }
+    const pon = (fn, c) => { const t = new Capa(W, H); fn(t); t.contorno(c); L.sobre(t); };
+    for (const [x, c, tw] of [[24, '#f58fb0', '#fbe3a6'], [122, '#8fbdf0', '#f6c3d2']]) pon(t => {
+      t.rect(x + 1, 394, 14, 7, tw); for (let k = x + 3; k < x + 15; k += 4) t.vl(k, 394, 400, '#ffffff');
+      t.vl(x, 381, 400, '#9a8f9e'); for (let k = -10; k <= 10; k++) { const h = r(Math.sqrt(100 - k * k) * .5); t.vl(x + k, 382 - h, 382, ((k + 10) >> 2) & 1 ? '#ffffff' : c); } }, mix(c, '#3d2a45', .45));
+    pon(t => { t.rect(70, 392, 12, 7, '#e9c98a'); t.rect(69, 388, 3, 5, '#e9c98a'); t.rect(80, 388, 3, 5, '#e9c98a'); t.rect(75, 385, 3, 8, '#e9c98a'); t.rect(75, 395, 2, 4, '#c9a46a'); t.vl(76, 381, 384, '#8d8598'); t.rect(77, 381, 2, 2, '#f58fb0'); }, '#a8875a');
+    pon(t => { for (let i = 0; i < 22; i++) t.rect(148 - (i > 14 ? 1 : 0) - (i > 19 ? 1 : 0), 404 - i, 2, 1, '#b58a5e'); const v = rampa('#7cbf95'); for (const [dx, dy, a, b] of [[-6, 1, 7, 2], [5, 1, 7, 2], [-3, -2, 5, 2], [3, -2, 5, 2], [-8, 3, 4, 1.6], [7, 3, 4, 1.6]]) t.elipse(146 + dx, 382 + dy, a, b, v.b); t.sombrear(1, 0, 1, v.b, v.s); }, rampa('#7cbf95').o);
+  }
   function parqueMapa(L, q, noche) {
     const t = new Capa(W, H), v = rampa('#9ccfa0'), y1 = q.y + q.h;
     t.rect(q.x, q.y + 6, q.w, q.h - 6, '#b9dcb0'); for (let y = q.y + 9; y < y1; y += 5) for (let x = q.x + (y % 10); x < q.x + q.w; x += 9) t.px(x, y, '#a3cd99');
@@ -180,7 +196,7 @@
   };
   function edificio(L, id, q, noche, o = {}) {
     if (id === 'casa' && FACHADA[o.fachada]) { const t = new Capa(W, H); FACHADA[o.fachada](t, noche, noche ? '#ffe2a0' : '#cfe0f2'); t.contorno(mix('#8d7394', '#3d2a45', .35)); L.sobre(t); return; }
-    if (q.abierto) return parqueMapa(L, q, noche);
+    if (q.abierto) return id === 'playa' ? playaMapa(L, q, noche) : parqueMapa(L, q, noche);
     const t = new Capa(W, H), p = rampa(q.color), k = rampa(q.techo), vid = noche ? '#ffe2a0' : '#cfe0f2', y1 = q.y + q.h;
     t.rect(q.x, q.y + 8, q.w, q.h - 8, p.b); t.sombrear(1, 0, 2, p.b, p.s); t.sombrear(-1, 0, 1, p.b, p.l);
     if (id === 'casa') { t.poli([[q.x - 2, q.y + 9], [q.x + q.w / 2, q.y - 4], [q.x + q.w + 2, q.y + 9]], k.b); for (const [x, y] of [[8, 16], [28, 16], [8, 32]]) { t.rect(q.x + x, q.y + y, 10, 10, '#fffaf3'); t.rect(q.x + x + 1, q.y + y + 1, 8, 8, vid); t.vl(q.x + x + 5, q.y + y + 1, q.y + y + 8, '#fffaf3'); t.hl(q.x + x, q.x + x + 9, q.y + y + 11, k.b); } }
@@ -255,7 +271,7 @@
     else { L.elipse(70, 10, 10, 2.6, '#ffffff'); L.elipse(128, 7, 8, 2, '#ffffff'); }
     // calles y banquetas
     for (const [y, h] of [[84, 18], [170, 20], [256, 20], [342, 20]]) { L.rect(0, y - 5, W, 5, '#e6dde2'); L.hl(0, W, y - 1, '#c3b5c0'); L.rect(0, y, W, h, '#a9a0b3'); L.rect(0, y + h, W, 4, '#e6dde2'); for (let x = 4; x < W; x += 14) L.rect(x, y + h / 2 - 1, 7, 1, '#fff6df'); }
-    for (let x = 60; x < 84; x += 5) { L.rect(x, 85, 3, 16, '#f3eef6'); L.rect(x, 172, 3, 16, '#f3eef6'); L.rect(x, 258, 3, 16, '#f3eef6'); }
+    for (let x = 60; x < 84; x += 5) { L.rect(x, 85, 3, 16, '#f3eef6'); L.rect(x, 172, 3, 16, '#f3eef6'); L.rect(x, 258, 3, 16, '#f3eef6'); L.rect(x, 344, 3, 16, '#f3eef6'); }
     for (const id in LUGARES) edificio(L, id, LUGARES[id], false, o);
     for (const [x, y] of [[55, 82], [107, 82], [4, 168], [156, 168], [55, 168], [107, 168], [55, 254], [107, 254], [156, 254], [55, 340], [156, 340]]) arbol(L, x, y, noche);
     // carrito y farol
@@ -291,7 +307,7 @@
     L.contorno('#3d2a45'); return L;
   }
   // por dónde camina: de una puerta a otra, por la banqueta y cruzando por las rayas (puntos donde pisa)
-  const puertaDe = id => { const q = LUGARES[id]; return [q.x + q.w - 9.5, q.y + q.h]; };
+  const puertaDe = id => { const q = LUGARES[id]; return q.puerta ? [...q.puerta] : [q.x + q.w - 9.5, q.y + q.h]; };
   function camino(de, a) {
     // (parte 10) una calle por fila; para cambiar de calle cruza por las rayas (x 72) y baja por el pasillo entre lugares (x 55)
     const CALLES = [82, 168, 254, 340], fila = p => p[1] < 100 ? 0 : p[1] < 186 ? 1 : p[1] < 272 ? 2 : 3, A = puertaDe(de), B = puertaDe(a), fa = fila(A), fb = fila(B), p = [A, [A[0], CALLES[fa]]];
@@ -303,7 +319,7 @@
   const TOCA = {
     probador: [['ropa', 4, 78, 58, 70], ['espejo', 100, 78, 58, 70]], parque: [['banca', 4, 120, 58, 40], ['fuente', 104, 104, 54, 50]],
     salon: [['pelo', 8, 72, 46, 80], ['unas', 108, 72, 46, 80]], cafe: [['menu', 104, 88, 54, 60], ['laptop', 10, 118, 50, 38]],
-    panaderia: [['horno', 4, 90, 48, 54], ['vitrina', 104, 96, 54, 54]], floreria: [['cubetas', 4, 92, 52, 56], ['mostrador', 104, 96, 54, 54]], biblioteca: [['estante', 4, 76, 50, 70], ['sillon', 104, 104, 54, 50]], estudio: [['caballete', 4, 80, 52, 64], ['torno', 100, 96, 56, 54]], cine: [['maquina', 4, 78, 52, 70], ['sala', 100, 76, 58, 80]], centro: [['aparador', 2, 76, 56, 72], ['heladeria', 102, 76, 56, 80]], arcade: [['garra', 2, 76, 56, 72], ['cabina', 102, 72, 56, 84]],
+    panaderia: [['horno', 4, 90, 48, 54], ['vitrina', 104, 96, 54, 54]], floreria: [['cubetas', 4, 92, 52, 56], ['mostrador', 104, 96, 54, 54]], biblioteca: [['estante', 4, 76, 50, 70], ['sillon', 104, 104, 54, 50]], estudio: [['caballete', 4, 80, 52, 64], ['torno', 100, 96, 56, 54]], cine: [['maquina', 4, 78, 52, 70], ['sala', 100, 76, 58, 80]], centro: [['aparador', 2, 76, 56, 72], ['heladeria', 102, 76, 56, 80]], arcade: [['garra', 2, 76, 56, 72], ['cabina', 102, 72, 56, 84]], playa: [['mar', 104, 104, 54, 34], ['castillo', 104, 144, 54, 40]],
   };
   const toca = id => [...(TOCA[id] || []).map(([k, x, y, w, h]) => ({ k, x, y, w, h })), { k: 'ella', x: 62, y: 38, w: 38, h: 144 }];
   /* ---------- interiores ---------- */
@@ -321,12 +337,38 @@
     for (const [x, y, c] of [[70, 110, '#f6c3d2'], [74, 113, '#fbe3a6'], [90, 108, '#cbb7ee'], [100, 114, '#f6c3d2'], [22, 116, '#fbe3a6'], [150, 116, '#f6c3d2']]) { L.rect(x, y, 2, 2, c); L.px(x, y + 2, '#7cbf95'); }
     if (noche) for (const x of [36, 120]) { L.vl(x, 40, 76, '#4a4257'); U.halo(L, x, 38, '#fff3b0', .5); }
   }
+  // (parte 16) adentro de la playa: el cielo, el mar con su espuma, la arena, la sombrilla con su toalla y el castillo
+  function playaAdentro(L, noche) {
+    U.bandas(L, 0, 0, IW, 46, noche ? ['#25245a', '#3a356f', '#57508c'] : ['#c6d9f4', '#e0e2f5', '#fbe6ec']);
+    if (noche) { for (const [x, y] of [[10, 8], [40, 4], [70, 12], [104, 6], [150, 10]]) L.px(x, y, '#ffffff'); L.elipse(130, 14, 5, 5, '#fff3d6'); } else { L.elipse(40, 14, 12, 3, '#ffffff'); L.elipse(132, 13, 6, 6, '#fff3b0'); }
+    L.rect(0, 42, IW, 30, noche ? '#3f5f8a' : '#7cc4e0'); L.rect(0, 42, IW, 2, noche ? '#5a78a0' : '#a9dcef');
+    for (let y = 48; y < 66; y += 5) for (let x = (y * 3) % 17; x < IW; x += 17) L.hl(x, x + 5, y, noche ? '#5a78a0' : '#b5e2f2');
+    for (let x = 0; x < IW; x++) { const o = r(Math.sin(x / 6) * 1.5); L.vl(x, 69 + o, 70 + o, '#ffffff'); L.vl(x, 71 + o, IH, noche ? '#cbb68f' : '#f6e3b8'); }
+    for (let y = 76; y < IH; y += 5) for (let x = (y * 7) % 13; x < IW; x += 13) L.px(x, y, noche ? '#b8a37e' : '#ead09a');
+    const pon = (fn, c) => { const t = new Capa(IW, IH); fn(t); t.contorno(c); L.sobre(t); };
+    pon(t => { t.poli([[10, 92], [52, 92], [56, 101], [6, 101]], '#f6c3d2'); for (let x = 14; x < 52; x += 7) t.poli([[x, 92], [x + 3, 92], [x + 4, 101], [x + 1, 101]], '#ffffff'); }, '#c9768f');
+    pon(t => { t.rect(29, 30, 2, 64, '#9a8f9e'); for (let k = -24; k <= 24; k++) { const h = r(Math.sqrt(576 - k * k) * .45); t.vl(30 + k, 34 - h, 34, ((k + 24) / 6 | 0) & 1 ? '#ffffff' : '#f58fb0'); } t.px(30, 22, '#d96f93'); }, '#a85b78');
+    pon(t => { const c = '#ecc98a'; t.rect(116, 92, 30, 14, c); t.rect(114, 82, 8, 11, c); t.rect(140, 82, 8, 11, c); t.rect(126, 76, 11, 17, c); for (const x of [114, 118, 140, 144, 126, 130, 134]) t.rect(x, x < 126 || x > 137 ? 80 : 74, 3, 2, c);
+      t.rect(129, 98, 5, 8, '#c9a46a'); t.px(131, 97, '#c9a46a'); t.vl(131, 66, 73, '#8d8598'); t.rect(132, 66, 4, 3, '#f58fb0'); t.hl(116, 145, 99, '#d9b577'); t.px(120, 88, '#c9a46a'); t.px(143, 88, '#c9a46a'); t.px(131, 82, '#c9a46a'); }, '#a8875a');
+    for (const [x, y, c] of [[70, 110, '#f6c3d2'], [96, 114, '#fffaf3'], [24, 112, '#f9d7b0'], [150, 112, '#f6c3d2'], [60, 104, '#fffaf3']]) { L.rect(x, y, 3, 2, c); L.px(x + 1, y - 1, c); }
+  }
+  // (parte 16) en la playa se ven en traje de baño con kimono encima (cuenta como su capa básica) y descalzas; los accesorios se quedan
+  const ROPA_PLAYA = ['base', 'encima', 'abajo', 'vestido', 'medias', 'calcetas', 'calentadores', 'pies', 'bufanda', 'guantes', 'gorro', 'cintura', 'bolsa'];
+  function dePlaya(v, i = 0) {
+    if (!v || !v.ropa) return v;
+    const C = BB.CATALOGO, R = v.ropa, ya = R.vestido && C[R.vestido.id] && C[R.vestido.id].sinBasica, tb = C.trajeBano.colores, ki = C.kimono.colores, suyo = (R.vestido || R.base || R.encima || {}).color, ropa = {};
+    for (const k in R) if (!ROPA_PLAYA.includes(k)) ropa[k] = R[k];
+    ropa.vestido = ya ? R.vestido : { id: 'trajeBano', color: tb.includes(suyo) ? suyo : tb[i % tb.length] };
+    const otros = ki.filter(c => c !== ropa.vestido.color); ropa.encima = R.encima && R.encima.id === 'kimono' ? R.encima : { id: 'kimono', color: otros[i % otros.length] };
+    return { ...v, ropa };
+  }
   function lugar(id, o = {}) {
     const L = new Capa(IW, IH), q = LUGARES[id], p = rampa(q.color), noche = !!o.noche;
     L.rect(0, 0, IW, 84, mix(q.color, '#ffffff', .45)); for (let x = 6; x < IW; x += 14) L.vl(x, 0, 78, mix(q.color, '#ffffff', .25));
     L.rect(0, 78, IW, 6, '#fffaf3'); L.hl(0, IW, 78, p.s); L.rect(0, 84, IW, 36, '#e6cdb4'); for (let y = 90; y < IH; y += 8) { L.hl(0, IW, y, '#d6b899'); for (let x = (y * 5) % 40; x < IW; x += 40) L.vl(x, y, y + 7, '#d6b899'); }
     const pon = (fn, c) => { const t = new Capa(IW, IH); fn(t); if (c) t.contorno(c); L.sobre(t); };
     if (id === 'parque') parqueAdentro(L, noche);
+    if (id === 'playa') playaAdentro(L, noche);
     if (id === 'probador') { ropaColgada(L, 4, 62, 16, ['#f6c3d2', '#cbb7ee', '#fffaf5', '#f58fb0']); ropaColgada(L, 98, 156, 16, ['#4a4257', '#f7ecd9', '#9a3350', '#bdd5ee']); pon(t => { t.elipse(80, 34, 13, 18, '#efd09a'); t.elipse(80, 34, 11, 16, '#dce9f6'); t.linea(74, 40, 84, 22, '#f6fbff'); }, '#b58f5a'); pon(t => { t.rect(10, 62, 44, 4, '#fffaf5'); t.rect(14, 66, 3, 18, '#e6c27a'); t.rect(47, 66, 3, 18, '#e6c27a'); t.rect(14, 56, 10, 6, '#f6c3d2'); t.rect(27, 57, 10, 5, '#cbb7ee'); t.rect(40, 55, 9, 7, '#fbe3a6'); }, MALVA); pon(t => { t.rect(108, 56, 44, 28, '#fffaf5'); t.hl(108, 151, 66, '#e9d6e4'); t.rect(116, 48, 10, 8, '#f58fb0'); t.vl(119, 45, 47, '#d96f93'); t.vl(122, 45, 47, '#d96f93'); }, MALVA); }
     if (id === 'salon') { for (const x of [12, 62, 112]) { pon(t => { t.elipse(x + 18, 30, 15, 19, '#e6c27a'); t.elipse(x + 18, 30, 13, 17, '#dce9f6'); t.linea(x + 11, 36, x + 22, 18, '#f6fbff'); for (let a = 0; a < 360; a += 45) t.rect(r(x + 18 + Math.cos(a * Math.PI / 180) * 14), r(30 + Math.sin(a * Math.PI / 180) * 18), 2, 2, '#fff3d6'); }, '#b58f5a'); pon(t => { const c = rampa('#f6b7c8'); t.rect(x + 8, 58, 20, 16, c.b); t.rect(x + 5, 72, 26, 5, c.s); t.rect(x + 16, 77, 4, 8, '#a79aa8'); t.rect(x + 10, 85, 16, 2, '#a79aa8'); }, rampa('#f6b7c8').o); } pon(t => { t.rect(48, 52, 10, 3, '#fffaf5'); ['#f58fb0', '#9c2f4c', '#b9a3ea'].forEach((c, i) => t.rect(49 + i * 3, 47, 2, 5, c)); t.rect(100, 52, 10, 3, '#fffaf5'); ['#f3dcae', '#a9cdf0', '#d23a4e'].forEach((c, i) => t.rect(101 + i * 3, 47, 2, 5, c)); }, MALVA); }
     if (id === 'cafe') { pon(t => { t.rect(90, 44, 66, 40, '#9a6a4e'); t.rect(88, 40, 70, 5, '#f3e3cf'); for (let x = 94; x < 156; x += 8) t.vl(x, 48, 82, '#86583f'); t.rect(96, 28, 18, 12, '#b9aeb6'); t.rect(99, 31, 5, 4, '#4a4257'); t.rect(126, 30, 22, 10, '#e8f2f8'); for (const [x, c] of [[128, '#e0b070'], [134, '#f6c3d2'], [141, '#8f5f48']]) t.rect(x, 35, 5, 4, c); }, '#5a3b2f'); pon(t => { t.rect(94, 8, 56, 14, '#4a4257'); for (let y = 11; y < 20; y += 3) { t.hl(98, 112, y, '#f3ead8'); t.hl(120, 144, y, '#f3ead8'); } }, '#2b1d26'); pon(t => { t.rect(8, 12, 60, 40, '#fffaf3'); t.rect(11, 15, 54, 34, noche ? '#3a356f' : '#cfe0f2'); t.vl(38, 15, 48, '#fffaf3'); t.rect(16, 34, 10, 15, noche ? '#57508c' : '#b9b3d6'); t.rect(44, 28, 12, 21, noche ? '#57508c' : '#b9b3d6'); if (noche) for (const [x, y] of [[18, 37], [22, 41], [46, 32], [52, 36], [48, 42]]) t.rect(x, y, 2, 2, '#ffe2a0'); }, MALVA); pon(t => { t.elipse(32, 72, 18, 4, '#f3e3cf'); t.rect(31, 75, 3, 14, '#86583f'); t.rect(24, 64, 6, 5, '#fffaf5'); t.rect(34, 60, 12, 8, '#e9d6e4'); t.rect(35, 61, 10, 6, '#b9cdf0'); }, '#5a3b2f'); for (const x of [40, 80, 120]) { L.vl(x, 0, 8, '#5a3b2f'); L.elipse(x + .5, 11, 5, 3.4, '#f6d9a0'); L.hl(x - 3, x + 3, 13, '#fff3d6'); } }
@@ -411,7 +453,7 @@
         t.rect(108, 22, 30, 66, '#f58fb0'); for (let x = 111; x < 137; x += 5) t.vl(x, 24, 87, '#d96f93'); t.rect(108, 22, 30, 3, '#d96f93');
         t.rect(142, 26, 10, 34, '#fffaf3'); for (const [y, c] of [[28, '#f6c3d2'], [39, '#8fbdf0'], [50, '#fbe3a6']]) { t.rect(143, y, 8, 9, c); t.elipse(147, y + 4, 1.5, 1.5, '#efe2d4'); } }, '#4f3a7a');
     }
-    if (noche && id !== 'cafe' && id !== 'parque' && id !== 'panaderia') for (let x = 20; x < IW; x += 40) L.elipse(x, 3, 6, 2, '#fff3d6');
+    if (noche && id !== 'cafe' && id !== 'parque' && id !== 'panaderia' && id !== 'playa') for (let x = 20; x < IW; x += 40) L.elipse(x, 3, 6, 2, '#fff3d6');
     // pared alta arriba y ella al centro, de cuerpo completo
     const T = new Capa(IW, 184), alto = 184 - IH;
     if (q.abierto) T.rect(0, 0, IW, alto, noche ? '#25245a' : '#c6d9f4');
@@ -419,13 +461,13 @@
     if (id === 'cafe') for (const x of [40, 80, 120]) T.vl(x, 5, alto, '#5a3b2f');
     T.sobre(L, 0, alto);
     // ella (y si salió con una amiga, las dos: ella a la izquierda)
-    const sombra = mix(q.abierto ? '#b9dcb0' : '#e6cdb4', '#8a6a9a', .3), ponla = (v, x) => { T.elipse(x + 42, 180, 17, 2.2, sombra); T.sobre(BB.ELLA.figura({ ...v, sinSombra: true }), x, 179 - BB.ELLA.SUELO); };
+    const sombra = mix(id === 'playa' ? '#f6e3b8' : q.abierto ? '#b9dcb0' : '#e6cdb4', '#8a6a9a', .3), ponla = (v0, x, i = 0) => { const v = id === 'playa' ? dePlaya(v0, i) : v0; return ponla0(v, x); }, ponla0 = (v, x) => { T.elipse(x + 42, 180, 17, 2.2, sombra); T.sobre(BB.ELLA.figura({ ...v, sinSombra: true }), x, 179 - BB.ELLA.SUELO); };
     // con dos amigas: las tres, un poco más juntitas; con tres, las cuatro hombro con hombro (foto de grupo)
     const X = o.amiga3 ? [8, 33, 58, 83] : o.amiga2 ? [12, 50, 88] : o.amiga ? [18, 62] : [40];
-    if (o.ella) ponla(o.ella, X[0]); if (o.amiga) ponla(o.amiga, X[1]); if (o.amiga2) ponla(o.amiga2, X[2]); if (o.amiga3) ponla(o.amiga3, X[3]);
+    if (o.ella) ponla(o.ella, X[0]); if (o.amiga) ponla(o.amiga, X[1], 1); if (o.amiga2) ponla(o.amiga2, X[2], 2); if (o.amiga3) ponla(o.amiga3, X[3], 3);
     return T;
   }
   // una fachada sola (para su miniatura en la entrada)
   function fachada(id, o = {}) { const L = new Capa(W, H); if (FACHADA[id]) { const t = new Capa(W, H); FACHADA[id](t, !!o.noche, '#cfe0f2'); t.contorno(mix('#8d7394', '#3d2a45', .35)); L.sobre(t); } else edificio(L, 'casa', LUGARES.casa, false); return L.recorte(2, 0, 54, 76); }
-  BB.CIUDAD = { mapa, fachada, FACHADA, lugar, LUGARES, caminante, camino, toca, W, H };
+  BB.CIUDAD = { mapa, fachada, FACHADA, lugar, LUGARES, caminante, camino, toca, dePlaya, W, H };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

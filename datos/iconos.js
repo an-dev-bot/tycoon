@@ -113,6 +113,11 @@
     jugarMaquinitas: ['.kkkkkkk.', '.kccccck.', '.kcaccck.', '.kccccck.', '.kkkkkkk.', '.kykkrkk.', '.kkkkkkk.', '.kk...kk.'],
     garra: ['.mm...mm.', '.mmmmmmm.', '.mkmmmkm.', '.mmmbmmm.', '..mmmmm..', '.mmmmmmm.', '.mm...mm.', '.........'],
     fotoCabina: ['..kkkkk..', '..kbbbk..', '..kbobk..', '..kkkkk..', '..kbbbk..', '..kbobk..', '..kkkkk..', '.........'],
+    // (parte 16) la playa
+    nadar: ['.....yy..', '....yyyy.', '.....yy..', '.........', '.c...c...', 'ccc.ccc.c', 'ccccccccc', '.ccccccc.'],
+    castilloArena: ['....o....', '....oo...', '....m....', '.m.mmm.m.', '.mmmmmmm.', '.mmmkmmm.', '.mmmkmmm.', '.........'],
+    conchitas: ['.........', '...ooo...', '..obobo..', '.obobobo.', '.obobobo.', '..ooooo..', '...ror...', '.........'],
+    pelotaPlaya: ['...ooo...', '..oyyyo..', '.ccyyycc.', '.cccbccc.', '.oobybbo.', '..oyyyo..', '...ooo...', '.........'],
     juegoMesa: ['.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.bbbrbbb.', '.bbbbbbb.', '.brbbbrb.', '.bbbbbbb.', '.........'],
     a_vapor: ['..k..k...', '.k..k....', '..k..k...', '...k..k..', '..k..k...', '.k..k....', '.........', '.........'],
     a_nota: ['....ppp..', '....p.pp.', '....p....', '....p....', '..ppp....', '.pppp....', '..pp.....', '.........'],
@@ -142,6 +147,7 @@
   Object.assign(BB.ANIMA, { verPelicula: an('quieta', 'estrellas'), palomitas: an('mece', 'migas'), verCartelera: an('quieta', 'estrellas'), peliJuntas: an('mece', 'estrellas'), comediaJuntas: an('rebota', 'brillos'), peliRomantica: an('mece', 'corazones'), palomitasDos: an('mece', 'corazones') });
   Object.assign(BB.ANIMA, { verAparadores: an('quieta', 'brillos'), helado: an('mece', 'brillos'), escaleras: an('rebota', 'notas'), aparadoresJuntas: an('quieta', 'brillos'), outfitsJuntas: an('rebota', 'estrellas'), paseoDeLaMano: an('mece', 'corazones'), heladoDos: an('mece', 'corazones') });
   Object.assign(BB.ANIMA, { jugarMaquinitas: an('rebota', 'estrellas'), garra: an('mece', 'brillos'), fotoCabina: an('quieta', 'brillos'), carreritasJuntas: an('rebota', 'estrellas'), fotosJuntas: an('quieta', 'brillos'), cabinaDos: an('mece', 'corazones'), baileDos: an('rebota', 'corazones') });
+  Object.assign(BB.ANIMA, { nadar: an('mece', 'burbujas'), castilloArena: an('mece', 'brillos'), conchitas: an('quieta', 'brillos'), voleibolJuntas: an('rebota', 'estrellas'), olasJuntas: an('rebota', 'burbujas'), orillaDos: an('mece', 'corazones'), castilloDos: an('quieta', 'corazones') });
   BB.animaDe = k => BB.ANIMA[k] || an('mece', 'corazones');
   const I = BB.ICONOS; Object.assign(I, { sal_tomar: I.cafe, sal_vestir: I.ropa, sal_unasJuntas: I.unas, sal_pasearJuntas: I.pasear, sal_fotoJuntas: I.fotos, sal_te: I.cafe, fiesta: I.pastel, regaloCumple: I.ropa, sal_cocinarJuntas: I.cocinar, evento_salon: I.consentirse, evento_cafe: I.leer, evento_probador: I.probarse, evento_parque: I.pasear });
   // (parte 9) en la panadería, con amigas y con su novia
@@ -158,6 +164,8 @@
   Object.assign(I, { sal_aparadoresJuntas: I.verAparadores, sal_outfitsJuntas: I.verAparadores, sal_paseoDeLaMano: I.sal_pasearJuntas, sal_heladoDos: I.helado });
   // (parte 15) en el arcade
   Object.assign(I, { sal_carreritasJuntas: I.jugarMaquinitas, sal_fotosJuntas: I.fotoCabina, sal_cabinaDos: I.fotoCabina, sal_baileDos: I.jugarMaquinitas });
+  // (parte 16) en la playa
+  Object.assign(I, { sal_voleibolJuntas: I.pelotaPlaya, sal_olasJuntas: I.nadar, sal_orillaDos: I.conchitas, sal_castilloDos: I.castilloArena });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // (parte 7) citas nuevas
