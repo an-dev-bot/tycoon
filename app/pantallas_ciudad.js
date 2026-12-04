@@ -56,6 +56,8 @@
   const hazlo = k => { const q = A.s.conQuien, ta = (BB.PLATICAS.piezas.temaAct || {})[k]; P.actua(T('act_' + k), k, x => L.actividad(x, k), q && q !== 'mentora' && ta ? () => { BB.GENTE.platica(A.s, q, { act: k }); P.platica(); } : undefined); };
   const salon = k => { ui.pruebaUnas = false; U.hoja(T('salon_' + k), () => P[k](), { alta: true }); };
   const ropa = () => U.hoja(T('z_ropa'), () => P.ropa(), { alta: true });
+  // (parte 17) el perchero de lo que llegó esta semana
+  const nov = () => { A.ui.selNov = null; U.hoja(T('z_novedades'), () => P.novedades(), { alta: true }); };
   const grandota = (k, fn) => { const b = boton('', () => { U.cierraHoja(); fn(); }, 'bt grandota', { k: 'm' + k, no: !P.puedeHacer(q => L.actividad(q, k)) }); b.append(U.icono(k, 3), el('span', 'crece', el('b', '', T('act_' + k)), el('small', '', T('horas', { n: E.actividades[k].horas })))); return b; };
   const menu = () => U.hoja(T('z_menu'), () => el('div', 'acciones', ['cafe', 'desayunoCafe'].map(k => grandota(k, () => hazlo(k)))));
   // (parte 9) en la panadería: la vitrina (pan dulce o un cupcake para decorar) y el horno (oler el pan)
@@ -67,7 +69,7 @@
   const TOCA = { mar: ['nadar', () => hazlo('nadar')], castillo: ['castilloArena', () => hazlo('castilloArena')], garra: ['garra', () => hazlo('garra')], cabina: ['fotoCabina', () => hazlo('fotoCabina')], aparador: ['verAparadores', () => hazlo('verAparadores')], heladeria: ['helado', () => hazlo('helado')], sala: ['verPelicula', sala], maquina: ['palomitas', () => hazlo('palomitas')], caballete: ['pintarCuadro', caballete], torno: ['ceramica', () => hazlo('ceramica')], estante: ['buscarLibro', estante], sillon: ['poesia', () => hazlo('poesia')], cubetas: ['armarRamo', cubetas], mostrador: ['olerFlores', () => hazlo('olerFlores')], vitrina: ['desayunoPan', vitrina], horno: ['olerPan', () => hazlo('olerPan')], menu: ['cafe', menu], laptop: ['escribir', () => hazlo('escribir')], banca: ['leer', () => hazlo('leer')], fuente: ['pasear', () => hazlo('pasear')], ropa: ['ropa', ropa], espejo: ['probarse', () => hazlo('probarse')], pelo: ['pelo', () => salon('pelo')], unas: ['unas', () => salon('unas')], ella: ['ropa', () => P.verla()] };
   function barra(s, id) {
     const ac = k => U.accion(k, T('act_' + k), T('horas', { n: E.actividades[k].horas }), () => hazlo(k), { k: 'a' + k, no: !P.puedeHacer(q => L.actividad(q, k)) });
-    const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })] : [];
+    const extra = id === 'salon' ? ['pelo', 'unas'].map(k => U.accion(k, T('salon_' + k), '', () => salon(k), { k: 's' + k })) : id === 'probador' ? [U.accion('ropa', T('z_ropa'), '', ropa, { k: 'verropa' })].concat(L.novedades(s) ? [U.accion('novedades', T('z_novedades'), L.novedades(s).piezas.length ? T('nov_quedan', { n: L.novedades(s).piezas.length }) : '', nov, { k: 'vernov' })] : []) : [];
     // con una amiga: lo que pueden hacer juntas aquí; sin nadie: invitar a alguien
     const ICO = { tomar: 'cafe', vestir: 'ropa', unasJuntas: 'unas', pasearJuntas: 'pasear', fotoJuntas: 'fotos', cena: 'cafe', postre: 'desayunoCafe', flores: 'flores', atardecer: 'pasear', picnicCita: 'picnic', fotoCita: 'fotos', spa: 'consentirse', aJuego: 'ropa', pastel: 'pastel', fiesta: 'pastel' }, am = s.conQuien;
     // con quien sale o su novia: cosas de cita, y los pasos de pareja (invitarla a una cita, pedirle ser novia, el besito)

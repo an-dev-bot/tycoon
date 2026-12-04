@@ -166,6 +166,8 @@
   Object.assign(I, { sal_carreritasJuntas: I.jugarMaquinitas, sal_fotosJuntas: I.fotoCabina, sal_cabinaDos: I.fotoCabina, sal_baileDos: I.jugarMaquinitas });
   // (parte 16) en la playa
   Object.assign(I, { sal_voleibolJuntas: I.pelotaPlaya, sal_olasJuntas: I.nadar, sal_orillaDos: I.conchitas, sal_castilloDos: I.castilloArena });
+  // (parte 17) el perchero de la ropa nueva de la semana: un gancho con un brillito
+  Object.assign(I, { novedades: ['.......y.', '...oo.yyy', '..o..o.y.', '.....o...', '....o....', '...o.o...', '..o...o..', '.o.....o.', 'ooooooooo'] });
   // (parte 6) lo que hacen en casa
   Object.assign(I, { sal_peli: I.serie, sal_teCasa: I.cafe, sal_unasCasa: I.unas, sal_cenaCasa: I.cocinar, sal_estrellas: I.estrellas, sal_hornear: I.pastel, sal_maraton: I.serie, sal_fuerte: I.descansar, sal_cafeManana: I.cafe, sal_plantas: I.flores, juntas: I.corazon, mudanza: I.casa });
   // (parte 7) citas nuevas

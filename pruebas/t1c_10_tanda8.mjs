@@ -14,7 +14,7 @@ export default async function () {
   const { BB } = await revisaTanda(TANDA8), C = BB.CATALOGO, E = BB.ELLA, V = BB.VESTIR, K = BB.CERCA;
   const J = TANDA8.joyeria, capas = J.reduce((m, id) => ((m[C[id].capa] = (m[C[id].capa] || 0) + 1), m), {});
   revisa(J.length === 35 && capas.cuello === 13 && capas.orejas === 9 && capas.munecas === 6 && capas.manos === 6 && capas.piesAcc === 1, '35 joyas: 13 collares, 9 aretes, 6 pulseras, 6 anillos y la cadena de pie (el piercing de nariz ya se elige en la cara)', capas);
-  revisa(Object.keys(C).filter(id => C[id].cat === 'joyeria').length === 42 && BB.CATEGORIAS.joyeria, 'la joyería tiene su propia categoría en el clóset (las 35 y las 7 de antes)');
+  revisa(Object.keys(C).filter(id => C[id].cat === 'joyeria' && !C[id].semana).length === 42 && BB.CATEGORIAS.joyeria, 'la joyería tiene su propia categoría en el clóset (las 35 y las 7 de antes)');
 
   // cada joya se ve distinta de las demás de su lugar, en los 4 cuerpos (no hay dos dibujos iguales)
   const o = { ...BB.APARIENCIA }, igual = [];

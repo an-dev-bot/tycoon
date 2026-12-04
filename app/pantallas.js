@@ -115,7 +115,8 @@
     const poner = am ? (id, c) => G.vestir(s, am, C[id].capa, { id, color: c }) : (id, c) => L.poner(s, id, c), quitar = am ? capa => G.vestir(s, am, capa, null) : capa => L.quitarse(s, capa);
     const cat = ui.cat, cats = [['todo', T('ropa_todo')], ['favs', T('ropa_favs')], ...Object.keys(BB.CATEGORIAS).map(c => [c, N(BB.CATEGORIAS[c])])];
     const enCat = id => cat === 'todo' || (cat === 'favs' ? s.favoritos.includes(id) : C[id].cat === cat), deFam = (id, f) => C[id].colores.some(c => BB.familia(c) === f);
-    const enCategoria = Object.keys(C).filter(enCat), familias = Object.keys(BB.FAMILIAS).filter(f => enCategoria.some(id => deFam(id, f)));
+    const enCategoria = Object.keys(C).filter(id => L.suya(s, id) && enCat(id)),   // (parte 17) la ropa de la semana, solo cuando ya se la llevó
+      familias = Object.keys(BB.FAMILIAS).filter(f => enCategoria.some(id => deFam(id, f)));
     if (ui.famRopa && !familias.includes(ui.famRopa)) ui.famRopa = null;
     const fam = ui.famRopa, ids = enCategoria.filter(id => !fam || deFam(id, fam)), estrena = r => { if (r.estreno) U.aviso(T('bo_estreno')); };
     // con un color elegido, cada prenda se enseña (y se pone) en un tono de esa familia
@@ -140,6 +141,17 @@
     return conFig(am ? G.vista(s, am) : L.vista(s), am ? null : alAzar, el('label', 'buscador', U.icono('buscar', 2), busca), tira, tonos, colores, cuenta, rej, vacio, nota(T('ropa_capa')));
   }
   P.ropa = ropa;
+  // (parte 17) la ropa nueva de la semana, en el probador: se la prueba ahí mismo y se lleva lo que le encante
+  function novedades() {
+    const s = A.s, C = BB.CATALOGO, n = L.novedades(s); if (!n) return nota(T('ropa_nada'));
+    const sel = n.piezas.includes(ui.selNov) ? ui.selNov : null, d = sel && C[sel], ps = sel && L.puesta(s, sel);
+    const prueba = (id, c) => hace(L.probar(s, id, c), r => { if (r.opina) U.aviso(T(r.frase, { nombre: BB.GENTE.nombre(r.opina) })); });
+    const colores = sel ? el('div', 'panel colores', el('b', '', N(d)), chips(d.colores.map((c, i) => colorChip(c, N(d) + ' · ' + T('g_color') + ' ' + (i + 1), !!ps && ps.color === c, () => prueba(sel, c), 'nc' + i))),
+      botonI('corazon', T('nov_llevar'), () => hace(L.llevar(s, sel), () => { ui.selNov = null; U.aviso(T('nov_llevada')); }), 'bt fuerte ancho', { k: 'llevar' })) : null;
+    const rej = el('div', 'rejilla', n.piezas.map(id => { const p = L.puesta(s, id), color = p ? p.color : C[id].colores[0]; return mosaico('ropa', id, color, { on: !!p, k: 'n' + id, sub: p ? T('puesto') : null, fn: () => { ui.selNov = id; prueba(id, color); } }); }));
+    return conFig(L.vista(s), el('b', 'novedades', N(n)), nota(T('nov_como')), colores, n.piezas.length ? rej : nota(T('nov_todo')), nota(n.dias === 1 ? T('nov_un_dia') : T('nov_dias', { n: n.dias })));
+  }
+  P.novedades = novedades;
   function looks() {
     const s = A.s;
     const nuevo = botonI('guardar', T('look_nuevo'), () => { const inp = el('input', 'texto'); inp.maxLength = 20; inp.value = T('look_default', { n: s.looks.length + 1 }); inp.setAttribute('aria-label', T('look_nombre')); const v = U.ventana(T('look_nombre'), inp, boton(T('guardar'), () => { v.cerrar(); hace(L.guardaLook(s, inp.value.trim() || T('look_default', { n: s.looks.length + 1 }))); }, 'bt fuerte ancho'), { opciones: 1 }); }, 'bt fuerte ancho');

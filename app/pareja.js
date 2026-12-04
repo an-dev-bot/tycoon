@@ -82,7 +82,7 @@
   // vestirse a juego: su novia (o con quien sale) se pone unos días prendas de ese color
   function aJuego(s, color) {
     const id = enCita(s, s.conQuien) ? s.conQuien : novia(s), g = id && s.gente[id]; if (!g) return no('e_nada');
-    const C = BB.CATALOGO, ok = k => C[k].colores.includes(color) && C[k].cat !== 'pijama' && !Z().aJuegoNo.includes(k) && !/baño|pantufla|swim|slipper/i.test(C[k].nombre + ' ' + C[k].en);
+    const C = BB.CATALOGO, ok = k => C[k].colores.includes(color) && BB.L.suya(s, k) && C[k].cat !== 'pijama' && !Z().aJuegoNo.includes(k) && !/baño|pantufla|swim|slipper/i.test(C[k].nombre + ' ' + C[k].en);
     const de = capa => Object.keys(C).filter(k => C[k].capa === capa && ok(k)), elige = l => l.length ? l[uno(s, l.length)] : null;
     const ropa = copia(BB.GENTE.vista(s, id).ropa), pon = (capa, k) => { if (!k) return 0; for (const x of BB.CHOCA[capa] || []) delete ropa[x]; ropa[capa] = { id: k, color }; return 1; };
     const b = elige(de('base')), a = elige(de('abajo'));

@@ -10,7 +10,7 @@ export const TANDA7 = {
 export default async function () {
   const { BB } = await revisaTanda(TANDA7), C = BB.CATALOGO, E = BB.ELLA, V = BB.VESTIR, W = E.W;
   revisa(TANDA7.bolsa.length === 29, '29 bolsas nuevas, como dice el inventario');
-  revisa(Object.keys(C).filter(id => C[id].cat === 'bolsa').length === 30 && BB.CATEGORIAS.bolsa, 'las bolsas tienen su propia categoría en el clóset (las 29 y la acolchada de antes)');
+  revisa(Object.keys(C).filter(id => C[id].cat === 'bolsa' && !C[id].semana).length === 30 && BB.CATEGORIAS.bolsa, 'las bolsas tienen su propia categoría en el clóset (las 29 y la acolchada de antes)');
   revisa(C.bolsa.colores.length === 6, 'la bolsa acolchada de antes trae los colores que pide la foto (beige y dorado)');
 
   // cada detalle se nota, en los 4 cuerpos, y nada se sale del cuadro

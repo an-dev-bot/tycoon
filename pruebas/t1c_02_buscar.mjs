@@ -12,12 +12,12 @@ const MEDIDAS = `(() => { const mal = []; for (const e of document.querySelector
 
 export default async function () {
   const BB = await cargar(), C = BB.CATALOGO, sa = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const busca = w => Object.keys(C).filter(id => w.split(' ').every(p => sa(C[id].nombre + ' ' + C[id].en).includes(p))).sort();
+  const busca = w => Object.keys(C).filter(id => !C[id].semana && w.split(' ').every(p => sa(C[id].nombre + ' ' + C[id].en).includes(p))).sort();
   const N = await abrir();
   try {
     await N.ir(); await N.js('window.BB_RAPIDO=1');
     await N.js(`(BB.app.empieza(${PARTIDA}),BB.app.ui.ella='ropa',BB.app.ui.cat='todo',BB.app.ui.selRopa=null,BB.app.ui.famRopa=null,BB.app.ui.buscaRopa='',BB.app.tab('ella'),1)`); await espera(60);
-    const total = Object.keys(C).length; let v = await N.js(VE);
+    const total = Object.keys(C).filter(id => !C[id].semana).length; let v = await N.js(VE);   // (parte 17) la ropa de la semana no sale hasta llevársela
     revisa(v.ids.length === total && v.cuenta.includes(String(total)) && !v.vacio, `sin filtros se ven las ${total} prendas y lo dice`, [v.ids.length, v.cuenta]);
     const m = await N.js(MEDIDAS); revisa(!m.mal.length && m.ancho <= 375 && !m.sinNombre, 'buscador, filtros, estrella y prendas de 44 px o más, con nombre, sin salirse a los lados', m);
 
@@ -32,7 +32,7 @@ export default async function () {
     await N.js(escribe(''));
 
     /* categorías y colores */
-    await N.js("(document.querySelector('[data-k=catabajo]').click(),1)"); v = await N.js(VE); const abajo = Object.keys(C).filter(id => C[id].cat === 'abajo');
+    await N.js("(document.querySelector('[data-k=catabajo]').click(),1)"); v = await N.js(VE); const abajo = Object.keys(C).filter(id => C[id].cat === 'abajo' && !C[id].semana);
     revisa(v.ids.length === abajo.length && v.ids.every(id => C[id].cat === 'abajo'), `la categoría «abajo» enseña sus ${abajo.length} piezas`, v.ids.length);
     const fams = await N.js("[...document.querySelectorAll('.chips.tonos [data-k^=fam]')].map(b=>b.dataset.k.slice(3))"), deFam = (id, f) => C[id].colores.some(c => BB.familia(c) === f), esperadas = Object.keys(BB.FAMILIAS).filter(f => abajo.some(id => deFam(id, f)));
     revisa(fams.join() === esperadas.join(), 'los colores que se ofrecen son solo los que hay en esa categoría', [fams, esperadas]);

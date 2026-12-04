@@ -13,7 +13,7 @@
     const s = {
       version: VERSION, nombre: nombre || '', semilla: (semilla || Math.floor(Math.random() * 2 ** 31)) >>> 0, uid: uid || 1,
       dia: 1, hora: E.inicio.hora, lugar: 'casa', animo: E.inicio.animo,
-      ap: { ...copia(BB.APARIENCIA), ...copia(ap || {}) }, ropa: {}, closet: [], looks: [], favoritos: [],
+      ap: { ...copia(BB.APARIENCIA), ...copia(ap || {}) }, ropa: {}, closet: [], looks: [], favoritos: [], nuevas: [],
       unas: { manos: null, pies: null }, mkLook: {}, skincare: { racha: 0, sin: 0, hoy: [] },
       casa: { tipo: 'estudio', pared: 'gris', piso: 'gastado', paredes: ['gris'], pisos: ['gastado'], muebles: {}, pos: {}, tengo: [], suciedad: 10 },
       mensajes: [], fotos: [], notas: [], album: [], momentos: 0, misiones: { dia: 0, lista: [], nuevas: [] }, usosHoy: {}, hizoHoy: false,
@@ -97,6 +97,7 @@
     if (lugar !== 'casa' && s.hora >= E.viaje.cierra) return no('e_cerrado');
     const nueva = lugar !== 'casa' && !usos(s, 'v_' + lugar), h = E.viaje.horas + (nueva ? v.horas : 0);
     if (lugar !== 'casa' && !cabe(s, h)) return no('e_tarde');
+    if (s.lugar === 'probador') devuelve(s);
     reloj(s, h); s.lugar = lugar; s.conQuien = null; s.tambien = []; s.platica = null; s.mano = null;
     tiempo(s, E.viaje.horas); if (nueva) { usa(s, 'v_' + lugar); tiempo(s, v.horas, v.animo); recuerda(s, 'visita'); s.hizoHoy = true; s.pasoCiudad = true; marca(s, 'visita'); }
     // quién la espera: primero lo especial (Ilona), luego el plan del grupo y, si no hay nadie, a veces alguien nuevo
@@ -123,6 +124,7 @@
     // un día sin hacer nada la baja poquito (nunca del piso); un día con algo y una casa bonita la sube un poquito
     if (!auto) animo(s, s.hizoHoy ? Math.min(3, bonito(s) / 12) : E.animo.diaSinNada);
     s.dia++; s.usosHoy = {}; s.hizoHoy = false; misiones(s);
+    if (semana(s.dia) === 0 && (BB.COLECCIONES || []).length) mensaje(s, 'sistema', 'm_ropa_semana'); // (parte 17) el lunes llega ropa nueva al probador
     BB.GENTE.dia(s, auto);
   }
 
@@ -146,7 +148,7 @@
   const AZAR_CAPAS = [['encima', .45], ['calcetas', .2], ['medias', .15], ['bolsa', .6], ['orejas', .6], ['cuello', .5], ['munecas', .35], ['manos', .3], ['pelo', .3], ['lentes', .15], ['gorro', .12], ['bufanda', .1], ['cintura', .1]];
   function atuendoAzar(s) {
     const C = BB.CATALOGO, uno = l => l[Math.floor(azar(s) * l.length)];
-    const de = capa => Object.keys(C).filter(id => C[id].capa === capa && C[id].cat !== 'pijama');
+    const de = capa => Object.keys(C).filter(id => C[id].capa === capa && C[id].cat !== 'pijama' && suya(s, id));
     const capas = (azar(s) < .4 ? ['vestido'] : ['base', 'abajo']).concat('pies', AZAR_CAPAS.filter(([c, p]) => azar(s) < p).map(x => x[0]));
     if (capas.includes('calcetas') && capas.includes('medias')) capas.splice(capas.indexOf('medias'), 1);
     s.ropa = {};
@@ -160,6 +162,29 @@
   function quitarse(s, capa) { if (!s.ropa[capa]) return no('e_nada'); delete s.ropa[capa]; s.pasoRopa = true; return { ok: true }; }
   // favoritos: marcar o desmarcar una prenda para encontrarla rápido en la lista
   function favorito(s, id) { if (!BB.CATALOGO[id]) return no('e_nada'); const i = s.favoritos.indexOf(id); if (i < 0) s.favoritos.push(id); else s.favoritos.splice(i, 1); return { ok: true, fav: i < 0 }; }
+  /* ---------- ropa nueva de cada semana (parte 17) ----------
+     Todo el catálogo es suyo desde el primer día; solo las piezas de las colecciones de la semana (semana: 1) llegan al
+     probador cada lunes: ahí se las prueba y se lleva las que quiera a su clóset. Lo que solo se probó se queda ahí al irse. */
+  const esNueva = id => !!(BB.CATALOGO[id] && BB.CATALOGO[id].semana);
+  const suya = (s, id) => !esNueva(id) || (s.nuevas || []).includes(id);
+  const coleccion = s => { const l = BB.COLECCIONES || []; return l.length ? l[Math.floor((s.dia - 1) / 7) % l.length] : null; };
+  function novedades(s) { const c = coleccion(s); return c && { id: c.id, nombre: c.nombre, en: c.en, todas: c.piezas.slice(), piezas: c.piezas.filter(id => !suya(s, id)), dias: 7 - semana(s.dia) }; }
+  function probar(s, id, color) {
+    if (s.lugar !== 'probador') return no('e_en_probador'); const c = coleccion(s); if (!c || !c.piezas.includes(id)) return no('e_nada');
+    const d = BB.CATALOGO[id]; if (!d.colores.includes(color)) color = d.colores[0];
+    const p = s.closet.find(x => x.id === id && x.color === color) || pieza(s, id, color); p.estrenada = true; ponerse(s, p.uid);
+    if (d.capa === 'base') delete s.ropa.encima;   // una blusa nueva no se ve debajo del suéter: se lo quita para probársela
+    // con una amiga (o su novia): ella le dice qué le parece
+    const am = [s.conQuien, ...(s.tambien || [])].find(q => q && q !== 'mentora'), fr = Object.keys(BB.TEXTOS.es).filter(k => /^nov_opina_\d+$/.test(k));
+    return { ok: true, ...(am && fr.length ? { opina: am, frase: fr[Math.floor(azar(s) * fr.length)] } : {}) };
+  }
+  function llevar(s, id) {
+    if (s.lugar !== 'probador') return no('e_en_probador'); const c = coleccion(s); if (!c || !c.piezas.includes(id)) return no('e_nada'); if (suya(s, id)) return no('e_ya_tienes');
+    s.nuevas.push(id); if (!s.closet.some(p => p.id === id)) pieza(s, id).estrenada = true; animo(s, E.animo.novedad); s.hizoHoy = true; marca(s, 'novedad');
+    return { ok: true };
+  }
+  // al irse del probador: lo que no se llevó regresa al perchero
+  function devuelve(s) { for (const c in s.ropa) { const p = de(s, s.ropa[c]); if (p && !suya(s, p.id)) delete s.ropa[c]; } s.closet = s.closet.filter(p => suya(s, p.id)); }
   const puesta = (s, id) => { const c = BB.CATALOGO[id] && BB.CATALOGO[id].capa, p = c && de(s, s.ropa[c]); return p && p.id === id ? p : null; };
   // el look guarda la ropa y el peinado
   function guardaLook(s, nombre, i) { const disU = u => u ? { color: u.color, forma: u.forma, largo: u.largo, acabado: u.acabado, diseno: u.diseno } : null, look = { nombre, ropa: { ...s.ropa }, pelo: s.ap.pelo, colorPelo: s.ap.colorPelo, luces: s.ap.luces, unas: { manos: disU(s.unas.manos), pies: disU(s.unas.pies) } }; if (i !== undefined && s.looks[i]) s.looks[i] = look; else { if (s.looks.length >= E.looksMax) return no('e_looks'); s.looks.push(look); } marca(s, 'look'); return { ok: true }; }
@@ -246,5 +271,5 @@
   const PASOS = { 2: s => !!s.pasoRopa, 3: s => !!s.pasoDeco, 4: s => s.dia >= 2 }, ULTIMO = 4;
   function avanzaTutorial(s) { let n = 0; while (s.tutorial && s.tutorial <= ULTIMO && PASOS[s.tutorial](s)) { s.tutorial++; n++; mensaje(s, 'mentora', 'm_tuto_' + s.tutorial); } if (s.tutorial > ULTIMO) s.tutorial = 0; return n; }
 
-  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, tiempo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, recuerda, semana, esNoche, usos, cabe };
+  BB.L = { VERSION, PASOS: ULTIMO, nueva, copia, azar, mensaje, pieza, de, animo, tiempo, actividad, ir, dormir, cierraDia, misiones, marca, cumplidas, ponerse, poner, atuendoAzar, quitarse, puesta, favorito, guardaLook, poneLook, vista, humor, ponerMueble, acomodar, pintar, estilo, bonito, cara, pelo, unas, quitarUnas, ponerMk, lookMk, guardaMk, poneMkLook, foto, borraFoto, nota, ausente, avanzaTutorial, recuerda, semana, esNoche, usos, cabe, suya, novedades, probar, llevar, devuelve };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

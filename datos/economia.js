@@ -8,7 +8,7 @@
     animo: { piso: 30, tope: 100, diaSinNada: -4, porHora: 1, salida: 6,
       // (ánimo suave) a veces, al llegar a un lugar, un detallito: −3 a −5, con un mensaje amable; uno al día como mucho
       suceso: { prob: .15, min: 3, max: 5, lista: { llovizna: ['cafe', 'parque', 'salon', 'probador', 'panaderia', 'floreria', 'biblioteca', 'estudio', 'cine', 'centro', 'arcade', 'playa'], cuernitos: ['panaderia'], regadera: ['floreria'], silencio: ['biblioteca'], pintura: ['estudio'], aplauso: ['cine'], musica: ['centro'], record: ['arcade'], delfines: ['playa'], agujeta: '*', manga: ['cafe'], fila: ['cafe'], viento: ['parque'], paloma: ['parque'], esperar: ['salon'], ocupado: ['probador'], llaves: ['casa'], tostado: ['casa'] } },
-      triste: 42, contenta: 75, estreno: 5, mision: 6, mueble: 3, pintar: 4, nota: 3, foto: 2 },
+      triste: 42, contenta: 75, estreno: 5, novedad: 4, mision: 6, mueble: 3, pintar: 4, nota: 3, foto: 2 },
     dormir: { tarde: 24, limite: 26, despierta: 7.5, despiertaTarde: 9 },
     // lugar: dónde se hace. Repetirla el mismo día sube menos el ánimo (nunca lo baja)
     actividades: {
