@@ -70,9 +70,11 @@
     if (mk.delin === 'suave') { for (let x = x0; x <= x1; x++) if (fuera(x) > 0) L.px(x, top(x) - 2, mix(p.b, lash, .55)); L.px(xe + s, ye, mix(p.b, lash, .6)); }
     // parte 18: línea flotante en el pliegue · de color (arriba y en el rabillo de abajo) · de perrito (el rabillo baja)
     const xf = s < 0 ? x0 : x1;
-    if (mk.delin === 'flotante') { const yF = f => r(ey - E.hT - 3 + 1.8 * f * f - E.tilt * f * .5); for (let x = Math.min(x0, xe + s * 2); x <= Math.max(x1, xe + s * 2); x++) { const f = s * (x + .5 - ex) / w2; if (f > .05 && f < 1.25) L.px(x, yF(f), lash); } }
+    // parte 19: en las pieles más oscuras la línea va más honda y lleva un filito de luz al lado, para que se note
+    const hondo = BB.lum(p.b) < 140, tinta = hondo ? mix(lash, '#0d0709', .75) : lash, luzT = mix(p.b, '#ffe6d8', .5);
+    if (mk.delin === 'flotante') { const yF = f => r(ey - E.hT - 3 + 1.8 * f * f - E.tilt * f * .5); for (let x = Math.min(x0, xe + s * 2); x <= Math.max(x1, xe + s * 2); x++) { const f = s * (x + .5 - ex) / w2; if (f > .05 && f < 1.25) { L.px(x, yF(f), tinta); if (hondo) L.px(x, yF(f) + 1, luzT); } } }
     if (mk.delin === 'color') { const lc = mk.delinC || '#8a6fd6'; for (let x = x0; x <= x1; x++) if (fuera(x) > -.6) L.px(x, top(x) - 2, lc); L.px(xe, ye - 1, lc); L.px(xe + s, ye - 1, lc); L.px(xe + s * 2, ye - 2, lc); for (let x = x0; x <= x1; x++) if (fuera(x) > .5) L.px(x, bot(x) + 1, mix(p.b, lc, .6)); }
-    if (mk.delin === 'perrito') { for (let x = x0; x <= x1; x++) if (fuera(x) > .05) L.px(x, top(x) - 2, lash); L.px(xe, ye + 1, lash); L.px(xe + s, ye + 2, lash); L.px(xe + s * 2, ye + 3, lash); L.px(xe + s, ye + 1, mix(p.b, lash, .55)); }
+    if (mk.delin === 'perrito') { for (let x = x0; x <= x1; x++) if (fuera(x) > .05) { L.px(x, top(x) - 2, tinta); if (hondo) L.px(x, top(x) - 3, luzT); } L.px(xe, ye + 1, tinta); L.px(xe + s, ye + 2, tinta); L.px(xe + s * 2, ye + 3, tinta); L.px(xe + s, ye + 1, mix(p.b, tinta, .55)); if (hondo) { L.px(xe + s, ye, luzT); L.px(xe + s * 2, ye + 1, luzT); L.px(xe + s * 3, ye + 2, luzT); } }
     const xin = s < 0 ? x1 + 1 : x0 - 1;                                                // lagrimal: el lado de la nariz
     if (mk.delinAbajo) for (let x = x0; x <= x1; x++) if (fuera(x) > -.35) { L.px(x, bot(x) + 1, mix(p.b, '#5e3d33', .55)); if (trama(x, bot(x) + 2) > .45) L.px(x, bot(x) + 2, mix(p.b, '#5e3d33', .3)); }
     if (mk.pestAbajo) for (const f of [-.45, -.05, .35, .7, .95]) { const x = r(ex + s * f * w2 - .5), y = bot(lim(x)) + 1; L.px(x, y + 1, mix(p.b, lash, .7)); if (f > .3) L.px(x + (f > .6 ? s : 0), y + 2, mix(p.b, lash, .4)); }
@@ -81,7 +83,7 @@
     // picos: en natural apenas dos puntitos; en glam tres pestañas de 2 pixeles
     const suave = mix(p.b, lash, .7);
     for (const f of pest.f) { const x = r(ex + s * f * w2 - .5), a = top(x) - 1, c = pest.suave ? suave : lash, d = f > .3 ? s : 0; for (let j = 0; j < pest.alto; j++) L.px(x + d * (j + (f > .8 && pest.alto === 1 ? 1 : 0)), a - 1 - j, j === pest.alto - 1 && pest.alto > 1 ? suave : c); }
-    for (const f of pest.abajo) { const x = r(ex + s * f * w2 - .5), c = mix(p.b, lash, pest.alto > 2 ? .7 : .45); L.px(x, bot(x) + 2, c); if (pest.alto > 2) L.px(x + (f > .5 ? s : 0), bot(x) + 3, c); }
+    for (const f of pest.abajo) { const x = r(ex + s * f * w2 - .5), larga = pest.alto > 2 && !pest.abajoSuave, c = mix(p.b, lash, larga ? .7 : .45); L.px(x, bot(x) + 2, c); if (larga) L.px(x + (f > .5 ? s : 0), bot(x) + 3, c); }
   }
   function ceja(L, ex, ey, s, C, c, arriba) {
     const P = t => [ex - s * 5 + s * C.largo * t, ey + C.y - C.arco * Math.sin(Math.PI * Math.pow(t, .8)) + C.inclin * t];
@@ -119,15 +121,26 @@
     for (let x = r(cx - B.w * .2); x <= r(cx + B.w * .2); x++) L.px(x, Math.ceil(yB(x) - .5) + 1, mix(p.b, p.s, .8));      // sombrita bajo el labio
   }
 
+  // parte 19: si el peinado se sale por arriba del cuadro (chonguitos, coletas altas), la cabeza se hace un poquito más chica
+  // (hasta 85%) con la barbilla en su lugar: el pelo cabe completo y el cuello, los hombros y el collar quedan igual que siempre
+  const ESC_MIN = .85;
+  const topePelo = pel => { for (let y = 0; y < pel.atras.h; y++) for (let x = 0; x < pel.atras.w; x++) if (pel.atras.hay(x, y) || pel.frente.hay(x, y)) return y; return Infinity; };
+  function encuadre(o, cx, W, H, barba) {
+    const T = (y0, e) => BB.ELLA.peloT({ cx, y0, k: 2.6 * e, w: W, h: H }, o), p0 = T(12, 1);
+    if (topePelo(p0) > 0) return { pel: p0, y0: 12, e: 1 };
+    const yb = 12 + barba, d = topePelo(T(40, 1)) - 40;                                  // d: qué tan arriba de la frente llega el pelo
+    let e = Math.max(ESC_MIN, Math.min(1, (yb - 1) / (barba - d)));
+    for (;;) { const y0 = Math.round(yb - barba * e), pel = T(y0, e); if (topePelo(pel) > 0 || e <= ESC_MIN) return { pel, y0, e }; e = Math.max(ESC_MIN, e - .01); }
+  }
   function cara(o) {
-    const W = 96, H = 96, cx = 48, y0 = 12, k = 2.6, kx = 2.3, ky = 2.7, L = fondo(new Capa(W, H));
+    const W = 96, H = 96, cx = 48, L = fondo(new Capa(W, H));
     const sk = BB.PIELES[o.piel], p = tonos(sk), F = BB.rasgos(o), mk = { ...BB.maq(o), ...BB.maqMas(o) }, hc = BB.PELOS_COLOR[o.colorPelo], an = o.animo, ropa = o.ropa || null;
     const Z = { ...F.cerca, ojo: { ...F.cerca.ojo }, ceja: { ...F.cerca.ceja }, labio: { ...F.cerca.labio } }, glam = !!mk.delin;
     if (an === 'contenta') { Z.labio.sonrisa += 1.5; Z.labio.w += 1.5; Z.ojo.hB *= .85; }
     if (an === 'triste') { Z.labio.sonrisa -= 2.6; Z.ceja.inclin += 2.4; Z.ceja.y -= 1.4; }
     if (an === 'cansada') { Z.ojo.hT *= .62; Z.ojo.irisY += .3; Z.labio.sonrisa = 0; }
     destello(L, 9, 12, 2); destello(L, 87, 20, 1); destello(L, 90, 70, 1); L.px(6, 60, '#ffffff'); L.px(84, 44, '#ffffff');
-    const pel = BB.ELLA.peloT({ cx, y0, k, w: W, h: H }, o);
+    const { pel, y0, e } = encuadre(o, cx, W, H, F.forma[F.forma.length - 1][0] * 2.7), k = 2.6 * e, kx = 2.3 * e, ky = 2.7 * e;
     L.sobre(pel.atras);
     // cuello y hombros con el top básico y un collar
     const C = new Capa(W, H);

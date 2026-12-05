@@ -64,7 +64,7 @@
     dramaticas: { nombre: 'Dramáticas', en: 'Dramatic', f: [-.4, -.1, .2, .5, .8, 1], alto: 2, abajo: [.5, .85], cuerpo: 3 },
     // parte 18
     rizadas: { nombre: 'Rizadas', en: 'Curled', f: [0, .3, .6, .9], alto: 2, abajo: [], cuerpo: 2 },
-    muneca: { nombre: 'De muñeca', en: 'Doll', f: [-.05, .4, .75, 1], alto: 3, abajo: [.4, .75, 1], suave: 1, cuerpo: 3 },
+    muneca: { nombre: 'De muñeca', en: 'Doll', f: [0, .35, .7, .95], alto: 3, abajo: [.45, .85], suave: 1, abajoSuave: 1, cuerpo: 2 },   // parte 19: más ligeras (4 arriba y 2 sueltas abajo)
   };
   // nariz: cuerpo = pixeles de lejos; an = ancho, largo = puente, sube = qué tan arriba queda, punta = brillo
   BB.NARICES = {
