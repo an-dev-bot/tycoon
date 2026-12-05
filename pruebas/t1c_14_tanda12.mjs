@@ -5,8 +5,10 @@ export const titulo = 'Tanda 12 del catálogo: maquillaje (sombra de ojos, detal
 
 export default async function () {
   const BB = await cargar(), L = BB.L, E = BB.ELLA, o = { ...BB.APARIENCIA, ropa: {}, aretes: false };
-  const X = BB.MK_EXTRAS, S = BB.SOMBRAS, LK = BB.MK_LOOKS;
-  revisa(Object.keys(S).length === 3 && Object.keys(X).length === 8 && LK.sonrojado && BB.LABIALES.durazno && BB.LABIALES.rojo && BB.RUBORES.durazno,
+  // las de esta tanda (después llegaron más: aquí se revisan solo estas)
+  const pick = (D, ids) => Object.fromEntries(ids.filter(k => D[k]).map(k => [k, D[k]]));
+  const X = pick(BB.MK_EXTRAS, ['nariz', 'narizBrillo', 'lagrimal', 'gemas', 'pestAbajo', 'delinAbajo', 'cejasArriba', 'perfilado']), S = pick(BB.SOMBRAS, ['rosa', 'cafe', 'durazno']), LK = BB.MK_LOOKS;
+  revisa(Object.keys(S).length === 3 && Object.keys(X).length === 8 && Object.keys(BB.SOMBRAS).length >= 3 && Object.keys(BB.MK_EXTRAS).length >= 8 && LK.sonrojado && BB.LABIALES.durazno && BB.LABIALES.rojo && BB.RUBORES.durazno,
     '3 sombras, 8 detalles, 2 labiales (durazno y rojo), rubor durazno y el look natural sonrojado');
   const todos = [...Object.values(S), ...Object.values(X), ...Object.values(LK), BB.LABIALES.durazno, BB.LABIALES.rojo, BB.RUBORES.durazno];
   const malN = todos.filter(d => !/\S{3}/.test(d.nombre) || !/\S{3}/.test(d.en) || DINERO.test(d.nombre + ' ' + d.en) || MARCAS.some(m => (d.nombre + ' ' + d.en).toLowerCase().includes(m))).map(d => d.nombre);

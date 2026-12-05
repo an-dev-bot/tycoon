@@ -571,7 +571,9 @@
   /* ---------- accesorios (tanda 9) ----------
      q.tipo dice qué es. Lo del pelo va encima del pelo; audífonos y orejeras ponen su diadema en `sobrePelo`. */
   // dónde va la liga de cada peinado: [x, y desde la coronilla, ancho, alto, dos lados]
-  const ATADO = { chongo: [0, -1.5, 11, 3], topknot: [0, .2, 9, 3], coleta: [3, -1.4, 5, 6], espacio: [9, 1.4, 7, 3, 1], bailarina: [0, -.6, 9, 2.6], burbujas: [3.6, -1.2, 4, 5], coletaBaja: [9, 24.6, 6, 4.4], coletasBajas: [9.2, 24.6, 5, 3.6, 1], chongoLado: [10.4, 17, 6, 2.6], coletitas: [6.8, .8, 4, 3.2, 1], chongoRizado: [0, -1.6, 11, 3], coletaPulida: [3.4, -1.4, 4, 5], espacioFleco: [9, 1.4, 7, 3, 1], chongoLadoLiso: [10.2, 17.4, 6, 2.6] };
+  const ATADO = { chongo: [0, -1.5, 11, 3], topknot: [0, .2, 9, 3], coleta: [3, -1.4, 5, 6], espacio: [9, 1.4, 7, 3, 1], bailarina: [0, -.6, 9, 2.6], burbujas: [3.6, -1.2, 4, 5], coletaBaja: [9, 24.6, 6, 4.4], coletasBajas: [9.2, 24.6, 5, 3.6, 1], chongoLado: [10.4, 17, 6, 2.6], coletitas: [6.8, .8, 4, 3.2, 1], chongoRizado: [0, -1.6, 11, 3], coletaPulida: [3.4, -1.4, 4, 5], espacioFleco: [9, 1.4, 7, 3, 1], chongoLadoLiso: [10.2, 17.4, 6, 2.6],
+    // parte 18
+    mediaEspacio: [6.2, .6, 5, 2.4, 1], coletaTrenzada: [3.4, -1.4, 4, 5], coletasAltas: [7.4, -.6, 4.4, 4, 1], coletaFleco: [3.4, -1.4, 4, 5], chongoMechones: [0, -1.4, 11, 3], chongoTrenzado: [0, -1.4, 10, 3], chongosBajos: [10.4, 18.8, 5, 2.4, 1] };
   function acc(G, c, q, o) {
     const L = capa(), S = capa(), p = rampa(c), { cx, y0, cc, yHom, yBusto, yCint, hx } = G, t = q.tipo, sk = x => mix(x, '#ffffff', .55);
     const arco = (y, ancho, baja) => x => y + r(baja * ((x - cx + .5) / (ancho + .5)) ** 2);

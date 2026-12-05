@@ -62,6 +62,9 @@
     wispy: { nombre: 'Wispy', en: 'Wispy', f: [-.2, .15, .5, .85], alto: 2, abajo: [.7], suave: 1, cuerpo: 2 },
     manga: { nombre: 'Manga', en: 'Manga', f: [-.3, .25, .8], alto: 3, abajo: [-.2, .3, .8], cuerpo: 3 },
     dramaticas: { nombre: 'Dramáticas', en: 'Dramatic', f: [-.4, -.1, .2, .5, .8, 1], alto: 2, abajo: [.5, .85], cuerpo: 3 },
+    // parte 18
+    rizadas: { nombre: 'Rizadas', en: 'Curled', f: [0, .3, .6, .9], alto: 2, abajo: [], cuerpo: 2 },
+    muneca: { nombre: 'De muñeca', en: 'Doll', f: [-.05, .4, .75, 1], alto: 3, abajo: [.4, .75, 1], suave: 1, cuerpo: 3 },
   };
   // nariz: cuerpo = pixeles de lejos; an = ancho, largo = puente, sube = qué tan arriba queda, punta = brillo
   BB.NARICES = {
@@ -109,11 +112,17 @@
     rizos: { nombre: 'Rizos grandes', en: 'Big curls', corto: 'Rizos' },
     viento: { nombre: 'Suelto con viento', en: 'Windswept', corto: 'Viento' },
     trencita: { nombre: 'Trencita con pasadores', en: 'Accent braid with clips', corto: 'Trencita' },
+    rizosFleco: { nombre: 'Rizos largos con fleco', en: 'Long curls with bangs', corto: 'Rizos fleco' },
+    ondasLado: { nombre: 'Ondas con raya de lado', en: 'Deep side part waves', corto: 'Raya de lado' },
+    hime: { nombre: 'Corte hime', en: 'Hime cut', corto: 'Hime' },
     melena: { nombre: 'Melena a los hombros', en: 'Shoulder-length lob', corto: 'Melena', mini: 'corto' },
     flecoHombros: { nombre: 'Fleco recto a los hombros', en: 'Blunt bangs, shoulder length', corto: 'Fleco corto', mini: 'corto' },
     bob: { nombre: 'Bob lacio', en: 'Straight bob', corto: 'Bob', mini: 'corto' },
     melenaCapas: { nombre: 'Melena en capas', en: 'Layered lob', corto: 'Melena capas', mini: 'corto' },
     bobOndas: { nombre: 'Bob ondulado', en: 'Wavy bob', corto: 'Bob ondas', mini: 'corto' },
+    lobo: { nombre: 'Corte lobo', en: 'Wolf cut', corto: 'Lobo', mini: 'corto' },
+    bobFrances: { nombre: 'Bob francés con fleco', en: 'French bob with bangs', corto: 'Bob francés', mini: 'corto' },
+    pixie: { nombre: 'Corte pixie', en: 'Pixie cut', corto: 'Pixie', mini: 'bajo' },
     mediacola: { nombre: 'Media cola con moño', en: 'Half-up with bow', corto: 'Media cola', casa: true },
     mediaSatin: { nombre: 'Media cola con moño de satín', en: 'Half-up with satin bow', corto: 'Moño satín' },
     mediaMonoFleco: { nombre: 'Media cola con moño y fleco', en: 'Half-up with bow and bangs', corto: 'Moño y fleco' },
@@ -124,17 +133,27 @@
     coletitas: { nombre: 'Media cola con dos coletitas', en: 'Half-up mini pigtails', corto: 'Coletitas' },
     mediaTrenzas: { nombre: 'Media cola con trenzas', en: 'Half-up side braids', corto: 'Media trenzas' },
     mediaPinzas: { nombre: 'Media cola con mini pinzas', en: 'Half-up mini clips', corto: 'Mini pinzas' },
+    mediaEspacio: { nombre: 'Media cola con dos chonguitos', en: 'Half-up space buns', corto: 'Media chonguitos' },
+    mediaCorona: { nombre: 'Media corona torcida', en: 'Twisted half crown', corto: 'Media corona' },
+    mediaGarra: { nombre: 'Media cola con pinza de garra', en: 'Half-up claw clip', corto: 'Media pinza' },
     trenza: { nombre: 'Trenza de lado', en: 'Side braid', corto: 'Trenza', casa: true },
     trenzaEspiga: { nombre: 'Trenza de espiga de lado', en: 'Side fishtail braid', corto: 'Espiga' },
     trenzas: { nombre: 'Dos trenzas con moñitos', en: 'Two braids with bows', corto: 'Trenzas' },
     trenzasLisas: { nombre: 'Dos trenzas sencillas', en: 'Two simple braids', corto: 'Trenzas sencillas' },
     corona: { nombre: 'Trenza corona', en: 'Crown braid', corto: 'Corona', mini: 'bajo' },
+    holandesas: { nombre: 'Dos trenzas holandesas', en: 'Dutch braids', corto: 'Holandesas' },
+    cascada: { nombre: 'Trenza cascada', en: 'Waterfall braid', corto: 'Cascada' },
+    coletaTrenzada: { nombre: 'Coleta alta trenzada', en: 'Braided high ponytail', corto: 'Coleta trenzada', mini: 'coleta' },
     coleta: { nombre: 'Coleta alta', en: 'High ponytail', corto: 'Coleta', casa: true, mini: 'coleta' },
     coletaPulida: { nombre: 'Coleta alta pulida', en: 'Sleek high ponytail', corto: 'Coleta pulida', mini: 'coleta' },
     coletaMono: { nombre: 'Coleta con listón', en: 'Ribbon ponytail', corto: 'Coleta listón', mini: 'coleta' },
     burbujas: { nombre: 'Coleta de burbujas', en: 'Bubble ponytail', corto: 'Burbujas', mini: 'coleta' },
     coletaBaja: { nombre: 'Coleta baja de lado', en: 'Low side ponytail', corto: 'Coleta baja', mini: 'bajo' },
     coletasBajas: { nombre: 'Dos coletas bajas', en: 'Low pigtails', corto: 'Coletas', mini: 'bajo' },
+    coletasAltas: { nombre: 'Dos coletas altas', en: 'High pigtails', corto: 'Coletas altas', mini: 'espacio' },
+    coletaFleco: { nombre: 'Coleta alta con fleco', en: 'High ponytail with bangs', corto: 'Coleta fleco', mini: 'coleta' },
+    coletaPanuelo: { nombre: 'Coleta con pañoleta', en: 'Ponytail with headscarf', corto: 'Pañoleta', mini: 'coleta' },
+    coletaEnvuelta: { nombre: 'Coleta de fuente envuelta en trenza', en: 'Braid-wrapped fountain ponytail', corto: 'Coleta envuelta', mini: 'coleta' },
     chongo: { nombre: 'Chongo desordenado', en: 'Messy bun', corto: 'Chongo', casa: true, mini: 'chongo' },
     chongoRizado: { nombre: 'Chongo alto rizado', en: 'Curly high bun', corto: 'Chongo rizado', mini: 'chongo' },
     bailarina: { nombre: 'Chongo de bailarina', en: 'Ballerina bun', corto: 'Bailarina', mini: 'chongo' },
@@ -145,6 +164,10 @@
     chongoPulido: { nombre: 'Chongo bajo pulido', en: 'Sleek low bun', corto: 'Pulido', mini: 'bajo' },
     chongoLado: { nombre: 'Chongo de lado con trenza', en: 'Side bun with braid', corto: 'De lado', mini: 'bajo' },
     chongoLadoLiso: { nombre: 'Chongo bajo de lado', en: 'Low side bun', corto: 'Chongo de lado', mini: 'bajo' },
+    frances: { nombre: 'Chongo francés', en: 'French twist', corto: 'Francés', mini: 'bajo' },
+    chongoMechones: { nombre: 'Chongo alto con mechones sueltos', en: 'Top bun with face-framing strands', corto: 'Mechones', mini: 'chongo' },
+    chongoTrenzado: { nombre: 'Chongo trenzado despeinado', en: 'Messy braided bun', corto: 'Chongo trenzado', mini: 'chongo' },
+    chongosBajos: { nombre: 'Dos chongos bajos', en: 'Two low buns', corto: 'Chongos bajos', mini: 'bajo' },
     espacio: { nombre: 'Dos chonguitos', en: 'Space buns', corto: 'Chonguitos', mini: 'espacio' },
     espacioFleco: { nombre: 'Dos chonguitos con fleco', en: 'Space buns with bangs', corto: 'Chonguitos fleco', mini: 'espacio' },
   };
@@ -178,29 +201,61 @@
   };
 
   /* ---------- maquillaje ---------- */
-  BB.DELINEADOS = { suave: { nombre: 'Suave', en: 'Soft' }, fino: { nombre: 'Fino', en: 'Fine' }, alado: { nombre: 'Alado', en: 'Winged' } };
+  BB.DELINEADOS = { suave: { nombre: 'Suave', en: 'Soft' }, fino: { nombre: 'Fino', en: 'Fine' }, alado: { nombre: 'Alado', en: 'Winged' },
+    // parte 18: formas nuevas (línea flotante en el pliegue, de color lila y de perrito, con el rabillo hacia abajo)
+    flotante: { nombre: 'Línea flotante', en: 'Floating line' }, color: { nombre: 'De color lila', en: 'Lilac liner', c: '#8a6fd6' }, perrito: { nombre: 'Ojo de perrito', en: 'Puppy liner' } };
   BB.RUBORES = {
     rosa: { nombre: 'Rosa', en: 'Pink', c: '#ff8fa8', f: .65 },
     coral: { nombre: 'Coral', en: 'Coral', c: '#ff8a6e', f: .65 },
     malva: { nombre: 'Malva', en: 'Mauve', c: '#c97a9e', f: .7 },
     frio: { nombre: 'Carita fría', en: 'Cold girl', c: '#ff6f8f', f: .85, nariz: true },
     durazno: { nombre: 'Durazno', en: 'Peach', c: '#ffa184', f: .6 },
+    lavanda: { nombre: 'Lavanda', en: 'Lavender', c: '#c896e0', f: .7 },
+    bronce: { nombre: 'Bronceado', en: 'Bronzed', c: '#cf8758', f: .75 },
+    frambuesa: { nombre: 'Frambuesa', en: 'Raspberry', c: '#e24c7c', f: .6 },
   };
   BB.LABIALES = {
     rosado: { nombre: 'Rosado', en: 'Rosy', c: '#e8788f' }, nude: { nombre: 'Nude', en: 'Nude', c: '#cf8d7f' }, cereza: { nombre: 'Cereza', en: 'Cherry', c: '#bb3148' },
     coral: { nombre: 'Coral', en: 'Coral', c: '#f07a66' }, vino: { nombre: 'Vino', en: 'Wine', c: '#8a2b45' }, malva: { nombre: 'Malva', en: 'Mauve', c: '#b86a8c' },
     durazno: { nombre: 'Durazno', en: 'Peach', c: '#f29b7e' }, rojo: { nombre: 'Rojo clásico', en: 'Classic red', c: '#cf2a3c' },
+    // parte 18
+    fresa: { nombre: 'Fresa', en: 'Strawberry', c: '#ef5a76' }, ciruela: { nombre: 'Ciruela', en: 'Plum', c: '#7a3159' }, terracota: { nombre: 'Terracota', en: 'Terracotta', c: '#c0634a' },
+    lila: { nombre: 'Lila', en: 'Lilac', c: '#b88bd2' }, chicle: { nombre: 'Rosa chicle', en: 'Bubblegum pink', c: '#f685b9' }, canela: { nombre: 'Canela', en: 'Cinnamon', c: '#a65b49' },
   };
   // tanda 12 (CATALOGO_FOTOS.md, «Maquillaje»): sombra de ojos suave, detalles que se ponen con un toque y un look listo
-  BB.SOMBRAS = { rosa: { nombre: 'Rosa', en: 'Pink', c: '#f09ab4' }, cafe: { nombre: 'Café', en: 'Brown', c: '#9a6a55' }, durazno: { nombre: 'Durazno brillante', en: 'Shimmery peach', c: '#f6ad86', brilla: true } };
+  BB.SOMBRAS = { rosa: { nombre: 'Rosa', en: 'Pink', c: '#f09ab4' }, cafe: { nombre: 'Café', en: 'Brown', c: '#9a6a55' }, durazno: { nombre: 'Durazno brillante', en: 'Shimmery peach', c: '#f6ad86', brilla: true },
+    // parte 18: más colores; brilla = destellitos, glitter = destellos de color más tupidos, ahumada = sube más y oscurece el rabillo
+    lila: { nombre: 'Lila', en: 'Lilac', c: '#c3a4ea' }, celeste: { nombre: 'Azul cielo', en: 'Sky blue', c: '#94c4f0' }, menta: { nombre: 'Menta', en: 'Mint', c: '#9fdcc0' },
+    dorado: { nombre: 'Dorado con glitter', en: 'Gold glitter', c: '#e0b65a', brilla: true, glitter: '#fff1b0' }, perla: { nombre: 'Plata perlada', en: 'Pearly silver', c: '#aab3d0', brilla: true },
+    frutos: { nombre: 'Frutos rojos', en: 'Berry', c: '#b2507c' }, champana: { nombre: 'Champaña brillante', en: 'Champagne shimmer', c: '#c99f72', brilla: true },
+    humo: { nombre: 'Gris ahumado', en: 'Smoky gray', c: '#76727f', ahumada: true }, coral: { nombre: 'Coral', en: 'Coral', c: '#f4977c' } };
   BB.MK_EXTRAS = {
     nariz: { nombre: 'Rubor en la nariz', en: 'Blushed nose' }, narizBrillo: { nombre: 'Brillo en la nariz', en: 'Nose highlight' },
     lagrimal: { nombre: 'Brillo en el lagrimal', en: 'Inner-corner highlight' }, gemas: { nombre: 'Gemitas en la cara', en: 'Face gems' },
     pestAbajo: { nombre: 'Pestañas de abajo', en: 'Defined lower lashes' }, delinAbajo: { nombre: 'Delineado abajo difuminado', en: 'Smudged lower liner' },
     cejasArriba: { nombre: 'Cejas peinadas hacia arriba', en: 'Brushed-up brows' }, perfilado: { nombre: 'Delineador de labios', en: 'Lip liner' },
+    // parte 18
+    destellos: { nombre: 'Destellos dorados bajo los ojos', en: 'Gold under-eye sparkles' }, pecasPintadas: { nombre: 'Pecas pintadas', en: 'Painted freckles' },
+    corazon: { nombre: 'Corazoncito junto al ojo', en: 'Tiny heart by the eye' }, iluminador: { nombre: 'Iluminador en los pómulos', en: 'Cheekbone highlighter' },
   };
-  BB.MK_LOOKS = { sonrojado: { nombre: 'Natural sonrojado', en: 'Natural flushed', mk: { rubor: 'durazno', pestanas: 'natural', labios: 'nude', acabado: 'gloss', nariz: true } } };
-  BB.ACABADOS_LABIO = { gloss: { nombre: 'Gloss', en: 'Gloss' }, mate: { nombre: 'Mate', en: 'Matte' } };
+  BB.MK_LOOKS = { sonrojado: { nombre: 'Natural sonrojado', en: 'Natural flushed', mk: { rubor: 'durazno', pestanas: 'natural', labios: 'nude', acabado: 'gloss', nariz: true } },
+    // parte 18: looks completos con lo nuevo y lo de antes
+    rosaDiario: { nombre: 'Rosa de diario', en: 'Everyday pink', mk: { sombra: 'rosa', delineado: 'suave', pestanas: 'rizadas', rubor: 'rosa', labios: 'rosado', acabado: 'gloss' } },
+    fiesta: { nombre: 'Fiesta con glitter', en: 'Glitter party', mk: { sombra: 'dorado', delineado: 'alado', pestanas: 'dramaticas', rubor: 'frambuesa', labios: 'fresa', acabado: 'glitter', destellos: true, lagrimal: true } },
+    atardecer: { nombre: 'Atardecer coral', en: 'Sunset coral', mk: { sombra: 'coral', delineado: 'flotante', pestanas: 'natural', rubor: 'coral', labios: 'coral', acabado: 'ombre', iluminador: true } },
+    sonador: { nombre: 'Lila de ensueño', en: 'Dreamy lilac', mk: { sombra: 'lila', delineado: 'color', pestanas: 'muneca', rubor: 'lavanda', labios: 'lila', acabado: 'gloss', corazon: true } },
+    noche: { nombre: 'Noche de frutos rojos', en: 'Berry evening', mk: { sombra: 'frutos', delineado: 'alado', pestanas: 'dramaticas', rubor: 'malva', labios: 'ciruela', acabado: 'mate', perfilado: true } },
+    fresco: { nombre: 'Fresco y luminoso', en: 'Fresh and dewy', mk: { glow: true, sombra: 'champana', pestanas: 'rizadas', rubor: 'durazno', labios: 'chicle', acabado: 'gloss', narizBrillo: true, lagrimal: true, pecasPintadas: true } },
+    otono: { nombre: 'Otoño acogedor', en: 'Cozy autumn', mk: { sombra: 'cafe', delineado: 'perrito', pestanas: 'natural', rubor: 'bronce', labios: 'terracota', acabado: 'mate', delinAbajo: true } },
+  };
+  BB.ACABADOS_LABIO = { gloss: { nombre: 'Gloss', en: 'Gloss' }, mate: { nombre: 'Mate', en: 'Matte' },
+    ombre: { nombre: 'Degradado', en: 'Ombré' }, glitter: { nombre: 'Gloss con brillitos', en: 'Glitter gloss' } };
+  // lo nuevo de la parte 18 en números para los dibujos (cerca.js y ella.js lo juntan con BB.maq)
+  BB.maqMas = o => {
+    const m = o.mk || {}, sb = BB.SOMBRAS[m.sombra], dl = BB.DELINEADOS[m.delineado];
+    return { acabado: m.labios && BB.LABIALES[m.labios] ? m.acabado || 'gloss' : null, sombraGlitter: (sb && sb.glitter) || null, sombraAhumada: !!(sb && sb.ahumada), delinC: (dl && dl.c) || null,
+      destellos: !!m.destellos, pecasPintadas: !!m.pecasPintadas, corazon: !!m.corazon, iluminador: !!m.iluminador };
+  };
 
   /* ---------- uñas ---------- */
   BB.UNAS_FORMA = { cuadrada: { nombre: 'Cuadrada', en: 'Square', casa: true }, squoval: { nombre: 'Squoval', en: 'Squoval', casa: true }, almendra: { nombre: 'Almendra', en: 'Almond' }, coffin: { nombre: 'Coffin', en: 'Coffin' }, ovalada: { nombre: 'Ovalada', en: 'Oval' }, stiletto: { nombre: 'Stiletto', en: 'Stiletto' } };

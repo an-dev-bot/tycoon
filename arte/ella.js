@@ -143,7 +143,7 @@
 
   /* ================= cara ================= */
   function cabeza(G, o, sk, p) {
-    const F = BB.rasgos(o), mk = BB.maq(o), L = capa(), cx = G.cx, y0 = G.y0, fx = cx, an = o.animo;
+    const F = BB.rasgos(o), mk = { ...BB.maq(o), ...BB.maqMas(o) }, L = capa(), cx = G.cx, y0 = G.y0, fx = cx, an = o.animo;
     const f = curva(F.forma.map(k => k[0]), F.forma.map(k => k[1])), yb = F.forma[F.forma.length - 1][0];
     L.perfil(y0, y0 + yb, y => cx - f(y - y0), y => cx + f(y - y0), p.b);
     L.rect(cx - 13, y0 + 13, 2, 4, p.b); L.px(cx - 12, y0 + 17, p.b); L.rect(cx + 11, y0 + 13, 1, 4, p.b);     // orejas
@@ -156,6 +156,8 @@
     const ruborC = mk.ruborC || sk.rubor, rub = mix(p.b, ruborC, .12 + mk.rubor * .34 + (an === 'contenta' ? .08 : 0));
     for (const x of [fx - 8, fx + 7]) { L.hl(x - 1, x + 1, y0 + 17, rub); L.px(x, y0 + 16, mix(p.b, rub, .55)); if (mk.ruborC) { L.px(x - 2, y0 + 17, mix(p.b, rub, .6)); L.px(x + 2, y0 + 17, mix(p.b, rub, .6)); } }
     if (mk.glow && o.forma) { for (const x of [fx - 8, fx + 6]) { L.px(x, y0 + 15, mix(p.l, '#ffffff', mk.glowFuerte ? .7 : .25)); L.px(x + 1, y0 + 15, mix(p.l, '#ffffff', mk.glowFuerte ? .5 : .1)); } }
+    if (mk.iluminador) for (const [x, y] of [[fx - 9, 15], [fx - 8, 14], [fx + 8, 15], [fx + 7, 14]]) L.px(x, y0 + y, '#fff6f8');
+    if (mk.pecasPintadas) for (const [x, y] of [[-7, 16], [-5, 17], [-3, 16], [2, 16], [4, 17], [6, 16]]) L.px(fx + x, y0 + y, mix(p.d, '#6e4232', .3));
     for (const [x, y] of F.pecasD.lejos) L.px(fx + x, y0 + y, mix(p.b, p.d, .42));
     if (o.granitos) for (const [x, y] of [[-6, 20], [7, 19], [2, 10]]) L.px(fx + x, y0 + y, mix(p.b, '#d8484f', .55));
     if (mk.sombra) { const sc = mix(p.b, mk.sombra, .6); L.hl(fx - 1 - wE, fx - 3, yE - 1, sc); L.hl(fx + 2, fx + wE, yE - 1, sc); }
@@ -179,6 +181,12 @@
       if (mk.pestAbajo) for (const x of [xi + 1, xi + 3, xd - 1, xd - 3]) L.px(x, yA, mix(p.b, lash, .8));
       if (mk.lagrimal) { L.px(fx - 2, yA - 1, '#fff8f2'); L.px(fx + 1, yA - 1, '#fff8f2'); }
       if (mk.gemas) for (const [x, y] of [[xi - 1, yA + 1], [xd + 1, yA + 1], [xd, yA + 3]]) L.px(x, y, '#eef4ff');
+      // parte 18: delineados nuevos y detalles
+      if (mk.delin === 'flotante') { L.hl(xi + 1, xi + 2, fila - 1, lash); L.hl(xd - 2, xd - 1, fila - 1, lash); }
+      if (mk.delin === 'color') { const lc = mk.delinC || '#8a6fd6'; for (const [x, q] of [[xi, -1], [xd, 1]]) { L.px(x, fila, lc); L.px(x + q, fila - 1, lc); L.px(x - q * 2, yA, mix(p.b, lc, .7)); } }
+      if (mk.delin === 'perrito') { L.px(xi, fila + 1, lash); L.px(xi - 1, fila + 2, lash); L.px(xd, fila + 1, lash); L.px(xd + 1, fila + 2, lash); }
+      if (mk.destellos) for (const [x, c] of [[xi + 1, '#ffe08a'], [xi + 3, '#fff6d6'], [xd - 1, '#ffe08a'], [xd - 3, '#fff6d6']]) L.px(x, yA + 2, c);
+      if (mk.corazon) { L.px(xd + 2, yA - 1, '#ff7fa8'); L.px(xd + 2, yA, mix('#ff7fa8', '#ffd0e0', .4)); }
     }
     const cj = mix(hc.m, p.b, .28), wC = F.ceja[0].length, yC = y0 + F.cejaY + (an === 'contenta' ? 0 : 0), tri = an === 'triste';                  // cejas finas y claras
     L.dibujo(fx - 3 - wC, yC, F.ceja, { B: cj }, tri);
@@ -191,7 +199,10 @@
     if (o.piercing) L.px(fx + 1, y0 + 18, '#eef1f7');
     const lab = mk.labio ? (o.forma ? mix(p.b, mk.labio, .9) : col(mk.labio)) : mix(p.b, sk.labio, .85);
     const boca = an === 'contenta' ? ['u....u', '.uwwu.', '..oo..'] : tri ? ['.uu.', 'u..u'] : an === 'cansada' ? ['....', 'uoou'] : F.boca, wB = boca[0].length;
-    L.dibujo(fx - Math.floor(wB / 2), y0 + F.bocaY, boca, { u: mix(lab, '#5a2a45', mk.perfilado ? .42 : .12), o: mk.perfilado ? mix(lab, '#5a2a45', .1) : lab, g: mk.mate ? lab : acl(lab, glam || mk.gloss > .5 ? .5 : .3), w: '#fffaf7' });
+    const pb = { u: mix(lab, '#5a2a45', mk.perfilado ? .42 : .12), o: mk.perfilado ? mix(lab, '#5a2a45', .1) : lab, g: mk.mate ? lab : acl(lab, glam || mk.gloss > .5 ? .5 : .3), w: '#fffaf7' };
+    if (mk.acabado === 'ombre') Object.assign(pb, { u: mix(lab, p.b, .4), o: mix(lab, '#5a2a45', .22), g: mix(lab, p.b, .15) });             // degradado: centro más intenso
+    if (mk.acabado === 'glitter') pb.g = '#fff4d6';                                                                                            // gloss con brillitos
+    L.dibujo(fx - Math.floor(wB / 2), y0 + F.bocaY, boca, pb);
     // aretes: perlita colgando (en el juego son un accesorio aparte)
     if (o.aretes !== false && !o.ropa) { L.px(cx - 13, y0 + 18, '#e9bd62'); L.px(cx - 13, y0 + 19, '#fffaf2'); L.px(cx + 11, y0 + 18, '#e9bd62'); L.px(cx + 11, y0 + 19, '#fffaf2'); }
     return L;
@@ -270,6 +281,7 @@
     ventana(CARAS[c.cara || 'raya'](ab + .4));
     caida(h, ext, int, 19, largo - 3, a, sg);
     if (c.capas) fr.encima(t => { for (let v = 35; v < largo - 4; v += 11) for (const s of [-1, 1]) h.hebra(t, [[s * (ext(v - 7, s) - 2.4), v - 7], [s * (ext(v - .5, s) - .4), v - .5]], P.s); });
+    if (c.recorta) c.recorta(fr);                                                       // lo que se mete detrás de la oreja
     marcasCara(h, c.cara || 'raya');
     brillo(12, 10.3, 9.2, 25, 155, 18);
     fin(fr);
@@ -338,6 +350,18 @@
       else t.encima(q => { hebra(q, [[x - nx * d * .7 * sg - tx * al * .45, y - ny * d * .7 * sg - ty * al * .45], [x + nx * d * .5 * sg + tx * al * .35, y + ny * d * .5 * sg + ty * al * .35]], P.s); if (k > 1) hebra(q, [[x - nx * d * .5 * sg - tx * al * .1, y - ny * d * .5 * sg - ty * al * .1], [x + nx * d * .1 * sg + tx * al * .3, y + ny * d * .1 * sg + ty * al * .3]], P.l); });
       t.sombrear(1, 0, Math.ceil(k / 2), P.b, P.s); t.contorno(P.o); L.sobre(t);
     });
+  }
+  // torzal: mechón torcido como cuerda (rayitas en diagonal por todo el camino)
+  function torzal(h, L, pts, d) {
+    const { X, Y, k, P, nueva, hebra } = h, t = nueva();
+    t.tubo(pts.map(([a, b]) => [X(a), Y(b), d * k]), P.b);
+    t.encima(m => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a, b] = pts[i], [c, e] = pts[i + 1], l = Math.hypot(c - a, e - b) || 1, ux = (c - a) / l, uy = (e - b) / l, n = Math.max(1, Math.round(l / 1.7));
+        for (let j = 0; j < n; j++) { const x = a + (c - a) * j / n, y = b + (e - b) * j / n; hebra(m, [[x + uy * d * .6 - ux * .7, y - ux * d * .6 - uy * .7], [x - uy * d * .6 + ux * .7, y + ux * d * .6 + uy * .7]], j & 1 ? P.l : P.s); }
+      }
+    });
+    t.sombrear(1, 0, Math.ceil(k / 2), P.b, P.s); t.contorno(P.o); L.sobre(t);
   }
   // media cola: c = { onda, largo, volumen, fleco }
   function media(h, c) {
@@ -461,6 +485,146 @@
       media(h, { onda: 0, largo: 58 }); const C = ['#f58fb0', '#8fc9e8', '#f6d37a', '#b9a3ea'];
       [[-9.4, 8.4, -1], [-6, 3.6, -1], [9.4, 8.4, 1], [6, 3.6, 1]].forEach(([a, b, s], i) => { h.hebra(h.fr, [[a - s * 1.6, b + 3], [a, b], [a + s * 2, b - 2.6]], h.P.s); pasador(h, [a - 1.3, b + s * .5], [a + 1.3, b - s * .5], C[i]); });
     },
+
+    /* ---------- fase 2, parte 18: 20 peinados más ---------- */
+    /* sueltos */
+    rizosFleco(h) {
+      const { X, Y, V, k, P, atras, fr, nueva, casco, ventana, hebra, brillo, fin } = h;
+      atras.perfil(Y(3), Y(50), y => X(-Math.min(16, 11 + V(y) * .32)), y => X(Math.min(16, 11 + V(y) * .32)), P.s);
+      for (let i = 0; i < 8; i++) for (const q of [-1, 1]) atras.elipse(X(q * (15.2 + (i & 1 ? .9 : -.3))), Y(15 + i * 4.6), 3 * k, 2.8 * k, P.s);
+      for (let i = -3; i <= 3; i++) atras.elipse(X(i * 4.2 + .8), Y(50.4), 3 * k, 2.8 * k, P.s);
+      atras.contorno(P.o);
+      casco(fr, 17); for (const q of [-1, 1]) fr.elipse(X(q * 8.4), Y(3.4), 4.6 * k, 3.6 * k, P.b);          // volumen de rizo arriba
+      ventana(CARAS.fleco(11));
+      marcasCara(h, 'fleco'); brillo(12, 10.4, 9.6, 30, 150, 12); fin(fr);
+      const rulo = (vx, vy, rr) => { const t = nueva(); t.elipse(X(vx), Y(vy), rr * k, (rr - .2) * k, P.b); t.sombrear(1, 0, Math.ceil(k / 2), P.b, P.s); t.sombrear(0, 1, Math.ceil(k / 2), P.b, P.s); t.encima(m => { hebra(m, [[vx - rr * .6, vy], [vx - rr * .3, vy - rr * .5], [vx + rr * .3, vy - rr * .5]], P.l); hebra(m, [[vx - rr * .2, vy + rr * .3], [vx + rr * .4, vy + rr * .2]], P.s); }); t.contorno(P.o); fr.sobre(t); };
+      for (let i = 0; i < 8; i++) for (const q of [-1, 1]) rulo(q * (12.8 + (i & 1 ? 1 : -.4)), 15 + i * 4.5, i === 7 ? 2.4 : 3);
+      for (const x of [-6.6, -2.2, 2.2, 6.6]) rulo(x, 8, 1.7);                                                  // el fleco también es de rizo
+    },
+    ondasLado(h) {
+      const { X, Y, P, hebra } = h;
+      suelto(h, { largo: 58, ancho: 15.4, onda: 1.5, cara: 'lado', abre: 10.4, ext: (v, s) => s < 0 ? Math.min(2.2, Math.max(0, v - 15) * .3) : 0, recorta: L => L.cada((x, y) => x >= X(8.6) && y >= Y(12.6) ? null : undefined) });
+      h.fr.encima(t => hebra(t, [[6.6, 3.4], [9.4, 7.4], [10.6, 11.6]], P.s));
+      pasador(h, [8.2, 9.8], [10.4, 7.2], '#e3c27a');                                                           // el lado corto, detrás de la oreja con un pasador
+    },
+    hime(h) {
+      const { X, Y, P, atras, fr, K, sim, casco, ventana, hebra, brillo, fin } = h, e = [[3, -11.6], [13, -13.4], [30, -14.4], [56, -14.4], [60, -13.4]];
+      atras.perfil(Y(3), Y(60), K(e), K(sim(e)), P.s); atras.contorno(P.o);
+      casco(fr, 18);
+      for (const q of [-1, 1]) fr.perfil(Y(10), Y(24.6), () => X(q < 0 ? -13.4 : 9.2), () => X(q < 0 ? -9.2 : 13.4), P.b);          // los mechones de la cara, cortados rectos a la barbilla
+      ventana([[-9.4, 8.8], [9.4, 8.8], [9.4, 24.8], [-9.4, 24.8]]);
+      fr.encima(t => {
+        for (let x = -7.6; x <= 8; x += 2.6) hebra(t, [[x * .5, 2.6], [x, 8.4]], P.s);
+        for (const q of [-1, 1]) { hebra(t, [[q * 11.4, 11], [q * 11.4, 24]], P.s); hebra(t, [[q * 12.6, 13], [q * 12.6, 22]], P.l); }
+      });
+      brillo(12, 10.4, 9.4, 30, 150, 15); fin(fr);
+    },
+    /* cortos */
+    lobo(h) {
+      const { X, Y, k, P, atras, mechon } = h;
+      atras.elipse(X(0), Y(8), 14.4 * k, 10 * k, P.s);
+      for (const q of [-1, 1]) atras.poli([[q * 13.6, 20], [q * 17.2, 21.6], [q * 15, 25]].map(([x, y]) => [X(x), Y(y)]), P.s);     // puntas que se abren hacia afuera                                                           // volumen arriba
+      const pico = v => v > 22 ? ((v * 1.9) % 3 < 1.5 ? .9 : -.9) * Math.min(1, (v - 22) / 6) : 0;               // puntas desfiladas
+      suelto(h, { largo: 38, ancho: 15.4, onda: .7, cara: 'raya', abre: 10, capas: true, ext: (v, s) => pico(v + (s > 0 ? 1.3 : 0)) + Math.max(0, v - 20) * .12 });
+      mechon([[1, 3.4], [-2.6, 5.4], [-5.6, 8], [-7.6, 11.6]], P.b); mechon([[1.4, 3.4], [4.6, 5.6], [7, 8.4], [8.4, 12]], P.b);   // fleco cortina
+    },
+    bobFrances(h) { suelto(h, { largo: 22, ancho: 13.4, cara: 'fleco', abre: 9.6, ext: v => Math.max(0, v - 17) * .25 }); },
+    pixie(h) {
+      const { cx, X, Y, K, sim, k, P, atras, fr, nueva, casco, hebra, brillo, fin } = h, e = [[6, -12.6], [12, -12.8], [17, -11.8], [20.4, -9.6]];
+      atras.perfil(Y(6), Y(20.4), K(e), K(sim(e)), P.s); atras.contorno(P.o);
+      casco(fr, 15.6);
+      const m = nueva(); m.elipse(cx, Y(16.8), 10.3 * k, 12 * k, 1); fr.quitar(m);
+      fr.poli([[5.4, 1], [8.6, 4], [9.6, 7.4], [7, 6.4], [3, 6.2], [-1.6, 7.6], [-5.6, 9.4], [-9, 10.6], [-10.6, 12.6], [-10.4, 6], [-6, 1.6], [0, 0]].map(([x, y]) => [X(x), Y(y)]), P.b);   // fleco de lado
+      for (const q of [-1, 1]) fr.poli([[q * 9.6, 12], [q * 11.2, 12], [q * 10.6, 17.6], [q * 10, 17.6]].map(([x, y]) => [X(x), Y(y)]), P.b);    // patillas en pico
+      fr.encima(t => {
+        hebra(t, [[4, 1.4], [-2, 5], [-7, 8.6]], P.s); hebra(t, [[6.4, 3], [1.6, 5.8], [-4.4, 8.6]], P.l); hebra(t, [[8.6, 5], [5, 5.4]], P.s);
+        for (const [a, b] of [[-9, 1], [-5, -1.6], [5.6, -1.4], [9.4, 1.6]]) hebra(t, [[a, b], [a + 1.6, b + 2.6]], P.s);
+        if (k > 1) { hebra(t, [[2, .6], [-4, 4.6], [-9, 9]], P.s); hebra(t, [[10.6, 9], [11, 14]], P.s); hebra(t, [[-10.6, 9], [-11, 14]], P.s); }
+      });
+      brillo(12, 10.6, 10.4, 40, 140, 0); fin(fr);
+    },
+    /* medias colas */
+    mediaEspacio(h) { media(h, { onda: .9, largo: 58 }); for (const q of [-1, 1]) bollo(h, h.atras, q * 6.2, -2.2, 3.6, 3.2, 'desordenado'); },
+    mediaCorona(h) { media(h, { onda: 1.1, largo: 60 }); for (const q of [-1, 1]) torzal(h, h.fr, [[q * 11.2, 11.4], [q * 10.6, 7], [q * 8, 3.2], [q * 4.4, .8], [q * 1.4, .2]], 2.2); },
+    mediaGarra(h) {
+      media(h, { onda: .5, largo: 58 }); const { atras, X, Y, k, P, nueva } = h, p = nueva();
+      for (const [a, b] of [[-4.4, -6.4], [-1.6, -8], [1.4, -8.2], [4.2, -6.6]]) p.tubo([[X(a * .3), Y(-1.6), 2.4 * k], [X(a), Y(b), 1.1 * k]], P.b);     // las puntas salen arriba de la pinza
+      p.sombrear(1, 0, 1, P.b, P.s); p.contorno(P.o); atras.sobre(p); garra(h, 0, -2.4, '#e8b4c4', atras);
+    },
+    /* trenzas */
+    holandesas(h) {
+      recogido(h, true); h.fin(h.fr); h.hebra(h.fr, [[0, -1], [0, 3]], h.P.s); const { X, Y, P, nueva } = h;
+      for (const q of [-1, 1]) {
+        trenzaPor(h, h.fr, [[q * 2.4, 1.4], [q * 6.6, 2.8], [q * 9.8, 6.6], [q * 11.6, 12], [q * 12.2, 20], [q * 12, 32], [q * 11.4, 43]], 2.2, 2.6);   // pegadas a la cabeza desde la frente
+        const z = nueva(); z.poli([[X(q * 9.8), Y(44)], [X(q * 13), Y(44)], [X(q * 12.6), Y(49)], [X(q * 11.2), Y(50)]], P.b); z.contorno(P.o); h.fr.sobre(z); liga(h, q * 11.4, 44.2, 3, 1.6, '#4a4257');
+      }
+    },
+    cascada(h) {
+      suelto(h, { largo: 60, ancho: 14.2, onda: .9, cara: 'raya' });
+      trenzaPor(h, h.fr, [[-2, 2.4], [-6.4, 3.4], [-10, 5.4], [-12.6, 8.4], [-13.4, 12]], 1.5, 2.4);
+      h.mechon([[-10.6, 7], [-11.6, 12], [-11.2, 17], [-12, 22]], h.P.l); h.mechon([[-12.8, 10], [-13.4, 15], [-13, 20], [-13.6, 26]], h.P.l);   // los mechones que caen de la trenza
+      pasador(h, [-14, 12.6], [-12.4, 14.6], '#f6c3d2');
+    },
+    coletaTrenzada(h) {
+      recogido(h, true); const { X, Y, P, nueva } = h;
+      cola(h, h.atras, [[3, -1.6, 4.6], [7, -3.2, 5.4]]);
+      trenzaPor(h, h.atras, [[6.4, -3], [11.4, -2.4], [14.6, 4], [15.6, 14], [15.2, 26], [14.4, 37]], 3, 2.8);
+      const z = nueva(); z.poli([[X(12.6), Y(38)], [X(16.2), Y(38)], [X(15.6), Y(44)], [X(14), Y(45.4)]], P.b); z.contorno(P.o); h.atras.sobre(z);
+      h.fin(h.fr); liga(h, 3.4, -1.4, 3, 4.4, '#f6c3d2'); liga(h, 14.4, 37.6, 3, 1.8, '#f6c3d2', h.atras);
+      h.mechon([[-11, 13], [-11.4, 16], [-11, 19]], P.b);
+    },
+    /* colas */
+    coletasAltas(h) {
+      recogido(h, false); h.fin(h.fr); h.hebra(h.fr, [[0, -1], [0, 4]], h.P.s);
+      for (const q of [-1, 1]) { cola(h, h.atras, [[q * 7, -1, 4.4], [q * 11.4, -2.6, 5.4], [q * 15, 1.6, 5.8], [q * 16.4, 9, 5.4], [q * 16, 18, 4.4], [q * 14.8, 26, 1.8]]); liga(h, q * 7.4, -.6, 4.2, 3.6, '#f58fb0'); }
+    },
+    coletaFleco(h) {
+      recogido(h, true); const { X, Y, P } = h; h.fr.poli(FLECO.map(([x, y]) => [X(x), Y(y)]), P.b); marcasCara(h, 'fleco');
+      cola(h, h.atras, [[3, -1.6, 5.4], [9.6, -3.4, 6.6], [14, 2.6, 7.4], [15.4, 13, 7.6], [14.6, 24, 7], [15.4, 32, 5.4], [14.2, 38, 2]]);
+      h.fin(h.fr); liga(h, 3.4, -1.4, 3.6, 4.8, '#cbb7ee');
+      h.mechon([[-10.6, 11], [-11.2, 14], [-10.8, 17]], P.b); h.mechon([[10.4, 11], [11, 14], [10.6, 17]], P.b);
+    },
+    coletaPanuelo(h) {
+      recogido(h, true); const { X, Y, k, P, nueva } = h;
+      cola(h, h.atras, [[4, .6, 5], [10, .4, 6], [14, 7, 6.6], [14.8, 18, 6.2], [14, 30, 4.6], [13, 37, 1.6]]);
+      h.fin(h.fr);
+      const q = rampa('#7fa8d8'), t = nueva(), arco = (vx, d) => 2 + d + 7.4 * (vx / 12.4) ** 2, top = [], bot = [];
+      for (let vx = -12.6; vx <= 12.61; vx += .6) { top.push([X(vx), Y(arco(vx, 0))]); bot.unshift([X(vx), Y(arco(vx, 2.8))]); }
+      t.poli([...top, ...bot], q.b);
+      t.elipse(X(7.4), Y(arco(7.4, 1.2)), 2 * k, 1.8 * k, q.b); for (const [a, b, d] of [[9.6, -2.6, 2], [11.6, .4, 1.8]]) t.tubo([[X(7.4), Y(arco(7.4, .6)), 1.6 * k], [X(a), Y(b), d * k]], q.b);   // el nudo con sus dos puntas
+      t.encima(m => { for (let vx = -11; vx < 11; vx += 2.4) m.rect(r(X(vx)), r(Y(arco(vx, 1.1))), Math.ceil(k / 2), Math.ceil(k / 2), '#ffffff'); });   // lunares
+      t.sombrear(1, 0, 1, q.b, q.s); t.sombrear(0, -1, 1, q.b, q.l); t.contorno(q.o); h.fr.sobre(t);
+      h.mechon([[-10.6, 12], [-11.4, 15], [-11, 18]], P.b);
+    },
+    coletaEnvuelta(h) {
+      recogido(h, true);
+      cola(h, h.atras, [[0, -3, 5], [3, -7.4, 5.6], [8, -8, 6], [12.6, -4, 6.4], [15, 4, 6.4], [15.6, 16, 5.8], [14.6, 28, 4.2], [13.4, 34, 1.6]]);    // cola de fuente, arriba al centro
+      h.fin(h.fr);
+      const pts = []; for (let a = 200; a >= -20; a -= 20) pts.push([Math.cos(a * Math.PI / 180) * 3.2, -2.6 - Math.sin(a * Math.PI / 180) * 1.4]);
+      trenzaPor(h, h.fr, pts, 1.1, 1.6);                                                                          // trencita en lugar de liga
+    },
+    /* chongos */
+    frances(h) {
+      const { cx, X, Y, k, P, atras, fr, nueva, casco, hebra, brillo, fin } = h, t = nueva();
+      t.tubo([[X(7.4), Y(-3), 4.6 * k], [X(11.4), Y(2.6), 5.8 * k], [X(12.6), Y(10), 5.4 * k], [X(11.4), Y(16.4), 3.8 * k], [X(9.6), Y(19.6), 2 * k]], P.b);    // el rollo torcido de atrás
+      t.encima(m => { for (let v = -1; v < 18; v += 2.6) hebra(m, [[9.2 + v * .1, v], [14.4 - Math.abs(v - 7) * .2, v + 2.4]], P.s); hebra(m, [[13.6, 1], [14.6, 8], [13.6, 14]], P.l); });
+      t.sombrear(1, 0, Math.ceil(k), P.b, P.s); t.contorno(P.o); atras.sobre(t);
+      casco(fr, 13); fr.elipse(cx, Y(4), 11.4 * k, 7.6 * k, P.b);
+      const m = nueva(); m.elipse(cx, Y(16.8), 10.3 * k, 12 * k, 1); fr.quitar(m);
+      fr.encima(t => { for (const [a, b] of [[-10.6, 11], [-8, 8], [-4.6, 6]]) hebra(t, [[a, b], [a + 3, b - 6], [a + 8.6, b - 9.4], [a + 14, b - 9.6]], P.s); hebra(t, [[10.6, 11], [11, 6], [9.4, 1.6]], P.s); if (k > 1) hebra(t, [[-9, 6], [-5, 0], [1, -2.6]], P.l); });
+      brillo(4.4, 9.8, 7.6, 40, 140, 0); fin(fr);
+    },
+    chongoMechones(h) {
+      recogido(h, false); bollo(h, h.atras, 0, -5, 6.4, 4.8, 'desordenado'); h.fin(h.fr); const { X, Y, k, P, nueva, hebra } = h;
+      for (const q of [-1, 1]) { const t = nueva(), pts = [[q * 4.6, 3], [q * 8.2, 6.6], [q * 10, 11], [q * 9.4, 15.6], [q * 10.4, 20], [q * 9.8, 24.6]]; t.tubo(pts.map(([a, b], i) => [X(a), Y(b), (i === pts.length - 1 ? .8 : 1.6) * k]), P.b); t.encima(m => hebra(m, pts.map(([a, b]) => [a + q * .4, b]), P.l)); t.contorno(P.o); h.fr.sobre(t); }   // mechones largos que enmarcan la cara
+    },
+    chongoTrenzado(h) {
+      recogido(h, false); bollo(h, h.atras, 0, -4.2, 4.2, 3.2, 'desordenado');
+      const pts = []; for (let a = 190; a >= -10; a -= 15) pts.push([Math.cos(a * Math.PI / 180) * 5, -3.6 - Math.sin(a * Math.PI / 180) * 3.6]);
+      trenzaPor(h, h.atras, pts, 1.6, 2);                                                                        // la trenza enrollada alrededor
+      h.fin(h.fr); h.mechon([[-10.4, 12], [-11.2, 15], [-10.6, 18.6]], h.P.b); h.mechon([[3.6, 4.6], [5, 7.6]], h.P.b);
+    },
+    chongosBajos(h) { nuca(h); recogido(h, true); h.fin(h.fr); h.hebra(h.fr, [[0, -1], [0, 4]], h.P.s); for (const q of [-1, 1]) bollo(h, h.fr, q * 10.4, 22.2, 4.2, 3.8, 'pulido'); },
   };
   function peloT(T, o) {
     const hc = BB.PELOS_COLOR[o.colorPelo], P = { l: col(hc.l), b: col(hc.m), s: col(hc.d), o: col(hc.o) };
@@ -935,7 +1099,7 @@
   // lo que no depende de la ropa (piel, cara, pelo, capa básica) se guarda ya dibujado
   const hechas = new Map();
   function fija(clave, fn) { let v = hechas.get(clave); if (!v) { v = fn(); if (hechas.size > 60) hechas.delete(hechas.keys().next().value); hechas.set(clave, v); } return v; }
-  const RECOGIDOS = ['chongo', 'espacio', 'chongoRizado', 'pinzaBaja', 'espacioFleco', 'chongoLadoLiso', 'bailarina', 'pinza', 'colmena', 'chongoBajo', 'chongoPulido', 'chongoLado', 'corona'], ABIERTOS = ['sandalia', 'chanclas'];
+  const RECOGIDOS = ['chongo', 'espacio', 'chongoRizado', 'pinzaBaja', 'espacioFleco', 'chongoLadoLiso', 'bailarina', 'pinza', 'colmena', 'chongoBajo', 'chongoPulido', 'chongoLado', 'corona', 'frances', 'chongoMechones', 'chongoTrenzado', 'chongosBajos'], ABIERTOS = ['sandalia', 'chanclas'];
   function capasDe(o) {
     const { G, sk, p, pr } = partes(o), { ropa, mecer: mz, respira, sinSombra, colorSombra, ...cuerpo } = o, K = JSON.stringify(cuerpo) + !!ropa, pel = { ...fija('pelo' + K, () => pelo(G, o)) }, out = [], orden = ordenRopa(o, pr);
     const pon = (id, capa, n = 0, f = 0) => { if (capa) out.push({ id, capa, n, f }); };

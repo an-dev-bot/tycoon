@@ -43,7 +43,10 @@
     const top = x => Math.ceil(yT(lim(x)) - .5), bot = x => Math.max(top(x), Math.min(fondoOjo, Math.ceil(yB(lim(x)) - .5) - 1));
     const glam = !!mk.delin, M = new Capa(L.w, L.h), blanco = col('#fffaf7');
     // sombra de ojos suave (solo glam): dos filas y una tercera en trama
-    if (mk.sombra) { const sc = mix(p.b, mk.sombra, .55), sc2 = mix(p.b, mk.sombra, .32); for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x); L.px(x, a - 2, sc); L.px(x, a - 3, sc); if (fuera(x) > -.4 && trama(x, a - 4) > .45) L.px(x, a - 4, sc2); if (mk.sombraBrilla && trama(x, a) > .72) L.px(x, a - 3, '#fff3e6'); } }
+    if (mk.sombra) { const sc = mix(p.b, mk.sombra, .55), sc2 = mix(p.b, mk.sombra, .32); for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x); L.px(x, a - 2, sc); L.px(x, a - 3, sc); if (fuera(x) > -.4 && trama(x, a - 4) > .45) L.px(x, a - 4, sc2); if (mk.sombraBrilla && trama(x, a) > .72) L.px(x, a - 3, '#fff3e6'); }
+      // ahumada: más arriba y más oscura hacia el rabillo · glitter: destellos de color más tupidos
+      if (mk.sombraAhumada) { const sd = mix(p.b, mk.sombra, .85); for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x), f = fuera(x); if (f > -.5) L.px(x, a - 4, sc); if (f > .05) { L.px(x, a - 2, sd); L.px(x, a - 3, sd); } if (f > .35 && trama(x, a - 5) > .4) L.px(x, a - 5, sc2); } }
+      if (mk.sombraGlitter) for (let x = x0 - 1; x <= x1 + 1; x++) { const a = top(x); if (trama(x, a - 2) > .6) L.px(x, a - 2, mk.sombraGlitter); if (fuera(x) > -.3 && trama(x + 1, a - 4) > .8) L.px(x, a - 4, '#ffffff'); } }
     for (let x = x0; x <= x1; x++) for (let y = top(x); y <= bot(x); y++) M.px(x, y, blanco);
     M.sombrear(0, -1, 1, blanco, mix('#ffffff', p.s, .45));                              // sombra del párpado
     // iris: oscuro arriba, color en medio, claro abajo; pupila y un brillo arriba a la izquierda
@@ -65,6 +68,11 @@
     if (mk.delin === 'fino') { L.px(xe + s, ye - 1, lash); L.px(xe + s * 2, ye - 2, lash); }
     if (mk.delin === 'alado') { for (let x = x0; x <= x1; x++) if (fuera(x) > -.3) L.px(x, top(x) - 2, lash); L.px(xe, ye - 1, lash); for (let j = 1; j <= 4; j++) L.px(xe + s * j, ye - j, lash); L.px(xe + s, ye - 2, lash); L.px(xe + s, ye, lash); }
     if (mk.delin === 'suave') { for (let x = x0; x <= x1; x++) if (fuera(x) > 0) L.px(x, top(x) - 2, mix(p.b, lash, .55)); L.px(xe + s, ye, mix(p.b, lash, .6)); }
+    // parte 18: línea flotante en el pliegue · de color (arriba y en el rabillo de abajo) · de perrito (el rabillo baja)
+    const xf = s < 0 ? x0 : x1;
+    if (mk.delin === 'flotante') { const yF = f => r(ey - E.hT - 3 + 1.8 * f * f - E.tilt * f * .5); for (let x = Math.min(x0, xe + s * 2); x <= Math.max(x1, xe + s * 2); x++) { const f = s * (x + .5 - ex) / w2; if (f > .05 && f < 1.25) L.px(x, yF(f), lash); } }
+    if (mk.delin === 'color') { const lc = mk.delinC || '#8a6fd6'; for (let x = x0; x <= x1; x++) if (fuera(x) > -.6) L.px(x, top(x) - 2, lc); L.px(xe, ye - 1, lc); L.px(xe + s, ye - 1, lc); L.px(xe + s * 2, ye - 2, lc); for (let x = x0; x <= x1; x++) if (fuera(x) > .5) L.px(x, bot(x) + 1, mix(p.b, lc, .6)); }
+    if (mk.delin === 'perrito') { for (let x = x0; x <= x1; x++) if (fuera(x) > .05) L.px(x, top(x) - 2, lash); L.px(xe, ye + 1, lash); L.px(xe + s, ye + 2, lash); L.px(xe + s * 2, ye + 3, lash); L.px(xe + s, ye + 1, mix(p.b, lash, .55)); }
     const xin = s < 0 ? x1 + 1 : x0 - 1;                                                // lagrimal: el lado de la nariz
     if (mk.delinAbajo) for (let x = x0; x <= x1; x++) if (fuera(x) > -.35) { L.px(x, bot(x) + 1, mix(p.b, '#5e3d33', .55)); if (trama(x, bot(x) + 2) > .45) L.px(x, bot(x) + 2, mix(p.b, '#5e3d33', .3)); }
     if (mk.pestAbajo) for (const f of [-.45, -.05, .35, .7, .95]) { const x = r(ex + s * f * w2 - .5), y = bot(lim(x)) + 1; L.px(x, y + 1, mix(p.b, lash, .7)); if (f > .3) L.px(x + (f > .6 ? s : 0), y + 2, mix(p.b, lash, .4)); }
@@ -87,7 +95,7 @@
     const yM = x => cy + .5 - B.sonrisa * u(x) * u(x);
     const yT = x => yM(x) - B.hU * Math.pow(Math.max(0, 1 - Math.abs(u(x))), .62) + B.arco * Math.exp(-Math.pow(u(x) / .2, 2));
     const yB = x => yM(x) + B.hL * Math.pow(Math.max(0, 1 - u(x) * u(x)), .62);
-    const arriba = mix(lab, '#5a2a45', .14), linea = mix(lab, '#5a2a45', .42), luz = mk.mate ? mix(lab, '#5a2a45', .05) : acl(lab, .18), glam = mk.gloss > .5;
+    const arriba = mix(lab, '#5a2a45', .14), linea = mix(lab, '#5a2a45', .42), luz = mk.mate ? mix(lab, '#5a2a45', .05) : acl(lab, .18), glam = mk.gloss > .5 && mk.acabado !== 'ombre';
     const M = new Capa(L.w, L.h);
     for (let x = x0; x <= x1; x++) {
       const m = Math.ceil(yM(x) - .5);
@@ -97,9 +105,12 @@
     }
     M.px(x0 - 1, Math.ceil(yM(x0) - .5) - 1, mix(p.b, linea, .6)); M.px(x1 + 1, Math.ceil(yM(x1) - .5) - 1, mix(p.b, linea, .6));      // comisuras hacia arriba: sonrisa suave
     mancha(M, cx, cy + 1 + B.hL * .5, B.w * .26, B.hL * .34, luz, .7);                 // volumen del labio de abajo
+    // degradado: el color se concentra en el centro y se desvanece hacia las orillas
+    if (mk.acabado === 'ombre') M.cada((x, y, c) => { const t = Math.hypot(u(x), (y + .5 - yM(x)) / (y + .5 < yM(x) ? B.hU : B.hL)), q = trama(x, y); return t < .38 || (t < .55 && q > (t - .38) / .17) ? mix(c, '#5a2a45', .16) : t > .82 || (t > .66 && q < (t - .66) / .16) ? mix(c, p.b, .45) : undefined; });
     // gloss: en natural un brillito casi transparente; en glam un brillo claro
     const yg = r(cy + 1 + B.hL * .3), xg = r(cx - B.w * .18);
     M.encima(t => {
+      if (mk.acabado === 'glitter') for (let x = x0; x <= x1; x++) for (let y = Math.ceil(yT(x) - .5); y <= Math.ceil(yB(x) - .5); y++) { const h = Math.imul(x * 73 + 11, 0x9e3779b1) ^ Math.imul(y * 151 + 7, 0x85ebca6b), q = ((h ^ (h >>> 15)) >>> 0) % 9; if (q === 0) t.px(x, y, '#fff6dc'); else if (q === 4) t.px(x, y, mix(lab, '#ffd9ef', .7)); }
       if (glam) { t.hl(xg, xg + 2, yg, acl(lab, .55)); t.px(xg + 1, yg, '#ffffff'); t.px(r(cx + B.w * .14), yg + 1, acl(lab, .4)); t.px(r(cx - 1), r(cy - B.hU * .5), acl(lab, .35)); }
       else if (!mk.mate) { t.hl(xg, xg + 1, yg, acl(lab, .38)); }
     });
@@ -110,7 +121,7 @@
 
   function cara(o) {
     const W = 96, H = 96, cx = 48, y0 = 12, k = 2.6, kx = 2.3, ky = 2.7, L = fondo(new Capa(W, H));
-    const sk = BB.PIELES[o.piel], p = tonos(sk), F = BB.rasgos(o), mk = BB.maq(o), hc = BB.PELOS_COLOR[o.colorPelo], an = o.animo, ropa = o.ropa || null;
+    const sk = BB.PIELES[o.piel], p = tonos(sk), F = BB.rasgos(o), mk = { ...BB.maq(o), ...BB.maqMas(o) }, hc = BB.PELOS_COLOR[o.colorPelo], an = o.animo, ropa = o.ropa || null;
     const Z = { ...F.cerca, ojo: { ...F.cerca.ojo }, ceja: { ...F.cerca.ceja }, labio: { ...F.cerca.labio } }, glam = !!mk.delin;
     if (an === 'contenta') { Z.labio.sonrisa += 1.5; Z.labio.w += 1.5; Z.ojo.hB *= .85; }
     if (an === 'triste') { Z.labio.sonrisa -= 2.6; Z.ceja.inclin += 2.4; Z.ceja.y -= 1.4; }
@@ -162,6 +173,10 @@
     luz(cx - 4, y0 + 7.4 * ky, 6, 1.9, .4);                 // frente: luz chica
     if (mk.glow || !o.forma) { luz(cx - 15, nb - 6.5, 4.8, 1.8, .55); luz(cx + 15, nb - 6.5, 3.8, 1.5, 0); }
     if (mk.glowFuerte) { luz(cx - 16, nb - 7, 5.6, 2, .7); luz(cx + 16, nb - 7, 5, 1.8, .7); L.hl(cx - 18, cx - 15, r(nb - 8), mix(p.l, '#ffffff', .6)); L.hl(cx + 15, cx + 17, r(nb - 8), mix(p.l, '#ffffff', .6)); }
+    // iluminador: un trazo fino y claro que sube por el pómulo hacia la sien
+    if (mk.iluminador) for (const s of [-1, 1]) for (let j = 0; j <= 5; j++) { const x = r(cx + s * (dx + 2 + j)), y = ey + 7 - r(j * .6); L.px(x, y, j % 2 ? mix(p.l, '#ffffff', .8) : mix(p.l, '#fff0f6', .5)); if (j > 0 && j < 5) L.px(x, y + 1, mix(p.b, p.l, .75)); }
+    // pecas pintadas: puntitos más marcados sobre la nariz y las mejillas
+    if (mk.pecasPintadas) { const pp = mix(p.d, '#6e4232', .3); for (const [x, y] of [[-15, -4], [-12, -2], [-10, -5], [-7, -3], [-5, -6], [-13, -6], [-3, -8]]) { L.px(cx + x, nb + y, pp); L.px(cx - x - 1, nb + y + (x & 1 ? 1 : 0), pp); } }
     if (an === 'cansada') for (const q of [-1, 1]) for (let x = -4; x <= 4; x++) if (trama(cx + x, 1) > .2) L.px(r(cx + q * 10.5 + x), ey + 5 - (Math.abs(x) > 2 ? 1 : 0), mix(p.b, '#8a6a9a', .28));
     if (mk.ruborNariz) mancha(L, cx, ny - 3, 5, 3.6, mix(p.b, rub, .75), .3);
     // nariz corta con forma: sombra suave de un lado, aletas, base y brillo en la punta
@@ -177,6 +192,8 @@
     const ir = BB.IRIS[o.iris || F.iris], lash = mix(hc.o, '#2b1d26', glam ? (mk.delin === 'suave' ? .6 : .75) : .45);
     for (const s of [-1, 1]) { ojo(L, cx + s * dx, ey, s, Z.ojo, ir, p, mk, lash, mk.pest || F.pest); ceja(L, cx + s * dx, ey, s, Z.ceja, mix(hc.m, p.b, .18), mk.cejasArriba); }
     if (mk.gemas) for (const s of [-1, 1]) { const gx = r(cx + s * (dx + 8)), gy = ey + 6; L.px(gx, gy, '#ffffff'); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) L.px(gx + a, gy + b, '#d9e4f7'); L.px(r(cx + s * (dx + 5)), ey + 10, '#f2f6ff'); L.px(r(cx + s * (dx + 10)), ey + 10, '#e6edf9'); }
+    if (mk.destellos) for (const s of [-1, 1]) for (const [a, b, c] of [[-2, 6, '#ffe08a'], [0, 7, '#fff6d6'], [2, 6, '#f5c75e'], [4, 7, '#ffe08a'], [6, 6, '#fff6d6'], [1, 9, '#f5c75e'], [5, 9, '#ffeeb0']]) L.px(r(cx + s * (dx + a)), ey + b, c);
+    if (mk.corazon) { const hx = r(cx + dx + 8), hy = ey + 2; L.dibujo(hx - 1, hy, ['h.h', 'hhh', '.h.'], { h: '#ff7fa8' }); L.px(hx - 1, hy, '#ffd0e0'); }
     labios(L, cx, by, Z.labio, mk.labio ? (o.forma ? mix(p.b, mk.labio, .9) : col(mk.labio)) : mix(p.b, sk.labio, .82), mk, p);
     if (F.lunar && F.lunar.cerca) { const q = mix(p.o, '#3d2a45', .4); L.px(cx + F.lunar.cerca[0], nb + F.lunar.cerca[1], q); L.px(cx + F.lunar.cerca[0] + 1, nb + F.lunar.cerca[1], mix(p.b, q, .5)); }
     if (o.piercing) { L.px(cx + 5, ny - 2, PLATA); L.px(cx + 5, ny - 1, PLATA_O); }

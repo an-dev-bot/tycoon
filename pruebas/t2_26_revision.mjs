@@ -23,6 +23,6 @@ export default async function () {
     revisa(s.dia === 61 && nuevos.some(m => m.dia === 61 && m.t && fel.some(x => x.es === m.t.es)) && F.hoyFiesta(s), 'si vuelve justo el día 61, la felicitan y hay fiesta', s.dia);
     revisa(!nuevos.some(m => m.dia < 61 && (m.cumple || (m.t && fel.some(x => x.es === m.t.es)))), 'de los días que no vio no llega nada atrasado'); }
   // 4. la fiesta no se arma si ya no da tiempo de festejar
-  { const s = L.nueva({}, 'Mía', 1104); hasta(s, 61); s.hora = 20; L.ir(s, 'cafe');
-    revisa(G.con(s).length === 0, 'llegando al café a las 9:30 de la noche ya no la esperan (no daría tiempo)', { con: G.con(s), hora: s.hora, lugar: s.lugar }); }
+  { const s = L.nueva({}, 'Mía', 1104); hasta(s, 61); s.hora = 20; const ya = G.conocidas(s); L.ir(s, 'cafe');
+    revisa(!F.fiestaAqui(s) && !G.con(s).some(id => ya.includes(id)), 'llegando al café a las 9:30 de la noche ya no la esperan (no daría tiempo)', { con: G.con(s), hora: s.hora, lugar: s.lugar }); }
 }

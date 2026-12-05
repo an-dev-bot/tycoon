@@ -5,13 +5,13 @@ export default async function () {
   const dib = o => [BB.ELLA.figura(o), BB.CERCA.cara(o)], distinto = (a, b) => !iguales(a[0], b[0]) || !iguales(a[1], b[1]);
   // cada opción se ve distinta de todas las demás de su grupo
   const grupo = (nombre, ids, con, dibuja = dib) => { const r = ids.map(id => dibuja(con(id))), mal = []; for (let i = 0; i < r.length; i++) for (let j = 0; j < i; j++) if (!distinto(r[i], r[j])) mal.push(ids[i] + '=' + ids[j]); revisa(!mal.length, `${nombre}: ${ids.length} opciones, todas distintas`, mal); };
-  const cs = { piel: ['PIELES', 10], forma: ['FORMAS', 5], ojos_: ['OJOS', 6], iris: ['IRIS', 8], cejas: ['CEJAS', 5], pestanas: ['PESTANAS', 4], nariz: ['NARICES', 5], labios: ['LABIOS', 5], lunar: ['LUNARES', 5], cuerpo: ['CUERPOS', 4], pelo: ['PEINADOS', 48], colorPelo: ['PELOS_COLOR', 15], luces: ['LUCES', 9] };
+  const cs = { piel: ['PIELES', 10], forma: ['FORMAS', 5], ojos_: ['OJOS', 6], iris: ['IRIS', 8], cejas: ['CEJAS', 5], pestanas: ['PESTANAS', 4], nariz: ['NARICES', 5], labios: ['LABIOS', 5], lunar: ['LUNARES', 5], cuerpo: ['CUERPOS', 4], pelo: ['PEINADOS', 68], colorPelo: ['PELOS_COLOR', 15], luces: ['LUCES', 9] };
   for (const k in cs) { const ids = Object.keys(BB[cs[k][0]]); revisa(ids.length === cs[k][1], `${k}: hay ${cs[k][1]}`, ids.length); grupo(k, ids, id => ({ ...base, [k]: id })); }
   grupo('pecas', Object.keys(BB.PECAS), id => ({ ...base, pecas: id }));
   grupo('piercing', [false, true], v => ({ ...base, piercing: v }));
   grupo('estatura', [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], v => ({ ...base, estatura: v }));
   for (const p in BB.PROPORCIONES) grupo('proporción ' + p, [-1, 0, 1], v => ({ ...base, prop: { ...base.prop, [p]: v } }));
-  for (const [k, d, n] of [['delineado', 'DELINEADOS', 3], ['pestanas', 'PESTANAS_MK', 4], ['rubor', 'RUBORES', 5], ['labios', 'LABIALES', 8]]) { const ids = Object.keys(BB[d]); revisa(ids.length === n, `maquillaje ${k}: hay ${n}`); grupo('maquillaje ' + k, [null, ...ids], id => ({ ...base, mk: id ? { [k]: id } : {} })); }
+  for (const [k, d, n] of [['delineado', 'DELINEADOS', 3], ['pestanas', 'PESTANAS_MK', 4], ['rubor', 'RUBORES', 5], ['labios', 'LABIALES', 8]]) { const ids = Object.keys(BB[d]); revisa(ids.length >= n, `maquillaje ${k}: hay al menos ${n}`, ids.length); grupo('maquillaje ' + k, [null, ...ids], id => ({ ...base, mk: id ? { [k]: id } : {} })); }
   grupo('gloss y mate', ['gloss', 'mate'], a => ({ ...base, mk: { labios: 'rosado', acabado: a } })); for (const k of ['brillo', 'glow']) grupo(k, [false, true], v => ({ ...base, mk: { [k]: v } }));
   const u0 = { color: 'rosa', forma: 'squoval', largo: 'media', acabado: 'brillante', diseno: 'ninguno' };
   for (const z of ['manos', 'pies']) for (const [k, d, n] of [['color', 'UNAS_COLOR', 22], ['forma', 'UNAS_FORMA', 6], ['largo', 'UNAS_LARGO', 3], ['acabado', 'UNAS_ACABADO', 5], ['diseno', 'UNAS_DISENO', 11]]) { const ids = Object.keys(BB[d]); revisa(ids.length === n, `uñas ${k}: ${n}`); grupo(`uñas de ${z}, ${k}`, ids, id => ({ ...base, [z]: { ...u0, [k]: id } }), o => [BB.CERCA[z](o), BB.CERCA[z](o)]); }

@@ -11,7 +11,7 @@ export const TANDA10 = ['ondasSueltas', 'pluma', 'mariposa', 'viento', 'trencita
 
 export default async function () {
   const BB = await cargar(), D = BB.PEINADOS, E = BB.ELLA, o = { ...BB.APARIENCIA, ropa: {} };
-  revisa(TANDA10.length === 36 && new Set(TANDA10).size === 36 && TANDA10.every(id => D[id]) && Object.keys(D).length === 48, '36 peinados nuevos (26 y 10 variantes), 48 en total', TANDA10.filter(id => !D[id]));
+  revisa(TANDA10.length === 36 && new Set(TANDA10).size === 36 && TANDA10.every(id => D[id]) && Object.keys(D).length >= 48, '36 peinados nuevos (26 y 10 variantes), y al menos 48 en total', TANDA10.filter(id => !D[id]));
   const malN = TANDA10.filter(id => !/\S{3}/.test(D[id].nombre) || !/\S{3}/.test(D[id].en) || !D[id].corto || DINERO.test(D[id].nombre + ' ' + D[id].en) || MARCAS.some(m => (D[id].nombre + ' ' + D[id].en).toLowerCase().includes(m)));
   const rep = k => Object.keys(D).filter((id, i, l) => l.findIndex(j => D[j][k].toLowerCase() === D[id][k].toLowerCase()) !== i);
   revisa(!malN.length && !rep('nombre').length && !rep('en').length, 'cada uno con nombre en español e inglés, sin repetir, sin marcas ni dinero', [...malN, ...rep('nombre'), ...rep('en')]);
@@ -37,7 +37,7 @@ export default async function () {
   // los 38 se distinguen entre sí, de lejos y de cerca, y las luces les pintan mechones
   const ids = Object.keys(D), lejos = ids.map(id => E.figura({ ...o, pelo: id })), cerca = ids.map(id => BB.CERCA.cara({ ...o, pelo: id })), igual = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { if (iguales(lejos[i], lejos[j])) igual.push(ids[i] + ' = ' + ids[j] + ' (lejos)'); if (iguales(cerca[i], cerca[j])) igual.push(ids[i] + ' = ' + ids[j] + ' (cerca)'); }
-  revisa(!igual.length, 'los 48 peinados se ven distintos de lejos y de cerca', igual);
+  revisa(!igual.length, `los ${ids.length} peinados se ven distintos de lejos y de cerca`, igual);
   const sinLuces = TANDA10.filter(id => iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, luces: 'rubias' })) || iguales(E.figura({ ...o, pelo: id }), E.figura({ ...o, pelo: id, colorPelo: 'negro' })));
   revisa(!sinLuces.length, 'cada uno toma el color del pelo y sus luces', sinLuces);
 
